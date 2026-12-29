@@ -8,7 +8,7 @@
 .opt .hi{font-size:34px;font-weight:800;color:#db2777;line-height:1.15}
 .side{position:absolute;top:120px;font-size:74px}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🐶 Animal Quiz',prompt:'Who is this animal?',bg:'bg-jungle.png',total:6});
+KG.init({title:' Animal Quiz',prompt:'Who is this animal?',bg:'bg-jungle.png',total:6});
 var ANIMALS=[
  ['dog','Dog','Kutta'],['cat','Cat','Billi'],['cow','Cow','Gaay'],['duck','Duck','Batakh'],
  ['elephant','Elephant','Haathi'],['lion','Lion','Sher'],['tiger','Tiger','Baagh'],['monkey','Monkey','Bandar'],
@@ -16,8 +16,8 @@ var ANIMALS=[
  ['sheep','Sheep','Bhed'],['owl','Owl','Ullu'],['penguin','Penguin','Penguin'],['panda','Panda','Panda'],
  ['zebra','Zebra','Zebra'],['giraffe','Giraffe','Giraffe'],['butterfly','Butterfly','Titli'],['fish','Fish','Machhli']];
 var rounds=KG.sample(ANIMALS,6),round=0,lock=false,correctEl=null,answer=null;
-KG.el('div','side','🌿',KG.play).style.left='150px';
-KG.el('div','side','🌺',KG.play).style.right='150px';
+KG.el('div','side','',KG.play).style.left='150px';
+KG.el('div','side','',KG.play).style.right='150px';
 var hero=KG.el('div','kg-card hero',null,KG.play);
 var heroIcon=KG.icon('animals','dog','kg-bob',hero);
 var reveal=KG.el('div','reveal','? ? ?',hero);
@@ -39,14 +39,14 @@ function showRound(){
 }
 function choose(card,a){
   if(lock)return;
-  if(a[0]!==answer[0]){KG.wrongFx(card);KG.prompt('Try again! Dhyaan se dekho 👀');return;}
+  if(a[0]!==answer[0]){KG.wrongFx(card);KG.prompt('Try again! Dhyaan se dekho ');return;}
   lock=true;KG.correctFx(card);KG.addScore();
   reveal.textContent=answer[1]+' • '+answer[2];reveal.style.color='#7c3aed';
-  KG.prompt('Yes! It is a '+answer[1]+'! 🎉');KG.wiggle(hero);
+  KG.prompt('Yes! It is a '+answer[1]+'! ');KG.wiggle(hero);
   var c=KG.centerOf(hero);KG.burst(c.x,c.y,30);
   round++;
   KG.after(1700,function(){
-    if(round>=6)KG.finish('You know all the animals! 🐶🎉');else showRound();
+    if(round>=6)KG.finish('You know all the animals! ');else showRound();
   });
 }
 showRound();

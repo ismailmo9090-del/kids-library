@@ -28,6 +28,48 @@ Options: `--seed N` naya version, `--seconds 30` fixed lambai (warna
 celebration tak + 2.5s), `--speed 1.5` tez, `--fps 30`, `--bgm <file>`
 halki BGM mix. Thumbnail har game ke folder me `thumbnail.png` hai.
 
+## Theme / BG system — ek game, 50+ alag videos
+
+Har game me `?theme=` (ya `?bg=`) se poora background, decor, palette aur
+UI rang badal jata hai. **16 themes:** jungle, underwater, space-stars,
+farm, beach, snow, candy, rainbow, classroom, city-road, sunset, night,
+park, desert, mountain, festival.
+Saath me `?palette=` (rainbow/ocean/candy/forest/royal/sunny),
+`?lang=en|hi|hinglish`, `?level=1|2|3` (speed), `?seed=` (sawal/order).
+
+**Variation maths (sach):** 16 theme x 6 palette x 3 lang x 3 level
+= 864 combos, seed aur 60 BGM alag se. Har combo barabar achha nahi hota,
+isliye ready-made **50 presets per game** diye hain —
+`games/presets.json` (22 x 50 = 1,100 configs), har preset me theme,
+palette, lang, level, seed, BGM file, Hinglish+English video title aur
+thumbnail text. Presets sirf seed se alag nahi hain — theme/lang/level/
+BGM sab rotate hote hain. Naye games judne par presets dobara banao:
+`python3 tools/video_presets.py`.
+
+```bash
+# Ek preset video (sab kuch preset se):
+python3 tools/render_game.py --preset abc-balloon-pop:7
+# Ek saath 5 preset videos:
+python3 tools/render_game.py --presets abc-balloon-pop:1-5
+# Apni marzi ka theme/lang/level:
+python3 tools/render_game.py animal-quiz --theme underwater --lang hi --level 2 --seed 42 --out work/animal.mp4
+# Browser me: games/animal-quiz/index.html?autoplay=1&theme=candy&lang=en
+```
+
+**50 videos ek game se, step-by-step:** (1) `games/presets.json` kholo,
+game ke 50 presets dekho; (2) `--presets <game>:1-5` jaise batch render
+karo (har video ~90s render is VM par); (3) har video ka title preset ke
+`title_hinglish`/`title_english` se, thumbnail text `thumbnail_text` se;
+(4) voiceover/SFX baad me layer karo (render me BGM preset se aati hai).
+
+## 3D quality upgrade
+
+Games me emoji ki jagah **102 3D renders** (`assets/3d-renders/`, 512x512
+transparent WebP, kul ~1 MB) aur best sprites istemal hote hain — janwar,
+phal, gaadiyan sab 3D type dikhte hain. Dobara render:
+`python3 tools/render_3d_icons.py` (vendored Three.js, offline).
+Search: `python3 tools/find.py "3d kutta"`.
+
 ## Saare games
 
 | Game | Seekh / Learning | Age | Kaise khelein | Suggested BGM |

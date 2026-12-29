@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🐵 Monkey Maze</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Monkey Maze</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 .panel{position:absolute;left:46px;top:24px;width:880px;height:560px;background:#fef9c3;border:8px solid #166534;border-radius:26px;box-shadow:0 14px 0 rgba(0,0,0,.18)}
 .cell{position:absolute;width:80px;height:80px}
 .banana{position:absolute;width:64px;height:64px;z-index:3}
@@ -50,7 +50,7 @@ do{
   while(k!=='0,0'){path.unshift(res.prev[k].dir);k=res.prev[k].from;}
 }while((path.length<18||path.length>42)&&tries<300);
 var distToGoal=bfs(cells,COLS-1,ROWS-1).dist;
-KG.init({title:'🐵 Monkey Maze',prompt:'Bandar ko kela tak le jao! 🍌 Help Monkey reach the banana!',bg:'bg-jungle.png',total:path.length});
+KG.init({title:' Monkey Maze',prompt:'Bandar ko kela tak le jao!  Help Monkey reach the banana!',bg:'bg-jungle.png',total:path.length});
 KG.el('div','panel',null,KG.play);
 for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){
   var cell=cells[y][x],d=KG.el('div','cell',null,KG.play);
@@ -65,7 +65,7 @@ for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){
   if(x===0&&y===ROWS-1)d.style.borderBottomLeftRadius='18px';
   if(x===COLS-1&&y===ROWS-1)d.style.borderBottomRightRadius='18px';
 }
-var flag=KG.el('div','flag','🏁',KG.play);
+var flag=KG.el('div','flag','',KG.play);
 flag.style.left=(PX+8)+'px';flag.style.top=(PY+2)+'px';
 var bananaEl=KG.el('div','banana kg-bob',null,KG.play);
 bananaEl.style.left=(PX+(COLS-1)*CELL+8)+'px';
@@ -79,10 +79,10 @@ var mx=0,my=0,hop=null,shake=0,stepIdx=0;
 function monkeyPos(cx,cy){return{x:PX+cx*CELL+3,y:PY+cy*CELL+3};}
 function placeMonkey(px,py){monkeyEl.style.left=px+'px';monkeyEl.style.top=py+'px';}
 var p0=monkeyPos(0,0);placeMonkey(p0.x,p0.y);
-var label=KG.el('div','pad-label','Move! 👆',KG.play);
+var label=KG.el('div','pad-label','Move! ',KG.play);
 label.style.left='938px';label.style.top='52px';
 var btns={};
-[['up','⬆',1041,116],['left','⬅',941,222],['right','➡',1141,222],['down','⬇',1041,328]]
+[['up','⬆',1041,116],['left','⬅',941,222],['right','',1141,222],['down','⬇',1041,328]]
 .forEach(function(b){
   var btn=KG.el('button','pad-btn',b[1],KG.play);
   btn.style.left=b[2]+'px';btn.style.top=b[3]+'px';
@@ -100,7 +100,7 @@ function move(dir){
   var d=DIRS[dir];
   if(cells[my][mx][d.wall]){
     shake=380;KG.sfx('boing');
-    KG.prompt('Deewar hai! 🧱 That way is blocked!');
+    KG.prompt('Deewar hai!  That way is blocked!');
     return;
   }
   var from=monkeyPos(mx,my);
@@ -111,8 +111,8 @@ function move(dir){
   if(mx===COLS-1&&my===ROWS-1){
     KG.burst(PX+(COLS-1)*CELL+40,PY+(ROWS-1)*CELL+40+112,36);
     KG.correctFx(bananaEl);
-    KG.prompt('Kela mil gaya! 🍌🎉');
-    KG.after(850,function(){KG.finish('Monkey got the banana! 🐵🍌');});
+    KG.prompt('Kela mil gaya! ');
+    KG.after(850,function(){KG.finish('Monkey got the banana! ');});
     return;
   }
   if(KG.params.autoplay){stepIdx++;botNext();}

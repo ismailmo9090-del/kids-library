@@ -10,7 +10,7 @@
 .opt.text-only .nm{font-size:46px}
 .road{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#334155 0 70px,#facc15 70px 110px)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🚗 Vehicle Quiz',prompt:'Name the vehicle!',bg:'bg-road-city.png',total:6});
+KG.init({title:' Vehicle Quiz',prompt:'Name the vehicle!',bg:'bg-road-city.png',total:6});
 var VEHICLES={
  car:['Car','Gaadi'],bus:['Bus','Bus'],bicycle:['Bicycle','Cycle'],motorcycle:['Motorcycle','Bike'],
  aeroplane:['Aeroplane','Hawaai Jahaaz'],helicopter:['Helicopter','Helicopter'],train:['Train','Rail Gaadi'],
@@ -39,16 +39,16 @@ function buildRound(type){
   if(type==='flies'){
     answer=KG.pick(FLIES);
     return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD.concat(WATER),3))),
-      prompt:'Which one flies in the sky? ✈️  ('+(round+1)+' / 6)',heroCat:'nature-weather',heroIcon:'cloud',heroCue:'Sky mein?'};
+      prompt:'Which one flies in the sky?   ('+(round+1)+' / 6)',heroCat:'nature-weather',heroIcon:'cloud',heroCue:'Sky mein?'};
   }
   if(type==='water'){
     answer=KG.pick(WATER);
     return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD.concat(FLIES),3))),
-      prompt:'Which one goes on water? 🌊  ('+(round+1)+' / 6)',heroCat:'nature-weather',heroIcon:'wave',heroCue:'Paani mein?'};
+      prompt:'Which one goes on water?   ('+(round+1)+' / 6)',heroCat:'nature-weather',heroIcon:'wave',heroCue:'Paani mein?'};
   }
   answer=KG.pick(SIREN);
   return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD,3))),
-    prompt:'Which one has a siren? 🚨  ('+(round+1)+' / 6)',heroCat:'shapes-symbols',heroIcon:'bell',heroCue:'Siren wala?'};
+    prompt:'Which one has a siren?   ('+(round+1)+' / 6)',heroCat:'shapes-symbols',heroIcon:'bell',heroCue:'Siren wala?'};
 }
 var rounds=[];for(var i=0;i<6;i++){round=i;rounds.push(buildRound(types[i]));}round=0;
 function showRound(){
@@ -70,16 +70,16 @@ function showRound(){
 }
 function choose(c,v,r){
   if(lock)return;
-  if(v!==answer){KG.wrongFx(c);KG.prompt('Try again! Socho socho... 🤔');return;}
+  if(v!==answer){KG.wrongFx(c);KG.prompt('Try again! Socho socho... ');return;}
   lock=true;KG.correctFx(c);KG.addScore();
   heroIcon.src=KG.iconSrc('vehicles',answer);
   cue.textContent=VEHICLES[answer][0]+'!';
-  KG.prompt('Yes! '+VEHICLES[answer][0]+' — '+VEHICLES[answer][1]+'! 🎉');
+  KG.prompt('Yes! '+VEHICLES[answer][0]+' — '+VEHICLES[answer][1]+'! ');
   KG.wiggle(hero);
   var ctr=KG.centerOf(hero);KG.burst(ctr.x,ctr.y,28);
   round++;
   KG.after(1700,function(){
-    if(round>=6)KG.finish('Vehicle expert! Vroom vroom! 🚗🎉');else showRound();
+    if(round>=6)KG.finish('Vehicle expert! Vroom vroom! ');else showRound();
   });
 }
 showRound();

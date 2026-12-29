@@ -7,7 +7,7 @@ A public library of kids-video assets for an agent on a lightweight system:
 music, sound effects, icons, sprites, 3D models, backgrounds, learning
 cards and fonts, organised so the right asset is found in seconds.
 
-**Kul 2,470 assets + 22 games:**
+**Kul 2,572 assets + 22 games (har game 16 themes + 50 video presets):**
 - **60 BGM** (6 category, har me 10)
 - **91 sound effects** (8 category)
 - **532 SVG icons** (Twemoji, CC BY 4.0)
@@ -18,6 +18,8 @@ cards and fonts, organised so the right asset is found in seconds.
   shareer, parivaar, din-mahine, ulte shabd, tracing — 13 styles,
   1280×720; poori list `CARDS.md`, generator `tools/make_cards.py`)
 - **4 kid fonts** (Baloo 2, Fredoka, Comic Neue, Hind Bold Devanagari — OFL)
+- **102 3D renders** (`assets/3d-renders/` — GLB models ki transparent
+  512x512 WebP tasveerein, games/videos me seedha lagao)
 - **22 kids games** (`games/` — ABC, ginti, janwar, phal, rang, aakar,
   gaadi, memory, maze…; autoplay bot khud khelta hai, seed badlo = nayi video)
 

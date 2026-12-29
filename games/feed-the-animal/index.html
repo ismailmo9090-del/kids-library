@@ -13,7 +13,7 @@
 .flyer{position:absolute;width:130px;height:130px;z-index:30;pointer-events:none}
 .heart{position:absolute;font-size:46px;z-index:31;pointer-events:none}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🍌 Feed the Animal',prompt:'Feed the hungry animal!',bg:'bg-farm.png',total:6});
+KG.init({title:' Feed the Animal',prompt:'Feed the hungry animal!',bg:'bg-farm.png',total:6});
 var PAIRS=[
  ['monkey','Monkey','banana','Banana'],['rabbit','Rabbit','carrot','Carrot'],
  ['panda','Panda','grapes','Grapes'],['elephant','Elephant','watermelon','Watermelon'],
@@ -72,7 +72,7 @@ function heartsAndHop(){
   KG.sfx('magic');
   for(var i=0;i<7;i++){
     (function(i){
-      var h=KG.el('div','heart','❤️',KG.play);
+      var h=KG.el('div','heart','',KG.play);
       var x=130+i*46,y=210,t=-i*110;
       h.style.left=x+'px';h.style.top=y+'px';h.style.opacity='0';
       KG.onTick(function(dt){
@@ -96,13 +96,13 @@ function heartsAndHop(){
 }
 function choose(c,f){
   if(lock)return;
-  if(f[0]!==answer[2]){KG.wrongFx(c);KG.prompt('No, '+answer[1]+' wants '+answer[3]+'! 👀');return;}
+  if(f[0]!==answer[2]){KG.wrongFx(c);KG.prompt('No, '+answer[1]+' wants '+answer[3]+'! ');return;}
   lock=true;KG.correctFx(c);KG.addScore();
-  KG.prompt('Yum yum! '+answer[1]+' loves '+answer[3]+'! 😋');
+  KG.prompt('Yum yum! '+answer[1]+' loves '+answer[3]+'! ');
   flyFood(c,function(){heartsAndHop();});
   round++;
   KG.after(1900,function(){
-    if(round>=6)KG.finish('All animals are full and happy! 🍌🎉');else showRound();
+    if(round>=6)KG.finish('All animals are full and happy! ');else showRound();
   });
 }
 showRound();

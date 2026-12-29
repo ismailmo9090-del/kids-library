@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🐹 Whack-a-Hamster</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Whack-a-Hamster</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 .hole{position:absolute;width:330px;height:182px;overflow:hidden;cursor:pointer}
 .mound{position:absolute;left:15px;bottom:-58px;width:300px;height:150px;border-radius:50%;background:radial-gradient(ellipse at 50% 32%,#a16207,#713f12 72%);box-shadow:inset 0 14px 0 rgba(74,222,128,.85)}
 .pit{position:absolute;left:82px;bottom:34px;width:166px;height:56px;border-radius:50%;background:#2b1608}
@@ -6,9 +6,9 @@
 .mole img{width:172px;height:172px}
 .flower{position:absolute;font-size:40px;z-index:1}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🐹 Whack-a-Hamster',prompt:'Hamster ko tap karo! 👆 Tap the hamster!',bg:'bg-grass-park.png',total:12});
-var holes=[],CHEERS=['Wah! ⭐','Super! 🎉','Bahut badhiya! 🌟','Yes! 😄','Shabash! 🏆'];
-['🌼','🌷','🌻','🌼','🌷','🌻'].forEach(function(f,i){
+KG.init({title:' Whack-a-Hamster',prompt:'Hamster ko tap karo!  Tap the hamster!',bg:'bg-grass-park.png',total:12});
+var holes=[],CHEERS=['Wah! ★','Super! ','Bahut badhiya! ','Yes! ','Shabash! '];
+['','','','','',''].forEach(function(f,i){
   var d=KG.el('div','flower',f,KG.play);
   d.style.left=(70+i*215)+'px';d.style.top=(i%2?548:16)+'px';
 });
@@ -47,7 +47,7 @@ function hit(idx){
   KG.addScore();KG.sfx('ding');
   KG.burst(holes[idx].cx,holes[idx].cy+112,24);
   KG.prompt(KG.pick(CHEERS)+' '+KG.state.score+' / 12');
-  if(KG.state.score>=12)KG.after(850,function(){KG.finish('Hamster tap champion! 🐹🏆');});
+  if(KG.state.score>=12)KG.after(850,function(){KG.finish('Hamster tap champion! ');});
 }
 moleEl.addEventListener('click',function(){hit(active);});
 KG.onTick(function(dt,time){

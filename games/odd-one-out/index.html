@@ -7,7 +7,7 @@
 .side{position:absolute;top:210px;width:250px;text-align:center;font-size:44px;font-weight:800;color:#831843;line-height:1.15}
 .side .big{font-size:96px}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🔍 Odd One Out',prompt:'Tap the different one!',bg:'bg-dots.png',total:6});
+KG.init({title:' Odd One Out',prompt:'Tap the different one!',bg:'bg-dots.png',total:6});
 var CATS={
  fruits:[['fruits-food','apple'],['fruits-food','banana'],['fruits-food','grapes'],['fruits-food','orange'],['fruits-food','strawberry'],['fruits-food','mango'],['fruits-food','watermelon'],['fruits-food','pineapple']],
  animals:[['animals','cat'],['animals','dog'],['animals','frog'],['animals','owl'],['animals','pig'],['animals','rabbit'],['animals','duck'],['animals','monkey'],['animals','panda']],
@@ -16,8 +16,8 @@ var CATS={
 var catNames=Object.keys(CATS);
 var round=0,lock=false,correctEl=null;
 KG.el('div','ring',null,KG.play);
-var left=KG.el('div','side','<div class="big">👀</div>8 are<br>the same!',KG.play);left.style.left='36px';
-var right=KG.el('div','side','<div class="big">☝️</div>1 is<br>different!',KG.play);right.style.right='36px';
+var left=KG.el('div','side','<div class="big"></div>8 are<br>the same!',KG.play);left.style.left='36px';
+var right=KG.el('div','side','<div class="big"></div>1 is<br>different!',KG.play);right.style.right='36px';
 var grid=KG.el('div','grid',null,KG.play);
 function makeRound(){
   var mainCat=KG.pick(catNames);
@@ -34,7 +34,7 @@ function makeRound(){
 var rounds=[];for(var i=0;i<6;i++)rounds.push(makeRound());
 function showRound(){
   lock=false;var r=rounds[round];
-  KG.prompt('Tap the different one!  ('+(round+1)+' / 6)'+(round>=3?'  Hard round! 🔥':''));
+  KG.prompt('Tap the different one!  ('+(round+1)+' / 6)'+(round>=3?'  Hard round! ':''));
   grid.innerHTML='';
   for(var i=0;i<9;i++){
     (function(i){
@@ -50,14 +50,14 @@ function showRound(){
 }
 function choose(cell,isOdd){
   if(lock)return;
-  if(!isOdd){KG.wrongFx(cell);KG.prompt('That one is the same... dhyaan se! 👀');return;}
+  if(!isOdd){KG.wrongFx(cell);KG.prompt('That one is the same... dhyaan se! ');return;}
   lock=true;KG.correctFx(cell);KG.addScore();
   Array.prototype.forEach.call(grid.children,function(c){if(c!==cell)c.classList.add('faded');});
   KG.wiggle(cell);
-  KG.prompt('Yes! You found the different one! 🎉');
+  KG.prompt('Yes! You found the different one! ');
   round++;
   KG.after(1500,function(){
-    if(round>=6)KG.finish('Eagle eyes! Sab alag wale mil gaye! 🔍🎉');else showRound();
+    if(round>=6)KG.finish('Eagle eyes! Sab alag wale mil gaye! ');else showRound();
   });
 }
 showRound();

@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🍎 Counting Fruits</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Counting Fruits</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 #field{position:absolute;left:70px;top:22px;width:1140px;height:368px;background:rgba(255,255,255,.88);border:6px solid #fff;border-radius:40px;box-shadow:0 12px 0 rgba(0,0,0,.14)}
 #field .grass{position:absolute;left:0;right:0;bottom:0;height:86px;background:linear-gradient(#86efac,#22c55e);border-radius:0 0 34px 34px}
 #basket{position:absolute;right:26px;bottom:8px;width:150px;height:150px;opacity:.95}
@@ -9,14 +9,14 @@
 #options{position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;gap:44px}
 .opt{width:190px;height:150px;font-size:84px;font-weight:800;color:#312e81;display:flex;align-items:center;justify-content:center}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🍎 Counting Fruits',prompt:'Count the fruits!',bg:'bg-grass-park.png',total:6});
+KG.init({title:' Counting Fruits',prompt:'Count the fruits!',bg:'bg-grass-park.png',total:6});
 KG.setScore(0);
 var FRUITS=[['apple','Apples'],['banana','Bananas'],['grapes','Grapes'],['strawberry','Strawberries'],['orange','Oranges'],['mango','Mangoes'],['pear','Pears'],['lemon','Lemons']];
 var round=0,locked=false,items=[];
 var fruitOrder=KG.sample(FRUITS,6);
 function newRound(){
   locked=false;items=[];KG.play.innerHTML='';
-  if(round>=6){KG.finish('Super counting! 🍎🍌🍇');return;}
+  if(round>=6){KG.finish('Super counting! ');return;}
   var fruit=fruitOrder[round],n=KG.int(2,10);
   KG.prompt('How many '+fruit[1]+'? Count them!  ('+(round+1)+' / 6)');
   var field=KG.el('div',null,'<div class="grass"></div>',KG.play);field.id='field';
@@ -49,7 +49,7 @@ function newRound(){
     if(v===n)correctEl=b;
     b.onclick=function(){
       if(locked)return;
-      if(v===n){locked=true;KG.correctFx(b);KG.addScore();round++;KG.prompt('Yes! '+n+' '+fruit[1]+'! 🎉');KG.after(900,newRound);}
+      if(v===n){locked=true;KG.correctFx(b);KG.addScore();round++;KG.prompt('Yes! '+n+' '+fruit[1]+'! ');KG.after(900,newRound);}
       else KG.wrongFx(b);
     };
   });

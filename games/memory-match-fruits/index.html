@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🍓 Fruit Memory Match</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Fruit Memory Match</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 .mem-card{position:absolute;width:200px;height:160px;border-radius:58px;cursor:pointer;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 30px rgba(0,0,0,.22);border:6px solid #fff;overflow:hidden}
 .mem-face{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .mem-front{background:linear-gradient(160deg,#fffbeb,#fef3c7)}
@@ -8,7 +8,7 @@
 .mem-pat{font-size:36px;line-height:1.25;opacity:.85;text-align:center}
 .mem-card.matched{outline:8px solid #22c55e;background:#dcfce7}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🍓 Fruit Memory Match',prompt:'Yaad karo! 👀 Remember the fruits!',bg:'bg-farm.png',total:6});
+KG.init({title:' Fruit Memory Match',prompt:'Yaad karo!  Remember the fruits!',bg:'bg-farm.png',total:6});
 var FRUITS=['apple','banana','mango','orange','grapes','strawberry','watermelon','pineapple','pear','peach','lemon','cherries'];
 var chosen=KG.sample(FRUITS,6);
 var deck=KG.shuffle(chosen.concat(chosen));
@@ -22,7 +22,7 @@ deck.forEach(function(name,i){
   var front=KG.el('div','mem-face mem-front',null,c);
   KG.icon('fruits-food',name,'',front);
   KG.el('div','mem-name',cap(name),front);
-  var back=KG.el('div','mem-face mem-back','<div class="mem-pat">🍎🍌🍇<br>🍊🍓🍐</div>',c);
+  var back=KG.el('div','mem-face mem-back','<div class="mem-pat"><br></div>',c);
   back.style.display='none';
   var card={el:c,front:front,back:back,name:name,faceUp:true,matched:false,shake:0};
   cards.push(card);
@@ -61,9 +61,9 @@ function tap(card){
         a.el.classList.add('matched');b.el.classList.add('matched');
         KG.correctFx(a.el);KG.correctFx(b.el);KG.addScore();
         lock=false;
-        if(KG.state.score>=6){KG.prompt('Sab mil gaya! 🎉 All pairs found!');
-          KG.after(900,function(){KG.finish('Fruit Memory Champion! 🍓🏆');});}
-        else KG.prompt('Match! ⭐ '+(6-KG.state.score)+' pairs left!');
+        if(KG.state.score>=6){KG.prompt('Sab mil gaya!  All pairs found!');
+          KG.after(900,function(){KG.finish('Fruit Memory Champion! ');});}
+        else KG.prompt('Match! ★ '+(6-KG.state.score)+' pairs left!');
       });
     }else{
       KG.after(800,function(){
@@ -72,7 +72,7 @@ function tap(card){
           a.faceUp=b.faceUp=false;flip(a,false);flip(b,false);
           KG.after(340,function(){lock=false;});
         });
-        KG.prompt('Try again! 💪 Find the same fruits!');
+        KG.prompt('Try again!  Find the same fruits!');
       });
     }
   }
@@ -82,7 +82,7 @@ KG.after(3200,function(){
   peeking=false;
   cards.forEach(function(c){c.faceUp=false;flip(c,false);});
   KG.sfx('whoosh');
-  KG.prompt('Find the matching pairs! 🍎');
+  KG.prompt('Find the matching pairs! ');
   KG.after(450,function(){
     lock=false;
     if(KG.params.autoplay){

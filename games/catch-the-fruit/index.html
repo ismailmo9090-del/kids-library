@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🧺 Catch the Fruit</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Catch the Fruit</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 #kg-play{touch-action:none}
 .ground{position:absolute;left:-60px;right:-60px;bottom:-46px;height:110px;background:radial-gradient(ellipse at 50% 0%,#4ade80,#16a34a);border-radius:50%}
 .basket{position:absolute;width:210px;height:160px;z-index:5}
@@ -6,7 +6,7 @@
 .fruit{position:absolute;width:120px;height:120px;z-index:6}
 .fruit img{width:118px;height:118px}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🧺 Catch the Fruit',prompt:'Basket ghumao! 🧺 Move the basket!',bg:'bg-sky-clouds.png',total:10});
+KG.init({title:' Catch the Fruit',prompt:'Basket ghumao!  Move the basket!',bg:'bg-sky-clouds.png',total:10});
 var FRUITS=['apple','banana','mango','orange','grapes','strawberry','pineapple','pear','peach','lemon','cherries','kiwi'];
 KG.el('div','ground',null,KG.play);
 var basketEl=KG.el('div','basket',null,KG.play);
@@ -25,7 +25,7 @@ function spawn(){
   KG.icon('fruits-food',name,'',el);
   fruit={el:el,name:name,baseX:KG.rand(150,1130),x:0,y:-95,vy:KG.rand(228,252),mode:'fall',t:0,phase:KG.rand(0,6.28)};
   fruit.x=fruit.baseX;
-  KG.prompt('Catch the '+cap(name)+'! 🧺');
+  KG.prompt('Catch the '+cap(name)+'! ');
   if(KG.params.autoplay)KG.botClick(basketEl,850);
 }
 function placeBasket(){
@@ -61,12 +61,12 @@ KG.onTick(function(dt,time){
       f.mode='caught';f.t=0;f.fromX=f.x;f.fromY=f.y;
       KG.addScore();KG.sfx('pop');
       KG.burst(basketX,470+112,20);
-      KG.prompt('Yummy! 😋 '+KG.state.score+' / 10');
-      if(KG.state.score>=10)KG.after(750,function(){KG.finish('Basket full of fruits! 🧺🎉');});
+      KG.prompt('Yummy!  '+KG.state.score+' / 10');
+      if(KG.state.score>=10)KG.after(750,function(){KG.finish('Basket full of fruits! ');});
       else KG.after(400,spawn);
     }else if(f.y>=492){
       f.mode='splat';f.t=0;f.y=492;KG.sfx('boing');
-      KG.prompt('Oops! 💪 Ek aur aayega — one more is coming!');
+      KG.prompt('Oops!  Ek aur aayega — one more is coming!');
       KG.after(620,spawn);
     }
   }else if(f.mode==='caught'){

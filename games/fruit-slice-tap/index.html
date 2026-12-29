@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🍓 Fruit Splash</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Fruit Splash</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 #kg-play{touch-action:none}
 .fly{position:absolute;width:138px;height:138px;z-index:6;cursor:pointer}
 .fly img{width:134px;height:134px}
@@ -6,7 +6,7 @@
 .half img{width:134px;height:134px}
 .juice{position:absolute;border-radius:50%;z-index:5;pointer-events:none}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🍓 Fruit Splash',prompt:'Fruits ko tap karo! 💦 Tap the flying fruits!',bg:'bg-beach.png',total:15});
+KG.init({title:' Fruit Splash',prompt:'Fruits ko tap karo!  Tap the flying fruits!',bg:'bg-beach.png',total:15});
 var FRUITS=KG.shuffle(['apple','banana','mango','orange','grapes','strawberry','watermelon','pineapple','pear','peach','lemon','cherries']);
 var JUICE={apple:'#ef4444',banana:'#facc15',mango:'#f59e0b',orange:'#fb923c',grapes:'#a855f7',
  strawberry:'#ec4899',watermelon:'#f43f5e',pineapple:'#eab308',pear:'#84cc16',peach:'#fdba74',
@@ -36,7 +36,7 @@ function splash(f){
   f.hit=true;
   KG.addScore();KG.sfx(KG.state.score%2?'pop':'magic');
   KG.burst(f.x,f.y+69+112,26);
-  KG.prompt('Splash! 💦 '+KG.state.score+' / 15');
+  KG.prompt('Splash!  '+KG.state.score+' / 15');
   /* Two juicy halves tumble away. */
   [-1,1].forEach(function(side){
     var h=KG.el('div','half',null,KG.play);
@@ -49,7 +49,7 @@ function splash(f){
   j.style.background=JUICE[f.name]||'#f59e0b';
   fx.push({el:j,x:f.x,y:f.y+69,t:0,kind:'juice'});
   f.el.remove();
-  if(KG.state.score>=15)KG.after(850,function(){KG.finish('Fruit Splash Champion! 🍓💦');});
+  if(KG.state.score>=15)KG.after(850,function(){KG.finish('Fruit Splash Champion! ');});
 }
 function checkSpawn(){
   if(KG.state.done)return;

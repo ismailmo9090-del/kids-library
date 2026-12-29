@@ -9,7 +9,7 @@
 .sun{position:absolute;left:120px;top:70px;font-size:92px}
 .moon{position:absolute;right:120px;top:70px;font-size:82px}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'👤 Shadow Match',prompt:'Whose shadow is this?',bg:'bg-sunset.png',total:6});
+KG.init({title:' Shadow Match',prompt:'Whose shadow is this?',bg:'bg-sunset.png',total:6});
 var POOL=[
  ['animals','elephant','Elephant'],['animals','giraffe','Giraffe'],['animals','penguin','Penguin'],
  ['animals','owl','Owl'],['animals','rabbit','Rabbit'],['animals','butterfly','Butterfly'],
@@ -20,8 +20,8 @@ var POOL=[
  ['vehicles','tractor','Tractor'],['vehicles','rocket','Rocket'],['vehicles','ship','Ship'],
  ['vehicles','sailboat','Sailboat'],['vehicles','train','Train']];
 var rounds=KG.sample(POOL,6),round=0,lock=false,correctEl=null,answer=null;
-KG.el('div','sun kg-bob','☀️',KG.play);
-KG.el('div','moon kg-bob','🌙',KG.play);
+KG.el('div','sun kg-bob','',KG.play);
+KG.el('div','moon kg-bob','',KG.play);
 var card=KG.el('div','kg-card stage-card',null,KG.play);
 var big=KG.icon('animals','elephant','shadow kg-bob',card);
 var nameEl=KG.el('div','name','? ? ?',card);
@@ -45,14 +45,14 @@ function showRound(){
 }
 function choose(c,p){
   if(lock)return;
-  if(p[1]!==answer[1]){KG.wrongFx(c);KG.prompt('No... look at the shape again! 👀');return;}
+  if(p[1]!==answer[1]){KG.wrongFx(c);KG.prompt('No... look at the shape again! ');return;}
   lock=true;KG.correctFx(c);KG.addScore();
   big.classList.remove('shadow');nameEl.textContent=answer[2]+'!';
-  KG.prompt('Yes! The shadow is a '+answer[2]+'! 🎉');KG.sfx('magic');
+  KG.prompt('Yes! The shadow is a '+answer[2]+'! ');KG.sfx('magic');
   var ctr=KG.centerOf(card);KG.burst(ctr.x,ctr.y,30);
   round++;
   KG.after(1700,function(){
-    if(round>=6)KG.finish('Shadow detective! Bahut badhiya! 👤🎉');else showRound();
+    if(round>=6)KG.finish('Shadow detective! Bahut badhiya! ');else showRound();
   });
 }
 showRound();

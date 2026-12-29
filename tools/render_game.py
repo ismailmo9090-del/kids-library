@@ -114,7 +114,7 @@ class WS:
 
 
 class Browser:
-    def __init__(self):
+    def __init__(self, extra_args=None):
         exe = find_chromium()
         if not exe:
             sys.exit("Chromium/Chrome not found. Install: apt install chromium\n"
@@ -123,7 +123,7 @@ class Browser:
         self.proc = subprocess.Popen(
             [exe, "--headless=new", "--disable-gpu", "--no-sandbox",
              "--hide-scrollbars", "--mute-audio", "--window-size=1280,720",
-             "--remote-debugging-port=0", "--user-data-dir=" +
+             "--remote-debugging-port=0"] + (extra_args or []) + [ "--user-data-dir=" +
              os.path.join("/tmp", f"kids-chrome-{os.getpid()}"), "about:blank"],
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
         ws_url = None
@@ -191,12 +191,16 @@ class Browser:
             raise RuntimeError(str(r["exceptionDetails"])[:500])
         return r.get("result", {}).get("value")
 
-    def open_game(self, slug, seed=123, speed=1):
+    def open_game(self, slug, seed=123, speed=1, theme='', palette='', lang='', level=1):
         path = os.path.join(ROOT, "games", slug, "index.html")
         if not os.path.isfile(path):
             sys.exit(f"game not found: games/{slug}/index.html")
         url = ("file://" + urllib.parse.quote(path) +
-               f"?autoplay=1&render=1&seed={seed}&speed={speed}")
+               f"?autoplay=1&render=1&seed={seed}&speed={speed}"
+               + (f"&theme={theme}" if theme else "")
+               + (f"&palette={palette}" if palette else "")
+               + (f"&lang={lang}" if lang else "")
+               + (f"&level={level}" if level and level!=1 else ""))
         self.console_errors = []
         self.call("Page.navigate", {"url": url}, session=True)
         for _ in range(100):
@@ -240,11 +244,11 @@ def list_games():
 
 
 def render(slug, seed=123, seconds=0, fps=30, bgm=None, out=None, speed=1,
-           browser=None):
+           browser=None, theme='', palette='', lang='', level=1):
     own = browser is None
     br = browser or Browser()
     try:
-        br.open_game(slug, seed, speed)
+        br.open_game(slug, seed, speed, theme, palette, lang, level)
         out = out or os.path.join(ROOT, "examples", "games", f"{slug}-seed{seed}.mp4")
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         max_seconds = seconds if seconds else 65
@@ -289,11 +293,11 @@ def render(slug, seed=123, seconds=0, fps=30, bgm=None, out=None, speed=1,
             br.close()
 
 
-def thumbnail(slug, seed=123, at=8, out=None, browser=None):
+def thumbnail(slug, seed=123, at=8, out=None, browser=None, theme='', palette='', lang='', level=1):
     own = browser is None
     br = browser or Browser()
     try:
-        br.open_game(slug, seed)
+        br.open_game(slug, seed, 1, theme, palette, lang, level)
         t = 0.0
         while t < at * 1000:
             br.step(250)
@@ -309,12 +313,12 @@ def thumbnail(slug, seed=123, at=8, out=None, browser=None):
             br.close()
 
 
-def verify_all(seed=123, thumb_at=8, make_thumbs=True):
+def verify_all(seed=123, thumb_at=8, make_thumbs=True, theme='', lang='', level=1):
     br = Browser()
     results = []
     try:
         for slug in list_games():
-            br.open_game(slug, seed)
+            br.open_game(slug, seed, 1, theme, '', lang, level)
             t, state, thumb = 0.0, {}, None
             while t < 55000:
                 state = br.step(250)
@@ -352,12 +356,18 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--thumbnail", action="store_true")
     ap.add_argument("--at", type=float, default=8, help="thumbnail time (s)")
+    ap.add_argument("--theme", default="", help="jungle|underwater|space-stars|farm|beach|snow|candy|rainbow|classroom|city-road|sunset|night|park|desert|mountain|festival")
+    ap.add_argument("--palette", default="")
+    ap.add_argument("--lang", default="", choices=["", "en", "hi", "hinglish"])
+    ap.add_argument("--level", type=int, default=1, choices=[1,2,3])
+    ap.add_argument("--preset", help="game:n from games/presets.json, e.g. abc-balloon-pop:7")
+    ap.add_argument("--presets", help="batch game:a-b, e.g. abc-balloon-pop:1-5")
     ap.add_argument("--all", action="store_true", help="render preview of every game")
     ap.add_argument("--verify-all", action="store_true",
                     help="autoplay-check every game + write thumbnails")
     a = ap.parse_args()
     if a.verify_all:
-        res = verify_all(a.seed, a.at)
+        res = verify_all(a.seed, a.at, theme=a.theme, lang=a.lang, level=a.level)
         bad = [r for r in res if not r["ok"]]
         print(f"\n{len(res)-len(bad)}/{len(res)} games OK")
         return 1 if bad else 0
@@ -371,14 +381,30 @@ def main():
         finally:
             br.close()
         return 0
+    if a.preset or a.presets:
+        spec = a.preset or a.presets
+        slug, rng = spec.rsplit(":",1)
+        lo, hi = (int(rng), int(rng)) if "-" not in rng else (int(rng.split("-")[0]), int(rng.split("-")[1]))
+        presets = {p["id"]: p for p in json.load(open(os.path.join(ROOT,"games","presets.json")))}
+        br = Browser()
+        try:
+            for n in range(lo, hi+1):
+                pr = presets[f"{slug}:{n}"]
+                print("preset", pr["id"], pr["theme"], pr["lang"], "level", pr["level"], "|", pr["title_hinglish"])
+                render(slug, pr["seed"], a.seconds, a.fps, pr["bgm"],
+                       a.out if lo==hi and a.out else os.path.join(ROOT,"examples","games",f"{slug}-preset{n}-{pr['theme']}.mp4"),
+                       a.speed, br, pr["theme"], pr["palette"], pr["lang"], pr["level"])
+        finally:
+            br.close()
+        return 0
     if not a.game:
         ap.print_help()
         print("\nGames:", ", ".join(list_games()))
         return 2
     if a.thumbnail:
-        thumbnail(a.game, a.seed, a.at, a.out)
+        thumbnail(a.game, a.seed, a.at, a.out, theme=a.theme, palette=a.palette, lang=a.lang, level=a.level)
     else:
-        render(a.game, a.seed, a.seconds, a.fps, a.bgm, a.out, a.speed)
+        render(a.game, a.seed, a.seconds, a.fps, a.bgm, a.out, a.speed, theme=a.theme, palette=a.palette, lang=a.lang, level=a.level)
     return 0
 
 

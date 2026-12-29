@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🧩 Pattern Complete</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Pattern Complete</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 #rowCard{position:absolute;left:60px;top:44px;width:1160px;height:252px;display:flex;align-items:center;justify-content:center;gap:22px;cursor:default}
 .slot{width:138px;height:178px;border-radius:28px;background:rgba(241,245,249,.95);border:5px solid #e2e8f0;display:flex;align-items:center;justify-content:center}
 .slot img{width:112px;height:112px}
@@ -10,7 +10,7 @@
 .opt img{width:150px;height:150px}
 .opt .shape{width:138px;height:138px}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🧩 Pattern Complete',prompt:'What comes next?',bg:'bg-classroom-board.png',total:6});
+KG.init({title:' Pattern Complete',prompt:'What comes next?',bg:'bg-classroom-board.png',total:6});
 KG.setScore(0);
 var FRUITS=['apple','banana','grapes','strawberry','orange','mango'];
 var SHAPE_HTML={
@@ -27,7 +27,7 @@ function renderItem(parent,kind,name){
 }
 function newRound(){
   locked=false;items=[];KG.play.innerHTML='';
-  if(round>=6){KG.finish('Pattern master! 🧩✨');return;}
+  if(round>=6){KG.finish('Pattern master! ');return;}
   KG.prompt('What comes next?  ('+(round+1)+' / 6)');
   var unit=unitOrder[round],phase=KG.int(0,unit.length-1);
   var kind=(round%2===0)?'fruit':'shape';
@@ -54,7 +54,7 @@ function newRound(){
         locked=true;KG.correctFx(b);KG.addScore();round++;
         mystery.classList.remove('mystery');mystery.classList.add('filled');mystery.innerHTML='';
         renderItem(mystery,kind,answer);
-        KG.prompt('Yes! Pattern complete! 🎉');KG.sfx('magic');
+        KG.prompt('Yes! Pattern complete! ');KG.sfx('magic');
         KG.after(900,newRound);
       }else KG.wrongFx(b);
     };

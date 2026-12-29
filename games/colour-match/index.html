@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🎨 Colour Match</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Colour Match</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 #splatCard{position:absolute;left:44px;top:64px;width:330px;height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:default}
 #splatCard svg{width:250px;height:250px}
 #splatName{font-size:46px;font-weight:800;color:#312e81;line-height:1.05;text-align:center}
@@ -7,7 +7,7 @@
 .ball::before{content:'';position:absolute;left:28px;top:22px;width:38px;height:26px;border-radius:50%;background:rgba(255,255,255,.75);transform:rotate(-24deg)}
 .ball .tag{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:24px;font-weight:800;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.55)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🎨 Colour Match',prompt:'Find the colour!',bg:'bg-rainbow.png',total:8});
+KG.init({title:' Colour Match',prompt:'Find the colour!',bg:'bg-rainbow.png',total:8});
 KG.setScore(0);
 var COLOURS=[
  {name:'Red',hindi:'Laal',css:'#ef4444'},{name:'Blue',hindi:'Neela',css:'#3b82f6'},
@@ -20,7 +20,7 @@ var order=KG.sample(COLOURS,8);
 var SPLAT='M100 8 L122 44 L166 26 L168 72 L210 66 L196 108 L228 132 L192 156 L206 198 L160 196 L148 238 L112 210 L76 236 L62 192 L16 196 L34 154 L4 124 L42 104 L26 60 L70 66 L78 22 Z';
 function newRound(){
   locked=false;items=[];KG.play.innerHTML='';
-  if(round>=8){KG.finish('Colour superstar! 🎨🌈');return;}
+  if(round>=8){KG.finish('Colour superstar! ');return;}
   var target=order[round];
   KG.prompt('Tap '+target.hindi+' / '+target.name+'!  ('+(round+1)+' / 8)');
   var card=KG.el('div','kg-card',null,KG.play);card.id='splatCard';
@@ -36,7 +36,7 @@ function newRound(){
     if(col===target)correctEl=b;
     b.onclick=function(){
       if(locked)return;
-      if(col===target){locked=true;KG.correctFx(b);KG.addScore();round++;KG.prompt('Yes! '+target.hindi+' / '+target.name+'! 🎉');KG.after(750,newRound);}
+      if(col===target){locked=true;KG.correctFx(b);KG.addScore();round++;KG.prompt('Yes! '+target.hindi+' / '+target.name+'! ');KG.after(750,newRound);}
       else KG.wrongFx(b);
     };
   });

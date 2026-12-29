@@ -11,7 +11,7 @@
 .flip{animation:flipx .32s ease}
 @keyframes flipx{0%{transform:scaleX(1)}50%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🧠 Memory Match',prompt:'Find the matching animal pairs!',bg:'bg-stars-night.png',total:6});
+KG.init({title:' Memory Match',prompt:'Find the matching animal pairs!',bg:'bg-stars-night.png',total:6});
 var ANIMALS=[['dog','Dog'],['cat','Cat'],['cow','Cow'],['duck','Duck'],['elephant','Elephant'],
  ['lion','Lion'],['monkey','Monkey'],['frog','Frog'],['rabbit','Rabbit'],['bear','Bear'],
  ['owl','Owl'],['penguin','Penguin'],['panda','Panda'],['zebra','Zebra'],['giraffe','Giraffe'],
@@ -21,7 +21,7 @@ var deck=KG.shuffle(chosen.concat(chosen));
 var grid=KG.el('div','grid',null,KG.play);
 var first=null,lock=false,matched=0,pairCards={};
 deck.forEach(function(a){
-  var card=KG.el('div','mcard back','<div class="star">⭐</div><div class="q">Tap me!</div>',grid);
+  var card=KG.el('div','mcard back','<div class="star">★</div><div class="q">Tap me!</div>',grid);
   card.dataset.animal=a[0];card.dataset.name=a[1];card.dataset.state='down';
   (pairCards[a[0]]=pairCards[a[0]]||[]).push(card);
   card.addEventListener('click',function(){flip(card);});
@@ -34,7 +34,7 @@ function faceUp(card){
 }
 function faceDown(card){
   card.dataset.state='down';card.className='mcard back flip';
-  card.innerHTML='<div class="star">⭐</div><div class="q">Tap me!</div>';
+  card.innerHTML='<div class="star">★</div><div class="q">Tap me!</div>';
 }
 function flip(card){
   if(lock||card.dataset.state!=='down')return;
@@ -45,14 +45,14 @@ function flip(card){
     lock=true;a.dataset.state='matched';b.dataset.state='matched';
     a.classList.add('matched');b.classList.add('matched');
     KG.correctFx(b);KG.addScore();matched++;
-    KG.prompt('Match! Two '+b.dataset.name+'s! 🎉 ('+matched+' / 6)');
+    KG.prompt('Match! Two '+b.dataset.name+'s!  ('+matched+' / 6)');
     KG.after(650,function(){
       lock=false;
-      if(matched>=6)KG.finish('Super memory! Sab jodiyan mil gayin! 🧠🎉');
+      if(matched>=6)KG.finish('Super memory! Sab jodiyan mil gayin! ');
       else if(KG.params.autoplay)botNextPair();
     });
   }else{
-    lock=true;KG.wrongFx(b);KG.prompt('Not a pair... yaad rakho! 🧠');
+    lock=true;KG.wrongFx(b);KG.prompt('Not a pair... yaad rakho! ');
     KG.after(800,function(){faceDown(a);faceDown(b);lock=false;
       KG.prompt('Find the matching animal pairs!');});
   }

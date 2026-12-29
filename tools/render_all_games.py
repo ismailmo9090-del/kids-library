@@ -15,6 +15,9 @@ def main():
     ap.add_argument("--seed", type=int, default=123)
     ap.add_argument("--seconds", type=float, default=12)
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--theme",default="")
+    ap.add_argument("--lang",default="")
+    ap.add_argument("--level",type=int,default=1)
     ap.add_argument("--bgm", help="repo-relative BGM mp3 for every preview")
     a = ap.parse_args()
     br = rg.Browser()
@@ -22,7 +25,7 @@ def main():
         for slug in rg.list_games():
             rg.render(slug, a.seed, a.seconds, a.fps, a.bgm,
                       os.path.join(rg.ROOT, "examples", "games",
-                                   f"{slug}-preview.mp4"), 1, br)
+                                   f"{slug}-preview.mp4"), 1, br, theme=a.theme, lang=a.lang, level=a.level)
     finally:
         br.close()
     return 0

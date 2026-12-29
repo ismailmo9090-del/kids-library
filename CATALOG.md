@@ -1452,3 +1452,20 @@ Total new cards: **1332** (1280x720 WebP). Full table: `CARDS.md`. Generator: `t
 | tracing-numbers | tracing-outline | 20 |
 | vegetables | farm, pastel-soft, photo-icon-big | 54 |
 | vehicles | photo-icon-big, rainbow-bold, space-stars | 42 |
+
+<!-- 3d-renders:start (tools/update_3d_catalog.py) -->
+
+## 3D renders (transparent WebP of every 3D model)
+
+Total: **102** renders, 512x512 transparent WebP, 1.0 MB, in `assets/3d-renders/<category>/`. Each is a still render of the matching `assets/3d/` model (same creator/licence; `source_url` in the catalog points at the model file). Generator: `tools/render_3d_icons.py`; catalog refresh: `tools/update_3d_catalog.py`. Dhundo: `python3 tools/find.py "3d kutta"` / `"render seb"` / `"3d-render bus"`.
+
+| Category | Renders |
+|---|---|
+| animals | 22 |
+| fruits-food | 23 |
+| nature | 15 |
+| objects-tools | 23 |
+| vehicles | 19 |
+| **Total** | **102** |
+
+<!-- 3d-renders:end -->

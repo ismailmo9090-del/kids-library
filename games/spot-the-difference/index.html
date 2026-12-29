@@ -10,7 +10,7 @@
 .found:after{content:'⭕';position:absolute;right:-8px;top:-24px;font-size:44px}
 .vs{position:absolute;left:606px;top:262px;width:68px;height:68px;border-radius:50%;background:#7c3aed;color:#fff;border:5px solid #fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 7px 0 rgba(0,0,0,.2)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🕵️ Spot the Difference',prompt:'Find the one different picture!',bg:'bg-beach.png',total:5});
+KG.init({title:' Spot the Difference',prompt:'Find the one different picture!',bg:'bg-beach.png',total:5});
 var POOL=[
  ['nature-weather','sun'],['nature-weather','cloud'],['nature-weather','rainbow'],['nature-weather','tree'],
  ['nature-weather','sunflower'],['nature-weather','palm-tree'],['nature-weather','star'],['nature-weather','snowflake'],
@@ -60,14 +60,14 @@ function showRound(){
 }
 function choose(cell,isDiff){
   if(lock)return;
-  if(!isDiff){KG.wrongFx(cell);KG.prompt('Same hai! Dono pictures ko milaao 👀');return;}
+  if(!isDiff){KG.wrongFx(cell);KG.prompt('Same hai! Dono pictures ko milaao ');return;}
   lock=true;KG.addScore();
   correctEls.forEach(function(c){c.classList.add('found');KG.wiggle(c);});
   KG.correctFx(cell);
-  KG.prompt('Yes! That is the different one! 🎉');
+  KG.prompt('Yes! That is the different one! ');
   round++;
   KG.after(1800,function(){
-    if(round>=5)KG.finish('Detective eyes! Sab farq mil gaye! 🕵️🎉');else showRound();
+    if(round>=5)KG.finish('Detective eyes! Sab farq mil gaye! ');else showRound();
   });
 }
 showRound();

@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🔢 Number Balloon Pop</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Number Balloon Pop</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 .balloon{position:absolute;width:172px;height:212px;cursor:pointer}
 .balloon .body{position:absolute;left:6px;top:0;width:160px;height:188px;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;border:5px solid rgba(255,255,255,.92);box-shadow:inset -24px -18px 0 rgba(0,0,0,.14),0 12px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
 .balloon .body::before{content:'';position:absolute;left:28px;top:24px;width:36px;height:54px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-18deg)}
@@ -8,7 +8,7 @@
 .balloon.popped{opacity:0;transform:scale(1.55);transition:opacity .18s,transform .18s;pointer-events:none}
 #trail{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;background:rgba(255,255,255,.94);border:4px solid #38bdf8;border-radius:999px;padding:6px 28px;font-size:32px;font-weight:800;color:#075985;letter-spacing:4px;white-space:nowrap}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🔢 Number Balloon Pop',prompt:'Pop the numbers in order!',bg:'bg-sky-clouds.png',total:10});
+KG.init({title:' Number Balloon Pop',prompt:'Pop the numbers in order!',bg:'bg-sky-clouds.png',total:10});
 KG.setScore(0);
 var COLS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#ec4899','#a855f7','#06b6d4','#f97316','#84cc16','#e11d48'];
 var start=KG.int(1,11),seq=[],i;
@@ -18,9 +18,9 @@ var pts=[];for(var r=0;r<2;r++)for(var c=0;c<5;c++)pts.push({x:52+c*248+KG.int(-
 pts=KG.shuffle(pts);
 var trail=KG.el('div',null,'',KG.play);trail.id='trail';
 function showPrompt(){
-  if(nextIdx>=10){KG.prompt('Hooray! All numbers popped! 🎉');trail.textContent=seq.join('  ');return;}
+  if(nextIdx>=10){KG.prompt('Hooray! All numbers popped! ');trail.textContent=seq.join('  ');return;}
   KG.prompt('Pop number '+seq[nextIdx]+'!   ('+(nextIdx+1)+' / 10)');
-  trail.textContent=seq.map(function(n,j){return j<nextIdx?'✓':n;}).join('  ');
+  trail.textContent=seq.map(function(n,j){return j<nextIdx?'':n;}).join('  ');
 }
 seq.forEach(function(num,i){
   var b=KG.el('div','balloon',null,KG.play);
@@ -31,7 +31,7 @@ seq.forEach(function(num,i){
   b.onclick=function(){
     if(num===seq[nextIdx]){
       KG.sfx('pop');KG.correctFx(b);b.classList.add('popped');KG.addScore();nextIdx++;showPrompt();
-      if(nextIdx>=10)KG.after(700,function(){KG.finish('Counting star! '+start+' to '+(start+9)+'! 🔢');});
+      if(nextIdx>=10)KG.after(700,function(){KG.finish('Counting star! '+start+' to '+(start+9)+'! ');});
     }else if(nextIdx<10){KG.wrongFx(b);}
   };
 });

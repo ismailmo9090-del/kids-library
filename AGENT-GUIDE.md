@@ -76,8 +76,11 @@ copyrighted characters nahi), naam saaf rakho, aur `catalog.json`,
 
 1. Game chuno: `python3 tools/find.py "ginti game"` / `"janwar game"` /
    `"balloon"`, ya `GAMES.md` ki table dekho (seekh, age, title ideas).
-2. Seed chuno — har seed alag sawal/order deta hai, ek game se dher
-   saari alag videos. Thumbnail `games/<slug>/thumbnail.png` ready hai.
+2. Preset chuno — `games/presets.json` me har game ke 50 ready presets
+   (theme/palette/lang/level/seed/BGM/title). Ek game se 50 alag videos:
+   `python3 tools/render_game.py --presets <slug>:1-5`. Apna theme bhi
+   de sakte ho: `--theme underwater --lang hi --level 2` (16 themes).
+   Thumbnail `games/<slug>/thumbnail.png` ready hai.
 3. Render karo (bot khud sahi khelega, celebration par khatam):
    `python3 tools/render_game.py <slug> --seed 7 --bgm bgm/<category>/<file>.mp3 --out work/video.mp4`
 4. Upar apni voiceover lagao (prompt padh kar bolo: "Pop the letter B!"),

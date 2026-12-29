@@ -11,7 +11,7 @@
 #bin-small .word{font-size:64px}#bin-small .hindi{font-size:36px}
 .count{position:absolute;top:322px;width:440px;text-align:center;font-size:30px;font-weight:800;color:#312e81}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'🐘 Big or Small?',prompt:'Big or Small?',bg:'bg-shapes-pattern.png',total:10});
+KG.init({title:' Big or Small?',prompt:'Big or Small?',bg:'bg-shapes-pattern.png',total:10});
 var ITEMS=[['animals','elephant'],['animals','butterfly'],['animals','lion'],['animals','frog'],
  ['fruits-food','watermelon'],['fruits-food','strawberry'],['fruits-food','pineapple'],['fruits-food','grapes'],
  ['vehicles','bus'],['vehicles','bicycle'],['vehicles','aeroplane'],['vehicles','car'],
@@ -25,8 +25,8 @@ KG.el('div','ref-label','normal size ⭕',KG.play);
 var itemEl=KG.icon('animals','elephant','item kg-bob',KG.play);
 var bigCount=KG.el('div','count','',KG.play);bigCount.style.left='70px';
 var smallCount=KG.el('div','count','',KG.play);smallCount.style.right='70px';
-var binBig=KG.el('div','bin','<div class="word">⭐ BIG</div><div class="hindi">Bada</div>',KG.play);binBig.id='bin-big';
-var binSmall=KG.el('div','bin','<div class="word">⭐ SMALL</div><div class="hindi">Chhota</div>',KG.play);binSmall.id='bin-small';
+var binBig=KG.el('div','bin','<div class="word">★ BIG</div><div class="hindi">Bada</div>',KG.play);binBig.id='bin-big';
+var binSmall=KG.el('div','bin','<div class="word">★ SMALL</div><div class="hindi">Chhota</div>',KG.play);binSmall.id='bin-small';
 var inBig=0,inSmall=0;
 function placeItem(size){
   itemEl.style.width=size+'px';itemEl.style.height=size+'px';
@@ -63,15 +63,15 @@ function flyToBin(bin,done){
 }
 function choose(bin){
   if(lock)return;
-  if(bin!==correctBin){KG.wrongFx(bin);KG.prompt(isBig?'Look... it is bigger than the circle! 👀':'Look... it is smaller than the circle! 👀');return;}
+  if(bin!==correctBin){KG.wrongFx(bin);KG.prompt(isBig?'Look... it is bigger than the circle! ':'Look... it is smaller than the circle! ');return;}
   lock=true;KG.correctFx(bin);KG.addScore();
-  if(isBig){inBig++;bigCount.textContent='⭐ x '+inBig;}
-  else{inSmall++;smallCount.textContent='⭐ x '+inSmall;}
-  KG.prompt(isBig?'Yes! BIG — Bada! 🎉':'Yes! SMALL — Chhota! 🎉');
+  if(isBig){inBig++;bigCount.textContent='★ x '+inBig;}
+  else{inSmall++;smallCount.textContent='★ x '+inSmall;}
+  KG.prompt(isBig?'Yes! BIG — Bada! ':'Yes! SMALL — Chhota! ');
   flyToBin(bin,function(){KG.wiggle(bin);});
   round++;
   KG.after(1300,function(){
-    if(round>=10)KG.finish('Big and small, sab sahi! 🐘🎉');else showRound();
+    if(round>=10)KG.finish('Big and small, sab sahi! ');else showRound();
   });
 }
 binBig.addEventListener('click',function(){choose(binBig);});

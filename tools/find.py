@@ -6,9 +6,12 @@ Examples:
   python3 tools/find.py kutta
   python3 tools/find.py seb
   python3 tools/find.py "3d gaadi"
+  python3 tools/find.py "render seb"
   python3 tools/find.py abc
   python3 tools/find.py kahani
-Types you can name in the query: bgm, sfx, icon, sprite, 3d, background, card, font, game
+Types you can name in the query: bgm, sfx, icon, sprite, 3d, 3d-render
+(render), background, card, font, game. "3d" matches both the model and
+its transparent render; "model" = model only, "render" = render only.
 """
 import json, os, sys, unicodedata
 
@@ -68,7 +71,13 @@ SYN = {
 }
 
 TYPE_WORDS = {"bgm", "sfx", "icon", "sprite", "3d", "background", "card", "font", "game",
-              "music", "sound", "model"}
+              "music", "sound", "model", "render"}
+
+# Type word -> catalog types it allows. "3d" deliberately covers both the
+# GLB model and its transparent WebP render, so "3d kutta" returns the
+# render first (path order) and the model right after it.
+TYPE_ALIASES = {"music": {"bgm"}, "sound": {"sfx"}, "model": {"3d"},
+                "3d": {"3d", "3d-render"}, "render": {"3d-render"}}
 
 
 def norm(s):
@@ -80,11 +89,17 @@ def main():
         print(__doc__)
         return 2
     q = norm(" ".join(sys.argv[1:]))
-    raw_terms = [t for t in q.replace("-", " ").replace("_", " ").split() if t]
     type_filter = None
+    # "3d-render" / "3d render" is one type word; catch it before the
+    # hyphen split below turns it into "3d" + "render".
+    for phrase in ("3d-render", "3d render"):
+        if phrase in q:
+            type_filter = {"3d-render"}
+            q = q.replace(phrase, " ")
+    raw_terms = [t for t in q.replace("-", " ").replace("_", " ").split() if t]
     for t in raw_terms:
         if t in TYPE_WORDS:
-            type_filter = {"music": "bgm", "sound": "sfx", "model": "3d"}.get(t, t)
+            type_filter = TYPE_ALIASES.get(t, {t})
     terms = set(raw_terms)
     for t in list(terms):
         terms.update(SYN.get(t, "").split())
@@ -97,7 +112,7 @@ def main():
 
     scored = []
     for e in data:
-        if type_filter and e.get("type") != type_filter:
+        if type_filter and e.get("type") not in type_filter:
             continue
         title = norm(e.get("title", ""))
         tags = " ".join(e.get("tags", []))

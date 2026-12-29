@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>⭐ Shape Sorter</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>★ Shape Sorter</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 .hole{position:absolute;top:30px;width:182px;height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .hole svg{width:118px;height:118px}
 .hole .hname{font-size:27px;font-weight:800;color:#475569;letter-spacing:1px}
@@ -7,7 +7,7 @@
 #tray{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;width:330px;height:36px;background:rgba(255,255,255,.9);border:5px solid #fff;border-radius:999px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
 #hint{position:absolute;left:50%;transform:translateX(-50%);bottom:72px;background:rgba(255,255,255,.94);border:4px solid #fff;border-radius:999px;padding:4px 30px;font-size:30px;font-weight:800;color:#312e81;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.14)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'⭐ Shape Sorter',prompt:'Find the shape!',bg:'bg-shapes-pattern.png',total:8});
+KG.init({title:'★ Shape Sorter',prompt:'Find the shape!',bg:'bg-shapes-pattern.png',total:8});
 KG.setScore(0);
 var SHAPES=[
  {name:'CIRCLE',col:'#ef4444',inner:'<circle cx="60" cy="60" r="50"/>'},
@@ -43,10 +43,10 @@ SHAPES.forEach(function(shape,i){
   };
 });
 KG.el('div',null,null,KG.play).id='tray';
-var hint=KG.el('div',null,'Tap the matching hole! 👆',KG.play);hint.id='hint';
+var hint=KG.el('div',null,'Tap the matching hole! ',KG.play);hint.id='hint';
 function nextPiece(){
   locked=false;fly=null;
-  if(round>=8){KG.finish('All shapes sorted! ⭐❤️');return;}
+  if(round>=8){KG.finish('All shapes sorted! ★');return;}
   var target=seq[round];
   KG.prompt('Find the '+target.name+'!  ('+(round+1)+' / 8)');
   if(piece)piece.remove();
