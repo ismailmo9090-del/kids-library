@@ -542,3 +542,73 @@ Source: https://poly.pizza/m/3UtIosDm9u-
 - Fonts Baloo 2, Fredoka, Comic Neue: SIL OFL 1.1 — `licenses/OFL-*.txt`.
 - Backgrounds aur alphabet/number cards: original code-generated, CC0 1.0.
 
+
+## Realistic 3D models/renders — Poly Pizza (CC BY 3.0) + mango photo (public domain)
+
+Cards/games me lage realistic janwar/phal/sabzi/object renders in models se bane hain. Video me use karo to ye credit description me daalo:
+
+```text
+3D models: Poly by Google and other creators via Poly Pizza (https://poly.pizza), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Mango photo: Renee Comet/National Cancer Institute, public domain.
+```
+
+| Render | Model title | Creator | Source |
+|---|---|---|---|
+| `3d-render-animals-ant.webp` | Ant | Poly by Google | https://poly.pizza/m/90PJjBye5ZC |
+| `3d-render-animals-bear.webp` | Bear | Poly by Google | https://poly.pizza/m/0PXWfxfb0Hu |
+| `3d-render-animals-butterfly.webp` | Monarch Butterfly | Paul Spooner | https://poly.pizza/m/eeO11BVjvsO |
+| `3d-render-animals-camel.webp` | Camel | Poly by Google | https://poly.pizza/m/7XeLogrxLad |
+| `3d-render-animals-eagle.webp` | Eagle | Poly by Google | https://poly.pizza/m/d7CSLvsHULY |
+| `3d-render-animals-frog.webp` | Tree frog | Poly by Google | https://poly.pizza/m/cwyNyIba6WE |
+| `3d-render-animals-horse.webp` | Horse | Poly by Google | https://poly.pizza/m/5ocnVSh_ZF- |
+| `3d-render-animals-kangaroo.webp` | Kangaroo | Poly by Google | https://poly.pizza/m/7BiPR-oOGgX |
+| `3d-render-animals-mouse.webp` | Mouse | Poly by Google | https://poly.pizza/m/4KKE4D2FV1D |
+| `3d-render-animals-octopus.webp` | Octopus | Poly by Google | https://poly.pizza/m/9-b6-yqrwEe |
+| `3d-render-animals-owl.webp` | Owl | Poly by Google | https://poly.pizza/m/eoAo21aoZHJ |
+| `3d-render-animals-pigeon.webp` | Mourning dove | Poly by Google | https://poly.pizza/m/1cF8DTp2sAi |
+| `3d-render-animals-sheep.webp` | Sheep | Poly by Google | https://poly.pizza/m/dXBMV4AY2DL |
+| `3d-render-animals-snake.webp` | Cobra | Poly by Google | https://poly.pizza/m/40_5Xq467-U |
+| `3d-render-animals-turtle.webp` | Turtle | Poly by Google | https://poly.pizza/m/2LCcq8vhqJ3 |
+| `3d-render-animals-whale.webp` | Whale | Poly by Google | https://poly.pizza/m/7-TgeTuwbzw |
+| `3d-render-fruits-food-bell-pepper.webp` | Green Pepper | Poly by Google | https://poly.pizza/m/5d6zv4Ow2tO |
+| `3d-render-fruits-food-cherries.webp` | Cherry | Poly by Google | https://poly.pizza/m/8BsjISKsNIz |
+| `3d-render-fruits-food-chilli.webp` | Chili Pepper | Poly by Google | https://poly.pizza/m/eVVfvGBbBD9 |
+| `3d-render-fruits-food-coconut.webp` | Coconut | Poly by Google | https://poly.pizza/m/fY5jzVAVuCl |
+| `3d-render-fruits-food-cucumber.webp` | Cucumber | Poly by Google | https://poly.pizza/m/6tIy7yd7SPa |
+| `3d-render-fruits-food-eggplant.webp` | Eggplant | Poly by Google | https://poly.pizza/m/5AW4hipBgK3 |
+| `3d-render-fruits-food-garlic.webp` | Garlic | Poly by Google | https://poly.pizza/m/0obkpR0BuEa |
+| `3d-render-fruits-food-ginger.webp` | Ginger root | Poly by Google | https://poly.pizza/m/7BRpTI0RVnW |
+| `3d-render-fruits-food-kiwi.webp` | Kiwi | Poly by Google | https://poly.pizza/m/56IwzJAdYDT |
+| `3d-render-fruits-food-papaya.webp` | Papaya | Poly by Google | https://poly.pizza/m/0yGd5C0sZ12 |
+| `3d-render-fruits-food-peach.webp` | Peach | jeremy | https://poly.pizza/m/bvUNGzHch5q |
+| `3d-render-fruits-food-potato.webp` | Potato | Jarlan Perez | https://poly.pizza/m/1RHF_eF3U0U |
+| `3d-render-fruits-food-radish.webp` | Radish | jeremy | https://poly.pizza/m/0jRfKSFzT4J |
+| `3d-render-nature-sunflower.webp` | Sunflower | Poly by Google | https://poly.pizza/m/ce4GXw3VYE5 |
+| `3d-render-objects-tools-drum.webp` | Drum | Poly by Google | https://poly.pizza/m/c3RNKJflc4O |
+| `3d-render-objects-tools-kite.webp` | Kite | Poly by Google | https://poly.pizza/m/8Qq-NaPoBt6 |
+| `3d-render-objects-tools-soccer-ball.webp` | Soccer ball | Poly by Google | https://poly.pizza/m/fnDmeCySRhV |
+| `3d-render-objects-tools-violin.webp` | Violin | Poly by Google | https://poly.pizza/m/4yO-XrJiBlc |
+| `3d-render-vehicles-helicopter.webp` | Helicopter | Poly by Google | https://poly.pizza/m/cTzINMr0WdS |
+| `3d-render-vehicles-rocket.webp` | Rocket ship | Poly by Google | https://poly.pizza/m/4mPkOKdzAk- |
+| `3d-render-fruits-food-mango.webp` | Mango (whole ripe mango photo, background removed) | Renee Comet / National Cancer Institute (NIH) | https://commons.wikimedia.org/wiki/File:Mango_(1).jpg |
+| `3d-render-animals-bee.webp` | Bee | Poly by Google | https://poly.pizza/m/2177F_NMT-- |
+| `3d-render-animals-cat.webp` | Cat | Poly by Google | https://poly.pizza/m/6dM1J6f6pm9 |
+| `3d-render-animals-chick.webp` | Baby chick | Poly by Google | https://poly.pizza/m/fozJTmMX5yv |
+| `3d-render-animals-cow.webp` | Cow | Poly by Google | https://poly.pizza/m/0OToIgkcVM7 |
+| `3d-render-animals-deer.webp` | Deer | Poly by Google | https://poly.pizza/m/fUo4AIcd8XR |
+| `3d-render-animals-dog.webp` | Beagle | Poly by Google | https://poly.pizza/m/0BnDT3T1wTE |
+| `3d-render-animals-donkey.webp` | Donkey | Poly by Google | https://poly.pizza/m/dv8Isf3WRlE |
+| `3d-render-animals-duck.webp` | Mallard duck | Poly by Google | https://poly.pizza/m/frSLi6b6Vid |
+| `3d-render-animals-elephant.webp` | Elephant | Poly by Google | https://poly.pizza/m/cx0-TiCjDOx |
+| `3d-render-animals-fish.webp` | Goldfish | Poly by Google | https://poly.pizza/m/3GPUntjwqCa |
+| `3d-render-animals-fox.webp` | Fox | Poly by Google | https://poly.pizza/m/cuUeGYY_jQ_ |
+| `3d-render-animals-giraffe.webp` | Giraffe | Poly by Google | https://poly.pizza/m/80w8kwQU0QH |
+| `3d-render-animals-goat.webp` | Goat | Poly by Google | https://poly.pizza/m/bNYS7ETDNCt |
+| `3d-render-animals-lion.webp` | Lion | Poly by Google | https://poly.pizza/m/3XAJojWxSWz |
+| `3d-render-animals-monkey.webp` | Squirrel monkey | Poly by Google | https://poly.pizza/m/8J_6QDW6au1 |
+| `3d-render-animals-panda.webp` | Panda | Poly by Google | https://poly.pizza/m/2T6A0o4Kq2h |
+| `3d-render-animals-parrot.webp` | Parrot | Poly by Google | https://poly.pizza/m/dfNjMLtO0pd |
+| `3d-render-animals-penguin.webp` | Penguin | Poly by Google | https://poly.pizza/m/fBXvsC6pe_V |
+| `3d-render-animals-pig.webp` | Pig | Poly by Google | https://poly.pizza/m/brcb6xLELnz |
+| `3d-render-animals-rabbit.webp` | Cottontail rabbit | Poly by Google | https://poly.pizza/m/3vvONbRCuEF |
+| `3d-render-animals-tiger.webp` | Tiger | Poly by Google | https://poly.pizza/m/5A3w06FXUup |
+| `3d-render-animals-zebra.webp` | Zebra | Poly by Google | https://poly.pizza/m/8Ut7mhb-aqK |
