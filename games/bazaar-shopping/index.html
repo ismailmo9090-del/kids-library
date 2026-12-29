@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bazaar Shopping - Shopping List</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+function num(n,c){return {name:''+n,hi:'Ginti '+n,color:c,glyph:''+n};}
+MINI.choice({
+  title:'Bazaar Shopping',
+  prompt:'Bazaar chalo! Shopping list dekho aur sahi jawab chuno',
+  bg:'bg-grass-park.png',
+  finish:'Shopping ho gayi! Bazaar champion! Shabash!',
+  rounds:[
+    {q:'List: 3 Seb (Apples) chahiye. Kitne seb?',
+     hero:{name:'Apple',hi:'Seb',cat:'fruits-food',icon:'apple'},
+     options:[num(2,'#38bdf8'),num(3,'#ef4444'),num(5,'#22c55e')],answer:'3'},
+    {q:'List: 2 Kele (Bananas) chahiye. Kitne kele?',
+     hero:{name:'Banana',hi:'Kela',cat:'fruits-food',icon:'banana'},
+     options:[num(2,'#eab308'),num(4,'#a855f7'),num(1,'#f97316')],answer:'2'},
+    {q:'Mummy ne kaha: doodh (Milk) lao. Kaunsi cheez?',
+     hero:{name:'Shopping List',hi:'Doodh Lao',color:'#38bdf8',glyph:'?'},
+     options:[
+       {name:'Milk',hi:'Doodh',cat:'fruits-food',icon:'milk'},
+       {name:'Bread',hi:'Bread',cat:'fruits-food',icon:'bread'},
+       {name:'Egg',hi:'Anda',cat:'fruits-food',icon:'egg'}],answer:'Milk'},
+    {q:'List: 5 Santre (Oranges) chahiye. Kitne santre?',
+     hero:{name:'Orange',hi:'Santra',cat:'fruits-food',icon:'orange'},
+     options:[num(3,'#22c55e'),num(6,'#ec4899'),num(5,'#f97316')],answer:'5'},
+    {q:'List: 4 Ande (Eggs) chahiye. Kitne ande?',
+     hero:{name:'Egg',hi:'Anda',cat:'fruits-food',icon:'egg'},
+     options:[num(4,'#f59e0b'),num(2,'#38bdf8'),num(7,'#ef4444')],answer:'4'},
+    {q:'Party ke liye cake lao. Kaunsi cheez?',
+     hero:{name:'Shopping List',hi:'Cake Lao',color:'#ec4899',glyph:'?'},
+     options:[
+       {name:'Cookie',hi:'Cookie',cat:'fruits-food',icon:'cookie'},
+       {name:'Cake',hi:'Cake',cat:'fruits-food',icon:'birthday-cake'},
+       {name:'Pizza',hi:'Pizza',cat:'fruits-food',icon:'pizza'}],answer:'Cake'}
+  ]
+});
+</script></body></html>

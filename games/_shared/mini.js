@@ -34,7 +34,7 @@ function sort(cfg){
     var card=KG.el('div','kg-card mini-item kg-bob',null,pile);
     img(card,cur,'mini-item-img');label(card,cur);
     KG.prompt(cfg.prompt+' ('+(round+1)+' / '+rounds.length+')');
-    if(KG.params.autoplay)KG.botClick(binEls[cur.bin],1900);
+    if(KG.params.autoplay)KG.botClick(binEls[cur.bin],1650);
   }
   function choose(b,el){
     if(lock)return;
@@ -159,7 +159,7 @@ function order(cfg){
   head({title:cfg.title,prompt:cfg.prompt,bg:cfg.bg,total:cfg.items.length});
   var next=0,els={};
   var row=KG.el('div','mini-order-row',null,KG.play);
-  var tray=KG.el('div','mini-grid',null,KG.play);
+  var tray=KG.el('div','mini-grid',null,KG.play);tray.style.top='196px';
   cfg.items.forEach(function(it,i){
     var slot=KG.el('div','mini-slot',(i+1)+'',row);slot.id='slot-'+i;
   });

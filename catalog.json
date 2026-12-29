@@ -61027,5 +61027,620 @@
    "hind"
   ],
   "size_kb": 279.9
+ },
+ {
+  "file": "games/dal-chawal-alag-karo/index.html",
+  "type": "game",
+  "category": "Sorting",
+  "title": "Sort the Dal and Rice (Dal Chawal Alag Karo)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "alag",
+   "anaaj",
+   "chawal",
+   "dal",
+   "game",
+   "karo",
+   "khel",
+   "rice",
+   "sorting"
+  ],
+  "size_kb": 2.2,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py dal-chawal-alag-karo --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/moti-rang-sorting/index.html",
+  "type": "game",
+  "category": "Sorting",
+  "title": "Bead Colour Sorting (Moti Rang Sorting)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "khel",
+   "moti",
+   "rang",
+   "sorting"
+  ],
+  "size_kb": 2.3,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py moti-rang-sorting --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/kachra-alag-karo/index.html",
+  "type": "game",
+  "category": "Sorting",
+  "title": "Recycling Sorting (Kachra Alag Karo)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "alag",
+   "game",
+   "kachra",
+   "karo",
+   "khel"
+  ],
+  "size_kb": 2.8,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py kachra-alag-karo --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/sabzi-phal-bazaar-sorting/index.html",
+  "type": "game",
+  "category": "Sorting",
+  "title": "Market Sorting (Sabzi Phal Bazaar)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "bazaar",
+   "game",
+   "khel",
+   "phal",
+   "sabzi",
+   "sorting"
+  ],
+  "size_kb": 2.5,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py sabzi-phal-bazaar-sorting --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/kapde-rang-sorting/index.html",
+  "type": "game",
+  "category": "Sorting",
+  "title": "Laundry Colour Sorting (Kapde Rang Sorting)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "kapde",
+   "khel",
+   "rang",
+   "sorting"
+  ],
+  "size_kb": 1.8,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py kapde-rang-sorting --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/button-aakar-sorting/index.html",
+  "type": "game",
+  "category": "Sorting",
+  "title": "Button Shape Sorting (Button Aakar Sorting)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "aakar",
+   "button",
+   "game",
+   "khel",
+   "sorting"
+  ],
+  "size_kb": 2.5,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py button-aakar-sorting --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/sikke-ginti-sorting/index.html",
+  "type": "game",
+  "category": "Counting",
+  "title": "Coin Counting Sorting (Sikke Ginti Sorting)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "ginti",
+   "khel",
+   "sikke",
+   "sorting"
+  ],
+  "size_kb": 2.4,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py sikke-ginti-sorting --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/kila-banao/index.html",
+  "type": "game",
+  "category": "Building",
+  "title": "Build the Castle (Kila Banao)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "banao",
+   "building",
+   "castle",
+   "fort",
+   "game",
+   "khel",
+   "kila"
+  ],
+  "size_kb": 0.9,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py kila-banao --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/kile-ka-khazana/index.html",
+  "type": "game",
+  "category": "Shapes",
+  "title": "Castle Treasure (Kile ka Khazana)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "ka",
+   "khazana",
+   "khel",
+   "kile"
+  ],
+  "size_kb": 1.0,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py kile-ka-khazana --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/tower-blocks/index.html",
+  "type": "game",
+  "category": "Building",
+  "title": "Stack the Tower (Tower Blocks)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "blocks",
+   "game",
+   "khel",
+   "tower"
+  ],
+  "size_kb": 1.0,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py tower-blocks --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/ret-ka-kila/index.html",
+  "type": "game",
+  "category": "Building",
+  "title": "Sand Castle (Ret ka Kila)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "ka",
+   "khel",
+   "kila",
+   "ret"
+  ],
+  "size_kb": 0.9,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py ret-ka-kila --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/barf-ka-aadmi/index.html",
+  "type": "game",
+  "category": "Building",
+  "title": "Snowman Builder (Barf ka Aadmi)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "aadmi",
+   "barf",
+   "game",
+   "ka",
+   "khel"
+  ],
+  "size_kb": 1.0,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py barf-ka-aadmi --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/ice-cream-banao/index.html",
+  "type": "game",
+  "category": "Cooking",
+  "title": "Make Ice Cream (Ice Cream Banao)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "banao",
+   "cooking",
+   "cream",
+   "game",
+   "ice",
+   "ice cream",
+   "icecream",
+   "khel"
+  ],
+  "size_kb": 1.0,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py ice-cream-banao --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/pizza-banao/index.html",
+  "type": "game",
+  "category": "Cooking",
+  "title": "Make Pizza (Pizza Banao)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "banao",
+   "game",
+   "khel",
+   "pizza"
+  ],
+  "size_kb": 0.9,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py pizza-banao --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/cake-sajao/index.html",
+  "type": "game",
+  "category": "Cooking",
+  "title": "Decorate the Cake (Cake Sajao)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "cake",
+   "game",
+   "khel",
+   "sajao"
+  ],
+  "size_kb": 0.9,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py cake-sajao --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/juice-banao/index.html",
+  "type": "game",
+  "category": "Cooking",
+  "title": "Make Juice (Juice Banao)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "banao",
+   "game",
+   "juice",
+   "khel"
+  ],
+  "size_kb": 0.9,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py juice-banao --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/doctor-daant-saaf/index.html",
+  "type": "game",
+  "category": "Pretend Play",
+  "title": "Brush the Teeth (Daant Saaf Karo)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "brush",
+   "daant",
+   "doctor",
+   "game",
+   "khel",
+   "pretend",
+   "saaf",
+   "teeth"
+  ],
+  "size_kb": 1.2,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py doctor-daant-saaf --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/car-wash/index.html",
+  "type": "game",
+  "category": "Pretend Play",
+  "title": "Car Wash (Car Wash)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "car",
+   "car wash",
+   "dhulai",
+   "gaadi",
+   "game",
+   "khel",
+   "pretend",
+   "wash"
+  ],
+  "size_kb": 1.2,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py car-wash --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/bazaar-shopping/index.html",
+  "type": "game",
+  "category": "Counting",
+  "title": "Market Shopping (Bazaar Shopping)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "bazaar",
+   "game",
+   "khel",
+   "shopping"
+  ],
+  "size_kb": 2.1,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py bazaar-shopping --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/kamra-saaf-karo/index.html",
+  "type": "game",
+  "category": "Sorting",
+  "title": "Tidy the Room (Kamra Saaf Karo)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "kamra",
+   "karo",
+   "khel",
+   "saaf"
+  ],
+  "size_kb": 1.8,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py kamra-saaf-karo --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/janwar-nahlao/index.html",
+  "type": "game",
+  "category": "Pretend Play",
+  "title": "Pet Bath Time (Janwar Nahlao)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "janwar",
+   "khel",
+   "nahlao"
+  ],
+  "size_kb": 1.4,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py janwar-nahlao --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/surprise-anda-kholo/index.html",
+  "type": "game",
+  "category": "Discovery",
+  "title": "Surprise Eggs (Surprise Anda Kholo)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "anda",
+   "egg",
+   "game",
+   "khel",
+   "kholo",
+   "reveal",
+   "surprise"
+  ],
+  "size_kb": 1.0,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py surprise-anda-kholo --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/rang-milao/index.html",
+  "type": "game",
+  "category": "Science",
+  "title": "Colour Mixing Lab (Rang Milao Lab)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "khel",
+   "milao",
+   "rang"
+  ],
+  "size_kb": 1.6,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py rang-milao --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/doobega-tairega/index.html",
+  "type": "game",
+  "category": "Science",
+  "title": "Sink or Float (Doobega ya Tairega)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "doobega",
+   "game",
+   "khel",
+   "tairega"
+  ],
+  "size_kb": 1.5,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py doobega-tairega --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/beej-se-phool/index.html",
+  "type": "game",
+  "category": "Nature",
+  "title": "Seed to Flower (Beej se Phool)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "beej",
+   "game",
+   "khel",
+   "phool",
+   "se"
+  ],
+  "size_kb": 0.9,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py beej-se-phool --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/titli-life-cycle/index.html",
+  "type": "game",
+  "category": "Nature",
+  "title": "Butterfly Life Cycle (Titli Life Cycle)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "cycle",
+   "game",
+   "khel",
+   "life",
+   "titli"
+  ],
+  "size_kb": 0.8,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py titli-life-cycle --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/machli-pakdo/index.html",
+  "type": "game",
+  "category": "Letters",
+  "title": "Fishing Letters (Machli Pakdo)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "khel",
+   "machli",
+   "pakdo"
+  ],
+  "size_kb": 1.6,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py machli-pakdo --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/jcb-khudai-khazana/index.html",
+  "type": "game",
+  "category": "Discovery",
+  "title": "Excavator Treasure Dig (JCB Khudai Khazana)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "jcb",
+   "khazana",
+   "khel",
+   "khudai"
+  ],
+  "size_kb": 0.8,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py jcb-khudai-khazana --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/domino-girao/index.html",
+  "type": "game",
+  "category": "Building",
+  "title": "Domino Run (Domino Girao)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "domino",
+   "game",
+   "girao",
+   "khel"
+  ],
+  "size_kb": 0.9,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py domino-girao --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/marble-run/index.html",
+  "type": "game",
+  "category": "Building",
+  "title": "Marble Run (Marble Run)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "khel",
+   "marble",
+   "run"
+  ],
+  "size_kb": 0.9,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py marble-run --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/rocket-grah/index.html",
+  "type": "game",
+  "category": "Space",
+  "title": "Rocket and Planets (Rocket aur Grah)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "game",
+   "grah",
+   "khel",
+   "rocket"
+  ],
+  "size_kb": 0.7,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py rocket-grah --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
+ },
+ {
+  "file": "games/ball-pit-rang-dhoondo/index.html",
+  "type": "game",
+  "category": "Search and Find",
+  "title": "Ball Pit Search (Ball Pit me Dhundho)",
+  "creator": "Kids Library (original game code)",
+  "licence": "Original code; uses repo CC0/CC BY/OFL assets (credit CC BY in video description)",
+  "licence_url": "",
+  "source_url": "",
+  "tags": [
+   "ball",
+   "dhoondo",
+   "game",
+   "khel",
+   "pit",
+   "rang"
+  ],
+  "size_kb": 1.0,
+  "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py ball-pit-rang-dhoondo --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
  }
 ]

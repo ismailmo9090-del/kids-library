@@ -75,6 +75,9 @@ NAMES = {
  "marble-run":("Marble Run","Marble Run","Building"),
  "rocket-grah":("Rocket aur Grah","Rocket and Planets","Space"),
  "ball-pit-rang-dhoondo":("Ball Pit me Dhundho","Ball Pit Search","Search and Find"),
+ "machli-pakdo":("Machli Pakdo","Fishing Letters","Letters"),
+ "jcb-khudai-khazana":("JCB Khudai Khazana","Excavator Treasure Dig","Discovery"),
+ "rocket-grah":("Rocket aur Grah","Rocket and Planets","Space"),
 }
 def main():
     games = sorted(d for d in os.listdir(os.path.join(ROOT,"games"))

@@ -7,7 +7,7 @@ A public library of kids-video assets for an agent on a lightweight system:
 music, sound effects, icons, sprites, 3D models, backgrounds, learning
 cards and fonts, organised so the right asset is found in seconds.
 
-**Kul 2,572 assets + 22 games (har game 16 themes + 50 video presets):**
+**Kul 2,572 assets + 54 games (har game 16 themes + 50 video presets = 2,700 presets):**
 - **60 BGM** (6 category, har me 10)
 - **91 sound effects** (8 category)
 - **532 SVG icons** (Twemoji, CC BY 4.0)
@@ -20,7 +20,7 @@ cards and fonts, organised so the right asset is found in seconds.
 - **4 kid fonts** (Baloo 2, Fredoka, Comic Neue, Hind Bold Devanagari — OFL)
 - **102 3D renders** (`assets/3d-renders/` — GLB models ki transparent
   512x512 WebP tasveerein, games/videos me seedha lagao)
-- **22 kids games** (`games/` — ABC, ginti, janwar, phal, rang, aakar,
+- **54 kids games** (`games/` — ABC, ginti, janwar, phal, rang, aakar,
   gaadi, memory, maze…; autoplay bot khud khelta hai, seed badlo = nayi video)
 
 Har file ka naam alag aur khud samjhane wala hai, jaise
@@ -55,7 +55,7 @@ python3 tools/slideshow.py --folder assets/cards/alphabet --seconds 3 \
 
 ## Games — bot khelega, video ban jayegi
 
-22 original games `games/` me hain (poori list + title ideas: `GAMES.md`).
+54 original games `games/` me hain (poori list + title ideas: `GAMES.md`).
 Mouse/touch se khelo, ya autoplay me bot sahi khelta hai aur wahi render
 ho jata hai. Har seed = alag sawal/order = nayi video.
 
@@ -92,7 +92,7 @@ Sirf Chromium + FFmpeg chahiye, koi pip install / npm / internet nahi
   ginti, rang, aakar, janwar, phal, sabzi, gaadi, shareer, parivaar,
   din-mahine, ulte shabd, tracing (`CARDS.md`)
 - `assets/fonts/` — Baloo 2, Fredoka, Comic Neue, Hind Bold (Devanagari)
-- `games/` — 22 games + `_shared/` engine + har game ka `thumbnail.png`
+- `games/` — 54 games + `_shared/` engine + har game ka `thumbnail.png`
 - `tools/` — find.py, make_cards.py, make_title_card.py, slideshow.py,
   render_game.py,
   render_all_games.py

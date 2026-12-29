@@ -1,4 +1,4 @@
-# GAMES — 22 renderable kids games (agent autoplay se video banaye)
+# GAMES — 54 renderable kids games (agent autoplay se video banaye)
 
 Har game original code hai, repo ke CC0/CC BY/OFL assets use karta hai,
 offline chalta hai (koi CDN/internet nahi), 1280x720 stage, mouse/touch se
@@ -40,7 +40,7 @@ Saath me `?palette=` (rainbow/ocean/candy/forest/royal/sunny),
 **Variation maths (sach):** 16 theme x 6 palette x 3 lang x 3 level
 = 864 combos, seed aur 60 BGM alag se. Har combo barabar achha nahi hota,
 isliye ready-made **50 presets per game** diye hain —
-`games/presets.json` (22 x 50 = 1,100 configs), har preset me theme,
+`games/presets.json` (54 x 50 = 2,700 configs), har preset me theme,
 palette, lang, level, seed, BGM file, Hinglish+English video title aur
 thumbnail text. Presets sirf seed se alag nahi hain — theme/lang/level/
 BGM sab rotate hote hain. Naye games judne par presets dobara banao:
@@ -69,6 +69,29 @@ transparent WebP, kul ~1 MB) aur best sprites istemal hote hain — janwar,
 phal, gaadiyan sab 3D type dikhte hain. Dobara render:
 `python3 tools/render_3d_icons.py` (vendored Three.js, offline).
 Search: `python3 tools/find.py "3d kutta"`.
+
+## Naye trending-format games (32 naye, kul 54)
+
+Research note: dal-chawal/anaaj sorting asli preschool activity hai —
+mile hue chawal, dal, chana, rajma ko rang/aakar se katoriyon me alag
+karna fine-motor + early maths sikhata hai (sources: learnwithplay.in
+dal sorting bowls; ilchipilchi.com Montessori dal/rice sorting;
+babyjunctions.in early maths 3-5). Kids video ke proven formats —
+satisfying sorting, mystery/surprise reveal, colour-mixing science,
+counting real objects, search-and-find, craft builds
+(fkdigitalmedia.com kids YouTube formats) — har format ka game version:
+
+| Video format | Games |
+|---|---|
+| Anaaj/material sorting | dal-chawal-alag-karo, moti-rang-sorting, kachra-alag-karo, sabzi-phal-bazaar-sorting, kapde-rang-sorting, button-aakar-sorting, sikke-ginti-sorting, kamra-saaf-karo |
+| Kila/build | kila-banao, kile-ka-khazana, tower-blocks, ret-ka-kila, barf-ka-aadmi, domino-girao, marble-run |
+| Cooking/pretend | ice-cream-banao, pizza-banao, cake-sajao, juice-banao, doctor-daant-saaf, car-wash, bazaar-shopping, janwar-nahlao |
+| Surprise/science/discovery | surprise-anda-kholo, rang-milao, doobega-tairega, beej-se-phool, titli-life-cycle, machli-pakdo, jcb-khudai-khazana, rocket-grah, ball-pit-rang-dhoondo |
+
+Sab naye games theme/lang/level/seed/autoplay + 50 presets ke saath
+aate hain. Kuch games (anaaj, sikke, kila ke hisse) me asli photo asset
+nahi hai isliye bade rang-birange shape/glyph design use hue hain —
+jahan 3D render/sprite mila wahan wahi laga hai.
 
 ## Saare games
 

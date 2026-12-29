@@ -79,6 +79,7 @@ function fit(){if(!stage)return;const k=Math.min(innerWidth/1280,innerHeight/720
 function init(cfg){
   cfg=cfg||{};state.total=cfg.total||0;
   document.title=stripEmoji(cfg.title)||'Kids Game';
+  const fav=document.createElement('link');fav.rel='icon';fav.href='data:,';document.head.appendChild(fav);
   const wrap=el('div',null,null,document.body);wrap.id='kg-wrap';
   stage=el('div',null,null,wrap);stage.id='kg-stage';
   const th=THEMES[params.theme];

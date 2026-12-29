@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doobega ya Tairega - Sink or Float</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+
+var Doobega={name:'Doobega / Sink',hi:'Doobega',glyph:'↓',color:'#3b82f6'};
+var Tairega={name:'Tairega / Float',hi:'Tairega',glyph:'↑',color:'#22c55e'};
+MINI.choice({
+ title:'Doobega ya Tairega?',
+ prompt:'Paani me daala to kya hoga? Sink or float?',
+ bg:'bg-underwater.png',
+ finish:'Science star! Tumhe paani ka raaz pata hai!',
+ rounds:[
+  {q:'Patthar paani me?',hero:{name:'Patthar / Stone',hi:'Patthar',glyph:'S',color:'#78716c'},options:[Doobega,Tairega],answer:'Doobega / Sink'},
+  {q:'Patta paani me?',hero:{name:'Patta / Leaf',hi:'Patta',cat:'nature-weather',icon:'maple-leaf'},options:[Doobega,Tairega],answer:'Tairega / Float'},
+  {q:'Sikka paani me?',hero:{name:'Sikka / Coin',hi:'Sikka',glyph:'Rs',color:'#f59e0b'},options:[Doobega,Tairega],answer:'Doobega / Sink'},
+  {q:'Lakdi paani me?',hero:{name:'Lakdi / Wood',hi:'Lakdi',glyph:'W',color:'#b45309'},options:[Doobega,Tairega],answer:'Tairega / Float'},
+  {q:'Seb paani me?',hero:{name:'Seb / Apple',hi:'Seb',cat:'fruits-food',icon:'apple'},options:[Doobega,Tairega],answer:'Tairega / Float'},
+  {q:'Chaabi paani me?',hero:{name:'Chaabi / Key',hi:'Chaabi',glyph:'K',color:'#eab308'},options:[Doobega,Tairega],answer:'Doobega / Sink'}
+ ]
+});
+
+</script></body></html>

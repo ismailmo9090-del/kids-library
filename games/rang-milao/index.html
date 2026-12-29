@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rang Milao - Colour Mixing</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+
+function C(name,hi,color){return {name:name,hi:hi,glyph:'●',color:color};}
+var Laal=C('Laal / Red','Laal','#ef4444'),Peela=C('Peela / Yellow','Peela','#facc15'),Neela=C('Neela / Blue','Neela','#3b82f6'),Safed=C('Safed / White','Safed','#f8fafc'),Narangi=C('Narangi / Orange','Narangi','#f97316'),Hara=C('Hara / Green','Hara','#22c55e'),Baingani=C('Baingani / Purple','Baingani','#a855f7'),Gulabi=C('Gulabi / Pink','Gulabi','#ec4899'),HalkaNeela=C('Halka Neela / Light Blue','Halka Neela','#7dd3fc'),Bhoora=C('Bhoora / Brown','Bhoora','#92400e');
+MINI.choice({
+ title:'Rang Milao',
+ prompt:'Do rang mile to kaunsa rang banega? Colour mixing!',
+ bg:'bg-rainbow.png',
+ finish:'Rangon ke ustaad! Colour mixing master!',
+ rounds:[
+  {q:'Laal + Peela = ?',hero:Laal,options:[Narangi,Hara,Baingani],answer:'Narangi / Orange'},
+  {q:'Neela + Peela = ?',hero:Neela,options:[Hara,Gulabi,Narangi],answer:'Hara / Green'},
+  {q:'Laal + Neela = ?',hero:Laal,options:[Baingani,Hara,Peela],answer:'Baingani / Purple'},
+  {q:'Laal + Safed = ?',hero:Safed,options:[Gulabi,Neela,Hara],answer:'Gulabi / Pink'},
+  {q:'Neela + Safed = ?',hero:Neela,options:[HalkaNeela,Narangi,Baingani],answer:'Halka Neela / Light Blue'},
+  {q:'Laal + Hara paint = ?',hero:Hara,options:[Bhoora,Gulabi,HalkaNeela],answer:'Bhoora / Brown'}
+ ]
+});
+
+</script></body></html>
