@@ -1,73 +1,606 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JCB Khudai Khazana</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-/* Road HUD + construction site: big tractor hero on the left, six BIG
-   dirt mounds on the right sitting on a dirt floor. Every label sits on
-   a dark soil pill at 34px — readable on closed mounds AND on opened
-   (golden) mounds, never pale-on-pale, never clipped. */
-#tractor{position:absolute;left:-30px;top:176px;width:368px;height:368px;z-index:3;pointer-events:none;
-  transform:scale(1.28);transform-origin:50% 100%;
-  object-fit:contain;filter:drop-shadow(0 20px 16px rgba(69,26,3,.4))}
-#dirt{position:absolute;left:0;right:0;bottom:0;height:118px;z-index:0;pointer-events:none;
-  border-radius:50% 50% 0 0/32px 32px 0 0;border-top:10px solid #d6a35c;
-  background:
-   radial-gradient(circle at 16% 60%,rgba(254,243,199,.4) 0 8px,transparent 9px),
-   radial-gradient(circle at 42% 78%,rgba(69,26,3,.45) 0 9px,transparent 10px),
-   radial-gradient(circle at 68% 56%,rgba(254,243,199,.38) 0 8px,transparent 9px),
-   radial-gradient(circle at 90% 74%,rgba(69,26,3,.45) 0 9px,transparent 10px),
-   linear-gradient(180deg,#b45309,#78350f)}
-.mini-grid{left:356px;right:20px;top:6px;gap:18px 20px;z-index:3}
-.mini-reveal-construction .mini-reveal{width:288px;height:274px;border:none;
-  border-radius:50% 50% 28px 28px/80% 80% 28px 28px;
-  box-shadow:0 14px 0 rgba(69,26,3,.3),0 24px 34px rgba(69,26,3,.28);
-  background:
-   radial-gradient(circle at 30% 62%,rgba(254,243,199,.42) 0 10px,transparent 11px),
-   radial-gradient(circle at 66% 44%,rgba(254,243,199,.36) 0 8px,transparent 9px),
-   radial-gradient(circle at 52% 80%,rgba(69,26,3,.35) 0 12px,transparent 13px),
-   radial-gradient(circle at 80% 70%,rgba(254,243,199,.3) 0 7px,transparent 8px),
-   linear-gradient(180deg,#e0aa63,#b45309 58%,#92400e)}
-.mini-reveal-construction .mini-reveal:hover{transform:translateY(-5px) rotate(-1deg)}
-.mini-reveal-img{width:172px;height:172px;margin-top:22px}
-.mini-reveal-img[src*="shovel"]{transform:scale(1.6)}
-.mini-reveal-img[src*="coin"]{transform:scale(1.28)}
-.mini-reveal-img[src*="bone"]{transform:scale(1.22)}
-.mini-reveal-img[src*="treasure-chest"]{transform:scale(1.16)}
-.mini-reveal-img[src*="gem"]{transform:scale(1.1)}
-.mini-reveal .mini-name{font-size:34px;line-height:1.08;color:#fff7ed;
-  background:rgba(69,26,3,.9);border:3px solid rgba(254,243,199,.85);
-  border-radius:999px;padding:6px 20px;margin-top:2px;max-width:94%;
-  box-shadow:0 6px 0 rgba(69,26,3,.4);white-space:nowrap}
-.mini-reveal .mini-hi{display:none}
-.mini-reveal.kg-correct{outline:none!important;
-  background:
-   radial-gradient(ellipse 250px 180px at 50% 58%,rgba(253,224,71,.95),rgba(217,164,65,.75) 62%,rgba(180,83,9,.9) 82%),
-   linear-gradient(180deg,#e0aa63,#92400e)!important;
-  box-shadow:0 0 0 7px #facc15,0 14px 0 rgba(69,26,3,.3)}
-.kg-prop[src*="shovel"]{transform:scale(2.6) rotate(-14deg)}
-.kg-prop[src*="rock"]{transform:scale(1.5)}
-.mini-reveal .mini-shape{width:126px;height:126px;border-radius:50%;color:transparent;border:6px solid #fff;
-  box-shadow:inset -16px -18px 0 rgba(0,0,0,.14),inset 14px 14px 0 rgba(255,255,255,.65),0 14px 20px rgba(69,26,3,.3)}
-</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
-var L=KG.params.lang;
-function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
-MINI.reveal({
- title:T('Dig for Treasure','खुदाई ख़ज़ाना','JCB Khudai Khazana'),
- prompt:T('Dig the mounds! Find treasure!','मिट्टी खोदो! ख़ज़ाना ढूँढो!','Mitti khodo, khazana dhundho!'),
- bg:'bg-farm.png',hud:'road',scene:'construction',mascot:'none',finishStyle:'trophy',
- finish:T('Treasure found!','ख़ज़ाना मिल गया!','Khazana mil gaya!'),
- props:[
-  {cat:'objects-tools',icon:'shovel',x:252,y:110,w:112,z:2},
-  {cat:'nature',icon:'rock',x:226,y:486,w:104,z:2},
-  {cat:'nature',icon:'grass',x:84,y:500,w:128,z:2}],
- cover:{name:T('Dig here!','यहाँ खोदो!','Yahan khodo!'),cat:'objects-tools',icon:'shovel'},
- items:[
-  {name:T('Gold Coin','सोना','Sona'),cat:'objects-tools',icon:'coin'},
-  {name:T('Diamond','हीरा','Heera'),cat:'school-objects-tools',icon:'gem'},
-  {name:T('Fossil Bone','पुरानी हड्डी','Purani Haddi'),cat:'objects-tools',icon:'bone'},
-  {name:T('Pearl','मोती','Moti'),glyph:'',color:'#fdf2f8'},
-  {name:T('Old Key','पुरानी चाबी','Purani Chaabi'),cat:'school-objects-tools',icon:'old-key'},
-  {name:T('Treasure','ख़ज़ाना','Khazana'),cat:'objects-tools',icon:'treasure-chest'}]
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>JCB Khudai Khazana</title>
+<link rel="stylesheet" href="../_shared/kids.css">
+<style>
+  /* ===== Construction site + big kid control buttons ===== */
+  #kg-play .jcb-scene{position:absolute;left:0;top:0;width:1280px;height:608px;overflow:visible}
+  #kg-play .jcb-controls{position:absolute;left:0;right:0;bottom:14px;z-index:60;
+    display:flex;justify-content:space-between;padding:0 26px;pointer-events:none}
+  #kg-play .jcb-group{display:flex;gap:18px;pointer-events:none}
+  #kg-play .jcb-btn{pointer-events:auto;cursor:pointer;border:5px solid rgba(69,26,3,.85);
+    border-radius:26px;min-width:196px;height:86px;padding:0 22px;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    font-family:inherit;font-size:36px;font-weight:900;color:#451a03;
+    box-shadow:0 9px 0 rgba(69,26,3,.55),inset 0 3px 0 rgba(255,255,255,.65);
+    transition:transform .08s,filter .15s;user-select:none;-webkit-user-select:none}
+  #kg-play .jcb-btn .ic{font-size:40px;line-height:1;font-weight:900}
+  #kg-play .jcb-btn img{width:52px;height:52px;object-fit:contain;pointer-events:none}
+  #kg-play .jcb-btn.drive{background:linear-gradient(180deg,#7dd3fc,#0284c7);color:#fff;
+    text-shadow:0 2px 0 rgba(3,50,80,.5)}
+  #kg-play .jcb-btn.dig{background:linear-gradient(180deg,#fde047,#f59e0b)}
+  #kg-play .jcb-btn.dump{background:linear-gradient(180deg,#86efac,#16a34a);color:#fff;
+    text-shadow:0 2px 0 rgba(5,60,25,.5)}
+  #kg-play .jcb-btn.dim{filter:saturate(.45) brightness(.82)}
+  #kg-play .jcb-btn.next{animation:jcbPulse .72s ease-in-out infinite alternate}
+  #kg-play .jcb-btn.pressed{transform:translateY(7px) scale(.97);
+    box-shadow:0 2px 0 rgba(69,26,3,.55),inset 0 3px 0 rgba(255,255,255,.65)}
+  @keyframes jcbPulse{from{box-shadow:0 9px 0 rgba(69,26,3,.55),0 0 0 0 rgba(250,204,21,.95)}
+    to{box-shadow:0 9px 0 rgba(69,26,3,.55),0 0 0 13px rgba(250,204,21,0)}}
+  #kg-play .jcb-count{position:absolute;left:62px;top:338px;z-index:55;pointer-events:none;
+    background:rgba(69,26,3,.92);color:#fef3c7;border:4px solid #facc15;border-radius:999px;
+    font-size:27px;font-weight:900;padding:4px 20px;box-shadow:0 6px 0 rgba(69,26,3,.4)}
+</style>
+</head>
+<body>
+<script src="../_shared/kids.js"></script>
+<script>
+(function(){
+'use strict';
+/* ================= Level / language setup ================= */
+var lang=KG.params.lang, raw=KG.params.levelRaw;
+function T(en,hi,hing){return lang==='en'?en:(lang==='hi'?hi:hing);}
+/* levelRaw se scoop count, mound size aur treasure type badalta hai (deterministic) */
+var SCOOPS = raw<20 ? 4 : (raw<70 ? 5 : 6);
+var MOUND_BASE = 0.92 + (raw%5)*0.045;
+var TREASURE = raw%3;               /* 0 chest+gems, 1 sone ke sikke, 2 bada heera */
+var TRUCK_COLS=[['#ef4444','#991b1b'],['#3b82f6','#1e3a8a'],['#22c55e','#14532d'],
+                ['#a855f7','#581c87'],['#f97316','#9a3412']];
+var truckCol=TRUCK_COLS[Math.floor(KG.rng()*TRUCK_COLS.length)];
+var shirtCol=KG.pick(['#0d9488','#dc2626','#2563eb','#7c3aed','#ea580c']);
+
+var TXT={
+ drive:T('Drive forward to the dirt mound!','आगे बढ़ो! मिट्टी के पास जाओ!','Aage badho! Mitti ke paas jao!'),
+ dig:T('Now dig with the bucket!','अब bucket से खोदो!','Ab bucket se khodo!'),
+ back:T('Bucket is full! Drive back!','Bucket भर गया! पीछे ले जाओ!','Bucket bhar gaya! Peeche le jao!'),
+ dump:T('Dump the dirt into the truck!','Truck में मिट्टी डालो!','Truck me mitti daalo!'),
+ reveal:T('Look! Treasure in the pit!','देखो! गड्ढे में ख़ज़ाना!','Dekho! Gaddhe me khazana!'),
+ finale:T('Lift the treasure out!','ख़ज़ाना बाहर निकालो!','Khazana bahar nikalo!'),
+ finish:T('Treasure found! Great digging!','ख़ज़ाना मिल गया! शानदार खुदाई!','Khazana mil gaya! Shandaar khudai!'),
+ hintDrive:T('First press Forward — drive to the mound!','पहले आगे दबाओ — मिट्टी के पास जाओ!','Pehle Aage dabao — mitti ke paas jao!'),
+ hintDig:T('Press Dig — scoop the dirt!','खोदो दबाओ — मिट्टी उठाओ!','Khodo dabao — mitti uthao!'),
+ hintBack:T('Press Back — take the bucket to the truck!','पीछे दबाओ — bucket truck के पास ले जाओ!','Peeche dabao — bucket truck ke paas le jao!'),
+ hintDump:T('Press Dump — empty the bucket in the truck!','डालो दबाओ — bucket truck में खाली करो!','Daalo dabao — bucket truck me khaali karo!')
+};
+
+var play=KG.init({title:T('JCB Treasure Dig','JCB खुदाई ख़ज़ाना','JCB Khudai Khazana'),
+  prompt:TXT.drive,bg:'bg-road-city.png',total:SCOOPS,hud:'road',
+  scene:'construction',mascot:'none',finishStyle:'trophy'});
+if(KG.params.autoplay){var cur=document.getElementById('kg-cursor');if(cur)cur.style.display='none';}
+KG.setScore(0);
+
+/* ================= Scene geometry ================= */
+var GY=472;                 /* ground surface y (play coords) */
+var SLEW_Y=408;             /* excavator upper-body pivot y */
+var DUMP_X=525, DIG_X=705;  /* JCB track-centre positions */
+var P0={x:95,y:-92}, L1=205, L2=180;   /* boom pivot (local), boom/stick lengths */
+var POSE_TRAVEL={wx:298,wy:-188,bang:-38};
+var POSE_REACH ={wx:362,wy:-52, bang:34};
+var POSE_DEEP  ={wx:348,wy:26,  bang:44};
+var POSE_CURL  ={wx:326,wy:-18, bang:-58};
+var POSE_DUMP  ={wx:318,wy:-202,bang:-30};
+var pose={jx:DUMP_X,flip:1,wx:POSE_TRAVEL.wx,wy:POSE_TRAVEL.wy,bang:POSE_TRAVEL.bang,
+          fill:0,moundK:0,pitK:0,heapK:0,chestK:0,lidK:0,wheel:0,dist:0,bob:0};
+var state='drive', busy=false, scoopsDone=0, chestAttached=false, finished=false;
+
+/* deterministic speckles / stones */
+function speckles(n,x0,x1,y0,y1,rMin,rMax,cols){
+  var s='';
+  for(var i=0;i<n;i++){
+    s+='<circle cx="'+KG.rand(x0,x1).toFixed(0)+'" cy="'+KG.rand(y0,y1).toFixed(0)
+      +'" r="'+KG.rand(rMin,rMax).toFixed(0)+'" fill="'+cols[i%cols.length]+'" opacity=".55"/>';
+  }
+  return s;
+}
+function wheelSVG(cx,cy,r){
+  var spokes='';
+  for(var i=0;i<5;i++){var a=i*Math.PI*2/5;
+    spokes+='<line x1="0" y1="0" x2="'+(Math.cos(a)*(r-6)).toFixed(1)+'" y2="'+(Math.sin(a)*(r-6)).toFixed(1)
+      +'" stroke="#9ca3af" stroke-width="6" stroke-linecap="round"/>';}
+  return '<g transform="translate('+cx+','+cy+')"><circle r="'+r+'" fill="#1f2937"/>'
+    +'<circle r="'+(r-7)+'" fill="#4b5563"/><g class="spin">'+spokes
+    +'<circle r="7" fill="#d1d5db"/></g></g>';
+}
+function coneSVG(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="2" rx="30" ry="7" fill="rgba(69,26,3,.3)"/>'
+    +'<path d="M-24 0 L-7 -62 Q0 -72 7 -62 L24 0Z" fill="#f97316" stroke="#c2410c" stroke-width="3"/>'
+    +'<path d="M-15 -26 L15 -26 L11 -42 L-11 -42Z" fill="#fff7ed"/>'
+    +'<rect x="-30" y="-4" width="60" height="9" rx="4" fill="#ea580c"/></g>';
+}
+var treasureInner='';
+if(TREASURE===1){ /* sone ke sikke */
+  for(var ci=0;ci<9;ci++)treasureInner+='<circle cx="'+(-34+ci*9)+'" cy="'+(-6-(ci%3)*7)
+    +'" r="10" fill="#facc15" stroke="#b45309" stroke-width="3"/>';
+}else if(TREASURE===2){ /* bada heera + chhote gems */
+  treasureInner='<polygon points="0,-46 26,-18 0,16 -26,-18" fill="#67e8f9" stroke="#0891b2" stroke-width="4"/>'
+    +'<polygon points="0,-46 26,-18 -26,-18" fill="#cffafe"/>'
+    +'<polygon points="-44,-14 -30,-26 -18,-12 -32,4" fill="#f472b6" stroke="#be185d" stroke-width="3"/>'
+    +'<polygon points="44,-14 30,-26 18,-12 32,4" fill="#4ade80" stroke="#15803d" stroke-width="3"/>';
+}else{ /* gems + sikke mix */
+  treasureInner='<polygon points="-30,-30 -14,-44 0,-28 -16,-8" fill="#f472b6" stroke="#be185d" stroke-width="3"/>'
+    +'<polygon points="8,-34 26,-46 36,-26 18,-10" fill="#67e8f9" stroke="#0891b2" stroke-width="3"/>'
+    +'<circle cx="-6" cy="-8" r="11" fill="#facc15" stroke="#b45309" stroke-width="3"/>'
+    +'<circle cx="24" cy="-4" r="9" fill="#fde047" stroke="#b45309" stroke-width="3"/>'
+    +'<circle cx="-34" cy="-2" r="9" fill="#fde047" stroke="#b45309" stroke-width="3"/>';
+}
+
+var scene=KG.el('div',null,
+ '<svg class="jcb-scene" viewBox="0 0 1280 608">'
+ +'<defs>'
+ +'<linearGradient id="soilG" x1="0" y1="0" x2="0" y2="1">'
+ +'<stop offset="0%" stop-color="#c47b3a"/><stop offset="18%" stop-color="#a35c26"/>'
+ +'<stop offset="100%" stop-color="#6b3a14"/></linearGradient>'
+ +'<linearGradient id="moundG" x1="0" y1="0" x2="0" y2="1">'
+ +'<stop offset="0%" stop-color="#e0aa63"/><stop offset="55%" stop-color="#b45309"/>'
+ +'<stop offset="100%" stop-color="#7c3f10"/></linearGradient>'
+ +'<linearGradient id="jcbG" x1="0" y1="0" x2="0" y2="1">'
+ +'<stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#facc15"/>'
+ +'<stop offset="100%" stop-color="#eab308"/></linearGradient>'
+ +'<linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1">'
+ +'<stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient>'
+ +'<linearGradient id="truckG" x1="0" y1="0" x2="0" y2="1">'
+ +'<stop offset="0%" stop-color="'+truckCol[0]+'"/><stop offset="100%" stop-color="'+truckCol[1]+'"/></linearGradient>'
+ +'<clipPath id="bedClip"><polygon points="34,232 266,232 246,420 54,420"/></clipPath>'
+ +'</defs>'
+
+ /* distant crane silhouette */
+ +'<g opacity=".16" stroke="#1e3a5f" stroke-width="7" fill="none">'
+ +'<path d="M118 472 L118 84 M96 472 L140 472 M118 84 L470 84 M118 84 L52 84"/>'
+ +'<path d="M118 130 L168 84 M118 190 L218 84 M118 250 L268 84" stroke-width="4"/>'
+ +'<path d="M392 84 L392 168" stroke-width="4"/><rect x="372" y="168" width="42" height="30" fill="#1e3a5f" stroke="none"/>'
+ +'</g>'
+
+ /* ground */
+ +'<rect x="0" y="'+GY+'" width="1280" height="'+(608-GY)+'" fill="url(#soilG)"/>'
+ +'<rect x="0" y="'+GY+'" width="1280" height="12" fill="#e5b877"/>'
+ +'<path d="M0 522 Q320 506 640 522 T1280 518" stroke="rgba(69,26,3,.35)" stroke-width="7" fill="none"/>'
+ +'<path d="M0 568 Q360 552 720 568 T1280 562" stroke="rgba(69,26,3,.3)" stroke-width="7" fill="none"/>'
+ +speckles(26,20,1260,492,596,4,10,['#8a5527','#e5b877','#5c3410'])
+ +'<line x1="330" y1="486" x2="880" y2="486" stroke="rgba(40,20,4,.4)" stroke-width="9" stroke-dasharray="26 18" stroke-linecap="round"/>'
+
+ /* ===== dump truck (left) ===== */
+ +'<g id="truck">'
+ +'<ellipse cx="196" cy="476" rx="196" ry="13" fill="rgba(40,20,4,.35)"/>'
+ +'<polygon points="38,302 262,302 246,420 54,420" fill="url(#truckG)" stroke="'+truckCol[1]+'" stroke-width="5"/>'
+ +'<g stroke="rgba(0,0,0,.28)" stroke-width="7">'
+ +'<line x1="92" y1="310" x2="98" y2="412"/><line x1="150" y1="310" x2="152" y2="412"/>'
+ +'<line x1="208" y1="310" x2="204" y2="412"/></g>'
+ +'<g clip-path="url(#bedClip)"><path id="heap" fill="#8a5527" stroke="#6b3a14" stroke-width="4" d=""/></g>'
+ +'<rect x="30" y="288" width="240" height="24" rx="9" fill="'+truckCol[1]+'"/>'
+ +'<rect x="54" y="420" width="292" height="20" rx="8" fill="#374151"/>'
+ /* cab */
+ +'<path d="M262 420 L262 330 Q262 314 280 312 L306 310 Q326 309 336 328 L352 362 Q358 374 358 392 L358 420Z"'
+ +' fill="url(#truckG)" stroke="'+truckCol[1]+'" stroke-width="5"/>'
+ +'<path d="M274 326 L304 324 Q318 324 326 338 L336 360 L274 360Z" fill="url(#glassG)" stroke="#334155" stroke-width="4"/>'
+ +'<rect x="272" y="368" width="58" height="46" rx="8" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="4"/>'
+ +'<circle cx="322" cy="392" r="6" fill="#1f2937"/>'
+ +'<rect x="344" y="384" width="16" height="20" rx="5" fill="#fef08a" stroke="#a16207" stroke-width="3"/>'
+ +'<rect x="254" y="252" width="13" height="66" rx="6" fill="#4b5563"/><rect x="250" y="244" width="21" height="14" rx="6" fill="#374151"/>'
+ +wheelSVG(108,438,35)+wheelSVG(296,438,35)
+ +'</g>'
+
+ /* ===== soil mound + pit + treasure (right) ===== */
+ +'<ellipse cx="1048" cy="476" rx="238" ry="14" fill="rgba(40,20,4,.35)"/>'
+ +'<g id="mound">'
+ +'<path d="M833 472 Q880 330 968 282 Q1048 240 1128 282 Q1216 330 1263 472Z" fill="url(#moundG)" stroke="#7c3f10" stroke-width="5"/>'
+ +speckles(34,880,1220,300,455,3,8,['#d99a55','#7c3f10','#92400e'])
+ +'<polygon points="896,448 928,430 952,448 940,464 908,464" fill="#9ca3af" stroke="#6b7280" stroke-width="4"/>'
+ +'<polygon points="1152,372 1184,356 1206,376 1192,394 1162,392" fill="#8d99a6" stroke="#6b7280" stroke-width="4"/>'
+ +'<polygon points="1064,448 1088,436 1104,450 1094,462 1072,462" fill="#a8b2bc" stroke="#6b7280" stroke-width="4"/>'
+ +'<path d="M1018 262 q6 -26 16 -34 M1036 258 q12 -22 24 -26 M1002 268 q-4 -24 -14 -32"'
+ +' stroke="#22c55e" stroke-width="7" fill="none" stroke-linecap="round"/>'
+ +'</g>'
+ +'<ellipse id="pit" cx="1006" cy="458" rx="26" ry="12" fill="#3f2208"/>'
+ +'<ellipse id="pitGlow" cx="1006" cy="452" rx="40" ry="16" fill="#fde047" opacity="0"/>'
+ /* treasure chest (world coords, animated) */
+ +'<g id="chest" opacity="0">'
+ +'<ellipse cx="0" cy="34" rx="62" ry="11" fill="rgba(40,20,4,.4)"/>'
+ +'<g id="chestInner">'+treasureInner+'</g>'
+ +'<path d="M-52 -8 L52 -8 L46 34 Q0 44 -46 34Z" fill="#92400e" stroke="#5c2a10" stroke-width="5"/>'
+ +'<rect x="-52" y="-8" width="104" height="13" fill="#b45309"/>'
+ +'<g id="chestLid"><path d="M-52 -8 Q-52 -48 0 -50 Q52 -48 52 -8Z" fill="#a35c26" stroke="#5c2a10" stroke-width="5"/>'
+ +'<rect x="-8" y="-50" width="16" height="42" fill="#facc15" stroke="#b45309" stroke-width="3"/></g>'
+ +'<rect x="-13" y="-14" width="26" height="30" rx="6" fill="#facc15" stroke="#b45309" stroke-width="4"/>'
+ +'<circle cx="0" cy="0" r="6" fill="#92400e"/>'
+ +'</g>'
+
+ +coneSVG(378,GY+4,1)+coneSVG(856,GY+6,0.92)
+
+ /* ===== excavator tracks (never flips) ===== */
+ +'<g id="tracks">'
+ +'<ellipse cx="0" cy="70" rx="132" ry="12" fill="rgba(40,20,4,.4)"/>'
+ +'<rect x="-120" y="0" width="240" height="64" rx="32" fill="#4b5563"/>'
+ +'<rect id="tread" x="-120" y="0" width="240" height="64" rx="32" fill="none"'
+ +' stroke="#1f2937" stroke-width="13" stroke-dasharray="19 13"/>'
+ +'<rect x="-96" y="14" width="192" height="36" rx="18" fill="#6b7280"/>'
+ +'<g id="roadWheels">'
+ +wheelSVG(-80,32,23)+wheelSVG(-27,32,21)+wheelSVG(27,32,21)+wheelSVG(80,32,23)
+ +'</g>'
+ +'<rect x="-70" y="-12" width="140" height="16" rx="8" fill="#9ca3af"/>'
+ +'</g>'
+
+ /* ===== excavator upper body (flips for swing) ===== */
+ +'<g id="upper">'
+ +'<ellipse cx="0" cy="-2" rx="82" ry="14" fill="#374151"/>'
+ +'<rect x="-124" y="-48" width="232" height="42" rx="14" fill="url(#jcbG)" stroke="#a16207" stroke-width="4"/>'
+ /* counterweight + hood */
+ +'<path d="M-128 -46 L-128 -92 Q-128 -114 -104 -114 L-66 -114 L-66 -46Z" fill="url(#jcbG)" stroke="#a16207" stroke-width="4"/>'
+ +'<g stroke="#1f2937" stroke-width="9"><line x1="-124" y1="-58" x2="-104" y2="-78"/>'
+ +'<line x1="-124" y1="-80" x2="-108" y2="-96"/></g>'
+ +'<rect x="-66" y="-108" width="82" height="62" rx="10" fill="url(#jcbG)" stroke="#a16207" stroke-width="4"/>'
+ +'<g stroke="rgba(120,80,0,.55)" stroke-width="5" stroke-linecap="round">'
+ +'<line x1="-54" y1="-92" x2="-20" y2="-92"/><line x1="-54" y1="-78" x2="-20" y2="-78"/>'
+ +'<line x1="-54" y1="-64" x2="-20" y2="-64"/></g>'
+ +'<text id="jcbText" x="-58" y="-50" font-size="25" font-weight="900" fill="#713f12" font-family="inherit">JCB</text>'
+ +'<rect x="-60" y="-140" width="12" height="36" rx="5" fill="#4b5563"/>'
+ /* cab + driver */
+ +'<path d="M22 -46 L22 -158 Q22 -172 38 -172 L84 -172 Q98 -172 98 -156 L98 -46Z"'
+ +' fill="url(#jcbG)" stroke="#a16207" stroke-width="4"/>'
+ +'<path d="M32 -84 L32 -156 Q32 -162 40 -162 L82 -162 Q88 -162 88 -154 L88 -84Z" fill="url(#glassG)"/>'
+ +'<g id="driver">'
+ +'<path d="M40 -84 Q42 -112 60 -112 Q78 -112 80 -84Z" fill="'+shirtCol+'"/>'
+ +'<circle cx="60" cy="-128" r="18" fill="#f2c094"/>'
+ +'<path d="M40 -134 Q42 -154 60 -154 Q78 -154 80 -134Z" fill="#f97316" stroke="#c2410c" stroke-width="3"/>'
+ +'<rect x="36" y="-137" width="48" height="8" rx="4" fill="#ea580c"/>'
+ +'<circle cx="67" cy="-126" r="3" fill="#1f2937"/>'
+ +'<path d="M62 -116 Q69 -111 75 -117" stroke="#92400e" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+ +'<circle cx="74" cy="-119" r="4.4" fill="#f9a8a8" opacity=".8"/>'
+ +'<path d="M72 -96 Q86 -88 88 -76" stroke="#f2c094" stroke-width="10" fill="none" stroke-linecap="round"/>'
+ +'</g>'
+ +'<path d="M32 -84 L88 -84 L88 -46 L32 -46Z" fill="url(#jcbG)"/>'
+ +'<rect x="32" y="-84" width="56" height="8" fill="#a16207"/>'
+ +'<circle id="beacon" cx="60" cy="-182" r="11" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>'
+ +'<rect x="50" y="-174" width="20" height="7" rx="3" fill="#374151"/>'
+ /* hydraulic cylinders (behind arm) */
+ +'<line id="cylBoom" stroke="#6b7280" stroke-width="13" stroke-linecap="round"/>'
+ +'<line id="cylBoomRod" stroke="#e5e7eb" stroke-width="7" stroke-linecap="round"/>'
+ +'<line id="cylStick" stroke="#6b7280" stroke-width="10" stroke-linecap="round"/>'
+ +'<line id="cylStickRod" stroke="#e5e7eb" stroke-width="6" stroke-linecap="round"/>'
+ /* boom + stick + bucket */
+ +'<polygon id="boom" fill="url(#jcbG)" stroke="#a16207" stroke-width="4" stroke-linejoin="round"/>'
+ +'<polygon id="stick" fill="url(#jcbG)" stroke="#a16207" stroke-width="4" stroke-linejoin="round"/>'
+ +'<g id="bucket">'
+ +'<path d="M-8 -16 Q36 -22 54 4 Q68 28 88 44 L72 60 Q40 70 12 54 Q-14 38 -16 8Z"'
+ +' fill="#d97706" stroke="#92400e" stroke-width="5" stroke-linejoin="round"/>'
+ +'<path d="M2 -6 Q34 -10 48 8 Q58 26 72 38 L64 48 Q38 54 18 42 Q-2 28 -2 8Z" fill="#44403c"/>'
+ +'<ellipse id="bucketSoil" cx="34" cy="26" rx="31" ry="18" fill="#8a5527" stroke="#6b3a14" stroke-width="3"/>'
+ +'<g fill="#e5e7eb" stroke="#6b7280" stroke-width="2.4">'
+ +'<polygon points="84,40 104,50 78,56"/><polygon points="76,50 94,64 68,64"/>'
+ +'<polygon points="64,58 78,74 54,68"/></g>'
+ +'</g>'
+ +'<circle id="joint0" r="15" fill="#374151"/><circle id="joint0b" r="6" fill="#d1d5db"/>'
+ +'<circle id="joint1" r="13" fill="#374151"/><circle id="joint1b" r="5.5" fill="#d1d5db"/>'
+ +'<circle id="joint2" r="11" fill="#374151"/><circle id="joint2b" r="5" fill="#d1d5db"/>'
+ +'</g>'
+
+ +'<g id="particles"></g>'
+ +'</svg>',play);
+
+function $(id){return scene.querySelector('#'+id);}
+var elTracks=$('tracks'), elUpper=$('upper'), elBoom=$('boom'), elStick=$('stick'),
+    elBucket=$('bucket'), elBucketSoil=$('bucketSoil'), elMound=$('mound'),
+    elPit=$('pit'), elPitGlow=$('pitGlow'), elChest=$('chest'), elLid=$('chestLid'),
+    elHeap=$('heap'), elTread=$('tread'), elBeacon=$('beacon'), elDriver=$('driver'), elJcbText=$('jcbText'),
+    elParticles=$('particles');
+var spins=scene.querySelectorAll('#roadWheels .spin');
+var joints=[$('joint0'),$('joint1'),$('joint2')], jointBolts=[$('joint0b'),$('joint1b'),$('joint2b')];
+var cyls=[$('cylBoom'),$('cylBoomRod'),$('cylStick'),$('cylStickRod')];
+
+/* scoop counter chip above truck */
+var countChip=KG.el('div','jcb-count','',play);
+function updateCount(){
+  countChip.textContent=T('Dirt ','मिट्टी ','Mitti ')+scoopsDone+' / '+SCOOPS;
+}
+updateCount();
+
+/* ================= Control buttons ================= */
+var btnDefs=[
+ {id:'back', group:0, cls:'drive', icon:'◀', label:T('Back','पीछे','Peeche')},
+ {id:'fwd',  group:0, cls:'drive', icon:'▶', label:T('Forward','आगे','Aage')},
+ {id:'dig',  group:1, cls:'dig',   img:KG.iconSrc('objects-tools','shovel'),
+  label:T('Dig','खोदो','Khodo')},
+ {id:'dump', group:1, cls:'dump',  icon:'▼', label:T('Dump','डालो','Daalo')}
+];
+var controls=KG.el('div','jcb-controls',null,play);
+var groups=[KG.el('div','jcb-group',null,controls),KG.el('div','jcb-group',null,controls)];
+var btns={};
+btnDefs.forEach(function(d){
+  var b=KG.el('button','jcb-btn '+d.cls,
+    (d.img?'<img src="'+d.img+'" alt="">':'<span class="ic">'+d.icon+'</span>')
+    +'<span>'+d.label+'</span>',groups[d.group]);
+  b.type='button';
+  b.addEventListener('click',function(){pressButton(d.id);});
+  btns[d.id]=b;
 });
-var dirt=KG.el('div',null,null,KG.play);dirt.id='dirt';
-var tractor=KG.el('img',null,null,KG.play);tractor.id='tractor';tractor.alt='';
-tractor.src=KG.iconSrc('vehicles','tractor');
-</script></body></html>
+var NEXT_BTN={drive:'fwd',dig:'dig',back:'back',dump:'dump'};
+function refreshButtons(){
+  var next=NEXT_BTN[state];
+  Object.keys(btns).forEach(function(id){
+    btns[id].classList.toggle('next',id===next&&!busy);
+    btns[id].classList.toggle('dim',id!==next);
+  });
+}
+function flashButton(id){
+  var b=btns[id];if(!b)return;
+  b.classList.add('pressed');
+  KG.after(240,function(){b.classList.remove('pressed');});
+}
+
+/* ================= Tiny deterministic tween engine ================= */
+var tweens=[];
+function easeIO(k){return k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;}
+function easeOut(k){return 1-Math.pow(1-k,3);}
+function tw(dur,fn,done,ease){tweens.push({t:0,dur:dur,fn:fn,done:done,ease:ease||easeIO});}
+function tweenPose(to,dur,done,ease){
+  var from={};Object.keys(to).forEach(function(k){from[k]=pose[k];});
+  tw(dur,function(e){Object.keys(to).forEach(function(k){
+    pose[k]=from[k]+(to[k]-from[k])*e;});},done,ease);
+}
+function seq(steps,cb){
+  var i=0;
+  (function next(){ if(i>=steps.length){cb&&cb();return;} steps[i++](next); })();
+}
+
+/* ================= Particles (soil / dust / exhaust) ================= */
+var parts=[];
+function spawnPart(x,y,o){
+  var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('fill',o.col);elParticles.appendChild(c);
+  parts.push({e:c,x:x,y:y,vx:o.vx||0,vy:o.vy||0,r:o.r||7,life:0,max:o.max||900,
+              grav:o.grav==null?980:o.grav,grow:o.grow||0,op:o.op==null?1:o.op,floor:o.floor});
+}
+function soilBurst(x,y,n,spread){
+  var cols=['#8a5527','#6b3a14','#a35c26','#5c3410'];
+  for(var i=0;i<n;i++)spawnPart(x+KG.rand(-16,16),y+KG.rand(-8,8),
+    {col:cols[i%4],r:KG.rand(5,11),vx:KG.rand(-spread,spread),
+     vy:KG.rand(-330,-90),max:KG.rand(650,1050),floor:GY+4});
+}
+function dustPuff(x,y,dir){
+  spawnPart(x,y,{col:'#e7c896',r:KG.rand(10,17),vx:dir*KG.rand(30,80),
+    vy:KG.rand(-46,-14),max:KG.rand(700,1100),grav:-60,grow:26,op:.5});
+}
+function exhaustPuff(x,y){
+  spawnPart(x,y,{col:'#e5e7eb',r:KG.rand(7,11),vx:KG.rand(-16,6),
+    vy:KG.rand(-96,-64),max:KG.rand(800,1200),grav:-70,grow:20,op:.65});
+}
+function bucketMouth(){
+  return {x:pose.jx+pose.flip*(pose.wx+40), y:SLEW_Y+pose.wy+26};
+}
+
+/* ================= Rendering ================= */
+function ik(wx,wy){
+  var dx=wx-P0.x, dy=wy-P0.y;
+  var d=Math.min(L1+L2-4,Math.max(60,Math.hypot(dx,dy)));
+  var a=Math.atan2(dy,dx)-Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))));
+  return {ex:P0.x+Math.cos(a)*L1, ey:P0.y+Math.sin(a)*L1};
+}
+function limbPoints(x1,y1,x2,y2,w1,w2){
+  var dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,px=-dy/len,py=dx/len;
+  return (x1+px*w1)+','+(y1+py*w1)+' '+(x2+px*w2)+','+(y2+py*w2)+' '
+       + (x2-px*w2)+','+(y2-py*w2)+' '+(x1-px*w1)+','+(y1-py*w1);
+}
+function setLine(e,x1,y1,x2,y2){
+  e.setAttribute('x1',x1);e.setAttribute('y1',y1);
+  e.setAttribute('x2',x2);e.setAttribute('y2',y2);
+}
+function heapPath(k){
+  if(k<=0.01)return 'M70 420 L232 420 L232 424 L70 424Z';
+  var surf=398-k*126;
+  return 'M54 424 L58 '+(surf+20)+' Q98 '+(surf-16)+' 150 '+(surf-22)
+       + ' Q202 '+(surf-16)+' 242 '+(surf+20)+' L246 424Z';
+}
+var CHEST_HOME={x:1006,y:438};
+function render(time){
+  /* tracks + wheels */
+  elTracks.setAttribute('transform','translate('+pose.jx+','+(GY-64)+')');
+  elTread.setAttribute('stroke-dashoffset',(-pose.dist).toFixed(1));
+  for(var i=0;i<spins.length;i++)
+    spins[i].setAttribute('transform','rotate('+pose.wheel.toFixed(1)+')');
+  /* upper body (swing flip) */
+  var bobY=pose.bob+Math.sin(time/640)*1.6;
+  elUpper.setAttribute('transform','translate('+pose.jx+','+(SLEW_Y+bobY)+') scale('+pose.flip+',1)');
+  elDriver.setAttribute('transform','translate(0,'+(Math.sin(time/520)*1.8).toFixed(1)+')');
+  elBeacon.setAttribute('opacity',(Math.sin(time/190)>0?1:.35).toFixed(2));
+  elJcbText.setAttribute('transform','translate(-32,0) scale('+(pose.flip<0?-1:1)+',1) translate(32,0)');
+  /* arm IK */
+  var j=ik(pose.wx,pose.wy);
+  elBoom.setAttribute('points',limbPoints(P0.x,P0.y,j.ex,j.ey,19,13));
+  elStick.setAttribute('points',limbPoints(j.ex,j.ey,pose.wx,pose.wy,13,9));
+  var bx=P0.x+(j.ex-P0.x)*0.52, by=P0.y+(j.ey-P0.y)*0.52;
+  setLine(cyls[0],34,-58,bx,by);
+  setLine(cyls[1],34+(bx-34)*0.55,-58+(by+58)*0.55,bx,by);
+  var sx=j.ex+(pose.wx-j.ex)*0.45, sy=j.ey+(pose.wy-j.ey)*0.45;
+  setLine(cyls[2],P0.x+(j.ex-P0.x)*0.8,P0.y+(j.ey-P0.y)*0.8-16,sx,sy-8);
+  setLine(cyls[3],P0.x+(j.ex-P0.x)*0.9,P0.y+(j.ey-P0.y)*0.9-14,sx,sy-8);
+  elBucket.setAttribute('transform','translate('+pose.wx+','+pose.wy+') rotate('+pose.bang+') scale(1.14)');
+  var fs=Math.max(0.001,pose.fill);
+  elBucketSoil.setAttribute('transform','translate(34,26) scale('+fs+') translate(-34,-26)');
+  elBucketSoil.setAttribute('opacity',pose.fill>0.03?1:0);
+  var jp=[[P0.x,P0.y],[j.ex,j.ey],[pose.wx,pose.wy]];
+  for(var q=0;q<3;q++){
+    joints[q].setAttribute('cx',jp[q][0]);joints[q].setAttribute('cy',jp[q][1]);
+    jointBolts[q].setAttribute('cx',jp[q][0]);jointBolts[q].setAttribute('cy',jp[q][1]);
+  }
+  /* mound shrink + pit */
+  var msx=MOUND_BASE*(1-0.27*pose.moundK), msy=MOUND_BASE*(1-0.42*pose.moundK);
+  elMound.setAttribute('transform','translate(1048,'+GY+') scale('+msx+','+msy+') translate(-1048,-'+GY+')');
+  elPit.setAttribute('rx',26+74*pose.pitK);
+  elPit.setAttribute('ry',12+17*pose.pitK);
+  elPitGlow.setAttribute('opacity',(pose.chestK*0.55).toFixed(2));
+  elPitGlow.setAttribute('rx',40+56*pose.pitK);
+  /* truck heap */
+  elHeap.setAttribute('d',heapPath(pose.heapK));
+  /* treasure chest */
+  var cx,cy;
+  if(chestAttached){
+    var m=bucketMouth();cx=m.x;cy=m.y-6;
+  }else{
+    cx=CHEST_HOME.x;cy=CHEST_HOME.y+(1-pose.chestK)*52;
+  }
+  elChest.setAttribute('transform','translate('+cx+','+cy+') scale('+(0.7+0.3*pose.chestK)+')');
+  elChest.setAttribute('opacity',pose.chestK.toFixed(2));
+  elLid.setAttribute('transform','rotate('+(-pose.lidK*104)+' -52 -8)');
+}
+
+/* idle exhaust + particle/tween stepping (game-time, deterministic) */
+var exhaustAt=0;
+KG.onTick(function(dt,time){
+  var due=tweens.slice();tweens=[];
+  due.forEach(function(t){
+    t.t+=dt;var k=Math.min(1,t.t/t.dur);
+    t.fn(t.ease(k),k);
+    if(k>=1){if(t.done)t.done();}else tweens.push(t);
+  });
+  parts=parts.filter(function(p){
+    p.life+=dt;
+    if(p.life>p.max){p.e.remove();return false;}
+    p.vy+=p.grav*dt/1000;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;
+    if(p.floor&&p.y>p.floor){p.y=p.floor;p.vy*=-0.25;p.vx*=0.6;}
+    p.r+=p.grow*dt/1000;
+    p.e.setAttribute('cx',p.x);p.e.setAttribute('cy',p.y);
+    p.e.setAttribute('r',Math.max(1,p.r));
+    p.e.setAttribute('opacity',(p.op*Math.min(1,1.6*(1-p.life/p.max))).toFixed(2));
+    return true;
+  });
+  if(time-exhaustAt>620){exhaustAt=time;
+    exhaustPuff(pose.jx+pose.flip*(-54),SLEW_Y-146);}
+  render(time);
+});
+render(0);
+refreshButtons();
+
+/* ================= Actions ================= */
+function driveTo(targetX,done){
+  var fromX=pose.jx,lastDust=0;
+  KG.sfx('whoosh');
+  tw(950,function(e,k){
+    var nx=fromX+(targetX-fromX)*e, dx=nx-pose.jx;
+    pose.jx=nx;pose.dist+=dx;pose.wheel+=dx/23*57.3;
+    pose.bob=Math.abs(Math.sin(k*Math.PI*7))*3.2;
+    if(Math.abs(dx)>0.4&&k*950-lastDust>110){lastDust=k*950;
+      dustPuff(pose.jx-Math.sign(dx)*108,GY-8,-Math.sign(dx));
+      dustPuff(pose.jx-Math.sign(dx)*70,GY-4,-Math.sign(dx));}
+  },function(){pose.bob=0;done&&done();});
+}
+function setState(s,promptText){
+  state=s;if(promptText)KG.prompt(promptText);refreshButtons();
+}
+function doDrive(done){
+  driveTo(DIG_X,function(){setState('dig',TXT.dig);done&&done();});
+}
+function doDig(done){
+  var lastScoop=(scoopsDone===SCOOPS-1);
+  seq([
+    function(n){KG.prompt(TXT.dig);
+      tweenPose({wx:POSE_REACH.wx,wy:POSE_REACH.wy,bang:POSE_REACH.bang},400,n);},
+    function(n){KG.sfx('boing');
+      tweenPose({wx:POSE_DEEP.wx,wy:POSE_DEEP.wy,bang:POSE_DEEP.bang},360,function(){
+        var m=bucketMouth();soilBurst(m.x,m.y+16,18,200);
+        n();});},
+    function(n){
+      var k0=pose.moundK,k1=(scoopsDone+1)/SCOOPS;
+      tw(460,function(e){
+        pose.wx=POSE_DEEP.wx+(POSE_CURL.wx-POSE_DEEP.wx)*e;
+        pose.wy=POSE_DEEP.wy+(POSE_CURL.wy-POSE_DEEP.wy)*e;
+        pose.bang=POSE_DEEP.bang+(POSE_CURL.bang-POSE_DEEP.bang)*e;
+        pose.fill=e;pose.moundK=k0+(k1-k0)*e;pose.pitK=k0+(k1-k0)*e;
+      },function(){
+        var m=bucketMouth();soilBurst(m.x,m.y+30,8,120);
+        if(lastScoop){
+          KG.sfx('magic');KG.prompt(TXT.reveal);
+          tweenPose({chestK:1},520,function(){
+            KG.sparkleBurst(CHEST_HOME.x,CHEST_HOME.y+70,10);
+            KG.ring(CHEST_HOME.x,CHEST_HOME.y+112,'#facc15');n();
+          },easeOut);
+        }else n();
+      });},
+    function(n){KG.sfx('pop');
+      tweenPose({wx:POSE_TRAVEL.wx,wy:POSE_TRAVEL.wy,bang:POSE_TRAVEL.bang},420,n);}
+  ],function(){setState('back',TXT.back);done&&done();});
+}
+function doBack(done){
+  driveTo(DUMP_X,function(){setState('dump',TXT.dump);done&&done();});
+}
+function doDump(done){
+  seq([
+    function(n){KG.sfx('whoosh');   /* swing upper body toward truck */
+      tweenPose({flip:-1,wx:POSE_DUMP.wx,wy:POSE_DUMP.wy,bang:POSE_DUMP.bang},460,n);},
+    function(n){                     /* pour soil into truck bed */
+      var heap0=pose.heapK,heap1=(scoopsDone+1)/SCOOPS,spawnAt=0;
+      KG.sfx('pop');
+      tw(680,function(e,k){
+        pose.bang=POSE_DUMP.bang+(78-POSE_DUMP.bang)*e;
+        pose.fill=1-e;pose.heapK=heap0+(heap1-heap0)*e;
+        if(k*680-spawnAt>48&&e<0.92){spawnAt=k*680;
+          var m=bucketMouth();
+          for(var i=0;i<4;i++)spawnPart(m.x+KG.rand(-14,20),m.y+18,
+            {col:['#8a5527','#6b3a14','#a35c26'][i%3],r:KG.rand(6,11),
+             vx:KG.rand(-36,10),vy:KG.rand(30,110),max:900,floor:318-pose.heapK*60});}
+      },function(){
+        scoopsDone++;KG.addScore(1);KG.sfx('ding');updateCount();
+        KG.burst(168,300+112,22);KG.ring(168,300+112,'#22c55e');
+        n();});},
+    function(n){                     /* bucket back + swing to mound side */
+      tweenPose({bang:POSE_TRAVEL.bang,wx:POSE_TRAVEL.wx,wy:POSE_TRAVEL.wy},280,function(){
+        KG.sfx('whoosh');
+        tweenPose({flip:1},440,n);
+      });}
+  ],function(){
+    if(scoopsDone>=SCOOPS){doFinale(done);}
+    else{setState('drive',TXT.drive);done&&done();}
+  });
+}
+function doFinale(done){
+  setState('finale',TXT.finale);refreshButtons();
+  seq([
+    function(n){driveTo(DIG_X,n);},
+    function(n){tweenPose({wx:318,wy:-4,bang:26},440,n);},
+    function(n){chestAttached=true;KG.sfx('magic');
+      tweenPose({wx:282,wy:-212,bang:-46},700,function(){
+        KG.sparkleBurst(pose.jx+330,SLEW_Y-180+112,12);n();});},
+    function(n){tweenPose({lidK:1},480,function(){
+        var m=bucketMouth();
+        KG.burst(m.x,m.y+112,34);KG.ring(m.x,m.y+112,'#facc15');
+        KG.sparkleBurst(m.x,m.y+80,10);n();},easeOut);},
+    function(n){KG.after(750,n);}
+  ],function(){
+    finished=true;setState('done');
+    KG.finish(TXT.finish);
+    done&&done();
+  });
+}
+
+var ACTION={drive:{btn:'fwd',run:doDrive},dig:{btn:'dig',run:doDig},
+            back:{btn:'back',run:doBack},dump:{btn:'dump',run:doDump}};
+var HINT={drive:TXT.hintDrive,dig:TXT.hintDig,back:TXT.hintBack,dump:TXT.hintDump};
+function pressButton(id){
+  if(busy||finished||state==='finale'||state==='done')return;
+  var act=ACTION[state];
+  if(!act||act.btn!==id){           /* wrong order: gentle hint, no punishment */
+    KG.prompt(HINT[state]);KG.sfx('click');
+    if(act)KG.wiggle(btns[act.btn]);
+    return;
+  }
+  runCurrent();
+}
+function runCurrent(cb){
+  var act=ACTION[state];if(!act||busy){cb&&cb();return;}
+  busy=true;flashButton(act.btn);refreshButtons();
+  act.run(function(){busy=false;refreshButtons();cb&&cb();});
+}
+
+/* ================= Autoplay bot: same buttons, same sequence ================= */
+function botStep(){
+  if(finished)return;
+  runCurrent(function(){
+    if(!finished)KG.after(160,botStep);
+  });
+}
+if(KG.params.autoplay)KG.after(1100,botStep);
+})();
+</script>
+</body>
+</html>
