@@ -1,64 +1,104 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Counting Fruits</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-#field{position:absolute;left:70px;top:22px;width:1140px;height:368px;background:rgba(255,255,255,.88);border:6px solid #fff;border-radius:40px;box-shadow:0 12px 0 rgba(0,0,0,.14)}
-#field .grass{position:absolute;left:0;right:0;bottom:0;height:86px;background:linear-gradient(#86efac,#22c55e);border-radius:0 0 34px 34px}
-#basket{position:absolute;right:26px;bottom:8px;width:150px;height:150px;opacity:.95}
-.fruit{position:absolute;width:118px;height:118px}
-.fruit img{width:118px;height:118px}
-.fruit .badge{position:absolute;right:-8px;top:-14px;width:46px;height:46px;border-radius:50%;background:#7c3aed;color:#fff;border:4px solid #fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Counting Fruits</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* IDENTITY: orchard. Wood HUD, orchard scene, rabbit mascot, garden finish.
+   A big tree on the left, fruits piled BIG inside a wooden crate, answers
+   on nailed wooden signs. No white cards. */
+#kg-play>#crate{position:absolute;left:408px;top:36px;width:760px;height:344px;z-index:3}
+#kg-stage[data-hud="wood"] #kg-mascot{width:196px;height:196px;right:0;bottom:0}
+#crate .back{position:absolute;left:0;top:26px;width:760px;height:306px;border-radius:22px;
+  background:repeating-linear-gradient(90deg,#c2660a 0 84px,#8a4a08 84px 96px),linear-gradient(180deg,#b45309,#92400e);
+  border:7px solid #78350f;box-shadow:inset 0 18px 30px rgba(0,0,0,.35),0 18px 30px rgba(0,0,0,.25)}
+#crate .hay{position:absolute;left:16px;right:16px;bottom:14px;height:64px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 40%,#fde68a,#d97706 78%);opacity:.9}
+#crate .rim{position:absolute;left:-14px;top:0;width:788px;height:52px;border-radius:16px;
+  background:linear-gradient(180deg,#d97706,#b45309);border:6px solid #78350f;
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.4),0 8px 14px rgba(0,0,0,.22)}
+#crate .post{position:absolute;top:0;width:44px;height:344px;border-radius:14px;
+  background:linear-gradient(90deg,#92400e,#b45309,#92400e);border:5px solid #78350f}
+#crate .post.l{left:-8px}#crate .post.r{right:-8px}
+.fruit{position:absolute;z-index:2}
+.fruit img{width:100%;height:100%}
+.fruit .badge{position:absolute;right:-10px;top:-16px;width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fde68a,#d97706);color:#451a03;border:4px solid #fff;
+  font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s;box-shadow:0 5px 0 rgba(0,0,0,.22)}
 .fruit.counted .badge{opacity:1;transform:scale(1)}
-#options{position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;gap:44px}
-.opt{width:190px;height:150px;font-size:84px;font-weight:800;color:#312e81;display:flex;align-items:center;justify-content:center}
+#kg-play>#options{position:absolute;left:0;right:0;top:452px;z-index:3;
+  display:flex;justify-content:center;gap:40px}
+.sign{position:relative;width:168px;height:118px;cursor:pointer;border-radius:18px;
+  background:repeating-linear-gradient(0deg,#fbbf24 0 36px,#f59e0b 36px 42px);
+  border:6px solid #92400e;box-shadow:0 10px 0 rgba(0,0,0,.20),inset 0 3px 0 rgba(255,255,255,.5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:72px;font-weight:800;color:#451a03;transition:transform .18s}
+.sign:hover{transform:translateY(-5px) rotate(-1deg)}
+.sign::before,.sign::after{content:'';position:absolute;top:12px;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e2e8f0,#64748b);box-shadow:inset 0 -2px 3px rgba(0,0,0,.4)}
+.sign::before{left:14px}.sign::after{right:14px}
+.sign.kg-correct{background:#bbf7d0!important;border-color:#16a34a;color:#14532d!important}
+.sign.kg-wrong{background:#fecaca!important}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Counting Fruits',prompt:'Count the fruits!',bg:'bg-grass-park.png',total:6});
+KG.init({title:'Counting Fruits',prompt:'Count the fruits!',bg:'bg-farm.png',total:6,
+  hud:'wood',scene:'orchard',mascot:'animals/rabbit',finishStyle:'garden'});
+KG.props([
+  {cat:'nature',icon:'red-flower',x:70,y:430,w:120,opacity:.95},
+  {cat:'nature',icon:'yellow-flower',x:216,y:478,w:100,opacity:.95},
+]);
 KG.setScore(0);
 var FRUITS=[['apple','Apples'],['banana','Bananas'],['grapes','Grapes'],['strawberry','Strawberries'],['orange','Oranges'],['mango','Mangoes'],['pear','Pears'],['lemon','Lemons']];
-var round=0,locked=false,items=[];
-var fruitOrder=KG.sample(FRUITS,6);
+var round=0,locked=false,items=[],roundEls=[];
 function newRound(){
-  locked=false;items=[];KG.play.innerHTML='';
-  if(round>=6){KG.finish('Super counting! ');return;}
+  locked=false;items=[];
+  roundEls.forEach(function(e){e.remove();});roundEls=[];
+  if(round>=6){KG.finish('Super counting!');return;}
   var fruit=fruitOrder[round],n=KG.int(2,10);
-  KG.prompt('How many '+fruit[1]+'? Count them!  ('+(round+1)+' / 6)');
-  var field=KG.el('div',null,'<div class="grass"></div>',KG.play);field.id='field';
-  KG.icon('school-objects-tools','basket','',field).id='basket';
-  // scattered slots inside the field; badges count left-to-right, top row first
-  var slots=[];
-  if(n<=5){var x0=(1140-(n-1)*212-118)/2;for(var c=0;c<n;c++)slots.push({x:x0+c*212+KG.int(-16,16),y:112+KG.int(-26,26)});}
-  else{for(var r=0;r<2;r++)for(var c2=0;c2<5;c2++)slots.push({x:56+c2*196+KG.int(-20,20),y:26+r*168+KG.int(-12,12),row:r});
-    slots=KG.shuffle(slots).slice(0,n).sort(function(a,b){return a.row-b.row||a.x-b.x;});}
+  KG.prompt('How many '+fruit[1]+'?');
+  var crate=KG.el('div',null,'<div class="back"></div><div class="hay"></div><div class="rim"></div>'
+    +'<div class="post l"></div><div class="post r"></div>',KG.play);
+  crate.id='crate';roundEls.push(crate);
+  /* fruits piled inside the crate, big enough to count one by one */
+  var size=(n<=5)?184:144,slots=[];
+  if(n<=5){
+    var x0=(760-(n-1)*172-size)/2;
+    for(var c=0;c<n;c++)slots.push({x:x0+c*172+KG.int(-8,8),y:112+KG.int(-14,14)});
+  }else{
+    for(var r=0;r<2;r++)for(var c2=0;c2<5;c2++)
+      slots.push({x:46+c2*144+KG.int(-10,10),y:36+r*158+KG.int(-8,8),row:r});
+    slots=KG.shuffle(slots).slice(0,n).sort(function(a,b){return a.row-b.row||a.x-b.x;});
+  }
   var fruitEls=[];
   slots.forEach(function(p,i){
-    var f=KG.el('div','fruit',null,field);
+    var f=KG.el('div','fruit',null,crate);
     f.style.left=p.x+'px';f.style.top=p.y+'px';
+    f.style.width=f.style.height=size+'px';
     KG.icon('fruits-food',fruit[0],'',f);
     KG.el('div','badge',String(i+1),f);
     fruitEls.push(f);
     items.push({el:f,x:p.x,y:p.y,phase:KG.rand(0,6.28)});
   });
-  // count aloud visually: number badges pop on one by one
   fruitEls.forEach(function(f,i){
-    KG.after(450+i*260,function(){if(document.body.contains(f)){f.classList.add('counted');KG.sfx('click');}});
+    KG.after(450+i*240,function(){if(document.body.contains(f)){f.classList.add('counted');KG.sfx('click');}});
   });
   var opts=[n];
   while(opts.length<4){var v=KG.int(Math.max(1,n-3),n+3);if(opts.indexOf(v)<0)opts.push(v);}
   opts=KG.shuffle(opts);
-  var row=KG.el('div',null,null,KG.play);row.id='options';
+  var row=KG.el('div',null,null,KG.play);row.id='options';roundEls.push(row);
   var correctEl=null;
   opts.forEach(function(v){
-    var b=KG.el('div','kg-card opt',String(v),row);
+    var b=KG.el('div','sign',String(v),row);
     if(v===n)correctEl=b;
     b.onclick=function(){
       if(locked)return;
-      if(v===n){locked=true;KG.correctFx(b);KG.addScore();round++;KG.prompt('Yes! '+n+' '+fruit[1]+'! ');KG.after(900,newRound);}
+      if(v===n){locked=true;KG.correctFx(b);KG.addScore();round++;
+        KG.prompt('Yes! '+n+' '+fruit[1]+'!');KG.after(900,newRound);}
       else KG.wrongFx(b);
     };
   });
   if(KG.params.autoplay)KG.botClick(correctEl,3000);
 }
+var fruitOrder=KG.sample(FRUITS,6);
 KG.onTick(function(dt,time){
   items.forEach(function(it){
     if(!document.body.contains(it.el))return;
-    it.el.style.top=(it.y+Math.sin(time/700+it.phase)*8)+'px';
+    it.el.style.top=(it.y+Math.sin(time/700+it.phase)*6)+'px';
   });
 });
 newRound();

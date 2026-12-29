@@ -1,139 +1,52 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Sabzi Phal Bazaar Sorting</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.sort({
- "title": "Sabzi Phal Bazaar Sorting",
- "prompt": "Phal hai ya sabzi? Sahi tokri me dalo! Fruit or vegetable?",
- "bg": "bg-grass-park.png",
- "rounds": 8,
- "finish": "Bazaar ki tokriyan taiyaar! Sorting champion!",
- "bins": [
-  {
-   "id": "phal",
-   "name": "Fruit",
-   "hi": "Phal",
-   "color": "#ef4444",
-   "cat": "fruits-food",
-   "icon": "apple"
-  },
-  {
-   "id": "sabzi",
-   "name": "Vegetable",
-   "hi": "Sabzi",
-   "color": "#22c55e",
-   "cat": "fruits-food",
-   "icon": "carrot"
-  }
- ],
- "items": [
-  {
-   "name": "Apple",
-   "hi": "Seb",
-   "bin": "phal",
-   "cat": "fruits-food",
-   "icon": "apple"
-  },
-  {
-   "name": "Banana",
-   "hi": "Kela",
-   "bin": "phal",
-   "cat": "fruits-food",
-   "icon": "banana"
-  },
-  {
-   "name": "Orange",
-   "hi": "Santra",
-   "bin": "phal",
-   "cat": "fruits-food",
-   "icon": "orange"
-  },
-  {
-   "name": "Grapes",
-   "hi": "Angoor",
-   "bin": "phal",
-   "cat": "fruits-food",
-   "icon": "grapes"
-  },
-  {
-   "name": "Strawberry",
-   "hi": "Strawberry",
-   "bin": "phal",
-   "cat": "fruits-food",
-   "icon": "strawberry"
-  },
-  {
-   "name": "Watermelon",
-   "hi": "Tarbooz",
-   "bin": "phal",
-   "cat": "fruits-food",
-   "icon": "watermelon"
-  },
-  {
-   "name": "Mango",
-   "hi": "Aam",
-   "bin": "phal",
-   "cat": "fruits-food",
-   "icon": "mango"
-  },
-  {
-   "name": "Pineapple",
-   "hi": "Ananas",
-   "bin": "phal",
-   "cat": "fruits-food",
-   "icon": "pineapple"
-  },
-  {
-   "name": "Carrot",
-   "hi": "Gaajar",
-   "bin": "sabzi",
-   "cat": "fruits-food",
-   "icon": "carrot"
-  },
-  {
-   "name": "Tomato",
-   "hi": "Tamatar",
-   "bin": "sabzi",
-   "cat": "fruits-food",
-   "icon": "tomato"
-  },
-  {
-   "name": "Potato",
-   "hi": "Aloo",
-   "bin": "sabzi",
-   "cat": "fruits-food",
-   "icon": "potato"
-  },
-  {
-   "name": "Onion",
-   "hi": "Pyaaz",
-   "bin": "sabzi",
-   "cat": "fruits-food",
-   "icon": "onion"
-  },
-  {
-   "name": "Corn",
-   "hi": "Makka",
-   "bin": "sabzi",
-   "cat": "fruits-food",
-   "icon": "corn"
-  },
-  {
-   "name": "Spinach",
-   "hi": "Palak",
-   "bin": "sabzi",
-   "cat": "nature-weather",
-   "icon": "maple-leaf"
-  },
-  {
-   "name": "Okra",
-   "hi": "Bhindi",
-   "bin": "sabzi",
-   "color": "#16a34a",
-   "glyph": "///"
-  },
-  {
-   "name": "Brinjal",
-   "hi": "Baingan",
-   "bin": "sabzi",
-   "color": "#7e22ce",
-   "glyph": "●"
-  }
- ]
-});</script></body></html>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabzi-Phal Bazaar</title>
+<link rel="stylesheet" href="../_shared/kids.css">
+<style>
+/* Market stall: striped awning (scene), two big wooden crates,
+   fruit/veg renders shown large like produce on a stall */
+.mini-sort-market .mini-pile{top:64px}
+.mini-sort-market .mini-item{width:330px;height:286px;
+  background:linear-gradient(180deg,#fffdf4,#fef3c7);border-color:#b45309}
+.mini-sort-market .mini-item-img{width:202px;height:202px}
+.mini-sort-market .mini-bin{width:410px;height:212px;border-width:8px;
+  box-shadow:0 14px 0 rgba(120,53,15,.3),0 24px 34px rgba(60,40,10,.3),
+             inset 0 16px 24px rgba(120,53,15,.22)}
+.mini-sort-market .mini-bin-img{width:132px;height:132px}
+.mini-sort-market .mini-bin .mini-name{font-size:38px;color:#78350f}
+</style></head><body>
+<script src="../_shared/kids.js"></script>
+<script src="../_shared/mini.js"></script>
+<script>
+MINI.sort({
+ title:'Sabzi-Phal Bazaar',
+ prompt:'Phal ya sabzi? Tokri chuno!',
+ bg:'bg-grass-park.png', rounds:8,
+ hud:'wood', scene:'market', mascot:'none', finishStyle:'garden',
+ finish:'Tokriyan taiyaar! Bazaar champion!',
+ props:[
+  {cat:'fruits-food',icon:'pumpkin',x:52,y:196,w:138},
+  {cat:'fruits-food',icon:'orange',x:1096,y:196,w:138}],
+ bins:[
+  {id:'phal', name:'Fruit',    hi:'Phal', color:'#dc2626',cat:'fruits-food',icon:'apple'},
+  {id:'sabzi',name:'Vegetable',hi:'Sabzi',color:'#16a34a',cat:'fruits-food',icon:'broccoli'}],
+ items:[
+  {name:'Apple',     hi:'Seb',    bin:'phal', cat:'fruits-food',icon:'apple'},
+  {name:'Banana',    hi:'Kela',   bin:'phal', cat:'fruits-food',icon:'banana'},
+  {name:'Orange',    hi:'Santra', bin:'phal', cat:'fruits-food',icon:'orange'},
+  {name:'Grapes',    hi:'Angoor', bin:'phal', cat:'fruits-food',icon:'grapes'},
+  {name:'Strawberry',hi:'Strawberry',bin:'phal',cat:'fruits-food',icon:'strawberry'},
+  {name:'Watermelon',hi:'Tarbooz',bin:'phal', cat:'fruits-food',icon:'watermelon'},
+  {name:'Mango',     hi:'Aam',    bin:'phal', cat:'fruits-food',icon:'mango'},
+  {name:'Pineapple', hi:'Ananas', bin:'phal', cat:'fruits-food',icon:'pineapple'},
+  {name:'Carrot',    hi:'Gaajar', bin:'sabzi',cat:'fruits-food',icon:'carrot'},
+  {name:'Tomato',    hi:'Tamatar',bin:'sabzi',cat:'fruits-food',icon:'tomato'},
+  {name:'Potato',    hi:'Aloo',   bin:'sabzi',cat:'fruits-food',icon:'potato'},
+  {name:'Onion',     hi:'Pyaaz',  bin:'sabzi',cat:'fruits-food',icon:'onion'},
+  {name:'Corn',      hi:'Makka',  bin:'sabzi',cat:'fruits-food',icon:'corn'},
+  {name:'Broccoli',  hi:'Hari Gobhi',bin:'sabzi',cat:'fruits-food',icon:'broccoli'},
+  {name:'Cucumber',  hi:'Kheera', bin:'sabzi',cat:'fruits-food',icon:'cucumber'},
+  {name:'Brinjal',   hi:'Baingan',bin:'sabzi',cat:'fruits-food',icon:'eggplant'}]
+});
+</script></body></html>

@@ -1,119 +1,89 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Button Aakar Sorting</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.sort({
- "title": "Button Aakar Sorting",
- "prompt": "Button ko uske aakar wale dabbe me dalo! Sort the button by shape!",
- "bg": "bg-confetti.png",
- "rounds": 8,
- "finish": "Sab button alag ho gaye! Aakar champion!",
- "bins": [
-  {
-   "id": "gola",
-   "name": "Circle",
-   "hi": "Gola",
-   "color": "#ef4444",
-   "cat": "shapes-symbols",
-   "icon": "blue-circle"
-  },
-  {
-   "id": "chauras",
-   "name": "Square",
-   "hi": "Chauras",
-   "color": "#3b82f6",
-   "cat": "shapes-symbols",
-   "icon": "blue-square"
-  },
-  {
-   "id": "trikon",
-   "name": "Triangle",
-   "hi": "Trikon",
-   "color": "#22c55e",
-   "cat": "shapes-symbols",
-   "icon": "red-triangle-up"
-  }
- ],
- "items": [
-  {
-   "name": "Red Round Button",
-   "hi": "Laal Gola Button",
-   "bin": "gola",
-   "color": "#ef4444",
-   "glyph": "●"
-  },
-  {
-   "name": "Blue Round Button",
-   "hi": "Neela Gola Button",
-   "bin": "gola",
-   "color": "#3b82f6",
-   "glyph": "●"
-  },
-  {
-   "name": "Green Round Button",
-   "hi": "Hara Gola Button",
-   "bin": "gola",
-   "color": "#22c55e",
-   "glyph": "●"
-  },
-  {
-   "name": "Yellow Round Button",
-   "hi": "Peela Gola Button",
-   "bin": "gola",
-   "color": "#eab308",
-   "glyph": "●"
-  },
-  {
-   "name": "Red Square Button",
-   "hi": "Laal Chauras Button",
-   "bin": "chauras",
-   "color": "#ef4444",
-   "glyph": "■"
-  },
-  {
-   "name": "Blue Square Button",
-   "hi": "Neela Chauras Button",
-   "bin": "chauras",
-   "color": "#3b82f6",
-   "glyph": "■"
-  },
-  {
-   "name": "Green Square Button",
-   "hi": "Hara Chauras Button",
-   "bin": "chauras",
-   "color": "#22c55e",
-   "glyph": "■"
-  },
-  {
-   "name": "Pink Square Button",
-   "hi": "Gulabi Chauras Button",
-   "bin": "chauras",
-   "color": "#ec4899",
-   "glyph": "■"
-  },
-  {
-   "name": "Red Triangle Button",
-   "hi": "Laal Trikon Button",
-   "bin": "trikon",
-   "color": "#ef4444",
-   "glyph": "▲"
-  },
-  {
-   "name": "Blue Triangle Button",
-   "hi": "Neela Trikon Button",
-   "bin": "trikon",
-   "color": "#3b82f6",
-   "glyph": "▲"
-  },
-  {
-   "name": "Green Triangle Button",
-   "hi": "Hara Trikon Button",
-   "bin": "trikon",
-   "color": "#22c55e",
-   "glyph": "▲"
-  },
-  {
-   "name": "Orange Triangle Button",
-   "hi": "Narangi Trikon Button",
-   "bin": "trikon",
-   "color": "#f97316",
-   "glyph": "▲"
-  }
- ]
-});</script></body></html>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button Sorting</title>
+<link rel="stylesheet" href="../_shared/kids.css">
+<style>
+/* Sewing table: the button sits in a wooden embroidery hoop on checked cloth,
+   shape jars below are round with dashed stitching */
+.mini-sort-sewing .mini-item{width:314px;height:314px;border:16px solid #b45309;
+  background:repeating-linear-gradient(0deg,rgba(236,72,153,.13) 0 3px,transparent 3px 34px),
+             repeating-linear-gradient(90deg,rgba(236,72,153,.13) 0 3px,transparent 3px 34px),
+             linear-gradient(180deg,#fffdf5,#fff1f2);
+  box-shadow:0 20px 36px rgba(90,40,10,.35),inset 0 0 0 5px rgba(146,64,14,.35)}
+.mini-sort-sewing .mini-item-img{width:188px;height:188px}
+.mini-sort-sewing .mini-bin{width:236px;height:236px;border-width:7px;
+  background:linear-gradient(180deg,#ffffff,#fdf2f8);
+  box-shadow:0 14px 0 rgba(157,23,77,.18),0 24px 34px rgba(90,40,60,.25)}
+.mini-sort-sewing .mini-bin-img{width:96px;height:96px}
+.mini-sort-sewing .mini-shape{background:transparent!important;box-shadow:none!important}
+.mini-sort-sewing .mini-shape svg{width:100%;height:100%;display:block;
+  filter:drop-shadow(0 10px 9px rgba(60,30,10,.35))}
+</style></head><body>
+<script src="../_shared/kids.js"></script>
+<script src="../_shared/mini.js"></script>
+<script>
+MINI.sort({
+ title:'Button Sorting',
+ prompt:'Button aakar wale dabbe me!',
+ bg:'bg-sky-clouds.png', rounds:8,
+ hud:'speech', scene:'sewing', mascot:'cat', finishStyle:'jar',
+ finish:'Sab button alag! Aakar champion!',
+ props:[
+  {cat:'school-objects-tools',icon:'scissors',x:64,y:44,w:126,rot:-14},
+  {cat:'school-objects-tools',icon:'dress',x:1096,y:128,w:118},
+  {cat:'school-objects-tools',icon:'palette',x:1120,y:300,w:96}],
+ bins:[
+  {id:'gola',   name:'Circle',  hi:'Gola',   color:'#9d174d',glyph:' '},
+  {id:'chauras',name:'Square',  hi:'Chauras',color:'#9d174d',glyph:' '},
+  {id:'trikon', name:'Triangle',hi:'Trikon', color:'#9d174d',glyph:' '}],
+ items:[
+  {name:'Red Round',    hi:'Laal Gola',    bin:'gola',   color:'#ef4444',glyph:' '},
+  {name:'Blue Round',   hi:'Neela Gola',   bin:'gola',   color:'#3b82f6',glyph:' '},
+  {name:'Green Round',  hi:'Hara Gola',    bin:'gola',   color:'#22c55e',glyph:' '},
+  {name:'Yellow Round', hi:'Peela Gola',   bin:'gola',   color:'#eab308',glyph:' '},
+  {name:'Red Square',   hi:'Laal Chauras', bin:'chauras',color:'#ef4444',glyph:' '},
+  {name:'Blue Square',  hi:'Neela Chauras',bin:'chauras',color:'#3b82f6',glyph:' '},
+  {name:'Green Square', hi:'Hara Chauras', bin:'chauras',color:'#22c55e',glyph:' '},
+  {name:'Pink Square',  hi:'Gulabi Chauras',bin:'chauras',color:'#ec4899',glyph:' '},
+  {name:'Red Triangle', hi:'Laal Trikon',  bin:'trikon', color:'#ef4444',glyph:' '},
+  {name:'Blue Triangle',hi:'Neela Trikon', bin:'trikon', color:'#3b82f6',glyph:' '},
+  {name:'Green Triangle',hi:'Hara Trikon', bin:'trikon', color:'#22c55e',glyph:' '},
+  {name:'Orange Triangle',hi:'Narangi Trikon',bin:'trikon',color:'#f97316',glyph:' '}]
+});
+/* Real buttons: shape body, inner rim, four thread holes */
+function buttonSVG(name,c){
+ var holes=[[84,84],[116,84],[84,116],[116,116]].map(function(p){
+  return '<circle cx="'+p[0]+'" cy="'+(p[1]+3)+'" r="10" fill="rgba(255,255,255,.55)"/>'
+       + '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="10" fill="rgba(0,0,0,.42)"/>';}).join('');
+ var body,rim;
+ if(/Square|Chauras/.test(name)){
+  body='<rect x="26" y="26" width="148" height="148" rx="34" fill="'+c+'" stroke="rgba(0,0,0,.22)" stroke-width="7"/>';
+  rim='<rect x="48" y="48" width="104" height="104" rx="24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="6"/>';
+ }else if(/Triangle|Trikon/.test(name)){
+  body='<path d="M100 22 L178 166 Q182 178 168 178 L32 178 Q18 178 22 166Z" fill="'+c+'" stroke="rgba(0,0,0,.22)" stroke-width="7" stroke-linejoin="round"/>';
+  rim='<path d="M100 56 L152 158 L48 158Z" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="6" stroke-linejoin="round"/>';
+  holes=[[100,112],[84,140],[116,140]].map(function(p){
+   return '<circle cx="'+p[0]+'" cy="'+(p[1]+3)+'" r="9" fill="rgba(255,255,255,.55)"/>'
+        + '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="rgba(0,0,0,.42)"/>';}).join('');
+ }else{
+  body='<circle cx="100" cy="100" r="80" fill="'+c+'" stroke="rgba(0,0,0,.22)" stroke-width="7"/>';
+  rim='<circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="6"/>';
+ }
+ return '<svg viewBox="0 0 200 200">'+body
+  +'<ellipse cx="68" cy="58" rx="30" ry="16" fill="#ffffff" opacity=".45" transform="rotate(-24 68 58)"/>'
+  +rim+holes+'</svg>';
+}
+function dress(){
+ document.querySelectorAll('.mini-shape:not([data-d])').forEach(function(s){
+  s.dataset.d='1';
+  var card=s.closest('.kg-card');
+  var name=card?((card.querySelector('.mini-name')||{}).textContent||''):'';
+  /* bin buttons stay one neutral colour: shape is the lesson, not colour */
+  var c=card&&card.classList.contains('mini-bin')?'#c08497':(s.style.background||'#ef4444');
+  s.innerHTML=buttonSVG(name,c);
+ });
+}
+new MutationObserver(dress).observe(document.querySelector('.mini-pile'),{childList:true});
+dress();
+</script></body></html>

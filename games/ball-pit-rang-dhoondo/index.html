@@ -1,1 +1,52 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Ball Pit Rang Dhoondo</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.tapTargets({title:'Ball Pit me Dhundho',prompt:'Sirf laal gendein dhundho!',bg:'bg-balloons.png',finish:'Saari laal gendein mil gayi!',targets:[{name:'Laal Gend',hi:'Red Ball',color:'#ef4444',glyph:'●',target:true},{name:'Laal Gend',hi:'Red Ball',color:'#ef4444',glyph:'●',target:true},{name:'Laal Gend',hi:'Red Ball',color:'#ef4444',glyph:'●',target:true},{name:'Laal Gend',hi:'Red Ball',color:'#ef4444',glyph:'●',target:true},{name:'Laal Gend',hi:'Red Ball',color:'#ef4444',glyph:'●',target:true}],decoys:[{name:'Neeli Gend',hi:'Blue Ball',color:'#3b82f6',glyph:'●'},{name:'Hari Gend',hi:'Green Ball',color:'#22c55e',glyph:'●'},{name:'Peeli Gend',hi:'Yellow Ball',color:'#eab308',glyph:'●'},{name:'Gulabi Gend',hi:'Pink Ball',color:'#ec4899',glyph:'●'}]});</script></body></html>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ball Pit Rang Dhoondo</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Candy HUD + ball pit: a rimmed pit FULL of glossy balls,
+   only the red ones pop. Monkey mascot watches from the corner. */
+#pit{position:absolute;left:44px;right:44px;top:150px;bottom:14px;z-index:2;pointer-events:none;
+  border-radius:60px 60px 44px 44px;border:14px solid #db2777;
+  background:
+   radial-gradient(circle 44px at 8% 84%,#3b82f6 62%,transparent 64%),
+   radial-gradient(circle 50px at 22% 92%,#facc15 62%,transparent 64%),
+   radial-gradient(circle 42px at 38% 86%,#22c55e 62%,transparent 64%),
+   radial-gradient(circle 52px at 55% 93%,#a855f7 62%,transparent 64%),
+   radial-gradient(circle 44px at 71% 85%,#f97316 62%,transparent 64%),
+   radial-gradient(circle 50px at 87% 92%,#14b8a6 62%,transparent 64%),
+   radial-gradient(circle 38px at 96% 80%,#facc15 62%,transparent 64%),
+   linear-gradient(180deg,rgba(253,242,248,.35),rgba(219,39,119,.28));
+  box-shadow:inset 0 22px 0 rgba(255,255,255,.5),0 22px 36px rgba(131,24,67,.3)}
+.mini-field{z-index:3}
+.mini-target{width:158px}
+.mini-tap-ballpit .mini-target-img{width:148px;height:148px;padding:0;background:transparent}
+.mini-target .mini-shape{width:148px;height:148px;border-radius:50%;color:transparent;position:relative;
+  border:6px solid #fff;
+  box-shadow:inset -22px -26px 0 rgba(0,0,0,.18),inset 18px 18px 0 rgba(255,255,255,.35),0 16px 22px rgba(30,27,75,.3)}
+.mini-target .mini-shape::before{content:'';position:absolute;left:30px;top:24px;width:44px;height:30px;
+  border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-24deg)}
+.mini-target .mini-name{display:none}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+var L=KG.params.lang;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
+function B(name,color,target){var b={name:name,glyph:'',color:color};if(target)b.target=true;return b;}
+var nTarget=[4,5,6][KG.params.level-1];
+var targets=[],i;
+for(i=0;i<nTarget;i++)targets.push(B(T('Red Ball','लाल गेंद','Laal Gend'),'#ef4444',true));
+var decoyCols=[['Blue','#3b82f6'],['Green','#22c55e'],['Yellow','#facc15'],['Purple','#a855f7'],
+ ['Orange','#f97316'],['Teal','#14b8a6'],['White','#f8fafc'],['Brown','#92400e']];
+var decoys=decoyCols.slice(0,12-nTarget).map(function(d){return B(d[0]+' Ball',d[1],false);});
+MINI.tapTargets({
+ title:T('Ball Pit Hunt','बॉल पिट खोज','Ball Pit Dhundho'),
+ prompt:T('Find only the red balls!','सिर्फ़ लाल गेंदें ढूँढो!','Sirf laal gendein dhundho!'),
+ bg:'bg-balloons.png',hud:'candy',scene:'ballpit',mascot:'monkey',finishStyle:'parade',
+ finish:T('All the red balls found!','सारी लाल गेंदें मिल गईं!','Saari laal gendein mil gayi!'),
+ props:[
+  {cat:'animals',icon:'elephant',x:26,y:6,w:132,opacity:.95},
+  {cat:'nature',icon:'purple-flower',x:1140,y:430,w:96}],
+ targets:targets,decoys:decoys
+});
+var pit=KG.el('div',null,null,KG.play);pit.id='pit';
+/* Keep every ball INSIDE the pit: two neat rows, seed-shuffled. */
+var spots=KG.shuffle([[84,176],[274,176],[464,176],[654,176],[844,176],[1034,176],
+ [84,344],[274,344],[464,344],[654,344],[844,344],[1034,344]]);
+document.querySelectorAll('.mini-target').forEach(function(c,i){
+ c.style.left=spots[i%spots.length][0]+'px';c.style.top=spots[i%spots.length][1]+'px';});
+</script></body></html>

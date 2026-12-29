@@ -1,29 +1,73 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Simon Colours</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.pad{position:absolute;width:252px;height:218px;border-radius:46px;border:7px solid #fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 0 rgba(0,0,0,.3);color:#fff}
-.pad .shape{font-size:86px;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.25)}
-.pad .pname{font-size:34px;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.pad.lit{transform:scale(1.1);filter:brightness(1.5);outline:9px solid #fff;box-shadow:0 0 54px 14px rgba(255,255,255,.75)}
-.pad.shake{outline:9px solid #f87171}
-.note{position:absolute;font-size:52px;color:#fde68a;opacity:.9}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simon Colours</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Stage identity: gol stage, parde, 4 bade glossy pads ghare me */
+.curtain{position:absolute;top:-70px;width:126px;height:720px;z-index:2;pointer-events:none;
+ background:repeating-linear-gradient(90deg,#7f1d1d 0 20px,#b91c1c 20px 42px,#991b1b 42px 64px);
+ box-shadow:inset -18px 0 24px rgba(0,0,0,.35)}
+.curtain.l{left:0;border-right:9px solid #f59e0b;border-bottom-right-radius:70px}
+.curtain.r{right:0;border-left:9px solid #f59e0b;border-bottom-left-radius:70px;
+ box-shadow:inset 18px 0 24px rgba(0,0,0,.35)}
+.valance{position:absolute;left:0;right:0;top:-70px;height:104px;z-index:2;pointer-events:none;
+ background:
+ radial-gradient(circle 52px at 8% 100%,#b91c1c 62%,transparent 63%),
+ radial-gradient(circle 52px at 24% 100%,#991b1b 62%,transparent 63%),
+ radial-gradient(circle 52px at 40% 100%,#b91c1c 62%,transparent 63%),
+ radial-gradient(circle 52px at 56% 100%,#991b1b 62%,transparent 63%),
+ radial-gradient(circle 52px at 72% 100%,#b91c1c 62%,transparent 63%),
+ radial-gradient(circle 52px at 88% 100%,#991b1b 62%,transparent 63%),
+ linear-gradient(180deg,#7f1d1d,#991b1b);
+ border-bottom:8px solid #f59e0b}
+.floor{position:absolute;left:225px;top:452px;width:830px;height:172px;z-index:1;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 42%,#b45309,#78350f 68%,#451a03);
+ box-shadow:inset 0 10px 0 rgba(253,224,71,.35),0 18px 30px rgba(0,0,0,.4)}
+.spot{position:absolute;top:-40px;width:430px;height:560px;z-index:1;pointer-events:none;opacity:.34;
+ background:linear-gradient(180deg,rgba(254,249,195,.95),rgba(254,249,195,0) 78%);
+ clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.spot.l{left:150px;transform:rotate(13deg)}
+.spot.r{right:150px;transform:rotate(-13deg)}
+.pad{position:absolute;width:224px;height:224px;border-radius:50%;z-index:3;
+ border:8px solid #fff;cursor:pointer;color:#fff;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ box-shadow:0 14px 0 rgba(0,0,0,.32),0 24px 34px rgba(0,0,0,.35),inset 0 -18px 0 rgba(0,0,0,.16)}
+.pad .shape{font-size:74px;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.28)}
+.pad .pname{font-size:33px;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.28)}
+.pad.lit{transform:scale(1.13);filter:brightness(1.45);outline:10px solid #fff;
+ box-shadow:0 0 64px 18px rgba(255,255,255,.8)}
+.pad.shake{outline:10px solid #f87171}
+.hub{position:absolute;left:562px;top:208px;width:156px;height:156px;border-radius:50%;z-index:4;
+ border:8px solid #f59e0b;color:#fde047;text-align:center;pointer-events:none;
+ background:radial-gradient(circle at 36% 28%,#475569,#1e293b 62%,#0f172a);
+ box-shadow:0 14px 0 rgba(0,0,0,.35),0 22px 32px rgba(0,0,0,.4)}
+.hub .star{font-size:58px;line-height:1.15;text-shadow:0 4px 0 rgba(0,0,0,.4)}
+.hub .round{font-size:27px;font-weight:800;color:#fff;line-height:1}
+.spark{position:absolute;width:14px;height:14px;border-radius:50%;z-index:1;background:#fde047;
+ box-shadow:0 0 18px 5px rgba(253,224,71,.75)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Simon Colours',prompt:'Dekho aur yaad karo!  Watch the colours!',bg:'bg-stars-night.png',total:18});
-var PADS=[
- {name:'Red',color:'#ef4444',shape:'●',sfx:'pop',x:342,y:66},
- {name:'Blue',color:'#3b82f6',shape:'▲',sfx:'click',x:686,y:66},
- {name:'Green',color:'#22c55e',shape:'■',sfx:'whoosh',x:342,y:322},
- {name:'Yellow',color:'#eab308',shape:'',sfx:'magic',x:686,y:322}];
-['','','',''].forEach(function(n,i){
-  var d=KG.el('div','note kg-bob',n,KG.play);
-  d.style.left=(120+i*330)+'px';d.style.top=(i%2?500:36)+'px';
+KG.init({title:'Simon Colours',prompt:'Watch the colours!',bg:'bg-stars-night.png',total:18,
+ hud:'minimal',scene:'stage',mascot:'none',finishStyle:'fireworks'});
+KG.el('div','spot l',null,KG.play);
+KG.el('div','spot r',null,KG.play);
+KG.el('div','floor',null,KG.play);
+[[210,120],[1036,96],[180,420],[1070,430],[640,26]].forEach(function(p){
+  var s=KG.el('div','spark kg-bob',null,KG.play);
+  s.style.left=p[0]+'px';s.style.top=p[1]+'px';
 });
+var PADS=[
+ {name:'Red',light:'#fca5a5',color:'#ef4444',dark:'#b91c1c',shape:'●',sfx:'pop',x:330,y:34},
+ {name:'Blue',light:'#93c5fd',color:'#3b82f6',dark:'#1d4ed8',shape:'▲',sfx:'click',x:726,y:34},
+ {name:'Green',light:'#86efac',color:'#22c55e',dark:'#15803d',shape:'■',sfx:'whoosh',x:330,y:318},
+ {name:'Yellow',light:'#fde68a',color:'#eab308',dark:'#a16207',shape:'★',sfx:'magic',x:726,y:318}];
 var padEls=PADS.map(function(p,i){
   var el=KG.el('div','pad','<div class="shape">'+p.shape+'</div><div class="pname">'+p.name+'</div>',KG.play);
   el.style.left=p.x+'px';el.style.top=p.y+'px';
-  el.style.width='252px';el.style.height='218px';
-  el.style.background=p.color;
+  el.style.width='224px';el.style.height='224px';
+  el.style.background='radial-gradient(circle at 33% 25%,rgba(255,255,255,.85),rgba(255,255,255,0) 42%),linear-gradient(180deg,'+p.light+','+p.color+' 55%,'+p.dark+')';
   el.addEventListener('click',function(){press(i);});
   return el;
 });
+var hub=KG.el('div','hub','<div class="star">★</div><div class="round">Simon</div>',KG.play);
+KG.el('div','curtain l',null,KG.play);
+KG.el('div','curtain r',null,KG.play);
+KG.el('div','valance',null,KG.play);
 var seq=[],round=0,idx=0,lock=true,shakes=[0,0,0,0];
 function flash(i,ms){
   padEls[i].classList.add('lit');KG.sfx(PADS[i].sfx);
@@ -31,13 +75,14 @@ function flash(i,ms){
 }
 function playback(){
   lock=true;idx=0;
-  KG.prompt('Round '+round+' — Watch! ');
+  hub.querySelector('.round').textContent='Round '+round;
+  KG.prompt('Round '+round+' — Watch!');
   seq.forEach(function(p,i){
     KG.after(500+i*600,function(){flash(p,400);});
   });
   KG.after(500+seq.length*600+250,function(){
     lock=false;
-    KG.prompt('Your turn!  Tumhari baari!');
+    KG.prompt('Your turn!');
     if(KG.params.autoplay){
       seq.forEach(function(p){KG.botClick(padEls[p],150);});
     }
@@ -56,10 +101,10 @@ function press(i){
     if(idx>=seq.length){
       lock=true;
       if(round>=4){
-        KG.prompt('Poora sequence!  Amazing memory!');
-        KG.after(950,function(){KG.finish('Colour Memory Star! ');});
+        KG.prompt('Amazing memory!');
+        KG.after(950,function(){KG.finish('Colour Memory Star!');});
       }else{
-        KG.prompt('Super! ★ Ek aur round!');
+        KG.prompt('Super! Ek aur round!');
         KG.after(950,function(){startRound(round+1);});
       }
     }
@@ -68,7 +113,7 @@ function press(i){
     padEls[i].classList.add('shake');
     KG.sfx('wrong');
     KG.setScore(KG.state.score-idx);
-    KG.prompt('Oops!  Watch again!');
+    KG.prompt('Oops! Watch again!');
     KG.after(1100,function(){
       padEls[i].classList.remove('shake');
       playback();

@@ -1,17 +1,100 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beej se Phool - Seed to Flower</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
-
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beej se Phool - Seed to Flower</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Wood HUD + garden. Order slots are terracotta POTS: rim band on top,
+   dark soil ellipse inside the rim, tapered pot body below. The order
+   number is only a small badge on the rim — never a bare number.
+   Stage cards are big pots too; the bottom is a filled flower bed. */
+.mini-order-row{top:4px;gap:20px;z-index:4;padding:0}
+.mini-order-garden .mini-slot{position:relative;width:184px;height:148px;
+  font-size:0;color:transparent;border:6px solid #fff;
+  border-radius:20px 20px 64px 64px/20px 20px 52px 52px;
+  background:
+   radial-gradient(circle at 26% 72%,rgba(254,243,199,.35) 0 7px,transparent 8px),
+   radial-gradient(circle at 72% 58%,rgba(69,26,3,.4) 0 8px,transparent 9px),
+   linear-gradient(180deg,#e07b24 0 30px,#b45309 31px 44px,#92400e 45px,#78350f);
+  box-shadow:0 12px 0 rgba(69,26,3,.3),0 20px 30px rgba(69,26,3,.25)}
+/* soil inside the rim */
+.mini-order-garden .mini-slot::before{content:'';position:absolute;left:18px;right:18px;top:10px;
+  height:38px;border-radius:50%;z-index:0;
+  background:
+   radial-gradient(circle at 30% 55%,rgba(254,243,199,.5) 0 5px,transparent 6px),
+   radial-gradient(circle at 62% 40%,rgba(254,243,199,.4) 0 4px,transparent 5px),
+   radial-gradient(circle at 80% 62%,rgba(254,243,199,.45) 0 5px,transparent 6px),
+   radial-gradient(ellipse at 50% 45%,#6b3410,#3f1d04 78%);
+  box-shadow:inset 0 6px 10px rgba(0,0,0,.55)}
+/* small order badge on the rim */
+.mini-order-garden .mini-slot::after{position:absolute;left:8px;top:6px;z-index:3;
+  width:38px;height:38px;border-radius:50%;background:#fef3c7;color:#92400e;
+  border:3px solid #fff;font-size:24px;font-weight:800;line-height:34px;text-align:center;
+  box-shadow:0 4px 0 rgba(69,26,3,.35)}
+.mini-order-garden .mini-slot:nth-child(1)::after{content:'1'}
+.mini-order-garden .mini-slot:nth-child(2)::after{content:'2'}
+.mini-order-garden .mini-slot:nth-child(3)::after{content:'3'}
+.mini-order-garden .mini-slot:nth-child(4)::after{content:'4'}
+.mini-order-garden .mini-slot:nth-child(5)::after{content:'5'}
+.mini-order-garden .mini-slot.filled{border-color:#fff;
+  box-shadow:0 0 0 6px #22c55e,0 12px 0 rgba(69,26,3,.3)}
+.mini-slot-img{width:130px;height:130px;margin-top:-22px;position:relative;z-index:2}
+.mini-slot-img[src*="potted-plant"]{transform:scale(1.8)}
+.mini-slot-img[src*="red-flower"]{transform:scale(1.7)}
+.mini-slot-img[src*="tulip"]{transform:scale(1.12)}
+/* stage cards: one big row of pots, full width */
+.mini-grid{left:16px;right:16px;top:176px!important;gap:16px;z-index:4}
+.mini-reveal{width:232px;height:302px;border:6px solid #fff;
+  border-radius:28px 28px 72px 72px/28px 28px 58px 58px;
+  background:
+   radial-gradient(ellipse 150px 34px at 50% 63%,#5b2c0c 58%,transparent 62%),
+   linear-gradient(180deg,#fffbeb 0 62%,#c2610f 63%,#92400e 78%,#78350f)}
+.mini-reveal-img{width:196px;height:196px}
+.mini-reveal-img[src*="potted-plant"]{transform:scale(1.85)}
+.mini-reveal-img[src*="red-flower"]{transform:scale(1.75)}
+.mini-reveal-img[src*="tulip"]{transform:scale(1.1)}
+.mini-reveal .mini-name{font-size:33px;color:#fff7ed;margin-top:14px;
+  text-shadow:0 3px 0 rgba(69,26,3,.6)}
+.mini-reveal .mini-hi{display:none}
+.mini-reveal.kg-correct{outline:none!important;
+  background:
+   radial-gradient(ellipse 150px 34px at 50% 63%,#5b2c0c 58%,transparent 62%),
+   linear-gradient(180deg,#dcfce7 0 62%,#c2610f 63%,#92400e 78%,#78350f)!important;
+  box-shadow:0 0 0 7px #22c55e,0 14px 0 rgba(69,26,3,.28)}
+/* filled garden bed along the whole bottom */
+#soil{position:absolute;left:0;right:0;bottom:0;height:128px;z-index:0;pointer-events:none;
+  border-radius:50% 50% 0 0/34px 34px 0 0;
+  background:
+   radial-gradient(circle at 12% 58%,rgba(254,243,199,.35) 0 8px,transparent 9px),
+   radial-gradient(circle at 34% 76%,rgba(254,243,199,.3) 0 7px,transparent 8px),
+   radial-gradient(circle at 56% 52%,rgba(254,243,199,.35) 0 9px,transparent 10px),
+   radial-gradient(circle at 78% 72%,rgba(254,243,199,.3) 0 7px,transparent 8px),
+   radial-gradient(circle at 93% 56%,rgba(254,243,199,.35) 0 8px,transparent 9px),
+   linear-gradient(180deg,#92400e,#451a03)}
+.kg-prop[src*="flower"],.kg-prop[src*="grass"]{transform:scale(2.15)}
+.kg-prop[src*="bucket"]{transform:scale(1.35) rotate(-6deg)}
+#soil::before{content:'';position:absolute;left:0;right:0;top:-20px;height:40px;
+  background:radial-gradient(circle at 26px 40px,#65a30d 24px,transparent 25px);
+  background-size:54px 40px;background-repeat:repeat-x}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+var L=KG.params.lang;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
 MINI.order({
- title:'Beej se Phool',
- prompt:'Sahi kram me tap karo: beej se phool tak! Seed to flower order',
- bg:'bg-grass-park.png',
- finish:'Phool khil gaya! Seed to flower complete!',
+ title:T('Seed to Flower','बीज से फूल','Beej se Phool'),
+ prompt:T('Tap in order: seed to flower!','क्रम से छुओ: बीज से फूल!','Kram se tap karo!'),
+ bg:'bg-grass-park.png',hud:'wood',scene:'garden',mascot:'bee',finishStyle:'garden',
+ finish:T('The flower has bloomed!','फूल खिल गया!','Phool khil gaya!'),
+ props:[
+  {cat:'objects-tools',icon:'bucket',x:6,y:468,w:114,z:2},
+  {cat:'nature',icon:'grass',x:126,y:498,w:156,z:2},
+  {cat:'nature',icon:'yellow-flower',x:306,y:508,w:100,z:2},
+  {cat:'nature',icon:'red-flower',x:452,y:502,w:106,z:2},
+  {cat:'nature',icon:'purple-flower',x:606,y:508,w:100,z:2},
+  {cat:'nature',icon:'yellow-flower',x:756,y:502,w:106,z:2},
+  {cat:'nature',icon:'red-flower',x:906,y:508,w:100,z:2},
+  {cat:'nature',icon:'grass',x:1018,y:496,w:156,z:2}],
  items:[
-  {name:'Beej / Seed',hi:'Beej',glyph:'1',color:'#92400e'},
-  {name:'Ankur / Sprout',hi:'Ankur',glyph:'2',color:'#84cc16'},
-  {name:'Paudha / Plant',hi:'Paudha',cat:'nature-weather',icon:'tree'},
-  {name:'Kali / Bud',hi:'Kali',glyph:'4',color:'#ec4899'},
-  {name:'Phool / Flower',hi:'Phool',cat:'nature-weather',icon:'hibiscus'}
- ]
+  {name:T('Seed','बीज','Beej'),cat:'fruits-food',icon:'peanuts'},
+  {name:T('Sprout','अंकुर','Ankur'),cat:'nature-weather',icon:'seedling'},
+  {name:T('Plant','पौधा','Paudha'),cat:'objects-tools',icon:'potted-plant'},
+  {name:T('Bud','कली','Kali'),cat:'nature-weather',icon:'tulip'},
+  {name:T('Flower','फूल','Phool'),cat:'nature',icon:'red-flower'}]
 });
-
+var soil=KG.el('div',null,null,KG.play);soil.id='soil';
 </script></body></html>

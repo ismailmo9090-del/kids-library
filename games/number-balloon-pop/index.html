@@ -1,44 +1,89 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Number Balloon Pop</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.balloon{position:absolute;width:172px;height:212px;cursor:pointer}
-.balloon .body{position:absolute;left:6px;top:0;width:160px;height:188px;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;border:5px solid rgba(255,255,255,.92);box-shadow:inset -24px -18px 0 rgba(0,0,0,.14),0 12px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
-.balloon .body::before{content:'';position:absolute;left:28px;top:24px;width:36px;height:54px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-18deg)}
-.balloon .num{font-size:84px;font-weight:800;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25);line-height:1}
-.balloon .knot{position:absolute;left:75px;top:184px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:16px solid rgba(0,0,0,.35)}
-.balloon .string{position:absolute;left:83px;top:198px;width:4px;height:52px;background:repeating-linear-gradient(rgba(60,40,90,.65) 0 7px,transparent 7px 13px)}
-.balloon.popped{opacity:0;transform:scale(1.55);transition:opacity .18s,transform .18s;pointer-events:none}
-#trail{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;background:rgba(255,255,255,.94);border:4px solid #38bdf8;border-radius:999px;padding:6px 28px;font-size:32px;font-weight:800;color:#075985;letter-spacing:4px;white-space:nowrap}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Number Balloon Pop</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* IDENTITY: sunset fair. Ribbon HUD, sky scene, bee mascot, fireworks finish.
+   Ten balloons climb a staggered dotted number-path, low-left to high-right
+   (different from abc pilot's even arc of six). */
+#kg-play>.balloon{position:absolute;cursor:pointer;z-index:3}
+#kg-stage[data-hud="ribbon"] #kg-mascot{width:196px;height:196px;left:0;bottom:0}
+#kg-play>#path{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+.balloon .body{position:relative;margin:0 auto;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;
+  border:4px solid rgba(255,255,255,.92);
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.9),rgba(255,255,255,0) 44%),
+    linear-gradient(158deg,color-mix(in srgb,var(--c) 52%,#fff),var(--c) 56%,color-mix(in srgb,var(--c) 74%,#000));
+  box-shadow:inset -14px -18px 28px rgba(0,0,0,.18),inset 8px 12px 22px rgba(255,255,255,.35),
+    0 16px 24px rgba(124,45,18,.30);
+  display:flex;align-items:center;justify-content:center;transition:transform .18s}
+.balloon:hover .body{transform:scale(1.05)}
+.balloon.next .body{box-shadow:inset -14px -18px 28px rgba(0,0,0,.18),inset 8px 12px 22px rgba(255,255,255,.35),
+  0 0 0 6px rgba(255,255,255,.95),0 0 34px 8px rgba(253,224,71,.85)}
+.balloon .num{font-weight:800;color:#fff;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.22)}
+.balloon .knot{margin:-3px auto 0;width:0;height:0;border-left:10px solid transparent;
+  border-right:10px solid transparent;border-bottom:15px solid color-mix(in srgb,var(--c) 78%,#000)}
+.balloon .string{display:block;margin:0 auto;width:26px;height:44px;overflow:visible}
+.balloon.popped{opacity:0;transform:scale(1.5);transition:opacity .18s,transform .18s;pointer-events:none}
+.balloon.kg-correct,.balloon.kg-wrong{outline:none!important;background:transparent!important}
+.balloon.kg-wiggle{animation:none}
+.balloon.kg-wiggle .body{animation:nb-wobble .38s ease 2}
+@keyframes nb-wobble{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(.95)}75%{transform:rotate(7deg) scale(.95)}}
+#kg-play>.pop-ring{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+  border:9px solid var(--c);pointer-events:none;z-index:4;animation:nb-ring .45s ease-out forwards}
+@keyframes nb-ring{from{transform:scale(.35);opacity:.95}to{transform:scale(1.5);opacity:0}}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Number Balloon Pop',prompt:'Pop the numbers in order!',bg:'bg-sky-clouds.png',total:10});
+KG.init({title:'Number Balloon Pop',prompt:'Pop the numbers!',bg:'bg-sunset.png',total:10,
+  hud:'ribbon',scene:'sky',mascot:'animals/bee',finishStyle:'fireworks'});
+KG.props([
+  {cat:'nature',icon:'cloud-3',x:60,y:452,w:210,opacity:.5},
+  {cat:'nature',icon:'cloud-5',x:1000,y:470,w:220,opacity:.45},
+  {cat:'nature',icon:'cloud-1',x:560,y:500,w:170,opacity:.35}
+]);
 KG.setScore(0);
-var COLS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#ec4899','#a855f7','#06b6d4','#f97316','#84cc16','#e11d48'];
+/* three hero colours only, repeating along the path */
+var COLS=['#f43f5e','#f59e0b','#8b5cf6'];
 var start=KG.int(1,11),seq=[],i;
 for(i=0;i<10;i++)seq.push(start+i);
 var nextIdx=0,items=[],byNum={};
-var pts=[];for(var r=0;r<2;r++)for(var c=0;c<5;c++)pts.push({x:52+c*248+KG.int(-18,18),y:8+r*278+KG.int(-8,8)});
-pts=KG.shuffle(pts);
-var trail=KG.el('div',null,'',KG.play);trail.id='trail';
+/* staggered ascending path: x marches right, y climbs with a zigzag */
+var W=112,H=130,pts=[];
+for(i=0;i<10;i++){
+  pts.push({x:34+i*118, y:Math.round(356-i*33+(i%2?-44:26))});
+}
+/* dotted number-order path through balloon centres */
+var d='M'+pts.map(function(p){return (p.x+W/2)+' '+(p.y+H/2);}).join(' L');
+var svg=KG.el('div',null,'<svg width="1280" height="608" viewBox="0 0 1280 608">'
+  +'<path d="'+d+'" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="11" '
+  +'stroke-dasharray="0.1 27" stroke-linecap="round"/></svg>',KG.play);
+svg.id='path';
 function showPrompt(){
-  if(nextIdx>=10){KG.prompt('Hooray! All numbers popped! ');trail.textContent=seq.join('  ');return;}
-  KG.prompt('Pop number '+seq[nextIdx]+'!   ('+(nextIdx+1)+' / 10)');
-  trail.textContent=seq.map(function(n,j){return j<nextIdx?'':n;}).join('  ');
+  if(nextIdx>=10){KG.prompt('Hooray! All popped!');return;}
+  KG.prompt('Pop number '+seq[nextIdx]+'!');
+  items.forEach(function(it,j){it.el.classList.toggle('next',j===nextIdx);});
 }
 seq.forEach(function(num,i){
   var b=KG.el('div','balloon',null,KG.play);
-  b.style.left=pts[i].x+'px';b.style.top=pts[i].y+'px';
-  b.innerHTML='<div class="body" style="background:'+COLS[i]+'"><span class="num">'+num+'</span></div><div class="knot"></div><div class="string"></div>';
-  items.push({el:b,x:pts[i].x,y:pts[i].y,phase:KG.rand(0,6.28),speed:KG.rand(1.0,1.6)});
+  b.style.left=pts[i].x+'px';b.style.top=pts[i].y+'px';b.style.width=W+'px';
+  b.style.setProperty('--c',COLS[i%3]);
+  b.innerHTML='<div class="body" style="width:'+W+'px;height:'+H+'px">'
+    +'<span class="num" style="font-size:'+(num>9?58:68)+'px">'+num+'</span></div>'
+    +'<div class="knot"></div>'
+    +'<svg class="string" viewBox="0 0 26 44"><path d="M13 0 C 4 14, 22 28, 13 44" fill="none" '
+    +'stroke="rgba(71,85,105,.6)" stroke-width="3.5" stroke-dasharray="0.1 7" stroke-linecap="round"/></svg>';
+  items.push({el:b,x:pts[i].x,y:pts[i].y,phase:KG.rand(0,6.28),speed:KG.rand(0.9,1.4)});
   byNum[num]=b;
   b.onclick=function(){
     if(num===seq[nextIdx]){
-      KG.sfx('pop');KG.correctFx(b);b.classList.add('popped');KG.addScore();nextIdx++;showPrompt();
-      if(nextIdx>=10)KG.after(700,function(){KG.finish('Counting star! '+start+' to '+(start+9)+'! ');});
+      KG.sfx('pop');KG.correctFx(b);b.classList.add('popped');
+      var ring=KG.el('div','pop-ring',null,KG.play);
+      ring.style.left=(pts[i].x+W/2)+'px';ring.style.top=(pts[i].y+H/2)+'px';
+      ring.style.setProperty('--c',COLS[i%3]);
+      KG.after(480,function(){ring.remove();});
+      KG.addScore();nextIdx++;showPrompt();
+      if(nextIdx>=10)KG.after(700,function(){KG.finish('Counting star! '+start+' to '+(start+9)+'!');});
     }else if(nextIdx<10){KG.wrongFx(b);}
   };
 });
 KG.onTick(function(dt,time){
   items.forEach(function(it){
-    it.el.style.top=(it.y+Math.sin(time/1000*it.speed+it.phase)*11)+'px';
-    it.el.style.left=(it.x+Math.cos(time/1000*it.speed*0.7+it.phase)*6)+'px';
+    it.el.style.top=(it.y+Math.sin(time/1000*it.speed+it.phase)*9)+'px';
+    it.el.style.left=(it.x+Math.cos(time/1000*it.speed*0.7+it.phase)*5)+'px';
   });
 });
 showPrompt();

@@ -1,60 +1,84 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Fruit Splash</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fruit Splash</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 #kg-play{touch-action:none}
-.fly{position:absolute;width:138px;height:138px;z-index:6;cursor:pointer}
-.fly img{width:134px;height:134px}
-.half{position:absolute;width:138px;height:138px;z-index:6;pointer-events:none}
-.half img{width:134px;height:134px}
+/* Orchard-sky identity: khula aasmaan, door pedon ki kataar, phal arc me udte hue
+   (catch-the-fruit se alag — yahan canopy nahi, horizon hai) */
+.fly{position:absolute;width:152px;height:152px;z-index:6;cursor:pointer}
+.fly img{width:150px;height:150px}
+.half{position:absolute;width:152px;height:152px;z-index:6;pointer-events:none}
+.half img{width:150px;height:150px}
 .juice{position:absolute;border-radius:50%;z-index:5;pointer-events:none}
+.drop{position:absolute;border-radius:50% 50% 60% 60%;z-index:5;pointer-events:none}
+#kg-mascot{width:188px;height:188px;left:2px;bottom:0}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Fruit Splash',prompt:'Fruits ko tap karo!  Tap the flying fruits!',bg:'bg-beach.png',total:15});
+KG.init({title:'Fruit Splash',prompt:'Tap the flying fruits!',bg:'bg-sky-clouds.png',total:15,
+ hud:'ribbon',scene:'orchard',mascot:'animals/parrot',finishStyle:'cake'});
+/* Horizon: chhote ped + baad + phool, upar bada khula aasmaan */
+KG.props([
+ {cat:'nature',icon:'tree',x:14,y:284,w:282},
+ {cat:'nature',icon:'oak-tree',x:316,y:298,w:258},
+ {cat:'nature',icon:'tree',x:600,y:284,w:282},
+ {cat:'nature',icon:'oak-tree',x:902,y:298,w:258},
+ {cat:'nature',icon:'purple-flower',x:172,y:482,w:126},
+ {cat:'nature',icon:'yellow-flower',x:982,y:482,w:126},
+ {cat:'nature',icon:'grass',x:440,y:508,w:104},
+ {cat:'nature',icon:'grass',x:742,y:508,w:104}]);
 var FRUITS=KG.shuffle(['apple','banana','mango','orange','grapes','strawberry','watermelon','pineapple','pear','peach','lemon','cherries']);
-var JUICE={apple:'#ef4444',banana:'#facc15',mango:'#f59e0b',orange:'#fb923c',grapes:'#a855f7',
- strawberry:'#ec4899',watermelon:'#f43f5e',pineapple:'#eab308',pear:'#84cc16',peach:'#fdba74',
- lemon:'#fde047',cherries:'#dc2626'};
+var JUICE={apple:'#ef4444',banana:'#f59e0b',mango:'#f59e0b',orange:'#fb923c',grapes:'#a855f7',
+ strawberry:'#ec4899',watermelon:'#f43f5e',pineapple:'#eab308',pear:'#84cc16',peach:'#fb923c',
+ lemon:'#eab308',cherries:'#dc2626'};
 var GRAV=720,fruits=[],fx=[],spawned=0;
 function spawn(){
   if(KG.state.done)return;
   var name=FRUITS[spawned%FRUITS.length];spawned++;
   var el=KG.el('div','fly',null,KG.play);
-  el.style.width='138px';el.style.height='138px';
+  el.style.width='152px';el.style.height='152px';
   KG.icon('fruits-food',name,'',el);
-  var x=KG.rand(220,1060);
-  var f={el:el,name:name,x:x,y:650,
+  var x=KG.rand(240,1040);
+  var f={el:el,name:name,x:x,y:640,
     vx:(x<640?1:-1)*KG.rand(30,110),
-    vy:-KG.rand(850,925),
-    rot:0,spin:KG.rand(-140,140),hit:false};
-  el.style.left=(x-69)+'px';el.style.top='650px';
+    vy:-KG.rand(860,940),
+    rot:0,spin:KG.rand(-140,140),hit:false,splatted:false};
+  el.style.left=(x-76)+'px';el.style.top='640px';
   el.addEventListener('pointerdown',function(){splash(f);});
   fruits.push(f);
-  if(KG.params.autoplay){
-    var peakMs=(-f.vy/GRAV)*1000;
-    KG.botClick(el,Math.max(80,Math.round(peakMs-580)));
-  }
+  if(KG.params.autoplay)KG.botClick(el,60);
 }
 function splash(f){
   if(f.hit||KG.state.done)return;
   f.hit=true;
   KG.addScore();KG.sfx(KG.state.score%2?'pop':'magic');
-  KG.burst(f.x,f.y+69+112,26);
-  KG.prompt('Splash!  '+KG.state.score+' / 15');
-  /* Two juicy halves tumble away. */
+  KG.burst(f.x,f.y+76+112,26);
+  KG.prompt('Splash! '+KG.state.score+' / 15');
+  /* Do juicy hisse + ras ki boondein */
   [-1,1].forEach(function(side){
     var h=KG.el('div','half',null,KG.play);
-    h.style.width='138px';h.style.height='138px';
+    h.style.width='152px';h.style.height='152px';
     KG.icon('fruits-food',f.name,'',h);
     h.style.clipPath=side<0?'inset(0 50% 0 0)':'inset(0 0 0 50%)';
     fx.push({el:h,x:f.x,y:f.y,vx:side*190+f.vx,vy:-160,rot:0,spin:side*260,t:0,kind:'half'});
   });
   var j=KG.el('div','juice',null,KG.play);
   j.style.background=JUICE[f.name]||'#f59e0b';
-  fx.push({el:j,x:f.x,y:f.y+69,t:0,kind:'juice'});
+  fx.push({el:j,x:f.x,y:f.y+76,t:0,kind:'juice'});
+  for(var i=0;i<10;i++){
+    var d=KG.el('div','drop',null,KG.play);
+    var sz=14+KG.rng()*16;
+    d.style.width=sz+'px';d.style.height=(sz*1.25)+'px';
+    d.style.background=JUICE[f.name]||'#f59e0b';
+    fx.push({el:d,x:f.x,y:f.y+76,vx:(KG.rng()-.5)*560,vy:-120-KG.rng()*320,t:0,kind:'drop'});
+  }
   f.el.remove();
-  if(KG.state.score>=15)KG.after(850,function(){KG.finish('Fruit Splash Champion! ');});
+  if(KG.state.score>=15)KG.after(850,function(){KG.finish('Fruit Splash Champion!');});
 }
-function checkSpawn(){
+function spawnIfNeeded(){
   if(KG.state.done)return;
   var active=fruits.filter(function(f){return !f.hit;}).length;
   if(KG.state.score+active<15)spawn();
+}
+function checkSpawn(){
+  if(KG.state.done)return;
+  spawnIfNeeded();
+  KG.after(850,spawnIfNeeded);
   KG.after(1700,checkSpawn);
 }
 KG.onTick(function(dt){
@@ -62,8 +86,14 @@ KG.onTick(function(dt){
   fruits=fruits.filter(function(f){
     if(f.hit)return false;
     f.vy+=GRAV*s;f.x+=f.vx*s;f.y+=f.vy*s;f.rot+=f.spin*s;
-    f.el.style.left=(f.x-69)+'px';f.el.style.top=f.y+'px';
+    f.el.style.left=(f.x-76)+'px';f.el.style.top=f.y+'px';
     f.el.style.transform='rotate('+f.rot.toFixed(1)+'deg)';
+    if(!f.splatted&&f.vy>0&&f.y>452){
+      f.splatted=true;
+      var j=KG.el('div','juice',null,KG.play);
+      j.style.background=JUICE[f.name]||'#f59e0b';
+      fx.push({el:j,x:f.x,y:540,t:0,kind:'juice'});
+    }
     if(f.y>720){f.el.remove();return false;}
     return true;
   });
@@ -71,12 +101,17 @@ KG.onTick(function(dt){
     p.t+=dt;
     if(p.kind==='half'){
       p.vy+=900*s;p.x+=p.vx*s;p.y+=p.vy*s;p.rot+=p.spin*s;
-      p.el.style.left=(p.x-69)+'px';p.el.style.top=p.y+'px';
+      p.el.style.left=(p.x-76)+'px';p.el.style.top=p.y+'px';
       p.el.style.transform='rotate('+p.rot.toFixed(1)+'deg)';
       p.el.style.opacity=String(Math.max(0,1-p.t/750));
       if(p.t>750){p.el.remove();return false;}
+    }else if(p.kind==='drop'){
+      p.vy+=980*s;p.x+=p.vx*s;p.y+=p.vy*s;
+      p.el.style.left=p.x+'px';p.el.style.top=p.y+'px';
+      p.el.style.opacity=String(Math.max(0,1-p.t/620));
+      if(p.t>620){p.el.remove();return false;}
     }else{
-      var k=p.t/480,sz=40+k*190;
+      var k=p.t/480,sz=40+k*200;
       p.el.style.width=sz+'px';p.el.style.height=sz+'px';
       p.el.style.left=(p.x-sz/2)+'px';p.el.style.top=(p.y-sz/2)+'px';
       p.el.style.opacity=String(Math.max(0,0.55*(1-k)));

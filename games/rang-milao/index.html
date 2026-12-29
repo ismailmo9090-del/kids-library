@@ -1,20 +1,77 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rang Milao - Colour Mixing</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
-
-function C(name,hi,color){return {name:name,hi:hi,glyph:'●',color:color};}
-var Laal=C('Laal / Red','Laal','#ef4444'),Peela=C('Peela / Yellow','Peela','#facc15'),Neela=C('Neela / Blue','Neela','#3b82f6'),Safed=C('Safed / White','Safed','#f8fafc'),Narangi=C('Narangi / Orange','Narangi','#f97316'),Hara=C('Hara / Green','Hara','#22c55e'),Baingani=C('Baingani / Purple','Baingani','#a855f7'),Gulabi=C('Gulabi / Pink','Gulabi','#ec4899'),HalkaNeela=C('Halka Neela / Light Blue','Halka Neela','#7dd3fc'),Bhoora=C('Bhoora / Brown','Bhoora','#92400e');
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rang Milao - Colour Mixing</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Candy HUD + paint scene: two colour blobs pour into ONE big mixing bowl,
+   answers are paint pots along the bottom. */
+.mini-hero{left:340px;top:-6px;width:600px;height:330px;background:transparent;border:none;box-shadow:none;z-index:3;cursor:default}
+.mini-hero:hover{transform:none}
+.mini-hero-img{display:none}
+.mini-hero-q{position:absolute;top:2px;left:0;right:0;font-size:46px;color:#831843;
+  text-shadow:0 3px 0 rgba(255,255,255,.85)}
+#bowlWrap{position:absolute;left:390px;top:128px;width:500px;height:250px;z-index:2;pointer-events:none}
+#bowl{position:absolute;left:40px;right:40px;bottom:0;height:170px;
+  border-radius:24px 24px 210px 210px/24px 24px 170px 170px;
+  background:linear-gradient(180deg,#fff 0 14px,#e0e7ff 15px,#c7d2fe 70%,#a5b4fc);
+  border:7px solid #fff;box-shadow:0 18px 0 rgba(0,0,0,.14),0 26px 34px rgba(30,27,75,.25),inset 0 -26px 0 rgba(99,102,241,.18)}
+#mixPaint{position:absolute;left:64px;right:64px;bottom:96px;height:58px;border-radius:50%;
+  background:#f97316;box-shadow:inset -18px -12px 0 rgba(0,0,0,.14),inset 16px 10px 0 rgba(255,255,255,.4)}
+.blob{position:absolute;top:0;width:132px;height:132px;z-index:3;
+  border-radius:58% 42% 55% 45%/52% 58% 42% 48%;border:6px solid #fff;
+  box-shadow:inset -16px -18px 0 rgba(0,0,0,.15),inset 14px 14px 0 rgba(255,255,255,.45),0 14px 20px rgba(30,27,75,.25)}
+#blobA{left:66px;transform:rotate(-9deg)} #blobB{right:66px;transform:rotate(9deg)}
+.plus{position:absolute;left:50%;top:34px;transform:translateX(-50%);font-size:64px;font-weight:800;color:#db2777;z-index:4;
+  text-shadow:0 3px 0 #fff}
+.mini-opts{bottom:10px;gap:44px;z-index:3}
+.mini-choice-paint .mini-opt{width:288px;height:216px;border-radius:26px 26px 64px 64px;
+  background:linear-gradient(180deg,#ffffff,#fdf2f8);border:7px solid #fff;position:relative}
+.mini-choice-paint .mini-opt::before{content:'';position:absolute;top:-16px;left:26px;right:26px;height:30px;
+  border-radius:999px;background:linear-gradient(180deg,#f9a8d4,#ec4899);border:5px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.mini-opt-img{width:118px;height:118px;margin-top:8px}
+.mini-opt .mini-shape{border-radius:58% 42% 55% 45%/52% 58% 42% 48%;color:transparent;border:5px solid #fff;
+  box-shadow:inset -14px -16px 0 rgba(0,0,0,.15),inset 12px 12px 0 rgba(255,255,255,.45),0 12px 18px rgba(30,27,75,.22)}
+.mini-opt .mini-name{font-size:31px}.mini-opt .mini-hi{display:none}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+var L=KG.params.lang;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
+function C(name,color){return {name:name,glyph:'',color:color};}
+var Laal=C('Laal / Red','#ef4444'),Peela=C('Peela / Yellow','#facc15'),Neela=C('Neela / Blue','#3b82f6'),
+Safed=C('Safed / White','#f8fafc'),Narangi=C('Narangi / Orange','#f97316'),Hara=C('Hara / Green','#22c55e'),
+Baingani=C('Baingani / Purple','#a855f7'),Gulabi=C('Gulabi / Pink','#ec4899'),
+HalkaNeela=C('Halka Neela','#7dd3fc'),Bhoora=C('Bhoora / Brown','#92400e');
+var ALL=[
+ {q:'Laal + Peela = ?',a:Laal,b:Peela,options:[Narangi,Hara,Baingani],answer:'Narangi / Orange'},
+ {q:'Neela + Peela = ?',a:Neela,b:Peela,options:[Hara,Gulabi,Narangi],answer:'Hara / Green'},
+ {q:'Laal + Neela = ?',a:Laal,b:Neela,options:[Baingani,Hara,Peela],answer:'Baingani / Purple'},
+ {q:'Laal + Safed = ?',a:Laal,b:Safed,options:[Gulabi,Neela,Hara],answer:'Gulabi / Pink'},
+ {q:'Neela + Safed = ?',a:Neela,b:Safed,options:[HalkaNeela,Narangi,Baingani],answer:'Halka Neela'},
+ {q:'Laal + Hara = ?',a:Laal,b:Hara,options:[Bhoora,Gulabi,HalkaNeela],answer:'Bhoora / Brown'}];
+var ROUNDS=ALL.slice(0,[4,5,6][KG.params.level-1]).map(function(r){
+ return {q:r.q,hero:r.a,options:r.options,answer:r.answer};});
 MINI.choice({
- title:'Rang Milao',
- prompt:'Do rang mile to kaunsa rang banega? Colour mixing!',
- bg:'bg-rainbow.png',
- finish:'Rangon ke ustaad! Colour mixing master!',
- rounds:[
-  {q:'Laal + Peela = ?',hero:Laal,options:[Narangi,Hara,Baingani],answer:'Narangi / Orange'},
-  {q:'Neela + Peela = ?',hero:Neela,options:[Hara,Gulabi,Narangi],answer:'Hara / Green'},
-  {q:'Laal + Neela = ?',hero:Laal,options:[Baingani,Hara,Peela],answer:'Baingani / Purple'},
-  {q:'Laal + Safed = ?',hero:Safed,options:[Gulabi,Neela,Hara],answer:'Gulabi / Pink'},
-  {q:'Neela + Safed = ?',hero:Neela,options:[HalkaNeela,Narangi,Baingani],answer:'Halka Neela / Light Blue'},
-  {q:'Laal + Hara paint = ?',hero:Hara,options:[Bhoora,Gulabi,HalkaNeela],answer:'Bhoora / Brown'}
- ]
+ title:T('Colour Mixing','रंग मिलाओ','Rang Milao'),
+ prompt:T('Which colour will it make?','कौन सा रंग बनेगा?','Kaunsa rang banega?'),
+ bg:'bg-rainbow.png',hud:'candy',scene:'paint',mascot:'cat',finishStyle:'fireworks',
+ finish:T('Colour mixing master!','रंगों के उस्ताद!','Rangon ke ustaad!'),
+ props:[
+  {cat:'objects-tools',icon:'paint-palette',x:34,y:150,w:190,rot:-8},
+  {cat:'objects-tools',icon:'paintbrush',x:1064,y:150,w:170,rot:14},
+  {cat:'nature',icon:'purple-flower',x:70,y:400,w:96},
+  {cat:'nature',icon:'red-flower',x:1114,y:400,w:96}],
+ rounds:ROUNDS
 });
-
+/* Bowl + the two blobs being mixed; blob colours follow the question text. */
+var wrap=KG.el('div',null,'<div class="blob" id="blobA"></div><div class="plus">+</div>'+
+ '<div class="blob" id="blobB"></div><div id="bowl"></div><div id="mixPaint"></div>',KG.play);
+wrap.id='bowlWrap';
+var BYQ={};ALL.forEach(function(r){BYQ[r.q]=r;});
+var lastQ='',lastScore=0;
+KG.onTick(function(){
+ if(KG.state.score!==lastScore&&BYQ[lastQ]){lastScore=KG.state.score;
+  var ans=BYQ[lastQ].options.filter(function(o){return o.name===BYQ[lastQ].answer;})[0];
+  if(ans)document.getElementById('mixPaint').style.background=ans.color;}
+ var qEl=document.querySelector('.mini-hero-q');if(!qEl)return;
+ var q=qEl.textContent;if(q===lastQ||!BYQ[q])return;lastQ=q;
+ document.getElementById('blobA').style.background=BYQ[q].a.color;
+ document.getElementById('blobB').style.background=BYQ[q].b.color;
+ document.getElementById('mixPaint').style.background='#e7e5e4';
+});
 </script></body></html>

@@ -1,26 +1,90 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Janwar Nahlao - Bath the Pet</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
-
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Janwar Nahlao - Bath the Pet</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* FIX1 identity: bathroom. Cloud HUD / duck mascot / ocean finish.
+   Calm pale-aqua tile wall panel + floor + rug; theme bg frames the
+   edges. Hero = BIG bathtub centre with the dog clearly sitting in it;
+   mud spots + bubbles are tap targets ON the dog and tub. */
+#kg-stage[data-scene="tub"] #kg-scene-ground{height:608px;border-radius:0;
+  background-image:
+    linear-gradient(180deg,#ffffff,#e0f2fe),
+    repeating-linear-gradient(90deg,rgba(2,132,199,.14) 0 3px,transparent 3px 128px),
+    linear-gradient(180deg,#bae6fd,#7dd3fc);
+  background-size:100% 14px,100% 148px,100% 148px;
+  background-position:0 460px,0 460px,0 460px;
+  background-repeat:no-repeat,repeat-x,no-repeat}
+/* tiled wall panel, inset so the theme background still frames it */
+#kg-stage[data-scene="tub"] #kg-scene-ground::before{content:'';position:absolute;
+  left:40px;right:40px;top:24px;bottom:140px;border-radius:36px;
+  border:6px solid rgba(125,211,252,.9);
+  background:
+    repeating-linear-gradient(0deg,rgba(56,189,248,.16) 0 3px,transparent 3px 76px),
+    repeating-linear-gradient(90deg,rgba(56,189,248,.16) 0 3px,transparent 3px 76px),
+    linear-gradient(180deg,#f0f9ff,#e0f2fe 70%,#bae6fd);
+  box-shadow:0 14px 30px rgba(3,105,161,.18),inset 0 0 0 8px rgba(255,255,255,.65)}
+/* round mirror top-left, towel rail top-right, soft rug under the tub */
+#kg-stage[data-scene="tub"] #kg-scene-ground::after{content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 38% 34%,rgba(255,255,255,.95) 0 20px,rgba(224,242,254,.95) 21px 58px,#7dd3fc 59px 68px,transparent 69px),
+    linear-gradient(180deg,#f9a8d4 0 78%,#fff 78% 86%,#ec4899 86%),
+    linear-gradient(180deg,#94a3b8,#64748b),
+    radial-gradient(ellipse 430px 62px at 50% 50%,rgba(14,165,233,.35) 58%,rgba(2,132,199,.28) 72%,transparent 74%);
+  background-size:150px 150px,64px 150px,96px 12px,880px 130px;
+  background-position:150px 110px,1047px 150px,1031px 138px,200px 462px;
+  background-repeat:no-repeat}
+#kg-stage[data-scene="tub"] #kg-decor{opacity:.12}
+.mini-tap-tub .mini-target{width:140px;z-index:3}
+.mini-tap-tub .mini-target .mini-name,.mini-tap-tub .mini-target .mini-hi{display:none}
+.mini-tap-tub .mini-shape{width:112px;height:112px;
+  box-shadow:inset -8px -12px 0 rgba(0,0,0,.14),0 12px 20px rgba(3,105,161,.28)}
+.mini-tap-tub .mini-target:nth-child(odd) .mini-shape{
+  border-radius:48% 52% 44% 56%/54% 46% 58% 42%;
+  background:radial-gradient(circle at 40% 32%,#d6a35c,#92400e 62%,#78350f 100%)!important}
+.mini-tap-tub .mini-target:nth-child(even) .mini-shape{
+  border-radius:50%;border:6px solid rgba(255,255,255,.95);
+  background:
+    radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 13px,transparent 14px),
+    radial-gradient(circle at 50% 55%,rgba(186,230,253,.35),rgba(56,189,248,.55) 100%)!important}
+/* targets pinned on the dog (1-2, 8) and the tub (3-7); play coords */
+.mini-tap-tub .mini-target:nth-child(1){left:490px!important;top:182px!important}
+.mini-tap-tub .mini-target:nth-child(2){left:665px!important;top:132px!important}
+.mini-tap-tub .mini-target:nth-child(3){left:400px!important;top:302px!important}
+.mini-tap-tub .mini-target:nth-child(4){left:740px!important;top:302px!important}
+.mini-tap-tub .mini-target:nth-child(5){left:470px!important;top:432px!important}
+.mini-tap-tub .mini-target:nth-child(6){left:670px!important;top:432px!important}
+.mini-tap-tub .mini-target:nth-child(7){left:570px!important;top:352px!important}
+.mini-tap-tub .mini-target:nth-child(8){left:570px!important;top:67px!important}
+.mini-tap-tub .mini-target:nth-child(9){left:56px!important;top:428px!important}
+.mini-tap-tub .mini-target:nth-child(10){left:1052px!important;top:428px!important}
+.mini-tap-tub img.mini-target-img{width:172px;height:172px;background:none;padding:0;border-radius:0}
+#kg-stage[data-hud="cloud"] #kg-mascot{width:190px;height:190px;top:104px;left:0}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.tapTargets({
- title:'Janwar Nahlao',
- prompt:'Sabun ke bulbule aur gandagi tap karke pet ko saaf karo! Tap bubbles and dirt, not the clean stars',
- bg:'bg-underwater.png',
- finish:'Pet chamak gaya! Clean and happy!',
- targets:[
-  {name:'Bubble',hi:'Bulbula',glyph:'o',color:'#38bdf8',target:true},
-  {name:'Bubble',hi:'Bulbula',glyph:'O',color:'#7dd3fc',target:true},
-  {name:'Bubble',hi:'Bulbula',glyph:'o',color:'#bae6fd',target:true},
-  {name:'Dirt',hi:'Gandagi',glyph:'x',color:'#92400e',target:true},
-  {name:'Dirt',hi:'Gandagi',glyph:'x',color:'#78350f',target:true},
-  {name:'Bubble',hi:'Bulbula',glyph:'O',color:'#38bdf8',target:true},
-  {name:'Dirt',hi:'Mitti',glyph:'x',color:'#a16207',target:true},
-  {name:'Bubble',hi:'Bulbula',glyph:'o',color:'#67e8f9',target:true}
- ],
- decoys:[
-  {name:'Dog',hi:'Kutta saaf hai',cat:'animals',icon:'dog'},
-  {name:'Cat',hi:'Billi saaf hai',cat:'animals',icon:'cat'},
-  {name:'Star',hi:'Taara',cat:'shapes-symbols',icon:'dizzy-star'},
-  {name:'Star',hi:'Taara',cat:'shapes-symbols',icon:'dizzy-star'}
- ]
+  title:'Janwar Nahlao',
+  prompt:'Mitti aur bulbule tap karo!',
+  bg:'bg-dots.png',
+  hud:'cloud',
+  scene:'tub',
+  mascot:'animals/duck',
+  finishStyle:'ocean',
+  finish:'Pet chamak gaya! Shabash!',
+  /* hero: dog first, tub front over it, so the dog sits IN the tub.
+     Play coords (stage y = y + 112); art has transparent padding. */
+  props:[
+    {cat:'animals',icon:'dog',x:440,y:45,w:400},
+    {cat:'objects-tools',icon:'bathtub',x:295,y:35,w:760}
+  ],
+  targets:[
+    {name:'Mud',color:'#92400e',glyph:' ',target:true},
+    {name:'Bubble',color:'#bae6fd',glyph:' ',target:true},
+    {name:'Mud',color:'#78350f',glyph:' ',target:true},
+    {name:'Bubble',color:'#e0f2fe',glyph:' ',target:true},
+    {name:'Mud',color:'#a16207',glyph:' ',target:true},
+    {name:'Bubble',color:'#bae6fd',glyph:' ',target:true},
+    {name:'Mud',color:'#92400e',glyph:' ',target:true},
+    {name:'Bubble',color:'#e0f2fe',glyph:' ',target:true}
+  ],
+  decoys:[
+    {name:'Bucket',cat:'objects-tools',icon:'bucket'},
+    {name:'Bottle',cat:'objects-tools',icon:'bottle'}
+  ]
 });
-
 </script></body></html>

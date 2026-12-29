@@ -1,22 +1,58 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Car Wash - Gaadi Dho</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Car Wash - Gaadi Dho</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* B6 identity: road HUD / garage scene / no mascot / trophy finish.
+   Hero = BIG car centre in front of garage shutter; mud + foam spots
+   are tap targets ON the car body (nth-child pins template spots). */
+.mini-tap-garage::before{content:'';position:absolute;left:252px;top:4px;width:776px;height:356px;z-index:0;
+  border:9px solid #64748b;border-radius:26px;box-shadow:0 20px 36px rgba(15,23,42,.28);
+  background:repeating-linear-gradient(180deg,#e2e8f0 0 36px,#94a3b8 36px 43px)}
+.mini-tap-garage .mini-target{width:150px;z-index:3}
+.mini-tap-garage .mini-target .mini-name,.mini-tap-garage .mini-target .mini-hi{display:none}
+.mini-tap-garage .mini-shape{width:122px;height:122px;
+  border-radius:48% 52% 44% 56%/54% 46% 58% 42%;
+  box-shadow:inset -10px -14px 0 rgba(0,0,0,.16),0 14px 22px rgba(15,23,42,.30)}
+.mini-tap-garage .mini-target:nth-child(odd) .mini-shape{
+  background:radial-gradient(circle at 40% 32%,#d6a35c,#92400e 62%,#78350f 100%)!important}
+.mini-tap-garage .mini-target:nth-child(even) .mini-shape{
+  background:
+    radial-gradient(circle at 34% 30%,#ffffff 0 26px,transparent 27px),
+    radial-gradient(circle at 66% 40%,#f0f9ff 0 30px,transparent 31px),
+    radial-gradient(circle at 48% 66%,#e0f2fe 0 34px,transparent 35px),
+    radial-gradient(circle at 50% 50%,#bae6fd,#7dd3fc 100%)!important}
+.mini-tap-garage .mini-target:nth-child(1){left:430px!important;top:252px!important}
+.mini-tap-garage .mini-target:nth-child(2){left:530px!important;top:202px!important}
+.mini-tap-garage .mini-target:nth-child(3){left:640px!important;top:252px!important}
+.mini-tap-garage .mini-target:nth-child(4){left:480px!important;top:327px!important}
+.mini-tap-garage .mini-target:nth-child(5){left:600px!important;top:322px!important}
+.mini-tap-garage .mini-target:nth-child(6){left:710px!important;top:307px!important}
+.mini-tap-garage .mini-target:nth-child(7){left:40px!important;top:400px!important}
+.mini-tap-garage .mini-target:nth-child(8){left:1072px!important;top:412px!important}
+.mini-tap-garage .mini-target:nth-child(9){left:1058px!important;top:120px!important}
+.mini-tap-garage img.mini-target-img{width:142px;height:142px;background:none;padding:0;border-radius:0}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.tapTargets({
   title:'Car Wash',
-  prompt:'Gaadi dho! Sirf mitti ke dhabbe tap karo - Wash the mud spots!',
+  prompt:'Mitti aur jhaag tap karo!',
   bg:'bg-road-city.png',
-  finish:'Gaadi chamak gayi! Saaf suthri car! Shabash!',
+  hud:'road',
+  scene:'garage',
+  mascot:'none',
+  finishStyle:'trophy',
+  finish:'Gaadi chamak gayi! Shabash!',
+  props:[
+    {cat:'vehicles',icon:'car',x:250,y:-110,w:780}
+  ],
   targets:[
-    {name:'Mud Spot',hi:'Mitti',color:'#92400e',glyph:'●',target:true},
-    {name:'Mud Spot',hi:'Mitti',color:'#78350f',glyph:'■',target:true},
-    {name:'Mud Spot',hi:'Mitti',color:'#a16207',glyph:'▲',target:true},
-    {name:'Mud Spot',hi:'Mitti',color:'#92400e',glyph:'★',target:true},
-    {name:'Mud Spot',hi:'Mitti',color:'#78350f',glyph:'●',target:true},
-    {name:'Mud Spot',hi:'Mitti',color:'#a16207',glyph:'■',target:true}
+    {name:'Mud',color:'#92400e',glyph:' ',target:true},
+    {name:'Foam',color:'#bae6fd',glyph:' ',target:true},
+    {name:'Mud',color:'#78350f',glyph:' ',target:true},
+    {name:'Foam',color:'#e0f2fe',glyph:' ',target:true},
+    {name:'Mud',color:'#a16207',glyph:' ',target:true},
+    {name:'Foam',color:'#bae6fd',glyph:' ',target:true}
   ],
   decoys:[
-    {name:'Shine Star',hi:'Chamak',color:'#facc15',glyph:'★'},
-    {name:'Shine Star',hi:'Chamak',color:'#fde047',glyph:'★'},
-    {name:'Car',hi:'Gaadi',cat:'vehicles',icon:'car'},
-    {name:'Shine Star',hi:'Chamak',color:'#facc15',glyph:'★'}
+    {name:'Bucket',cat:'objects-tools',icon:'bucket'},
+    {name:'Tyres',cat:'objects-tools',icon:'tires-red'},
+    {name:'Bottle',cat:'objects-tools',icon:'bottle'}
   ]
 });
 </script></body></html>

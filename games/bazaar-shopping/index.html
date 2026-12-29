@@ -1,35 +1,60 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bazaar Shopping - Shopping List</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
-function num(n,c){return {name:''+n,hi:'Ginti '+n,color:c,glyph:''+n};}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bazaar Shopping - Shopping List</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* B6 identity: wood HUD / market scene / no mascot / jar finish.
+   Hero = shopping-list item BIG centre under stall awning (shared
+   market ground); answers are market crates, basket prop at side. */
+.mini-choice-market .mini-hero{left:344px;top:26px;width:592px;height:316px;
+  border:7px solid #b45309;border-radius:34px;
+  background:linear-gradient(180deg,#fffbeb,#fef3c7);
+  box-shadow:0 20px 36px rgba(120,53,15,.30),inset 0 3px 0 #ffffff}
+.mini-choice-market .mini-hero-img{width:268px;height:268px}
+.mini-choice-market .mini-hero-q{font-size:42px;color:#78350f}
+.mini-choice-market .mini-opts{bottom:14px;gap:28px}
+.mini-choice-market .mini-opt{width:308px;height:196px;border-width:7px}
+.mini-choice-market .mini-opt-img{width:118px;height:118px}
+.mini-choice-market .mini-opt .mini-name{font-size:32px;color:#78350f}
+.mini-choice-market .mini-opt:has(.mini-shape) .mini-name{display:none}
+.mini-choice-market .mini-shape{width:132px;height:132px;border-radius:50%;
+  border:6px dashed rgba(255,255,255,.9);font-size:62px}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+function num(n,c){return {name:''+n,color:c,glyph:''+n};}
 MINI.choice({
   title:'Bazaar Shopping',
-  prompt:'Bazaar chalo! Shopping list dekho aur sahi jawab chuno',
+  prompt:'List dekho, sahi crate chuno!',
   bg:'bg-grass-park.png',
-  finish:'Shopping ho gayi! Bazaar champion! Shabash!',
+  hud:'wood',
+  scene:'market',
+  mascot:'none',
+  finishStyle:'jar',
+  finish:'Shopping ho gayi! Shabash!',
+  props:[
+    {cat:'fruits-food',icon:'grapes',x:40,y:296,w:146},
+    {cat:'objects-tools',icon:'bucket',x:1096,y:282,w:152}
+  ],
   rounds:[
-    {q:'List: 3 Seb (Apples) chahiye. Kitne seb?',
-     hero:{name:'Apple',hi:'Seb',cat:'fruits-food',icon:'apple'},
+    {q:'3 Seb chahiye. Kitne?',
+     hero:{name:'Apple',cat:'fruits-food',icon:'apple'},
      options:[num(2,'#38bdf8'),num(3,'#ef4444'),num(5,'#22c55e')],answer:'3'},
-    {q:'List: 2 Kele (Bananas) chahiye. Kitne kele?',
-     hero:{name:'Banana',hi:'Kela',cat:'fruits-food',icon:'banana'},
+    {q:'2 Kele chahiye. Kitne?',
+     hero:{name:'Banana',cat:'fruits-food',icon:'banana'},
      options:[num(2,'#eab308'),num(4,'#a855f7'),num(1,'#f97316')],answer:'2'},
-    {q:'Mummy ne kaha: doodh (Milk) lao. Kaunsi cheez?',
-     hero:{name:'Shopping List',hi:'Doodh Lao',color:'#38bdf8',glyph:'?'},
+    {q:'Doodh lao. Kaunsi cheez?',
+     hero:{name:'Milk',cat:'fruits-food',icon:'milk-bottle'},
      options:[
-       {name:'Milk',hi:'Doodh',cat:'fruits-food',icon:'milk'},
-       {name:'Bread',hi:'Bread',cat:'fruits-food',icon:'bread'},
-       {name:'Egg',hi:'Anda',cat:'fruits-food',icon:'egg'}],answer:'Milk'},
-    {q:'List: 5 Santre (Oranges) chahiye. Kitne santre?',
-     hero:{name:'Orange',hi:'Santra',cat:'fruits-food',icon:'orange'},
+       {name:'Milk',cat:'fruits-food',icon:'milk-bottle'},
+       {name:'Bread',cat:'fruits-food',icon:'bread'},
+       {name:'Egg',cat:'fruits-food',icon:'egg'}],answer:'Milk'},
+    {q:'5 Santre chahiye. Kitne?',
+     hero:{name:'Orange',cat:'fruits-food',icon:'orange'},
      options:[num(3,'#22c55e'),num(6,'#ec4899'),num(5,'#f97316')],answer:'5'},
-    {q:'List: 4 Ande (Eggs) chahiye. Kitne ande?',
-     hero:{name:'Egg',hi:'Anda',cat:'fruits-food',icon:'egg'},
+    {q:'4 Ande chahiye. Kitne?',
+     hero:{name:'Egg',cat:'fruits-food',icon:'egg'},
      options:[num(4,'#f59e0b'),num(2,'#38bdf8'),num(7,'#ef4444')],answer:'4'},
-    {q:'Party ke liye cake lao. Kaunsi cheez?',
-     hero:{name:'Shopping List',hi:'Cake Lao',color:'#ec4899',glyph:'?'},
+    {q:'Cake lao. Kaunsi cheez?',
+     hero:{name:'Cake',cat:'fruits-food',icon:'birthday-cake'},
      options:[
-       {name:'Cookie',hi:'Cookie',cat:'fruits-food',icon:'cookie'},
-       {name:'Cake',hi:'Cake',cat:'fruits-food',icon:'birthday-cake'},
-       {name:'Pizza',hi:'Pizza',cat:'fruits-food',icon:'pizza'}],answer:'Cake'}
+       {name:'Cookie',cat:'fruits-food',icon:'cookie'},
+       {name:'Cake',cat:'fruits-food',icon:'birthday-cake'},
+       {name:'Pizza',cat:'fruits-food',icon:'pizza-slice'}],answer:'Cake'}
   ]
 });
 </script></body></html>

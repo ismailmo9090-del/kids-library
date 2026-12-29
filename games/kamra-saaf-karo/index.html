@@ -1,29 +1,94 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kamra Saaf Karo - Tidy Room</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
-
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamra Saaf Karo</title>
+<link rel="stylesheet" href="../_shared/kids.css">
+<style>
+/* FIX1: a real room, not a chalkboard. Calm pastel wall panel with a
+   window + poster, wooden floor + rug; theme bg frames the edges.
+   Wooden shelf bins stay down the right wall; bed/sofa props bigger. */
+#kg-stage[data-scene="room"] #kg-scene-ground{height:608px;border-top:none;
+  background-image:
+    linear-gradient(180deg,#ffffff,#fef3c7),
+    repeating-linear-gradient(90deg,rgba(69,26,3,.16) 0 3px,transparent 3px 128px),
+    linear-gradient(180deg,#e2a458,#b45309);
+  background-size:100% 14px,100% 150px,100% 150px;
+  background-position:0 458px,0 458px,0 458px;
+  background-repeat:no-repeat,repeat-x,no-repeat}
+#kg-stage[data-scene="room"] #kg-scene-ground::before{content:'';position:absolute;
+  left:40px;right:40px;top:24px;bottom:144px;border-radius:36px;
+  border:6px solid rgba(253,224,171,.95);
+  background:
+    radial-gradient(circle,rgba(217,119,6,.10) 0 7px,transparent 8px),
+    linear-gradient(180deg,#fffbeb,#fef3c7 72%,#fde68a);
+  background-size:92px 92px,100% 100%;
+  box-shadow:0 14px 30px rgba(120,53,15,.18),inset 0 0 0 8px rgba(255,255,255,.65)}
+/* window (left) + poster (centre-right) + rug, drawn in ground coords
+   (stage y = ground y + 112) */
+#kg-stage[data-scene="room"] #kg-scene-ground::after{content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 50% 50%,#fde047 0 26px,rgba(253,224,71,.35) 27px 44px,transparent 45px),
+    linear-gradient(180deg,#f9a8d4,#ec4899),
+    linear-gradient(180deg,#f9a8d4,#ec4899),
+    linear-gradient(180deg,#ffffff,#ffffff),
+    linear-gradient(180deg,#ffffff,#ffffff),
+    linear-gradient(180deg,#bae6fd,#e0f2fe),
+    linear-gradient(180deg,#ffffff,#fff7ed),
+    radial-gradient(circle at 50% 46%,#facc15 0 30px,transparent 31px),
+    radial-gradient(ellipse 90px 44px at 50% 100%,#4ade80 62%,transparent 64%),
+    linear-gradient(180deg,#ccfbf1,#99f6e4),
+    linear-gradient(180deg,#ffffff,#fff7ed),
+    radial-gradient(ellipse 380px 58px at 50% 50%,rgba(244,114,182,.34) 58%,rgba(219,39,119,.26) 72%,transparent 74%);
+  background-size:96px 96px,36px 228px,36px 228px,10px 228px,198px 10px,198px 228px,
+    226px 256px,120px 150px,142px 90px,142px 182px,166px 206px,780px 120px;
+  background-position:196px 52px,116px 44px,280px 44px,211px 44px,116px 153px,116px 44px,
+    102px 30px,690px 66px,669px 149px,669px 57px,657px 45px,120px 462px;
+  background-repeat:no-repeat}
+#kg-stage[data-scene="room"] #kg-decor{opacity:.12}
+.mini-sort-room .mini-item{width:326px;height:290px}
+.mini-sort-room .mini-item-img{width:198px;height:198px}
+.mini-sort-room .mini-bin{width:308px;height:152px;border-width:7px;border-radius:22px;
+  background:repeating-linear-gradient(0deg,#fef3c7 0 30px,#fde68a 30px 36px);
+  box-shadow:0 12px 0 rgba(120,53,15,.3),0 22px 32px rgba(80,50,10,.28),
+             inset 0 14px 20px rgba(120,53,15,.2)}
+.mini-sort-room .mini-bin-img{width:92px;height:92px}
+.mini-sort-room .mini-bin{display:grid;grid-template-columns:104px 1fr;align-content:center;column-gap:6px;padding:0 18px}
+.mini-sort-room .mini-bin-img{grid-row:1/3;justify-self:center}
+.mini-sort-room .mini-bin .mini-name{font-size:36px;color:#78350f;text-align:left}
+.mini-sort-room .mini-bin .mini-hi{text-align:left}
+#kg-stage[data-hud="cloud"] #kg-mascot{width:140px;height:140px;top:116px;left:12px}
+</style></head><body>
+<script src="../_shared/kids.js"></script>
+<script src="../_shared/mini.js"></script>
+<script>
 MINI.sort({
  title:'Kamra Saaf Karo',
- prompt:'Har cheez sahi dabbe me daalo! Put each thing in the right box',
- bg:'bg-classroom-board.png', rounds:9,
- finish:'Kamra saaf ho gaya! Tidy room champion!',
+ prompt:'Cheez sahi shelf par rakho!',
+ bg:'bg-dots.png', rounds:9,
+ hud:'cloud', scene:'room', mascot:'panda', finishStyle:'stars',
+ finish:'Kamra saaf ho gaya! Shabash!',
+ /* bigger room props sitting on the floor (play coords, stage y = y+112) */
+ props:[
+  {cat:'objects-tools',icon:'bed',x:0,y:255,w:360},
+  {cat:'objects-tools',icon:'sofa',x:305,y:295,w:320},
+  {cat:'objects-tools',icon:'books',x:605,y:375,w:180},
+  {cat:'objects-tools',icon:'chair',x:755,y:295,w:210}],
  bins:[
-  {id:'khilone',name:'Khilone / Toys',hi:'Khilone',color:'#f59e0b',cat:'school-objects-tools',icon:'soccer-ball'},
-  {id:'kitaabein',name:'Kitaabein / Books',hi:'Kitaabein',color:'#3b82f6',cat:'school-objects-tools',icon:'open-book'},
-  {id:'kapde',name:'Kapde / Clothes',hi:'Kapde',color:'#ec4899',glyph:'T'}
- ],
+  {id:'khilone',  name:'Toys',   hi:'Khilone',  color:'#d97706',cat:'school-objects-tools',icon:'soccer-ball'},
+  {id:'kitaabein',name:'Books',  hi:'Kitaabein',color:'#2563eb',cat:'school-objects-tools',icon:'open-book'},
+  {id:'kapde',    name:'Clothes',hi:'Kapde',    color:'#db2777',cat:'school-objects-tools',icon:'t-shirt'}],
  items:[
-  {name:'Ball',hi:'Gend',cat:'school-objects-tools',icon:'soccer-ball',bin:'khilone'},
-  {name:'Teddy Bear',hi:'Teddy',glyph:'T',color:'#b45309',bin:'khilone'},
-  {name:'Toy Car',hi:'Khilona Gaadi',cat:'vehicles',icon:'car',bin:'khilone'},
-  {name:'Guitar',hi:'Khilona Guitar',cat:'music-sports',icon:'guitar',bin:'khilone'},
-  {name:'Book',hi:'Kitaab',cat:'school-objects-tools',icon:'open-book',bin:'kitaabein'},
-  {name:'Pencil',hi:'Pencil',cat:'school-objects-tools',icon:'pencil',bin:'kitaabein'},
-  {name:'Ruler',hi:'Scale',cat:'school-objects-tools',icon:'ruler',bin:'kitaabein'},
-  {name:'Backpack',hi:'Bag',cat:'school-objects-tools',icon:'school-backpack',bin:'kitaabein'},
-  {name:'Shirt',hi:'Kameez',glyph:'S',color:'#22c55e',bin:'kapde'},
-  {name:'Pant',hi:'Pant',glyph:'P',color:'#6366f1',bin:'kapde'},
-  {name:'Cap',hi:'Topi',glyph:'C',color:'#ef4444',bin:'kapde'},
-  {name:'Socks',hi:'Moze',glyph:'M',color:'#f97316',bin:'kapde'}
- ]
+  {name:'Ball',    hi:'Gend',        bin:'khilone',  cat:'school-objects-tools',icon:'soccer-ball'},
+  {name:'Teddy',   hi:'Teddy Bear',  bin:'khilone',  cat:'school-objects-tools',icon:'teddy-bear'},
+  {name:'Toy Car', hi:'Khilona Gaadi',bin:'khilone', cat:'vehicles',icon:'car'},
+  {name:'Guitar',  hi:'Guitar',      bin:'khilone',  cat:'music-sports',icon:'guitar'},
+  {name:'Book',    hi:'Kitaab',      bin:'kitaabein',cat:'school-objects-tools',icon:'open-book'},
+  {name:'Pencil',  hi:'Pencil',      bin:'kitaabein',cat:'school-objects-tools',icon:'pencil'},
+  {name:'Ruler',   hi:'Scale',       bin:'kitaabein',cat:'school-objects-tools',icon:'ruler'},
+  {name:'Backpack',hi:'School Bag',  bin:'kitaabein',cat:'school-objects-tools',icon:'school-backpack'},
+  {name:'Shirt',   hi:'Kameez',      bin:'kapde',    cat:'school-objects-tools',icon:'t-shirt'},
+  {name:'Pant',    hi:'Pant',        bin:'kapde',    cat:'school-objects-tools',icon:'jeans'},
+  {name:'Cap',     hi:'Topi',        bin:'kapde',    cat:'school-objects-tools',icon:'cap'},
+  {name:'Shoes',   hi:'Joote',       bin:'kapde',    cat:'school-objects-tools',icon:'running-shoe'}]
 });
-
 </script></body></html>

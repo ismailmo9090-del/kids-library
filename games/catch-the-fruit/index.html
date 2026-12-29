@@ -1,19 +1,60 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Catch the Fruit</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catch the Fruit</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 #kg-play{touch-action:none}
-.ground{position:absolute;left:-60px;right:-60px;bottom:-46px;height:110px;background:radial-gradient(ellipse at 50% 0%,#4ade80,#16a34a);border-radius:50%}
-.basket{position:absolute;width:210px;height:160px;z-index:5}
-.basket img{width:210px;height:160px}
-.fruit{position:absolute;width:120px;height:120px;z-index:6}
-.fruit img{width:118px;height:118px}
+/* Orchard identity: ek bada ped, canopy upar, basket neeche hero */
+.canopy{position:absolute;left:-70px;right:-70px;top:-160px;height:340px;z-index:0;
+ background:
+ radial-gradient(circle at 22% 243px,#4ade80 0 92px,transparent 93px),
+ radial-gradient(circle at 64% 238px,#4ade80 0 100px,transparent 101px),
+ radial-gradient(circle at 85% 248px,#16a34a 0 86px,transparent 87px),
+ radial-gradient(circle at 12% 195px,#22c55e 0 116px,transparent 117px),
+ radial-gradient(circle at 32% 170px,#16a34a 0 148px,transparent 149px),
+ radial-gradient(circle at 53% 156px,#22c55e 0 162px,transparent 163px),
+ radial-gradient(circle at 74% 170px,#15803d 0 148px,transparent 149px),
+ radial-gradient(circle at 92% 195px,#22c55e 0 116px,transparent 117px);
+ background-repeat:no-repeat}
+.trunk{position:absolute;top:64px;width:62px;height:530px;z-index:0;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
+ background:linear-gradient(90deg,#78350f,#b45309 45%,#92400e);
+ box-shadow:inset -10px 0 0 rgba(0,0,0,.18)}
+.trunk.l{left:44px;transform:rotate(2deg)}
+.trunk.r{right:44px;transform:rotate(-2deg)}
+.basket{position:absolute;width:284px;height:196px;z-index:5}
+.basket .handle{position:absolute;left:42px;top:2px;width:200px;height:112px;z-index:0;
+ border:17px solid #92400e;border-bottom:none;border-radius:130px 130px 0 0;
+ box-shadow:inset 0 6px 0 rgba(255,255,255,.25)}
+.basket .pile{position:absolute;left:17px;top:6px;width:250px;z-index:2;
+ display:flex;flex-wrap:wrap;justify-content:center}
+.basket .pile img{width:58px;height:58px;object-fit:contain;margin:-10px -6px}
+.basket .body{position:absolute;left:12px;top:82px;width:260px;height:114px;z-index:1;
+ clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);
+ background:
+ repeating-linear-gradient(90deg,rgba(69,26,3,.28) 0 7px,transparent 7px 34px),
+ repeating-linear-gradient(0deg,#d97706 0 19px,#b45309 19px 27px,#f59e0b 27px 34px);
+ box-shadow:inset 0 -18px 0 rgba(69,26,3,.25)}
+.basket .rim{position:absolute;left:0;top:64px;width:284px;height:40px;z-index:3;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 50%,#451a03 0 52%,#92400e 54% 72%,#f59e0b 74% 88%,#b45309 90%);
+ box-shadow:0 8px 14px rgba(69,26,3,.35)}
+.basket .shadow{position:absolute;left:32px;bottom:-14px;width:220px;height:34px;z-index:0;
+ border-radius:50%;background:rgba(20,83,45,.35)}
+.fruit{position:absolute;width:132px;height:132px;z-index:6}
+.fruit img{width:130px;height:130px}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Catch the Fruit',prompt:'Basket ghumao!  Move the basket!',bg:'bg-sky-clouds.png',total:10});
+KG.init({title:'Catch the Fruit',prompt:'Move the basket!',bg:'bg-sky-clouds.png',total:10,
+ hud:'minimal',scene:'orchard',mascot:'none',finishStyle:'garden'});
 var FRUITS=['apple','banana','mango','orange','grapes','strawberry','pineapple','pear','peach','lemon','cherries','kiwi'];
-KG.el('div','ground',null,KG.play);
+KG.el('div','canopy',null,KG.play);
+KG.el('div','trunk l',null,KG.play);
+KG.el('div','trunk r',null,KG.play);
+/* Canopy me latke phal + ghaas par phool (props play-top se relative) */
+KG.props([
+ {cat:'fruits-food',icon:'apple',x:150,y:34,w:56},{cat:'fruits-food',icon:'orange',x:360,y:14,w:56},
+ {cat:'fruits-food',icon:'apple',x:590,y:40,w:56},{cat:'fruits-food',icon:'lemon',x:800,y:16,w:56},
+ {cat:'fruits-food',icon:'orange',x:1010,y:38,w:56},
+ {cat:'nature',icon:'purple-flower',x:96,y:452,w:132},{cat:'nature',icon:'yellow-flower',x:1052,y:452,w:132}]);
 var basketEl=KG.el('div','basket',null,KG.play);
-basketEl.style.width='210px';basketEl.style.height='160px';
-KG.icon('school-objects-tools','basket','',basketEl);
+basketEl.innerHTML='<div class="shadow"></div><div class="handle"></div><div class="pile"></div><div class="body"></div><div class="rim"></div>';
+var pileEl=basketEl.querySelector('.pile');
 var basketX=640,targetX=640,lastFruit='';
-var fruit=null,anims=[];
+var fruit=null;
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function spawn(){
   if(KG.state.done||KG.state.score>=10)return;
@@ -21,16 +62,16 @@ function spawn(){
   if(name===lastFruit)name=KG.pick(FRUITS);
   lastFruit=name;
   var el=KG.el('div','fruit',null,KG.play);
-  el.style.width='120px';el.style.height='120px';
+  el.style.width='132px';el.style.height='132px';
   KG.icon('fruits-food',name,'',el);
-  fruit={el:el,name:name,baseX:KG.rand(150,1130),x:0,y:-95,vy:KG.rand(228,252),mode:'fall',t:0,phase:KG.rand(0,6.28)};
+  fruit={el:el,name:name,baseX:KG.rand(190,1090),x:0,y:30,vy:KG.rand(248,274),mode:'fall',t:0,phase:KG.rand(0,6.28)};
   fruit.x=fruit.baseX;
-  KG.prompt('Catch the '+cap(name)+'! ');
+  KG.prompt('Catch the '+cap(name)+'!');
   if(KG.params.autoplay)KG.botClick(basketEl,850);
 }
 function placeBasket(){
-  basketEl.style.left=(basketX-105)+'px';
-  basketEl.style.top='448px';
+  basketEl.style.left=(basketX-142)+'px';
+  basketEl.style.top='340px';
 }
 placeBasket();
 KG.play.addEventListener('pointermove',function(e){
@@ -44,41 +85,43 @@ KG.play.addEventListener('pointerdown',function(e){
   targetX=(e.clientX-r.left)*1280/r.width;
 });
 KG.onTick(function(dt,time){
-  /* Basket glides toward its target (finger/mouse, or the bot tracking fruit). */
   if(KG.params.autoplay&&fruit&&fruit.mode==='fall')targetX=fruit.x;
   var dx=targetX-basketX,maxStep=1050*dt/1000;
   basketX+=Math.max(-maxStep,Math.min(maxStep,dx));
-  basketX=Math.max(105,Math.min(1175,basketX));
+  basketX=Math.max(152,Math.min(1128,basketX));
   placeBasket();
   if(!fruit)return;
   var f=fruit;
   if(f.mode==='fall'){
     f.y+=f.vy*dt/1000;
     f.x=f.baseX+Math.sin(time/340+f.phase)*16;
-    f.el.style.left=(f.x-60)+'px';f.el.style.top=f.y+'px';
+    f.el.style.left=(f.x-66)+'px';f.el.style.top=f.y+'px';
     f.el.style.transform='rotate('+(Math.sin(time/300+f.phase)*10).toFixed(1)+'deg)';
-    if(f.y>=398&&f.y<=492&&Math.abs(f.x-basketX)<102){
+    if(f.y>=294&&f.y<=384&&Math.abs(f.x-basketX)<118){
       f.mode='caught';f.t=0;f.fromX=f.x;f.fromY=f.y;
       KG.addScore();KG.sfx('pop');
-      KG.burst(basketX,470+112,20);
-      KG.prompt('Yummy!  '+KG.state.score+' / 10');
-      if(KG.state.score>=10)KG.after(750,function(){KG.finish('Basket full of fruits! ');});
-      else KG.after(400,spawn);
-    }else if(f.y>=492){
-      f.mode='splat';f.t=0;f.y=492;KG.sfx('boing');
-      KG.prompt('Oops!  Ek aur aayega — one more is coming!');
+      KG.burst(basketX,476,20);
+      KG.prompt('Yummy! '+KG.state.score+' / 10');
+      if(KG.state.score>=10)KG.after(750,function(){KG.finish('Basket full of fruits!');});
+      else KG.after(430,spawn);
+    }else if(f.y>=452){
+      f.mode='splat';f.t=0;f.y=452;KG.sfx('boing');
+      KG.prompt('Oops! Ek aur aayega!');
       KG.after(620,spawn);
     }
   }else if(f.mode==='caught'){
     f.t+=dt;var k=Math.min(1,f.t/300);
-    var cx=f.fromX+(basketX-f.fromX)*k,cy=f.fromY+(478-f.fromY)*k;
-    f.el.style.left=(cx-60)+'px';f.el.style.top=cy+'px';
-    f.el.style.transform='scale('+(1-k*0.72).toFixed(3)+')';
-    f.el.style.opacity=String(1-k*0.6);
-    if(k>=1){f.el.remove();if(fruit===f)fruit=null;}
+    var cx=f.fromX+(basketX-f.fromX)*k,cy=f.fromY+(364-f.fromY)*k;
+    f.el.style.left=(cx-66)+'px';f.el.style.top=cy+'px';
+    f.el.style.transform='scale('+(1-k*0.66).toFixed(3)+')';
+    f.el.style.opacity=String(1-k*0.35);
+    if(k>=1){
+      KG.icon('fruits-food',f.name,'',pileEl);
+      f.el.remove();if(fruit===f)fruit=null;
+    }
   }else if(f.mode==='splat'){
     f.t+=dt;var k2=Math.min(1,f.t/520);
-    f.el.style.top=(492+k2*26)+'px';
+    f.el.style.top=(452+k2*22)+'px';
     f.el.style.transform='scale(1.25,'+(1-k2*0.68).toFixed(3)+')';
     f.el.style.opacity=String(1-k2);
     if(k2>=1){f.el.remove();if(fruit===f)fruit=null;}

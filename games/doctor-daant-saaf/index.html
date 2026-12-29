@@ -1,22 +1,62 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doctor Daant Saaf - Brush the Germs</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doctor Daant Saaf - Brush the Germs</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* B6 identity: speech HUD / clinic scene / no mascot / medal finish.
+   Hero = BIG tooth centre; germs are tap targets ON the tooth.
+   Template shuffles spot positions inline, so nth-child pins them. */
+.mini-tap-clinic::before{content:'';position:absolute;right:44px;top:30px;width:148px;height:148px;z-index:0;
+  border-radius:34px;border:7px solid #fecdd3;box-shadow:0 16px 30px rgba(190,18,60,.22);
+  background:
+    linear-gradient(#e11d48,#e11d48) center/34px 92px no-repeat,
+    linear-gradient(#e11d48,#e11d48) center/92px 34px no-repeat,
+    linear-gradient(180deg,#ffffff,#fff1f2)}
+.mini-tap-clinic .mini-target{width:150px;z-index:3}
+.mini-tap-clinic .mini-target .mini-name,.mini-tap-clinic .mini-target .mini-hi{display:none}
+.mini-tap-clinic .mini-shape{position:relative;width:124px;height:124px;
+  border-radius:46% 54% 52% 48%/56% 44% 56% 44%;
+  background:radial-gradient(circle at 38% 30%,#bbf7d0,#22c55e 58%,#15803d 100%)!important;
+  box-shadow:inset -10px -14px 0 rgba(0,0,0,.16),0 14px 22px rgba(21,128,61,.35)}
+.mini-tap-clinic .mini-shape::before{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle,#14532d 0 7px,transparent 8px) 34px 44px/20px 20px no-repeat,
+    radial-gradient(circle,#14532d 0 7px,transparent 8px) 70px 44px/20px 20px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,.9) 0 3px,transparent 4px) 37px 41px/12px 12px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,.9) 0 3px,transparent 4px) 73px 41px/12px 12px no-repeat}
+.mini-tap-clinic .mini-shape::after{content:'';position:absolute;left:42px;top:66px;width:40px;height:22px;
+  border-bottom:7px solid #14532d;border-radius:50%}
+.mini-tap-clinic .mini-target:nth-child(1){left:478px!important;top:56px!important}
+.mini-tap-clinic .mini-target:nth-child(2){left:648px!important;top:44px!important}
+.mini-tap-clinic .mini-target:nth-child(3){left:714px!important;top:158px!important}
+.mini-tap-clinic .mini-target:nth-child(4){left:468px!important;top:196px!important}
+.mini-tap-clinic .mini-target:nth-child(5){left:656px!important;top:224px!important}
+.mini-tap-clinic .mini-target:nth-child(6){left:562px!important;top:326px!important}
+.mini-tap-clinic .mini-target:nth-child(7){left:76px!important;top:56px!important}
+.mini-tap-clinic .mini-target:nth-child(8){left:70px!important;top:372px!important}
+.mini-tap-clinic .mini-target:nth-child(9){left:1046px!important;top:380px!important}
+.mini-tap-clinic img.mini-target-img{width:172px;height:172px;background:none;padding:0;border-radius:0}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.tapTargets({
   title:'Doctor Daant Saaf',
-  prompt:'Brush karo! Sirf hare germs ko tap karo - Brush the green germs!',
+  prompt:'Germs tap karo!',
   bg:'bg-sky-clouds.png',
-  finish:'Daant saaf chamak gaye! Doctor khush! Shabash!',
+  hud:'speech',
+  scene:'clinic',
+  mascot:'none',
+  finishStyle:'medal',
+  finish:'Daant chamak gaye! Shabash!',
+  props:[
+    {cat:'emotions-body',icon:'tooth',x:410,y:2,w:460}
+  ],
   targets:[
-    {name:'Germ',hi:'Germ',color:'#16a34a',glyph:'●',target:true},
-    {name:'Germ',hi:'Germ',color:'#22c55e',glyph:'★',target:true},
-    {name:'Germ',hi:'Germ',color:'#15803d',glyph:'▲',target:true},
-    {name:'Germ',hi:'Germ',color:'#4ade80',glyph:'■',target:true},
-    {name:'Germ',hi:'Germ',color:'#16a34a',glyph:'✚',target:true},
-    {name:'Germ',hi:'Germ',color:'#22c55e',glyph:'●',target:true}
+    {name:'Germ',color:'#22c55e',glyph:' ',target:true},
+    {name:'Germ',color:'#16a34a',glyph:' ',target:true},
+    {name:'Germ',color:'#4ade80',glyph:' ',target:true},
+    {name:'Germ',color:'#22c55e',glyph:' ',target:true},
+    {name:'Germ',color:'#15803d',glyph:' ',target:true},
+    {name:'Germ',color:'#4ade80',glyph:' ',target:true}
   ],
   decoys:[
-    {name:'Clean Tooth',hi:'Saaf Daant',color:'#ffffff',glyph:'U'},
-    {name:'Clean Tooth',hi:'Saaf Daant',color:'#f8fafc',glyph:'U'},
-    {name:'Clean Tooth',hi:'Saaf Daant',color:'#ffffff',glyph:'U'},
-    {name:'Clean Tooth',hi:'Saaf Daant',color:'#f1f5f9',glyph:'U'}
+    {name:'Stethoscope',cat:'objects-tools',icon:'stethoscope'},
+    {name:'Toothbrush',cat:'objects-tools',icon:'toothbrush'},
+    {name:'First Aid',cat:'objects-tools',icon:'first-aid-kit'}
   ]
 });
 </script></body></html>

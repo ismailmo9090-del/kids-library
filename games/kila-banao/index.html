@@ -1,30 +1,92 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kila Banao - Build a Castle</title>
-<link rel="stylesheet" href="../_shared/kids.css">
-</head>
-<body>
-<script src="../_shared/kids.js"></script>
-<script src="../_shared/mini.js"></script>
-<script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kila Banao - Build a Castle</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* B5 identity: kila pahadi par banta hai. Ribbon HUD, mascot none, trophy
+   finish. Pieces glyph-square nahi — CSS se bane asli castle hisse:
+   neenv, do minar (lal chhat), battlement wali deewar, lakdi darwaza,
+   upar jhanda. Placed pieces absolute composition me judte hain taaki
+   aadha bana kila bhi bada aur pehchana jaane wala lage. */
+#kg-stage[data-scene="castle"] #kg-scene-ground{height:270px;
+  background:radial-gradient(ellipse 340px 120px at 50% 118%,rgba(254,243,199,.95) 52%,transparent 54%),
+    radial-gradient(ellipse 980px 300px at 50% 138%,#86efac 54%,#4ade80 70%,transparent 71%)}
+.mini-build-castle .mini-scene{left:0;top:0;width:1280px;height:442px}
+.mini-build-castle .mini-placed{position:absolute;animation:kg-pop .45s ease}
+.mini-build-castle .mini-placed .mini-name,.mini-build-castle .mini-placed .mini-hi{display:none}
+.mini-build-castle .mini-shape{font-size:0;color:transparent;border-radius:10px;position:relative;
+  box-shadow:inset 0 -14px 0 rgba(15,23,42,.14),0 16px 24px rgba(15,23,42,.22)}
+/* --- hisso ki drawing (option tray aur scene dono me wahi shape) --- */
+.mini-build-castle [data-name="Foundation"] .mini-shape{
+  clip-path:polygon(3% 0,97% 0,100% 100%,0 100%);border-radius:0;
+  background:repeating-linear-gradient(90deg,rgba(71,85,105,.45) 0 4px,transparent 4px 74px),
+    linear-gradient(180deg,#a8b6c8,#64748b)!important}
+.mini-build-castle [data-name="Left Tower"] .mini-shape,
+.mini-build-castle [data-name="Right Tower"] .mini-shape{
+  background:radial-gradient(ellipse 10% 7% at 50% 38%,#334155 92%,transparent 96%),
+    radial-gradient(ellipse 10% 7% at 50% 66%,#334155 92%,transparent 96%),
+    repeating-linear-gradient(90deg,#b9c8dc 0 14%,transparent 14% 24%) 0 0/100% 7% no-repeat,
+    repeating-linear-gradient(0deg,rgba(71,85,105,.45) 0 4px,transparent 4px 44px),
+    linear-gradient(90deg,#dbe4f0,#aebdd2 55%,#8fa3bd)!important}
+.mini-build-castle [data-name="Left Tower"] .mini-shape::before,
+.mini-build-castle [data-name="Right Tower"] .mini-shape::before{content:'';position:absolute;
+  left:-10%;right:-10%;top:-27%;height:29%;background:linear-gradient(180deg,#f87171,#dc2626);
+  clip-path:polygon(50% 0,100% 100%,0 100%)}
+.mini-build-castle [data-name="Wall"] .mini-shape{
+  background:radial-gradient(ellipse 4% 9% at 20% 44%,#334155 92%,transparent 96%),
+    radial-gradient(ellipse 4% 9% at 80% 44%,#334155 92%,transparent 96%),
+    repeating-linear-gradient(90deg,#c3d0e2 0 9%,transparent 9% 16%) 0 0/100% 15% no-repeat,
+    repeating-linear-gradient(0deg,rgba(100,116,139,.32) 0 3px,transparent 3px 42px),
+    linear-gradient(180deg,#d7e1ee,#a9bcd4)!important}
+.mini-build-castle [data-name="Gate"] .mini-shape{border-radius:999px 999px 8px 8px;
+  background:radial-gradient(circle at 72% 58%,transparent 0 7%,#facc15 8% 11%,transparent 12%),
+    repeating-linear-gradient(90deg,rgba(69,26,3,.5) 0 4px,transparent 4px 30px),
+    linear-gradient(180deg,#b45309,#92400e)!important}
+.mini-build-castle [data-name="Flag"] .mini-shape{background:transparent!important;box-shadow:none;border-radius:0}
+.mini-build-castle [data-name="Flag"] .mini-shape::before{content:'';position:absolute;
+  left:8%;top:0;width:9%;height:100%;background:linear-gradient(90deg,#92400e,#b45309);border-radius:6px}
+.mini-build-castle [data-name="Flag"] .mini-shape::after{content:'';position:absolute;
+  left:17%;top:3%;width:80%;height:46%;background:linear-gradient(180deg,#f87171,#dc2626);
+  clip-path:polygon(0 0,100% 50%,0 100%)}
+/* --- scene composition: kila bada, pahadi par --- */
+.mini-build-castle .mini-placed-0{left:320px;bottom:10px}
+.mini-build-castle .mini-placed-0 .mini-shape{width:640px;height:72px}
+.mini-build-castle .mini-placed-1{left:252px;bottom:72px}
+.mini-build-castle .mini-placed-2{left:858px;bottom:72px}
+.mini-build-castle .mini-placed-1 .mini-shape,.mini-build-castle .mini-placed-2 .mini-shape{width:170px;height:252px}
+.mini-build-castle .mini-placed-3{left:420px;bottom:72px}
+.mini-build-castle .mini-placed-3 .mini-shape{width:440px;height:212px}
+.mini-build-castle .mini-placed-4{left:566px;bottom:72px}
+.mini-build-castle .mini-placed-4 .mini-shape{width:148px;height:172px}
+.mini-build-castle .mini-placed-5{left:596px;bottom:284px}
+.mini-build-castle .mini-placed-5 .mini-shape{width:104px;height:112px}
+/* --- options = pathar ki tray --- */
+.mini-build-castle .mini-opts{bottom:14px;gap:28px}
+.mini-build-castle .mini-opt{width:302px;height:156px;border:5px solid #cbd5e1;border-radius:22px;
+  background:linear-gradient(180deg,#ffffff,#e8eef6);padding-top:8px}
+.mini-build-castle .mini-opt .mini-shape{width:150px;height:96px}
+.mini-build-castle .mini-opt[data-name="Left Tower"] .mini-shape,
+.mini-build-castle .mini-opt[data-name="Right Tower"] .mini-shape{width:74px;height:104px;margin-top:26px}
+.mini-build-castle .mini-opt[data-name="Gate"] .mini-shape{width:82px;height:104px}
+.mini-build-castle .mini-opt[data-name="Flag"] .mini-shape{width:96px;height:104px}
+.mini-build-castle .mini-opt .mini-name{font-size:30px;color:#334155}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.build({
-  title:'Kila Banao - Build a Castle',
-  prompt:'Sahi hissa chuno, kila banao!',
+  title:'Kila Banao',
+  prompt:'Kila banao! Sahi hissa chuno',
   bg:'bg-grass-park.png',
+  hud:'ribbon',
   scene:'castle',
+  mascot:'none',
+  finishStyle:'trophy',
   finish:'Kila ban gaya! Castle ready!',
+  props:[
+    {cat:'nature',icon:'tree',x:-118,y:118,w:424},
+    {cat:'nature',icon:'pine-tree',x:978,y:108,w:424}
+  ],
   pieces:[
-    {name:'Foundation',hi:'Neenv',glyph:'■',color:'#78716c'},
-    {name:'Wall',hi:'Deewar',glyph:'▦',color:'#a16207'},
-    {name:'Tower',hi:'Minar',glyph:'▲',color:'#7c3aed'},
-    {name:'Gate',hi:'Darwaza',glyph:'●',color:'#92400e'},
-    {name:'Flag',hi:'Jhanda',glyph:'★',color:'#dc2626'},
-    {name:'Treasure',hi:'Khazana',glyph:'◆',color:'#f59e0b'}
+    {name:'Foundation',color:'#94a3b8'},
+    {name:'Left Tower',color:'#aebdd2'},
+    {name:'Right Tower',color:'#aebdd2'},
+    {name:'Wall',color:'#c3d0e2'},
+    {name:'Gate',color:'#92400e'},
+    {name:'Flag',color:'#dc2626'}
   ]
 });
-</script>
-</body>
-</html>
+</script></body></html>

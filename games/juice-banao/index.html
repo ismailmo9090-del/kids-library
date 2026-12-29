@@ -1,17 +1,59 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juice Banao - Make Juice</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juice Banao - Make Juice</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* B6 identity: cloud HUD / juice scene / parrot mascot / garden finish.
+   Hero = BIG glass centre; each fruit fills a juice layer inside it. */
+.mini-build-juice .mini-scene{left:462px;top:2px;width:356px;height:442px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(224,242,254,.30));
+  border:9px solid rgba(255,255,255,.95);border-radius:38px 38px 104px 104px;
+  box-shadow:0 24px 42px rgba(3,105,161,.30),inset 0 0 0 4px rgba(186,230,253,.8)}
+.mini-build-juice .mini-scene::before{content:'';position:absolute;left:0;right:0;bottom:0;height:0;z-index:0;
+  background:linear-gradient(180deg,#fbbf24,#f97316 55%,#ea580c)}
+.mini-build-juice .mini-scene:has(.mini-placed-0)::before{height:19%}
+.mini-build-juice .mini-scene:has(.mini-placed-1)::before{height:36%}
+.mini-build-juice .mini-scene:has(.mini-placed-2)::before{height:52%}
+.mini-build-juice .mini-scene:has(.mini-placed-3)::before{height:67%}
+.mini-build-juice .mini-scene:has(.mini-placed-4)::before{height:82%}
+.mini-build-juice .mini-scene:has(.mini-placed-5)::before{height:95%}
+.mini-build-juice .mini-scene::after{content:'';position:absolute;right:64px;top:-46px;width:28px;height:330px;z-index:1;
+  border-radius:14px;transform:rotate(16deg);
+  background:repeating-linear-gradient(180deg,#ec4899 0 26px,#ffffff 26px 52px);
+  box-shadow:0 8px 16px rgba(3,105,161,.25)}
+.mini-build-juice .mini-placed{position:absolute;left:50%;transform:translateX(-50%);z-index:2}
+.mini-build-juice .mini-placed .mini-name,.mini-build-juice .mini-placed .mini-hi{display:none}
+.mini-build-juice .mini-placed-img{width:152px;height:152px}
+.mini-build-juice .mini-placed-0{bottom:-8px}
+.mini-build-juice .mini-placed-1{bottom:64px}
+.mini-build-juice .mini-placed-2{bottom:136px}
+.mini-build-juice .mini-placed-3{bottom:206px}
+.mini-build-juice .mini-placed-4{bottom:274px}
+.mini-build-juice .mini-placed-5{bottom:330px}
+.mini-build-juice .mini-placed-5 .mini-placed-img{width:130px;height:130px}
+.mini-build-juice .mini-opts{bottom:12px;gap:28px}
+.mini-build-juice .mini-opt{width:300px;height:150px;border:5px solid #7dd3fc;border-radius:26px;
+  background:linear-gradient(180deg,#ffffff,#f0f9ff)}
+.mini-build-juice .mini-opt-img{width:92px;height:92px}
+.mini-build-juice .mini-opt .mini-name{font-size:30px;color:#075985}
+#kg-stage[data-hud="cloud"] #kg-mascot{width:162px;height:162px;top:112px;left:4px}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.build({
   title:'Juice Banao',
-  prompt:'Juice banao! Taaza taaza juice - Make fresh juice!',
-  bg:'bg-sunset.png',
-  scene:'generic',
-  finish:'Juice taiyaar! Thanda thanda juice! Shabash!',
+  prompt:'Glass me phal dalo!',
+  bg:'bg-sky-clouds.png',
+  hud:'cloud',
+  scene:'juice',
+  mascot:'animals/parrot',
+  finishStyle:'garden',
+  finish:'Juice taiyaar! Thanda thanda!',
+  props:[
+    {cat:'fruits-food',icon:'lemon',x:70,y:306,w:138},
+    {cat:'fruits-food',icon:'pineapple',x:1072,y:286,w:150}
+  ],
   pieces:[
-    {name:'Orange',hi:'Santra',cat:'fruits-food',icon:'orange'},
-    {name:'Squeeze Lemon',hi:'Nimbu Nichodo',cat:'fruits-food',icon:'lemon'},
-    {name:'Glass',hi:'Glass',color:'#38bdf8',glyph:'U'},
-    {name:'Ice',hi:'Barf',color:'#bae6fd',glyph:'■'},
-    {name:'Straw',hi:'Straw',color:'#ec4899',glyph:'/'},
-    {name:'Juice Ready',hi:'Juice Taiyaar',color:'#f97316',glyph:'U'}
+    {name:'Orange',cat:'fruits-food',icon:'orange'},
+    {name:'Lemon',cat:'fruits-food',icon:'lemon'},
+    {name:'Strawberry',cat:'fruits-food',icon:'strawberry'},
+    {name:'Pineapple',cat:'fruits-food',icon:'pineapple'},
+    {name:'Grapes',cat:'fruits-food',icon:'grapes'},
+    {name:'Watermelon',cat:'fruits-food',icon:'watermelon'}
   ]
 });
 </script></body></html>

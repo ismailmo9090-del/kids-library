@@ -1,16 +1,40 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Monkey Maze</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.panel{position:absolute;left:46px;top:24px;width:880px;height:560px;background:#fef9c3;border:8px solid #166534;border-radius:26px;box-shadow:0 14px 0 rgba(0,0,0,.18)}
-.cell{position:absolute;width:80px;height:80px}
-.banana{position:absolute;width:64px;height:64px;z-index:3}
-.banana img{width:62px;height:62px}
-.monkey{position:absolute;width:74px;height:74px;z-index:5}
-.monkey img{width:72px;height:72px}
-.flag{position:absolute;font-size:34px;z-index:2}
-.pad-btn{position:absolute;width:94px;height:94px;border-radius:30px;border:6px solid #fff;background:#f97316;color:#fff;font-size:52px;font-weight:800;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-family:inherit}
-.pad-btn:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
-.pad-label{position:absolute;width:300px;text-align:center;font-size:34px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monkey Maze</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Maze identity: upar se dikhta hedge maze, ret wala rasta saaf */
+.grass{position:absolute;left:-90px;right:-90px;top:428px;bottom:-70px;z-index:0;
+ border-radius:50% 50% 0 0/170px 170px 0 0;
+ background:linear-gradient(180deg,#86efac,#4ade80 40%,#22c55e)}
+.panel{position:absolute;left:44px;top:4px;width:816px;height:528px;z-index:1;
+ background:linear-gradient(180deg,#fef9c3,#fde68a);
+ border:10px solid #14532d;border-radius:38px;
+ box-shadow:0 16px 0 rgba(0,0,0,.16),0 24px 40px rgba(20,83,45,.30)}
+.cell{position:absolute;width:72px;height:72px;z-index:1}
+.hedge{position:absolute;z-index:2;border-radius:9px;
+ background:
+ radial-gradient(circle 5px at 30% 40%,rgba(187,247,208,.8) 62%,transparent 63%),
+ radial-gradient(circle 4px at 68% 62%,rgba(187,247,208,.65) 62%,transparent 63%),
+ linear-gradient(180deg,#22c55e,#15803d 70%,#166534);
+ box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 6px rgba(20,83,45,.35)}
+.pad-start{position:absolute;width:60px;height:60px;border-radius:50%;z-index:2;
+ border:6px dashed rgba(180,83,9,.75);background:rgba(255,255,255,.55)}
+.pad-goal{position:absolute;width:66px;height:66px;border-radius:50%;z-index:2;
+ border:7px solid #f59e0b;background:radial-gradient(circle,#fef9c3 0 46%,rgba(253,224,71,.55) 72%);
+ box-shadow:0 0 0 6px rgba(245,158,11,.30),0 0 34px 8px rgba(250,204,21,.65)}
+.banana{position:absolute;width:152px;height:152px;z-index:4}
+.banana img{width:150px;height:150px}
+.monkey{position:absolute;width:150px;height:150px;z-index:5}
+.monkey img{width:148px;height:148px}
+.pad-btn{position:absolute;width:104px;height:104px;border-radius:50%;z-index:5;
+ border:7px solid #fff;cursor:pointer;font-family:inherit;
+ background:radial-gradient(circle at 34% 28%,#fdba74,#f97316 58%,#ea580c);
+ box-shadow:0 9px 0 rgba(154,52,18,.85),0 16px 24px rgba(0,0,0,.25);
+ display:flex;align-items:center;justify-content:center}
+.pad-btn:active{transform:translateY(5px);box-shadow:0 4px 0 rgba(154,52,18,.85)}
+.pad-btn .tri{width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;
+ border-bottom:34px solid #fff;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.pad-label{position:absolute;width:300px;text-align:center;font-size:36px;font-weight:800;color:#14532d;
+ text-shadow:0 2px 0 rgba(255,255,255,.75)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-var COLS=11,ROWS=7,CELL=80,PX=46,PY=24;
+var COLS=11,ROWS=7,CELL=72,PX=56,PY=16;
 var DIRS={up:{dx:0,dy:-1,wall:'n',opp:'s'},down:{dx:0,dy:1,wall:'s',opp:'n'},
           left:{dx:-1,dy:0,wall:'w',opp:'e'},right:{dx:1,dy:0,wall:'e',opp:'w'}};
 function genMaze(){
@@ -50,43 +74,54 @@ do{
   while(k!=='0,0'){path.unshift(res.prev[k].dir);k=res.prev[k].from;}
 }while((path.length<18||path.length>42)&&tries<300);
 var distToGoal=bfs(cells,COLS-1,ROWS-1).dist;
-KG.init({title:' Monkey Maze',prompt:'Bandar ko kela tak le jao!  Help Monkey reach the banana!',bg:'bg-jungle.png',total:path.length});
+KG.init({title:'Monkey Maze',prompt:'Bandar ko kela tak le jao!',bg:'bg-sky-clouds.png',total:path.length,
+ hud:'minimal',scene:'maze',mascot:'animals/monkey',finishStyle:'garden'});
+KG.el('div','grass',null,KG.play);
+KG.props([{cat:'nature',icon:'purple-flower',x:896,y:492,w:126},{cat:'nature',icon:'yellow-flower',x:1122,y:492,w:126}]);
 KG.el('div','panel',null,KG.play);
 for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){
-  var cell=cells[y][x],d=KG.el('div','cell',null,KG.play);
+  var d=KG.el('div','cell',null,KG.play);
   d.style.left=(PX+x*CELL)+'px';d.style.top=(PY+y*CELL)+'px';
-  d.style.width='80px';d.style.height='80px';
-  d.style.background=((x+y)%2)?'rgba(254,249,195,.92)':'rgba(255,255,255,.92)';
-  var W='7px solid #166534',T='1px solid rgba(22,101,52,.14)';
-  d.style.borderTop=cell.n?W:T;d.style.borderBottom=cell.s?W:T;
-  d.style.borderLeft=cell.w?W:T;d.style.borderRight=cell.e?W:T;
-  if(x===0)d.style.borderTopLeftRadius='18px';
-  if(x===COLS-1&&y===0)d.style.borderTopRightRadius='18px';
-  if(x===0&&y===ROWS-1)d.style.borderBottomLeftRadius='18px';
-  if(x===COLS-1&&y===ROWS-1)d.style.borderBottomRightRadius='18px';
+  d.style.width='72px';d.style.height='72px';
+  d.style.background=((x+y)%2)?'rgba(254,243,199,.95)':'rgba(255,251,235,.95)';
 }
-var flag=KG.el('div','flag','',KG.play);
-flag.style.left=(PX+8)+'px';flag.style.top=(PY+2)+'px';
+/* Hedge deewarein: har wall ek mota rounded segment */
+function hedge(x,y,w,h){
+  var s=KG.el('div','hedge',null,KG.play);
+  s.style.left=x+'px';s.style.top=y+'px';s.style.width=w+'px';s.style.height=h+'px';
+}
+for(var hy=0;hy<ROWS;hy++)for(var hx=0;hx<COLS;hx++){
+  var cell=cells[hy][hx];
+  if(cell.n)hedge(PX+hx*CELL-8,PY+hy*CELL-8,CELL+16,17);
+  if(cell.w)hedge(PX+hx*CELL-8,PY+hy*CELL-8,17,CELL+16);
+  if(hx===COLS-1&&cell.e)hedge(PX+COLS*CELL-8,PY+hy*CELL-8,17,CELL+16);
+  if(hy===ROWS-1&&cell.s)hedge(PX+hx*CELL-8,PY+ROWS*CELL-8,CELL+16,17);
+}
+var startPad=KG.el('div','pad-start',null,KG.play);
+startPad.style.left=(PX+6)+'px';startPad.style.top=(PY+6)+'px';
+var goalPad=KG.el('div','pad-goal',null,KG.play);
+goalPad.style.left=(PX+(COLS-1)*CELL+3)+'px';
+goalPad.style.top=(PY+(ROWS-1)*CELL+3)+'px';
 var bananaEl=KG.el('div','banana kg-bob',null,KG.play);
-bananaEl.style.left=(PX+(COLS-1)*CELL+8)+'px';
-bananaEl.style.top=(PY+(ROWS-1)*CELL+9)+'px';
-bananaEl.style.width='64px';bananaEl.style.height='64px';
+bananaEl.style.left=(PX+(COLS-1)*CELL-40)+'px';
+bananaEl.style.top=(PY+(ROWS-1)*CELL-41)+'px';
+bananaEl.style.width='152px';bananaEl.style.height='152px';
 KG.icon('fruits-food','banana','',bananaEl);
 var monkeyEl=KG.el('div','monkey',null,KG.play);
-monkeyEl.style.width='74px';monkeyEl.style.height='74px';
+monkeyEl.style.width='150px';monkeyEl.style.height='150px';
 KG.icon('animals','monkey','',monkeyEl);
 var mx=0,my=0,hop=null,shake=0,stepIdx=0;
-function monkeyPos(cx,cy){return{x:PX+cx*CELL+3,y:PY+cy*CELL+3};}
+function monkeyPos(cx,cy){return{x:PX+cx*CELL-39,y:PY+cy*CELL-40};}
 function placeMonkey(px,py){monkeyEl.style.left=px+'px';monkeyEl.style.top=py+'px';}
 var p0=monkeyPos(0,0);placeMonkey(p0.x,p0.y);
-var label=KG.el('div','pad-label','Move! ',KG.play);
-label.style.left='938px';label.style.top='52px';
+var label=KG.el('div','pad-label','Move!',KG.play);
+label.style.left='908px';label.style.top='26px';
 var btns={};
-[['up','⬆',1041,116],['left','⬅',941,222],['right','',1141,222],['down','⬇',1041,328]]
+[['up',0,1006,86],['left',270,892,200],['right',90,1120,200],['down',180,1006,314]]
 .forEach(function(b){
-  var btn=KG.el('button','pad-btn',b[1],KG.play);
+  var btn=KG.el('button','pad-btn','<span class="tri" style="transform:rotate('+b[1]+'deg)"></span>',KG.play);
   btn.style.left=b[2]+'px';btn.style.top=b[3]+'px';
-  btn.style.width='94px';btn.style.height='94px';
+  btn.style.width='104px';btn.style.height='104px';
   btn.addEventListener('click',function(){move(b[0]);});
   btns[b[0]]=btn;
 });
@@ -100,7 +135,7 @@ function move(dir){
   var d=DIRS[dir];
   if(cells[my][mx][d.wall]){
     shake=380;KG.sfx('boing');
-    KG.prompt('Deewar hai!  That way is blocked!');
+    KG.prompt('Deewar hai! That way is blocked!');
     return;
   }
   var from=monkeyPos(mx,my);
@@ -109,10 +144,10 @@ function move(dir){
   KG.sfx('pop');
   KG.setScore(path.length-distToGoal[mx+','+my]);
   if(mx===COLS-1&&my===ROWS-1){
-    KG.burst(PX+(COLS-1)*CELL+40,PY+(ROWS-1)*CELL+40+112,36);
+    KG.burst(PX+(COLS-1)*CELL+36,PY+(ROWS-1)*CELL+36+70,36);
     KG.correctFx(bananaEl);
-    KG.prompt('Kela mil gaya! ');
-    KG.after(850,function(){KG.finish('Monkey got the banana! ');});
+    KG.prompt('Kela mil gaya!');
+    KG.after(850,function(){KG.finish('Monkey got the banana!');});
     return;
   }
   if(KG.params.autoplay){stepIdx++;botNext();}
@@ -125,7 +160,7 @@ KG.onTick(function(dt){
   if(hop){
     hop.t+=dt;var k=Math.min(1,hop.t/320);
     var px=hop.from.x+(hop.to.x-hop.from.x)*k;
-    var py=hop.from.y+(hop.to.y-hop.from.y)*k-Math.sin(k*Math.PI)*20;
+    var py=hop.from.y+(hop.to.y-hop.from.y)*k-Math.sin(k*Math.PI)*18;
     placeMonkey(px,py);
     if(k>=1)hop=null;
   }else if(shake>0){

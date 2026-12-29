@@ -1,1 +1,73 @@
-<!doctype html><html><head><meta charset="utf-8"><title>JCB Khudai Khazana</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.reveal({title:'JCB Khudai Khazana',prompt:'Mitti khodo, khazana dhundho!',bg:'bg-farm.png',finish:'Khazana mil gaya!',cover:{name:'Mitti Khodo',hi:'Dig Here',color:'#92400e',glyph:'▼'},items:[{name:'Sona',hi:'Gold Coin',color:'#f59e0b',glyph:'★'},{name:'Heera',hi:'Diamond',color:'#38bdf8',glyph:'◆'},{name:'Purani Haddi',hi:'Fossil',color:'#d6d3d1',glyph:'●'},{name:'Moti',hi:'Pearl',color:'#f9a8d4',glyph:'●'},{name:'Chaabi',hi:'Key',color:'#eab308',glyph:'⚿'},{name:'Khazana',hi:'Treasure',color:'#b45309',glyph:'★'}]});</script></body></html>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JCB Khudai Khazana</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Road HUD + construction site: big tractor hero on the left, six BIG
+   dirt mounds on the right sitting on a dirt floor. Every label sits on
+   a dark soil pill at 34px — readable on closed mounds AND on opened
+   (golden) mounds, never pale-on-pale, never clipped. */
+#tractor{position:absolute;left:-30px;top:176px;width:368px;height:368px;z-index:3;pointer-events:none;
+  transform:scale(1.28);transform-origin:50% 100%;
+  object-fit:contain;filter:drop-shadow(0 20px 16px rgba(69,26,3,.4))}
+#dirt{position:absolute;left:0;right:0;bottom:0;height:118px;z-index:0;pointer-events:none;
+  border-radius:50% 50% 0 0/32px 32px 0 0;border-top:10px solid #d6a35c;
+  background:
+   radial-gradient(circle at 16% 60%,rgba(254,243,199,.4) 0 8px,transparent 9px),
+   radial-gradient(circle at 42% 78%,rgba(69,26,3,.45) 0 9px,transparent 10px),
+   radial-gradient(circle at 68% 56%,rgba(254,243,199,.38) 0 8px,transparent 9px),
+   radial-gradient(circle at 90% 74%,rgba(69,26,3,.45) 0 9px,transparent 10px),
+   linear-gradient(180deg,#b45309,#78350f)}
+.mini-grid{left:356px;right:20px;top:6px;gap:18px 20px;z-index:3}
+.mini-reveal-construction .mini-reveal{width:288px;height:274px;border:none;
+  border-radius:50% 50% 28px 28px/80% 80% 28px 28px;
+  box-shadow:0 14px 0 rgba(69,26,3,.3),0 24px 34px rgba(69,26,3,.28);
+  background:
+   radial-gradient(circle at 30% 62%,rgba(254,243,199,.42) 0 10px,transparent 11px),
+   radial-gradient(circle at 66% 44%,rgba(254,243,199,.36) 0 8px,transparent 9px),
+   radial-gradient(circle at 52% 80%,rgba(69,26,3,.35) 0 12px,transparent 13px),
+   radial-gradient(circle at 80% 70%,rgba(254,243,199,.3) 0 7px,transparent 8px),
+   linear-gradient(180deg,#e0aa63,#b45309 58%,#92400e)}
+.mini-reveal-construction .mini-reveal:hover{transform:translateY(-5px) rotate(-1deg)}
+.mini-reveal-img{width:172px;height:172px;margin-top:22px}
+.mini-reveal-img[src*="shovel"]{transform:scale(1.6)}
+.mini-reveal-img[src*="coin"]{transform:scale(1.28)}
+.mini-reveal-img[src*="bone"]{transform:scale(1.22)}
+.mini-reveal-img[src*="treasure-chest"]{transform:scale(1.16)}
+.mini-reveal-img[src*="gem"]{transform:scale(1.1)}
+.mini-reveal .mini-name{font-size:34px;line-height:1.08;color:#fff7ed;
+  background:rgba(69,26,3,.9);border:3px solid rgba(254,243,199,.85);
+  border-radius:999px;padding:6px 20px;margin-top:2px;max-width:94%;
+  box-shadow:0 6px 0 rgba(69,26,3,.4);white-space:nowrap}
+.mini-reveal .mini-hi{display:none}
+.mini-reveal.kg-correct{outline:none!important;
+  background:
+   radial-gradient(ellipse 250px 180px at 50% 58%,rgba(253,224,71,.95),rgba(217,164,65,.75) 62%,rgba(180,83,9,.9) 82%),
+   linear-gradient(180deg,#e0aa63,#92400e)!important;
+  box-shadow:0 0 0 7px #facc15,0 14px 0 rgba(69,26,3,.3)}
+.kg-prop[src*="shovel"]{transform:scale(2.6) rotate(-14deg)}
+.kg-prop[src*="rock"]{transform:scale(1.5)}
+.mini-reveal .mini-shape{width:126px;height:126px;border-radius:50%;color:transparent;border:6px solid #fff;
+  box-shadow:inset -16px -18px 0 rgba(0,0,0,.14),inset 14px 14px 0 rgba(255,255,255,.65),0 14px 20px rgba(69,26,3,.3)}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+var L=KG.params.lang;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
+MINI.reveal({
+ title:T('Dig for Treasure','खुदाई ख़ज़ाना','JCB Khudai Khazana'),
+ prompt:T('Dig the mounds! Find treasure!','मिट्टी खोदो! ख़ज़ाना ढूँढो!','Mitti khodo, khazana dhundho!'),
+ bg:'bg-farm.png',hud:'road',scene:'construction',mascot:'none',finishStyle:'trophy',
+ finish:T('Treasure found!','ख़ज़ाना मिल गया!','Khazana mil gaya!'),
+ props:[
+  {cat:'objects-tools',icon:'shovel',x:252,y:110,w:112,z:2},
+  {cat:'nature',icon:'rock',x:226,y:486,w:104,z:2},
+  {cat:'nature',icon:'grass',x:84,y:500,w:128,z:2}],
+ cover:{name:T('Dig here!','यहाँ खोदो!','Yahan khodo!'),cat:'objects-tools',icon:'shovel'},
+ items:[
+  {name:T('Gold Coin','सोना','Sona'),cat:'objects-tools',icon:'coin'},
+  {name:T('Diamond','हीरा','Heera'),cat:'school-objects-tools',icon:'gem'},
+  {name:T('Fossil Bone','पुरानी हड्डी','Purani Haddi'),cat:'objects-tools',icon:'bone'},
+  {name:T('Pearl','मोती','Moti'),glyph:'',color:'#fdf2f8'},
+  {name:T('Old Key','पुरानी चाबी','Purani Chaabi'),cat:'school-objects-tools',icon:'old-key'},
+  {name:T('Treasure','ख़ज़ाना','Khazana'),cat:'objects-tools',icon:'treasure-chest'}]
+});
+var dirt=KG.el('div',null,null,KG.play);dirt.id='dirt';
+var tractor=KG.el('img',null,null,KG.play);tractor.id='tractor';tractor.alt='';
+tractor.src=KG.iconSrc('vehicles','tractor');
+</script></body></html>

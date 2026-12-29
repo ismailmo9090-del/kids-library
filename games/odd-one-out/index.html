@@ -1,13 +1,29 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odd One Out</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.ring{position:absolute;left:330px;top:2px;width:620px;height:604px;border:10px dashed #db2777;border-radius:52px;background:#ffffff}
-.grid{position:absolute;left:365px;top:27px;display:grid;grid-template-columns:repeat(3,170px);grid-template-rows:repeat(3,170px);gap:20px}
-.cell{background:#fff;border-radius:24px;display:flex;align-items:center;justify-content:center}
-.cell img{width:128px;height:128px}
-.faded{opacity:.35}
-.side{position:absolute;top:210px;width:250px;text-align:center;font-size:44px;font-weight:800;color:#831843;line-height:1.15}
-.side .big{font-size:96px}
+/* Identity: picnic — checkered blanket par plates, ek plate alag */
+.blanket{position:absolute;left:298px;top:12px;width:684px;height:584px;border-radius:38px;pointer-events:none;
+ background-color:#fff7ed;
+ background-image:repeating-linear-gradient(0deg,rgba(239,68,68,.30) 0 44px,transparent 44px 88px),
+  repeating-linear-gradient(90deg,rgba(239,68,68,.30) 0 44px,transparent 44px 88px);
+ border:7px solid rgba(255,255,255,.95);box-shadow:0 18px 34px rgba(60,30,10,.28),inset 0 0 0 4px rgba(239,68,68,.25);
+ transform:rotate(-.7deg)}
+.grid{position:absolute;left:370px;top:34px;display:grid;grid-template-columns:repeat(3,168px);grid-template-rows:repeat(3,168px);gap:18px}
+.cell{border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;
+ background:radial-gradient(circle at 50% 42%,#ffffff 0 58%,#ffe4e6 78%,#fecdd3);
+ border:5px solid #fff;box-shadow:0 9px 0 rgba(120,40,40,.22),inset 0 0 0 5px rgba(254,205,211,.8);
+ transition:transform .16s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.cell:hover{transform:scale(1.06)}
+.cell img{width:116px;height:116px;object-fit:contain;pointer-events:none}
+.faded{opacity:.32}
+.cell.kg-correct{outline:none!important;box-shadow:0 0 0 10px #22c55e,0 9px 0 rgba(120,40,40,.22)}
+.cell.kg-wrong{outline:none!important;box-shadow:0 0 0 10px #f87171,0 9px 0 rgba(120,40,40,.22)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Odd One Out',prompt:'Tap the different one!',bg:'bg-dots.png',total:6});
+KG.init({title:'Odd One Out',prompt:'Tap the different one!',bg:'bg-grass-park.png',total:6,
+  hud:'ticket',scene:'table',mascot:'animals/penguin',finishStyle:'jar'});
+KG.props([
+ {cat:'nature',icon:'oak-tree',x:24,y:84,w:196},
+ {cat:'nature',icon:'tree',x:1062,y:14,w:196,flip:true},
+ {cat:'objects-tools',icon:'bucket',x:96,y:396,w:132},
+]);
 var CATS={
  fruits:[['fruits-food','apple'],['fruits-food','banana'],['fruits-food','grapes'],['fruits-food','orange'],['fruits-food','strawberry'],['fruits-food','mango'],['fruits-food','watermelon'],['fruits-food','pineapple']],
  animals:[['animals','cat'],['animals','dog'],['animals','frog'],['animals','owl'],['animals','pig'],['animals','rabbit'],['animals','duck'],['animals','monkey'],['animals','panda']],
@@ -15,9 +31,7 @@ var CATS={
  nature:[['nature-weather','sun'],['nature-weather','cloud'],['nature-weather','star'],['nature-weather','rainbow'],['nature-weather','tree'],['nature-weather','sunflower'],['nature-weather','hibiscus'],['nature-weather','moon']]};
 var catNames=Object.keys(CATS);
 var round=0,lock=false,correctEl=null;
-KG.el('div','ring',null,KG.play);
-var left=KG.el('div','side','<div class="big"></div>8 are<br>the same!',KG.play);left.style.left='36px';
-var right=KG.el('div','side','<div class="big"></div>1 is<br>different!',KG.play);right.style.right='36px';
+KG.el('div','blanket',null,KG.play);
 var grid=KG.el('div','grid',null,KG.play);
 function makeRound(){
   var mainCat=KG.pick(catNames);
@@ -34,12 +48,12 @@ function makeRound(){
 var rounds=[];for(var i=0;i<6;i++)rounds.push(makeRound());
 function showRound(){
   lock=false;var r=rounds[round];
-  KG.prompt('Tap the different one!  ('+(round+1)+' / 6)'+(round>=3?'  Hard round! ':''));
+  KG.prompt(round>=3?'Hard round! Different one tap karo!':'Tap the different one!');
   grid.innerHTML='';
   for(var i=0;i<9;i++){
     (function(i){
       var isOdd=i===r.oddPos, item=isOdd?r.odd:r.main;
-      var cell=KG.el('div','kg-card cell',null,grid);
+      var cell=KG.el('div','cell',null,grid);
       KG.icon(item[0],item[1],'',cell);
       if(isOdd)correctEl=cell;
       cell.addEventListener('click',function(){choose(cell,isOdd);});
@@ -50,14 +64,14 @@ function showRound(){
 }
 function choose(cell,isOdd){
   if(lock)return;
-  if(!isOdd){KG.wrongFx(cell);KG.prompt('That one is the same... dhyaan se! ');return;}
+  if(!isOdd){KG.wrongFx(cell);KG.prompt('That one is the same... dhyaan se!');return;}
   lock=true;KG.correctFx(cell);KG.addScore();
   Array.prototype.forEach.call(grid.children,function(c){if(c!==cell)c.classList.add('faded');});
   KG.wiggle(cell);
-  KG.prompt('Yes! You found the different one! ');
+  KG.prompt('Yes! You found the different one!');
   round++;
   KG.after(1500,function(){
-    if(round>=6)KG.finish('Eagle eyes! Sab alag wale mil gaye! ');else showRound();
+    if(round>=6)KG.finish('Eagle eyes! Sab alag wale mil gaye!');else showRound();
   });
 }
 showRound();

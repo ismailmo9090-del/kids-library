@@ -1,40 +1,73 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>★ Shape Sorter</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.hole{position:absolute;top:30px;width:182px;height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.hole svg{width:118px;height:118px}
-.hole .hname{font-size:27px;font-weight:800;color:#475569;letter-spacing:1px}
-#piece{position:absolute;width:190px;height:190px;cursor:pointer;filter:drop-shadow(0 14px 14px rgba(0,0,0,.28))}
-#piece svg{width:190px;height:190px}
-#tray{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;width:330px;height:36px;background:rgba(255,255,255,.9);border:5px solid #fff;border-radius:999px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
-#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:72px;background:rgba(255,255,255,.94);border:4px solid #fff;border-radius:999px;padding:4px 30px;font-size:30px;font-weight:800;color:#312e81;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.14)}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shape Sorter</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* IDENTITY: classroom shape board. Chalk HUD, table scene, panda mascot,
+   medal finish. One wooden-framed board with six recessed chalk holes;
+   the hero piece waits big on a tray on the table below. */
+#kg-stage[data-hud="chalk"] #kg-mascot{width:200px;height:200px;right:0;left:auto;bottom:0}
+#kg-play>#board{position:absolute;left:56px;top:22px;width:1168px;height:262px;z-index:3;
+  border-radius:30px;border:14px solid #92400e;
+  background:linear-gradient(180deg,#1d5c43,#14402f);
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.14),inset 0 18px 34px rgba(0,0,0,.35),
+  0 20px 34px rgba(0,0,0,.30)}
+#board .screw{position:absolute;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fde68a,#b45309)}
+.hole{position:absolute;top:26px;width:176px;height:210px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border-radius:24px;transition:transform .18s}
+.hole:hover{transform:scale(1.04)}
+.hole svg{width:128px;height:128px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.hole .hname{font-size:29px;font-weight:800;color:#fef9c3;letter-spacing:1px;
+  text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.hole.kg-correct{outline:7px solid #4ade80!important;background:rgba(74,222,128,.16)!important}
+.hole.kg-wrong{outline:7px solid #f87171!important;background:rgba(248,113,113,.16)!important}
+#kg-play>#piece{position:absolute;width:216px;height:216px;z-index:4;cursor:pointer;
+  filter:drop-shadow(0 18px 16px rgba(0,0,0,.32))}
+#piece svg{width:216px;height:216px}
+#kg-play>#tray{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;width:380px;height:44px;
+  z-index:2;background:linear-gradient(180deg,#d97706,#92400e);border:6px solid #78350f;
+  border-radius:999px;box-shadow:0 12px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.45)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'★ Shape Sorter',prompt:'Find the shape!',bg:'bg-shapes-pattern.png',total:8});
+KG.init({title:'Shape Sorter',prompt:'Find the shape!',bg:'bg-classroom-board.png',total:8,
+  hud:'chalk',scene:'table',mascot:'animals/panda',finishStyle:'medal'});
+KG.props([
+  {cat:'objects-tools',icon:'books',x:20,y:420,w:168,opacity:.95},
+  {cat:'objects-tools',icon:'potted-plant',x:1096,y:292,w:152,opacity:.95}
+]);
 KG.setScore(0);
 var SHAPES=[
- {name:'CIRCLE',col:'#ef4444',inner:'<circle cx="60" cy="60" r="50"/>'},
- {name:'SQUARE',col:'#3b82f6',inner:'<rect x="12" y="12" width="96" height="96" rx="10"/>'},
- {name:'TRIANGLE',col:'#22c55e',inner:'<polygon points="60,8 114,106 6,106" stroke-linejoin="round"/>'},
- {name:'STAR',col:'#f59e0b',inner:'<polygon points="60,4 75,44 117,45 84,71 95,113 60,88 25,113 36,71 3,45 45,44" stroke-linejoin="round"/>'},
- {name:'HEART',col:'#ec4899',inner:'<path d="M60 108 C20 78 8 54 8 34 C8 16 22 6 37 6 C49 6 57 13 60 22 C63 13 71 6 83 6 C98 6 112 16 112 34 C112 54 100 78 60 108 Z"/>'},
- {name:'DIAMOND',col:'#a855f7',inner:'<polygon points="60,4 110,60 60,116 10,60" stroke-linejoin="round"/>'}];
+ {name:'Circle',col:'#ef4444',inner:'<circle cx="60" cy="60" r="50"/>'},
+ {name:'Square',col:'#3b82f6',inner:'<rect x="12" y="12" width="96" height="96" rx="10"/>'},
+ {name:'Triangle',col:'#22c55e',inner:'<polygon points="60,8 114,106 6,106" stroke-linejoin="round"/>'},
+ {name:'Star',col:'#f59e0b',inner:'<polygon points="60,4 75,44 117,45 84,71 95,113 60,88 25,113 36,71 3,45 45,44" stroke-linejoin="round"/>'},
+ {name:'Heart',col:'#ec4899',inner:'<path d="M60 108 C20 78 8 54 8 34 C8 16 22 6 37 6 C49 6 57 13 60 22 C63 13 71 6 83 6 C98 6 112 16 112 34 C112 54 100 78 60 108 Z"/>'},
+ {name:'Diamond',col:'#a855f7',inner:'<polygon points="60,4 110,60 60,116 10,60" stroke-linejoin="round"/>'}];
 function svgFor(shape,fill,stroke,dash){
-  return '<svg viewBox="0 0 120 120"><g fill="'+fill+'" stroke="'+stroke+'" stroke-width="6" '+(dash?'stroke-dasharray="10 8"':'')+'>'+shape.inner+'</g></svg>';
+  return '<svg viewBox="0 0 120 120"><g fill="'+fill+'" stroke="'+stroke+'" stroke-width="6" '
+    +(dash?'stroke-dasharray="10 8"':'')+'>'+shape.inner+'</g></svg>';
 }
 var seq=KG.shuffle(SHAPES).concat(KG.sample(SHAPES,2));
 if(seq[6]===seq[5])seq[6]=SHAPES[(SHAPES.indexOf(seq[6])+1)%6];
-var round=0,locked=false,piece=null,fly=null,pieceBase={x:545,y:330};
+var round=0,locked=false,piece=null,fly=null,pieceBase={x:532,y:330};
+var board=KG.el('div',null,'<div class="screw" style="left:12px;top:12px"></div>'
+  +'<div class="screw" style="right:12px;top:12px"></div>'
+  +'<div class="screw" style="left:12px;bottom:12px"></div>'
+  +'<div class="screw" style="right:12px;bottom:12px"></div>',KG.play);
+board.id='board';
 var holeX={};
 SHAPES.forEach(function(shape,i){
-  var x=42+i*204;holeX[shape.name]=x;
-  var h=KG.el('div','kg-card hole',svgFor(shape,'#e8edf5','#64748b',true)+'<div class="hname">'+shape.name+'</div>',KG.play);
+  var x=26+i*188;holeX[shape.name]=56+x;
+  var h=KG.el('div','hole',svgFor(shape,'rgba(0,0,0,.38)','rgba(255,255,255,.92)',true)
+    +'<div class="hname">'+shape.name+'</div>',board);
   h.style.left=x+'px';h.dataset.shape=shape.name;
   h.onclick=function(){
     if(locked||round>=8)return;
     var target=seq[round];
     if(shape===target){
       locked=true;KG.sfx('whoosh');
-      fly={fromX:pieceBase.x,fromY:pieceBase.y,toX:x+6,toY:52,t0:KG.state.time,dur:650};
+      fly={fromX:pieceBase.x,fromY:pieceBase.y,toX:holeX[shape.name]-20,toY:64,
+           t0:KG.state.time,dur:650};
       KG.after(680,function(){
-        KG.correctFx(h);h.querySelector('svg').outerHTML=svgFor(target,target.col,'#ffffff',false);
+        KG.correctFx(h);
+        h.querySelector('svg').outerHTML=svgFor(target,target.col,'#ffffff',false);
         if(piece)piece.style.opacity='0';
         KG.addScore();round++;
         KG.after(320,nextPiece);
@@ -42,13 +75,12 @@ SHAPES.forEach(function(shape,i){
     }else KG.wrongFx(h);
   };
 });
-KG.el('div',null,null,KG.play).id='tray';
-var hint=KG.el('div',null,'Tap the matching hole! ',KG.play);hint.id='hint';
+var tray=KG.el('div',null,null,KG.play);tray.id='tray';
 function nextPiece(){
   locked=false;fly=null;
-  if(round>=8){KG.finish('All shapes sorted! ★');return;}
+  if(round>=8){KG.finish('All shapes sorted!');return;}
   var target=seq[round];
-  KG.prompt('Find the '+target.name+'!  ('+(round+1)+' / 8)');
+  KG.prompt('Find the '+target.name+'!');
   if(piece)piece.remove();
   piece=KG.el('div',null,svgFor(target,target.col,'#ffffff',false),KG.play);
   piece.id='piece';
@@ -63,9 +95,9 @@ KG.onTick(function(dt,time){
     var x=fly.fromX+(fly.toX-fly.fromX)*e;
     var y=fly.fromY+(fly.toY-fly.fromY)*e-Math.sin(k*Math.PI)*70;
     piece.style.left=x+'px';piece.style.top=y+'px';
-    piece.style.transform='scale('+(1-0.32*e)+') rotate('+(e*14)+'deg)';
+    piece.style.transform='scale('+(1-0.4*e)+') rotate('+(e*14)+'deg)';
   }else if(!locked){
-    piece.style.top=(pieceBase.y+Math.sin(time/560)*10)+'px';
+    piece.style.top=(pieceBase.y+Math.sin(time/560)*9)+'px';
     piece.style.transform='rotate('+(Math.sin(time/800)*4)+'deg)';
   }
 });

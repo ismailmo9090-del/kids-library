@@ -1,72 +1,127 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Alphabet Train</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-#track{position:absolute;left:0;right:0;top:330px;height:26px;background:repeating-linear-gradient(90deg,#92400e 0 34px,transparent 34px 68px);border-top:8px solid #64748b;border-bottom:8px solid #64748b}
-#train{position:absolute;left:36px;top:96px;display:flex;align-items:flex-end;gap:14px}
-#engine{width:196px;height:196px}
-.car{position:relative;width:158px;height:178px;border-radius:26px;border:6px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
-.car .letter{font-size:96px;font-weight:800;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.28);line-height:1}
-.car.blank{background:rgba(255,255,255,.92)!important;border-style:dashed;border-color:#7c3aed}
-.car.blank .letter{color:#7c3aed}
-.car .wheel{position:absolute;bottom:-30px;width:44px;height:44px;border-radius:50%;background:#1e293b;border:7px solid #94a3b8}
-.car .wheel.l{left:16px}.car .wheel.r{right:16px}
-#options{position:absolute;left:0;right:0;top:428px;display:flex;justify-content:center;gap:40px}
-.opt{width:170px;height:148px;font-size:84px;font-weight:800;color:#312e81;display:flex;align-items:center;justify-content:center}
-#smoke{position:absolute;left:150px;top:52px;font-size:52px}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alphabet Train</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* IDENTITY: ABC station. Ticket HUD, train scene (rails = scene ground),
+   no mascot (engine is the character), trophy finish. Letter options hang
+   as platform tickets from a canopy beam; the train hero sits on the rails. */
+#kg-play>#beam{position:absolute;left:0;right:0;top:0;height:26px;z-index:2;
+  background:linear-gradient(180deg,#92400e,#78350f);box-shadow:0 8px 14px rgba(0,0,0,.22)}
+#kg-play>#beam::after{content:'';position:absolute;left:0;right:0;top:26px;height:22px;
+  background:repeating-linear-gradient(90deg,#dc2626 0 56px,#fff7ed 56px 112px);
+  border-radius:0 0 14px 14px;box-shadow:0 6px 10px rgba(0,0,0,.15)}
+#kg-play>#station-sign{position:absolute;left:36px;top:66px;z-index:2;transform:rotate(-2deg);
+  background:linear-gradient(180deg,#b45309,#92400e);border:5px solid #fef3c7;border-radius:16px;
+  color:#fef3c7;font-size:33px;font-weight:800;padding:8px 22px;box-shadow:0 8px 0 rgba(0,0,0,.22)}
+#kg-play>#clock{position:absolute;right:44px;top:60px;z-index:2;width:92px;height:92px;border-radius:50%;
+  background:#fff;border:8px solid #334155;box-shadow:0 8px 16px rgba(0,0,0,.22)}
+#kg-play>#clock::before{content:'';position:absolute;left:50%;top:50%;width:8px;height:30px;border-radius:4px;
+  background:#334155;transform-origin:50% 0;transform:translate(-50%,0) rotate(180deg)}
+#kg-play>#clock::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:22px;border-radius:4px;
+  background:#dc2626;transform-origin:50% 0;transform:translate(-50%,0) rotate(115deg)}
+#kg-play>#options{position:absolute;left:0;right:0;top:48px;z-index:3;
+  display:flex;justify-content:center;gap:44px}
+.ticket{position:relative;width:152px;height:142px;cursor:pointer;
+  background:linear-gradient(180deg,#fff7ed,#ffedd5);border:4px dashed #f97316;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  box-shadow:0 12px 22px rgba(0,0,0,.20);transition:transform .18s}
+.ticket:hover{transform:translateY(4px) scale(1.04)}
+.ticket::before{content:'';position:absolute;left:50%;top:-48px;width:5px;height:48px;
+  background:repeating-linear-gradient(rgba(71,85,105,.8) 0 6px,transparent 6px 11px)}
+.ticket .stub{font-size:21px;font-weight:800;color:#c2410c;letter-spacing:3px;line-height:1}
+.ticket .letter{font-size:82px;font-weight:800;color:#334155;line-height:1.02}
+.ticket.kg-correct{background:#dcfce7!important;border-color:#22c55e}
+.ticket.kg-wrong{background:#fee2e2!important}
+#kg-play>#train{position:absolute;left:64px;top:276px;z-index:3;display:flex;align-items:flex-end;gap:12px}
+#engine{width:206px;height:206px}
+.car{position:relative;width:172px;height:226px}
+.car .body{position:absolute;left:0;top:0;width:172px;height:192px;border-radius:34px 34px 20px 20px;
+  border:6px solid #fff;box-shadow:inset 0 -18px 0 rgba(0,0,0,.14),inset 0 10px 0 rgba(255,255,255,.35),
+  0 14px 24px rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;padding-top:20px}
+.car .window{width:118px;height:118px;border-radius:26px;background:linear-gradient(180deg,#e0f2fe,#bae6fd);
+  border:6px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 -10px 0 rgba(2,132,199,.18)}
+.car .letter{font-size:84px;font-weight:800;color:#1e3a5f;line-height:1}
+.car .stripe{margin-top:14px;width:128px;height:14px;border-radius:7px;background:rgba(255,255,255,.85)}
+.car.blank .body{background:rgba(255,255,255,.55)!important;border-style:dashed;border-color:#f97316}
+.car.blank .window{background:rgba(255,247,237,.85);border-color:#fdba74}
+.car.blank .letter{color:#ea580c;animation:at-pulse 1.1s ease-in-out infinite}
+@keyframes at-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.car .wheel{position:absolute;bottom:0;width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle,#cbd5e1 0 26%,#334155 28% 62%,#1e293b 64%);border:5px solid #94a3b8}
+.car .wheel.l{left:18px}.car .wheel.r{right:18px}
+#kg-play>.puff{position:absolute;z-index:2;border-radius:50%;background:rgba(255,255,255,.92);
+  box-shadow:inset -8px -8px 0 rgba(148,163,184,.35);pointer-events:none}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Alphabet Train',prompt:'Which letter is missing?',bg:'bg-sunset.png',total:6});
+KG.init({title:'Alphabet Train',prompt:'Which letter is missing?',bg:'bg-sky-clouds.png',total:6,
+  hud:'ticket',scene:'train',mascot:'none',finishStyle:'trophy'});
+KG.props([{cat:'nature',icon:'tree-pine',x:1108,y:196,w:150,opacity:.95}]);
 KG.setScore(0);
-var COLS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#ec4899','#a855f7'];
+/* three coach colours only */
+var COLS=['#ef4444','#0ea5e9','#f59e0b'];
 var LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-var round=0,locked=false,anim=null,trainEl=null,trainX=0,smokeEl=null;
+var round=0,locked=false,anim=null,trainEl=null,trainX=0,puffs=[],roundEls=[];
 function moveTrain(from,to,dur,done){anim={from:from,to:to,t0:KG.state.time,dur:dur,done:done};}
+function clearRound(){roundEls.forEach(function(e){e.remove();});roundEls=[];puffs=[];}
 function newRound(entering){
-  locked=false;KG.play.innerHTML='';
-  if(round>=6){KG.finish('Choo choo! Alphabet complete! ');return;}
-  KG.prompt('Which letter is missing?  ('+(round+1)+' / 6)');
-  KG.el('div',null,null,KG.play).id='track';
-  smokeEl=KG.el('div',null,'',KG.play);smokeEl.id='smoke';
-  trainEl=KG.el('div',null,null,KG.play);trainEl.id='train';
+  locked=false;clearRound();
+  if(round>=6){KG.finish('Choo choo! Alphabet complete!');return;}
+  KG.prompt('Which letter is missing?');
+  var beam=KG.el('div',null,null,KG.play);beam.id='beam';roundEls.push(beam);
+  var sign=KG.el('div',null,'ABC Station',KG.play);sign.id='station-sign';roundEls.push(sign);
+  var clock=KG.el('div',null,null,KG.play);clock.id='clock';roundEls.push(clock);
+  for(var p=0;p<3;p++){
+    var puff=KG.el('div','puff',null,KG.play);
+    var sz=32+p*15;puff.style.width=puff.style.height=sz+'px';
+    puff.style.left=(188-p*44)+'px';puff.style.top=(246-p*30)+'px';
+    puffs.push({el:puff,x:188-p*44,y:246-p*30,ph:p*1.4});roundEls.push(puff);
+  }
+  trainEl=KG.el('div',null,null,KG.play);trainEl.id='train';roundEls.push(trainEl);
   KG.icon('vehicles','locomotive','',trainEl).id='engine';
   var start=KG.int(0,21),blank=KG.int(0,4),answer=LETTERS[start+blank];
-  var cols=KG.shuffle(COLS),blankCar=null;
+  var cols=KG.shuffle(COLS.concat(COLS)),blankCar=null;
   for(var i=0;i<5;i++){
     var isBlank=(i===blank);
-    var car=KG.el('div','car'+(isBlank?' blank':''),'<span class="letter">'+(isBlank?'?':LETTERS[start+i])+'</span><div class="wheel l"></div><div class="wheel r"></div>',trainEl);
-    if(!isBlank)car.style.background=cols[i];
+    var car=KG.el('div','car'+(isBlank?' blank':''),
+      '<div class="body"><div class="window"><span class="letter">'+(isBlank?'?':LETTERS[start+i])
+      +'</span></div><div class="stripe"></div></div><div class="wheel l"></div><div class="wheel r"></div>',trainEl);
+    if(!isBlank)car.querySelector('.body').style.background=cols[i];
     else blankCar=car;
   }
-  trainX=entering?-980:0;
+  trainX=entering?-1180:0;
   trainEl.style.transform='translateX('+trainX+'px)';
-  if(entering)moveTrain(-980,0,900,null);
+  if(entering)moveTrain(-1180,0,600,null);
   var opts=[answer];
   while(opts.length<4){var v=LETTERS[KG.int(0,25)];if(opts.indexOf(v)<0)opts.push(v);}
   opts=KG.shuffle(opts);
-  var row=KG.el('div',null,null,KG.play);row.id='options';
+  var row=KG.el('div',null,null,KG.play);row.id='options';roundEls.push(row);
   var correctEl=null;
   opts.forEach(function(v){
-    var b=KG.el('div','kg-card opt',v,row);
+    var b=KG.el('div','ticket','<div class="stub">TICKET</div><div class="letter">'+v+'</div>',row);
     if(v===answer)correctEl=b;
     b.onclick=function(){
       if(locked)return;
       if(v===answer){
         locked=true;KG.correctFx(b);KG.addScore();round++;
-        blankCar.classList.remove('blank');blankCar.style.background='#22c55e';
+        blankCar.classList.remove('blank');
+        blankCar.querySelector('.body').style.background='#22c55e';
         blankCar.querySelector('.letter').textContent=answer;
-        KG.prompt('Yes! '+answer+'! Choo choo! ');KG.sfx('whoosh');
-        KG.after(350,function(){
-          moveTrain(0,1050,1150,function(){newRound(true);});
-        });
+        KG.prompt('Yes! '+answer+'! Choo choo!');KG.sfx('whoosh');
+        KG.after(260,function(){moveTrain(0,1220,700,function(){newRound(true);});});
       }else KG.wrongFx(b);
     };
   });
-  if(KG.params.autoplay)KG.botClick(correctEl,entering?2700:2200);
+  if(KG.params.autoplay)KG.botClick(correctEl,entering?2100:1650);
 }
 KG.onTick(function(dt,time){
+  puffs.forEach(function(p){
+    var bob=Math.sin(time/420+p.ph)*6;
+    p.el.style.left=(p.x+trainX)+'px';
+    p.el.style.top=(p.y+bob)+'px';
+    p.el.style.opacity=0.65+0.3*Math.sin(time/360+p.ph);
+  });
   if(anim&&trainEl){
     var k=Math.min(1,(time-anim.t0)/anim.dur),e=k*k*(3-2*k);
     trainX=anim.from+(anim.to-anim.from)*e;
-    var bob=(anim.to!==0||anim.from!==0)?Math.abs(Math.sin(time/90))*5:0;
-    trainEl.style.transform='translateX('+trainX+'px) translateY('+(-bob)+'px)';
-    if(smokeEl){smokeEl.style.left=(150+trainX+Math.sin(time/300)*10)+'px';smokeEl.style.opacity=0.55+0.45*Math.sin(time/240);}
+    var bob2=Math.abs(Math.sin(time/90))*5;
+    trainEl.style.transform='translateX('+trainX+'px) translateY('+(-bob2)+'px)';
     if(k>=1){var d=anim.done;anim=null;trainEl.style.transform='translateX('+trainX+'px)';if(d)d();}
   }
 });

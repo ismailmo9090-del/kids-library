@@ -1,30 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barf Ka Aadmi - Snowman</title>
-<link rel="stylesheet" href="../_shared/kids.css">
-</head>
-<body>
-<script src="../_shared/kids.js"></script>
-<script src="../_shared/mini.js"></script>
-<script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barf Ka Aadmi - Snowman</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* B5 identity: barf par bada snowman. Cloud HUD, penguin mascot, stars
+   finish. Teen barf ke gole (aankhein, button bane hue), phir lal scarf,
+   asli gajar naak aur topi. Snowman scene ki poori unchai leta hai. */
+#kg-stage[data-scene="snow"] #kg-scene-ground{height:250px;
+  background:radial-gradient(ellipse 980px 300px at 50% 140%,#ffffff 56%,#e0f2fe 74%,transparent 75%)}
+#kg-stage[data-hud="cloud"] #kg-mascot{width:200px;height:200px;top:auto;left:auto;right:2px;bottom:2px}
+.mini-build-snow .mini-scene{left:0;top:0;width:1280px;height:448px}
+.mini-build-snow .mini-placed{position:absolute;animation:kg-pop .45s ease}
+.mini-build-snow .mini-placed .mini-name,.mini-build-snow .mini-placed .mini-hi{display:none}
+.mini-build-snow .mini-shape{font-size:0;color:transparent;position:relative;border-radius:50%;
+  box-shadow:inset -22px -26px 0 rgba(125,211,252,.45),inset 14px 16px 0 rgba(255,255,255,.9),
+    0 18px 26px rgba(3,105,161,.25)}
+.mini-build-snow [data-name="Big Snowball"] .mini-shape{
+  background:radial-gradient(circle at 50% 38%,#1e293b 0 4%,transparent 5%),
+    radial-gradient(circle at 50% 62%,#1e293b 0 4%,transparent 5%),
+    radial-gradient(circle at 36% 30%,#ffffff,#e0f2fe 78%)!important}
+.mini-build-snow [data-name="Middle Snowball"] .mini-shape{
+  background:radial-gradient(circle at 50% 42%,#1e293b 0 4.5%,transparent 5.5%),
+    radial-gradient(circle at 50% 68%,#1e293b 0 4.5%,transparent 5.5%),
+    radial-gradient(circle at 36% 30%,#ffffff,#e0f2fe 78%)!important}
+.mini-build-snow [data-name="Head"] .mini-shape{
+  background:radial-gradient(circle at 38% 40%,#1e293b 0 5%,transparent 6%),
+    radial-gradient(circle at 62% 40%,#1e293b 0 5%,transparent 6%),
+    radial-gradient(circle at 40% 64%,#e11d48 0 3%,transparent 4%),
+    radial-gradient(circle at 50% 69%,#e11d48 0 3%,transparent 4%),
+    radial-gradient(circle at 60% 64%,#e11d48 0 3%,transparent 4%),
+    radial-gradient(circle at 36% 30%,#ffffff,#e0f2fe 78%)!important}
+.mini-build-snow [data-name="Scarf"] .mini-shape{border-radius:26px;
+  background:repeating-linear-gradient(90deg,#dc2626 0 26px,#f8fafc 26px 40px)!important;
+  box-shadow:inset 0 -12px 0 rgba(0,0,0,.16),0 14px 22px rgba(3,105,161,.28)}
+.mini-build-snow [data-name="Scarf"] .mini-shape::after{content:'';position:absolute;
+  right:12%;top:78%;width:17%;height:120%;border-radius:8px;
+  background:repeating-linear-gradient(0deg,#dc2626 0 20px,#f8fafc 20px 32px);
+  box-shadow:inset 0 -8px 0 rgba(0,0,0,.16)}
+/* composition: snowman bada, beech me */
+.mini-build-snow .mini-placed-0{left:475px;bottom:2px}
+.mini-build-snow .mini-placed-0 .mini-shape{width:330px;height:202px}
+.mini-build-snow .mini-placed-1{left:511px;bottom:150px}
+.mini-build-snow .mini-placed-1 .mini-shape{width:258px;height:164px}
+.mini-build-snow .mini-placed-2{left:547px;bottom:264px}
+.mini-build-snow .mini-placed-2 .mini-shape{width:186px;height:140px}
+.mini-build-snow .mini-placed-3{left:528px;bottom:246px;z-index:3}
+.mini-build-snow .mini-placed-3 .mini-shape{width:224px;height:52px}
+.mini-build-snow .mini-placed-4{left:590px;bottom:254px;z-index:4}
+.mini-build-snow .mini-placed-4 .mini-placed-img{width:148px;height:148px;transform:rotate(96deg)}
+.mini-build-snow .mini-placed-5{left:552px;bottom:372px;z-index:5}
+.mini-build-snow .mini-placed-5 .mini-placed-img{width:176px;height:176px}
+/* options = barf ki tray */
+.mini-build-snow .mini-opts{bottom:14px;gap:28px}
+.mini-build-snow .mini-opt{width:302px;height:156px;border:5px solid #bae6fd;border-radius:26px;
+  background:linear-gradient(180deg,#f0f9ff,#e0f2fe)}
+.mini-build-snow .mini-opt .mini-shape{width:104px;height:104px;border:4px solid #bae6fd}
+.mini-build-snow .mini-opt[data-name="Scarf"] .mini-shape{width:168px;height:64px;border:none}
+.mini-build-snow .mini-opt-img{width:106px;height:106px;object-fit:contain}
+.mini-build-snow .mini-opt[data-name="Carrot Nose"] .mini-opt-img{width:158px;height:112px}
+.mini-build-snow .mini-opt .mini-name{font-size:30px;color:#075985}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.build({
-  title:'Barf Ka Aadmi - Snowman',
-  prompt:'Sahi hissa chuno, barf ka aadmi banao!',
+  title:'Barf Ka Aadmi',
+  prompt:'Barf ka aadmi banao!',
   bg:'bg-snow.png',
-  scene:'generic',
-  finish:'Barf ka aadmi ban gaya! Snowman ready!',
+  hud:'cloud',
+  scene:'snow',
+  mascot:'animals/penguin',
+  finishStyle:'stars',
+  finish:'Barf ka aadmi ban gaya!',
+  props:[
+    {cat:'nature',icon:'tree-pine-snow',x:44,y:196,w:196},
+    {cat:'nature',icon:'tree-pine-snow',x:1052,y:238,w:158}
+  ],
   pieces:[
-    {name:'Big Snowball',hi:'Bada Gola',glyph:'●',color:'#0284c7'},
-    {name:'Small Snowball',hi:'Chhota Gola',glyph:'●',color:'#38bdf8'},
-    {name:'Head',hi:'Sir',glyph:'★',color:'#2563eb'},
-    {name:'Carrot Nose',hi:'Naak Gajar',cat:'fruits-food',icon:'carrot',color:'#f97316'},
-    {name:'Hat',hi:'Topi',glyph:'▲',color:'#dc2626'},
-    {name:'Scarf',hi:'Gale Ka Scarf',glyph:'■',color:'#16a34a'}
+    {name:'Big Snowball',color:'#e0f2fe'},
+    {name:'Middle Snowball',color:'#e0f2fe'},
+    {name:'Head',color:'#ffffff'},
+    {name:'Scarf',color:'#dc2626'},
+    {name:'Carrot Nose',cat:'fruits-food',icon:'carrot',color:'#f97316'},
+    {name:'Hat',cat:'school-objects-tools',icon:'top-hat',color:'#1e293b'}
   ]
 });
-</script>
-</body>
-</html>
+</script></body></html>

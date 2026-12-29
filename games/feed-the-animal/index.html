@@ -1,19 +1,45 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feed the Animal</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.animal-card{position:absolute;left:56px;top:128px;width:430px;height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.92)}
-.animal-card img{width:300px;height:300px}
-.animal-name{font-size:48px;font-weight:800;color:#166534;line-height:1}
-.bubble{position:absolute;left:428px;top:8px;width:252px;height:196px;background:#fff;border:6px solid #f59e0b;border-radius:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(0,0,0,.15);z-index:5}
-.bubble:after{content:'';position:absolute;left:38px;bottom:-30px;border:16px solid transparent;border-top:22px solid #f59e0b}
-.bubble img{width:104px;height:104px}
-.bubble .want{font-size:32px;font-weight:800;color:#9a3412;line-height:1}
-.opts{position:absolute;left:716px;top:56px;display:grid;grid-template-columns:248px 248px;grid-template-rows:228px 228px;gap:30px}
-.opt{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.opt img{width:142px;height:142px}
-.opt .nm{font-size:36px;font-weight:800;color:#312e81;line-height:1}
-.flyer{position:absolute;width:130px;height:130px;z-index:30;pointer-events:none}
-.heart{position:absolute;font-size:46px;z-index:31;pointer-events:none}
+/* Identity: janwar beech me bada, khana ki tray neeche */
+.hero{position:absolute;left:440px;top:0;width:400px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.hero img{width:326px;height:326px;object-fit:contain}
+.hero-shadow{width:250px;height:34px;margin-top:-28px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,60,30,.4),transparent 70%)}
+.animal-name{margin-top:0;min-width:210px;text-align:center;font-size:44px;font-weight:800;line-height:1.1;color:#14532d;
+ background:linear-gradient(180deg,#f0fdf4,#bbf7d0);border:4px solid #22c55e;border-radius:999px;padding:2px 30px;
+ box-shadow:0 6px 0 rgba(0,0,0,.16)}
+.bubble{position:absolute;left:846px;top:22px;width:222px;height:200px;background:#fff;border:6px solid #f59e0b;border-radius:48px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(0,0,0,.15);z-index:5}
+.bubble:after{content:'';position:absolute;left:-34px;bottom:34px;border:17px solid transparent;
+ border-right:26px solid #f59e0b;transform:rotate(-18deg)}
+.bubble:before{content:'';position:absolute;left:-58px;bottom:6px;width:26px;height:26px;border-radius:50%;
+ background:#fff;border:5px solid #f59e0b}
+.bubble img{width:108px;height:108px;object-fit:contain}
+.bubble .want{font-size:31px;font-weight:800;color:#9a3412;line-height:1}
+.tray{position:absolute;left:192px;right:32px;top:446px;height:150px;border-radius:30px;pointer-events:none;
+ background-image:repeating-linear-gradient(90deg,rgba(69,26,3,.22) 0 5px,transparent 5px 120px),
+  linear-gradient(180deg,#d97706,#92400e);
+ border:6px solid #78350f;box-shadow:0 14px 0 rgba(69,26,3,.32),inset 0 8px 16px rgba(255,251,235,.4)}
+.opts{position:absolute;left:214px;right:54px;top:462px;display:flex;justify-content:center;gap:18px}
+.opt{width:238px;height:118px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+ border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#ffffff 0 56%,#fef3c7 80%,#fde68a);
+ border:5px solid #fff;box-shadow:0 9px 0 rgba(69,26,3,.30),inset 0 0 0 5px rgba(253,230,138,.85);
+ transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
+.opt:hover{transform:translateY(-6px) scale(1.04)}
+.opt img{width:92px;height:92px;object-fit:contain;pointer-events:none}
+.opt .nm{font-size:31px;font-weight:800;color:#7c2d12;line-height:1.05;max-width:112px}
+.opt.kg-correct{outline:none!important;box-shadow:0 0 0 9px #22c55e,0 9px 0 rgba(69,26,3,.30)}
+.opt.kg-wrong{outline:none!important;box-shadow:0 0 0 9px #f87171,0 9px 0 rgba(69,26,3,.30)}
+.flyer{position:absolute;width:130px;height:130px;z-index:30;pointer-events:none;object-fit:contain}
+.heart{position:absolute;width:26px;height:26px;z-index:31;pointer-events:none;background:#f43f5e;
+ transform:rotate(45deg);border-radius:7px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.heart:before,.heart:after{content:'';position:absolute;width:26px;height:26px;border-radius:50%;background:#f43f5e}
+.heart:before{left:-13px;top:0}.heart:after{left:0;top:-13px}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Feed the Animal',prompt:'Feed the hungry animal!',bg:'bg-farm.png',total:6});
+KG.init({title:'Feed the Animal',prompt:'Feed the hungry animal!',bg:'bg-grass-park.png',total:6,
+  hud:'speech',scene:'field',mascot:'animals/cow',finishStyle:'garden'});
+KG.props([
+ {cat:'nature',icon:'oak-tree',x:24,y:86,w:188},
+ {cat:'nature',icon:'tree',x:1056,y:16,w:196,flip:true},
+]);
 var PAIRS=[
  ['monkey','Monkey','banana','Banana'],['rabbit','Rabbit','carrot','Carrot'],
  ['panda','Panda','grapes','Grapes'],['elephant','Elephant','watermelon','Watermelon'],
@@ -23,24 +49,26 @@ var PAIRS=[
 var FOODS=[['banana','Banana'],['carrot','Carrot'],['apple','Apple'],['grapes','Grapes'],
  ['strawberry','Strawberry'],['watermelon','Watermelon'],['mango','Mango'],['orange','Orange'],['honey','Honey']];
 var rounds=KG.sample(PAIRS,6),round=0,lock=false,correctEl=null,answer=null;
-var animalCard=KG.el('div','kg-card animal-card',null,KG.play);
-var animalIcon=KG.icon('animals','monkey','kg-bob',animalCard);
-var animalName=KG.el('div','animal-name','Monkey',animalCard);
+var hero=KG.el('div','hero',null,KG.play);
+var animalIcon=KG.icon('animals','monkey','kg-bob',hero);
+KG.el('div','hero-shadow',null,hero);
+var animalName=KG.el('div','animal-name','Monkey',hero);
 var bubble=KG.el('div','bubble',null,KG.play);
 KG.el('div','want','I want...',bubble);
 var wantIcon=KG.icon('fruits-food','banana','kg-bob',bubble);
+KG.el('div','tray',null,KG.play);
 var opts=KG.el('div','opts',null,KG.play);
 function showRound(){
   lock=false;answer=rounds[round];
-  KG.prompt(answer[1]+' is hungry! Feed the '+answer[1]+'! ('+(round+1)+' / 6)');
+  KG.prompt(answer[1]+' is hungry!');
   animalIcon.src=KG.iconSrc('animals',answer[0]);animalIcon.alt=answer[1];
-  animalCard.style.transform='';
+  hero.style.transform='';
   animalName.textContent=answer[1];
   wantIcon.src=KG.iconSrc('fruits-food',answer[2]);wantIcon.alt=answer[3];
   opts.innerHTML='';
   var others=KG.sample(FOODS.filter(function(f){return f[0]!==answer[2];}),3);
   KG.shuffle([[answer[2],answer[3]]].concat(others)).forEach(function(f){
-    var c=KG.el('div','kg-card opt',null,opts);
+    var c=KG.el('div','opt',null,opts);
     KG.icon('fruits-food',f[0],'',c);
     KG.el('div','nm',f[1],c);
     if(f[0]===answer[2])correctEl=c;
@@ -54,7 +82,7 @@ function flyFood(fromEl,done){
   var r=fromEl.getBoundingClientRect(),pr=KG.play.getBoundingClientRect();
   var k=1280/pr.width;
   var sx=(r.left+r.width/2-pr.left)*k-65, sy=(r.top+r.height/2-pr.top)*k-65;
-  var tx=271-55, ty=300-55, t=0;
+  var tx=640-40, ty=196-40, t=0;
   fly.style.left=sx+'px';fly.style.top=sy+'px';
   KG.sfx('whoosh');
   var tick=function(dt){
@@ -72,8 +100,8 @@ function heartsAndHop(){
   KG.sfx('magic');
   for(var i=0;i<7;i++){
     (function(i){
-      var h=KG.el('div','heart','',KG.play);
-      var x=130+i*46,y=210,t=-i*110;
+      var h=KG.el('div','heart',null,KG.play);
+      var x=506+i*44,y=196,t=-i*110;
       h.style.left=x+'px';h.style.top=y+'px';h.style.opacity='0';
       KG.onTick(function(dt){
         if(!h.isConnected)return;t+=dt;
@@ -89,20 +117,20 @@ function heartsAndHop(){
   var t=0;
   KG.onTick(function(dt){
     t+=dt;var p=Math.min(1,t/750);
-    animalCard.style.transform='translateY('+(-Math.abs(Math.sin(p*Math.PI*2))*44)+'px)';
-    if(p>=1)animalCard.style.transform='';
+    hero.style.transform='translateY('+(-Math.abs(Math.sin(p*Math.PI*2))*44)+'px)';
+    if(p>=1)hero.style.transform='';
   });
-  var c=KG.centerOf(animalCard);KG.burst(c.x,c.y-60,26);
+  var c=KG.centerOf(hero);KG.burst(c.x,c.y-60,26);
 }
 function choose(c,f){
   if(lock)return;
-  if(f[0]!==answer[2]){KG.wrongFx(c);KG.prompt('No, '+answer[1]+' wants '+answer[3]+'! ');return;}
+  if(f[0]!==answer[2]){KG.wrongFx(c);KG.prompt(answer[1]+' wants '+answer[3]+'!');return;}
   lock=true;KG.correctFx(c);KG.addScore();
-  KG.prompt('Yum yum! '+answer[1]+' loves '+answer[3]+'! ');
+  KG.prompt('Yum yum! '+answer[1]+' loves '+answer[3]+'!');
   flyFood(c,function(){heartsAndHop();});
   round++;
   KG.after(1900,function(){
-    if(round>=6)KG.finish('All animals are full and happy! ');else showRound();
+    if(round>=6)KG.finish('All animals are full and happy!');else showRound();
   });
 }
 showRound();

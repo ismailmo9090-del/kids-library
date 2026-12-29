@@ -1,16 +1,35 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vehicle Quiz</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.hero{position:absolute;left:465px;top:2px;width:350px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.94)}
-.hero img{width:216px;height:216px}
-.hero .cue{font-size:40px;font-weight:800;color:#0369a1;line-height:1}
-.opts{position:absolute;left:0;right:0;top:356px;display:flex;justify-content:center;gap:26px}
-.opt{width:282px;height:218px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
-.opt img{width:132px;height:132px}
-.opt .nm{font-size:38px;font-weight:800;color:#312e81;line-height:1.05;text-align:center}
-.opt .hi{font-size:30px;font-weight:800;color:#db2777;line-height:1.1}
-.opt.text-only .nm{font-size:46px}
-.road{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#334155 0 70px,#facc15 70px 110px)}
+/* Identity: sadak — bada vehicle upar, options road-sign boards khambon par */
+.roadband{position:absolute;left:0;right:0;top:316px;bottom:0;pointer-events:none;
+ background:linear-gradient(180deg,#5b6b82,#3d4a61 30%,#2e3a4f);
+ border-top:8px solid rgba(255,255,255,.92)}
+.roadband:before{content:'';position:absolute;left:0;right:0;top:128px;height:15px;
+ background:repeating-linear-gradient(90deg,#fde047 0 96px,transparent 96px 168px)}
+.roadband:after{content:'';position:absolute;left:0;right:0;bottom:14px;height:7px;background:rgba(255,255,255,.55)}
+.hero{position:absolute;left:390px;top:0;width:500px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.hero img{width:436px;height:332px;margin-top:-18px;object-fit:contain}
+.plate{margin-top:-56px;min-width:240px;text-align:center;font-size:40px;font-weight:800;line-height:1.1;color:#451a03;
+ background:linear-gradient(180deg,#fef08a,#facc15);border:5px solid #713f12;border-radius:14px;padding:3px 30px;
+ box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.opts{position:absolute;left:0;right:0;top:362px;display:flex;justify-content:center;gap:30px}
+.opt{position:relative;width:274px;height:198px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;cursor:pointer;
+ background:linear-gradient(180deg,#ffffff,#eef2f7);border:6px solid #166534;border-radius:20px;
+ box-shadow:0 10px 0 rgba(0,0,0,.28),inset 0 0 0 3px #bbf7d0;
+ transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
+.opt:hover{transform:translateY(-6px) scale(1.03)}
+.opt:after{content:'';position:absolute;left:50%;bottom:-36px;width:16px;height:36px;margin-left:-8px;
+ background:linear-gradient(90deg,#94a3b8,#64748b);border-radius:0 0 6px 6px}
+.opt img{width:116px;height:116px;object-fit:contain;pointer-events:none}
+.opt .nm{font-size:36px;font-weight:800;color:#14532d;line-height:1.05;text-align:center}
+.opt .hi{font-size:28px;font-weight:800;color:#b45309;line-height:1.1}
+.opt.text-only .nm{font-size:47px}
+.opt.text-only .hi{font-size:33px;margin-top:4px}
+.opt.kg-correct{outline:none!important;border-color:#22c55e;box-shadow:0 0 0 8px rgba(34,197,94,.55),0 10px 0 rgba(0,0,0,.28)}
+.opt.kg-wrong{outline:none!important;border-color:#f87171;box-shadow:0 0 0 8px rgba(248,113,113,.55),0 10px 0 rgba(0,0,0,.28)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Vehicle Quiz',prompt:'Name the vehicle!',bg:'bg-road-city.png',total:6});
+KG.init({title:'Vehicle Quiz',prompt:'Name it!',bg:'bg-road-city.png',total:6,
+  hud:'road',scene:'quiz',mascot:'none',finishStyle:'medal'});
+KG.props([{cat:'nature',icon:'tree',x:14,y:176,w:146}]);
 var VEHICLES={
  car:['Car','Gaadi'],bus:['Bus','Bus'],bicycle:['Bicycle','Cycle'],motorcycle:['Motorcycle','Bike'],
  aeroplane:['Aeroplane','Hawaai Jahaaz'],helicopter:['Helicopter','Helicopter'],train:['Train','Rail Gaadi'],
@@ -25,30 +44,30 @@ var SIREN=['ambulance','police-car','fire-engine'];
 var ROAD=['car','bus','bicycle','motorcycle','train','tractor','taxi','auto-rickshaw'];
 var types=KG.shuffle(['name','flies','water','siren','name',KG.pick(['flies','water','siren'])]);
 var round=0,lock=false,correctEl=null,answer=null;
-var hero=KG.el('div','kg-card hero',null,KG.play);
+KG.el('div','roadband',null,KG.play);
+var hero=KG.el('div','hero',null,KG.play);
 var heroIcon=KG.icon('vehicles','car','kg-bob',hero);
-var cue=KG.el('div','cue','? ? ?',hero);
+var cue=KG.el('div','plate','? ? ?',hero);
 var opts=KG.el('div','opts',null,KG.play);
-KG.el('div','road',null,KG.play);
 function buildRound(type){
   if(type==='name'){
     answer=KG.pick(ALL);
     return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ALL.filter(function(v){return v!==answer;}),3))),
-      prompt:'Name the vehicle!  ('+(round+1)+' / 6)',heroCat:'vehicles',heroIcon:answer,heroCue:'? ? ?'};
+      prompt:'Name it!',heroCat:'vehicles',heroIcon:answer,heroCue:'? ? ?'};
   }
   if(type==='flies'){
     answer=KG.pick(FLIES);
     return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD.concat(WATER),3))),
-      prompt:'Which one flies in the sky?   ('+(round+1)+' / 6)',heroCat:'nature-weather',heroIcon:'cloud',heroCue:'Sky mein?'};
+      prompt:'Which one flies?',heroCat:'nature-weather',heroIcon:'cloud',heroCue:'Sky mein?'};
   }
   if(type==='water'){
     answer=KG.pick(WATER);
     return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD.concat(FLIES),3))),
-      prompt:'Which one goes on water?   ('+(round+1)+' / 6)',heroCat:'nature-weather',heroIcon:'wave',heroCue:'Paani mein?'};
+      prompt:'Which one goes on water?',heroCat:'nature-weather',heroIcon:'wave',heroCue:'Paani mein?'};
   }
   answer=KG.pick(SIREN);
   return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD,3))),
-    prompt:'Which one has a siren?   ('+(round+1)+' / 6)',heroCat:'shapes-symbols',heroIcon:'bell',heroCue:'Siren wala?'};
+    prompt:'Siren wala kaun?',heroCat:'shapes-symbols',heroIcon:'bell',heroCue:'Siren?'};
 }
 var rounds=[];for(var i=0;i<6;i++){round=i;rounds.push(buildRound(types[i]));}round=0;
 function showRound(){
@@ -58,7 +77,7 @@ function showRound(){
   cue.textContent=r.heroCue;
   opts.innerHTML='';
   r.choices.forEach(function(v){
-    var c=KG.el('div','kg-card opt'+(r.type==='name'?' text-only':''),null,opts);
+    var c=KG.el('div','opt'+(r.type==='name'?' text-only':''),null,opts);
     if(r.type!=='name')KG.icon('vehicles',v,'',c);
     KG.el('div','nm',VEHICLES[v][0],c);
     KG.el('div','hi',VEHICLES[v][1],c);
@@ -70,16 +89,16 @@ function showRound(){
 }
 function choose(c,v,r){
   if(lock)return;
-  if(v!==answer){KG.wrongFx(c);KG.prompt('Try again! Socho socho... ');return;}
+  if(v!==answer){KG.wrongFx(c);KG.prompt('Try again! Socho socho...');return;}
   lock=true;KG.correctFx(c);KG.addScore();
   heroIcon.src=KG.iconSrc('vehicles',answer);
   cue.textContent=VEHICLES[answer][0]+'!';
-  KG.prompt('Yes! '+VEHICLES[answer][0]+' — '+VEHICLES[answer][1]+'! ');
+  KG.prompt('Yes! '+VEHICLES[answer][0]+' - '+VEHICLES[answer][1]+'!');
   KG.wiggle(hero);
   var ctr=KG.centerOf(hero);KG.burst(ctr.x,ctr.y,28);
   round++;
   KG.after(1700,function(){
-    if(round>=6)KG.finish('Vehicle expert! Vroom vroom! ');else showRound();
+    if(round>=6)KG.finish('Vehicle expert! Vroom vroom!');else showRound();
   });
 }
 showRound();

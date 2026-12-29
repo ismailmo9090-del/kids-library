@@ -1,147 +1,56 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Kachra Alag Karo</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.sort({
- "title": "Kachra Alag Karo",
- "prompt": "Kachra sahi dabbe me dalo! Put the waste in the right bin!",
- "bg": "bg-road-city.png",
- "rounds": 8,
- "finish": "Sheher saaf ho gaya! Recycling champion!",
- "bins": [
-  {
-   "id": "plastic",
-   "name": "Plastic",
-   "hi": "Plastic",
-   "color": "#3b82f6"
-  },
-  {
-   "id": "kagaz",
-   "name": "Paper",
-   "hi": "Kagaz",
-   "color": "#f97316"
-  },
-  {
-   "id": "khana",
-   "name": "Food Waste",
-   "hi": "Khana",
-   "color": "#22c55e"
-  },
-  {
-   "id": "kaanch",
-   "name": "Glass",
-   "hi": "Kaanch",
-   "color": "#14b8a6"
-  }
- ],
- "items": [
-  {
-   "name": "Plastic Bottle",
-   "hi": "Plastic ki Bottle",
-   "bin": "plastic",
-   "color": "#3b82f6",
-   "glyph": "▯"
-  },
-  {
-   "name": "Plastic Bag",
-   "hi": "Plastic ki Thaili",
-   "bin": "plastic",
-   "color": "#60a5fa",
-   "glyph": "▢"
-  },
-  {
-   "name": "Plastic Ball",
-   "hi": "Plastic ki Ball",
-   "bin": "plastic",
-   "cat": "school-objects-tools",
-   "icon": "soccer-ball"
-  },
-  {
-   "name": "Plastic Cup",
-   "hi": "Plastic ka Cup",
-   "bin": "plastic",
-   "color": "#2563eb",
-   "glyph": "▽"
-  },
-  {
-   "name": "Newspaper",
-   "hi": "Akhbaar",
-   "bin": "kagaz",
-   "cat": "school-objects-tools",
-   "icon": "open-book"
-  },
-  {
-   "name": "Old Notebook",
-   "hi": "Purani Copy",
-   "bin": "kagaz",
-   "cat": "school-objects-tools",
-   "icon": "open-book"
-  },
-  {
-   "name": "Cardboard Box",
-   "hi": "Gatte ka Dabba",
-   "bin": "kagaz",
-   "color": "#b45309",
-   "glyph": "▢"
-  },
-  {
-   "name": "Paper Bag",
-   "hi": "Kagaz ki Thaili",
-   "bin": "kagaz",
-   "color": "#d97706",
-   "glyph": "▯"
-  },
-  {
-   "name": "Banana Peel",
-   "hi": "Kele ka Chhilka",
-   "bin": "khana",
-   "cat": "fruits-food",
-   "icon": "banana"
-  },
-  {
-   "name": "Apple Core",
-   "hi": "Seb ka Bacha Hissa",
-   "bin": "khana",
-   "cat": "fruits-food",
-   "icon": "apple"
-  },
-  {
-   "name": "Old Bread",
-   "hi": "Purani Roti",
-   "bin": "khana",
-   "cat": "fruits-food",
-   "icon": "bread"
-  },
-  {
-   "name": "Egg Shell",
-   "hi": "Ande ka Chhilka",
-   "bin": "khana",
-   "cat": "fruits-food",
-   "icon": "egg"
-  },
-  {
-   "name": "Glass Bottle",
-   "hi": "Kaanch ki Bottle",
-   "bin": "kaanch",
-   "color": "#14b8a6",
-   "glyph": "▯"
-  },
-  {
-   "name": "Glass Jar",
-   "hi": "Kaanch ka Jaar",
-   "bin": "kaanch",
-   "color": "#0d9488",
-   "glyph": "▢"
-  },
-  {
-   "name": "Glass Cup",
-   "hi": "Kaanch ka Gilaas",
-   "bin": "kaanch",
-   "color": "#2dd4bf",
-   "glyph": "▽"
-  },
-  {
-   "name": "Jam Jar",
-   "hi": "Jam ka Kaanch Jaar",
-   "bin": "kaanch",
-   "color": "#0f766e",
-   "glyph": "●"
-  }
- ]
-});</script></body></html>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kachra Alag Karo</title>
+<link rel="stylesheet" href="../_shared/kids.css">
+<style>
+/* Park dustbins: tall coloured bins with a lid rim, litter = real objects */
+.mini-sort-park .mini-item{width:330px;height:288px}
+.mini-sort-park .mini-item-img{width:196px;height:196px}
+.mini-sort-park .mini-bin{height:224px;border-width:7px;position:relative;
+  box-shadow:0 16px 0 rgba(0,0,0,.14),0 24px 34px rgba(20,60,20,.3),inset 0 -26px 30px rgba(0,0,0,.12)}
+.mini-sort-park .mini-bin::before{content:'';position:absolute;left:-9px;right:-9px;top:-16px;height:26px;
+  border-radius:14px;background:inherit;border:6px solid rgba(0,0,0,.22);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.mini-sort-park .mini-bin-img{width:126px;height:126px;margin-top:8px}
+</style></head><body>
+<script src="../_shared/kids.js"></script>
+<script src="../_shared/mini.js"></script>
+<script>
+MINI.sort({
+ title:'Kachra Alag Karo',
+ prompt:'Kachra sahi dustbin me dalo!',
+ bg:'bg-grass-park.png', rounds:8,
+ hud:'road', scene:'park', mascot:'cat', finishStyle:'garden',
+ finish:'Park saaf ho gaya! Shabash!',
+ props:[
+  {cat:'nature',icon:'oak-tree',x:-24,y:150,w:236},
+  {cat:'nature',icon:'pine-tree',x:1068,y:140,w:236}],
+ bins:[
+  {id:'plastic',name:'Plastic',hi:'Plastic wala',color:'#2563eb',cat:'school-objects-tools',icon:'soccer-ball'},
+  {id:'kagaz',  name:'Paper',  hi:'Kagaz wala',  color:'#ea580c',cat:'school-objects-tools',icon:'open-book'},
+  {id:'khana',  name:'Food',   hi:'Khana wala',  color:'#16a34a',cat:'fruits-food',icon:'apple'},
+  {id:'kaanch', name:'Glass',  hi:'Kaanch wala', color:'#0d9488',cat:'objects-tools',icon:'drinking-glass'}],
+ items:[
+  {name:'Plastic Bottle',hi:'Plastic Bottle',bin:'plastic',cat:'objects-tools',icon:'bottle'},
+  {name:'Plastic Bucket',hi:'Plastic Balti', bin:'plastic',cat:'objects-tools',icon:'bucket'},
+  {name:'Plastic Ball',  hi:'Plastic Ball',  bin:'plastic',cat:'school-objects-tools',icon:'soccer-ball'},
+  {name:'Plastic Cup',   hi:'Plastic Cup',   bin:'plastic',cat:'fruits-food',icon:'cup-with-straw'},
+  {name:'Old Book',      hi:'Purani Kitaab', bin:'kagaz',  cat:'school-objects-tools',icon:'open-book'},
+  {name:'Notebook',      hi:'Purani Copy',   bin:'kagaz',  cat:'school-objects-tools',icon:'notebook'},
+  {name:'Cardboard Box', hi:'Gatte ka Dabba',bin:'kagaz',  cat:'school-objects-tools',icon:'package-box'},
+  {name:'Old Envelope',  hi:'Purana Lifafa', bin:'kagaz',  cat:'school-objects-tools',icon:'envelope'},
+  {name:'Banana Peel',   hi:'Kele ka Chhilka',bin:'khana', cat:'fruits-food',icon:'banana'},
+  {name:'Apple Core',    hi:'Seb ka Tukda',  bin:'khana',  cat:'fruits-food',icon:'apple'},
+  {name:'Old Bread',     hi:'Purani Roti',   bin:'khana',  cat:'fruits-food',icon:'bread'},
+  {name:'Egg Shell',     hi:'Ande ka Chhilka',bin:'khana', cat:'fruits-food',icon:'egg'},
+  {name:'Glass',         hi:'Kaanch Gilaas', bin:'kaanch', cat:'objects-tools',icon:'drinking-glass'},
+  {name:'Honey Jar',     hi:'Shahad ka Jaar',bin:'kaanch', cat:'fruits-food',icon:'honey-jar'},
+  {name:'Milk Bottle',   hi:'Doodh ki Bottle',bin:'kaanch',cat:'fruits-food',icon:'milk-bottle'},
+  {name:'Jam Jar',       hi:'Jam ka Jaar',   bin:'kaanch', cat:'fruits-food',icon:'honey-jar'}]
+});
+/* Tint each dustbin in its own colour so bin = colour + picture + word */
+document.querySelectorAll('.mini-bin').forEach(function(b){
+ var c=b.style.borderColor;
+ b.style.background='linear-gradient(180deg,#ffffff 0%,'+c+' 130%)';
+});
+</script></body></html>

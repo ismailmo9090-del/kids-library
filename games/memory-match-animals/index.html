@@ -1,27 +1,47 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memory Match Animals</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.grid{position:absolute;left:115px;top:22px;display:grid;grid-template-columns:repeat(4,240px);grid-template-rows:repeat(3,172px);gap:24px}
-.mcard{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.back{background:radial-gradient(circle at 25% 30%,rgba(255,255,255,.35) 0 12px,transparent 13px),radial-gradient(circle at 75% 70%,rgba(255,255,255,.3) 0 10px,transparent 11px),linear-gradient(145deg,#7c3aed,#db2777);border:5px solid #fff;border-radius:28px;box-shadow:0 9px 0 rgba(0,0,0,.2);cursor:pointer}
-.back .star{font-size:84px;line-height:1;filter:drop-shadow(0 5px 0 rgba(0,0,0,.2))}
-.back .q{font-size:30px;font-weight:800;color:#fff}
-.face{background:rgba(255,255,255,.97);border:5px solid #fff;border-radius:28px;box-shadow:0 9px 0 rgba(0,0,0,.16);cursor:pointer}
-.face img{width:112px;height:112px}
-.face .nm{font-size:32px;font-weight:800;color:#312e81;line-height:1}
-.matched{outline:7px solid #22c55e;background:#dcfce7!important}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animal Memory Match</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Identity: hari felt wali lakdi table, card ke peeche paw print */
+.table{position:absolute;left:62px;top:14px;width:976px;height:580px;border-radius:52px;pointer-events:none;
+ background:radial-gradient(ellipse 90% 90% at 50% 42%,#22c55e,#15803d 62%,#14532d);
+ border:15px solid #92400e;box-shadow:0 20px 38px rgba(20,40,20,.4),inset 0 0 60px rgba(0,0,0,.35),inset 0 0 0 4px #fbbf24}
+.grid{position:absolute;left:94px;top:40px;display:grid;grid-template-columns:repeat(4,216px);grid-template-rows:repeat(3,160px);gap:20px}
+.mcard{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;
+ transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
+.mcard:hover{transform:translateY(-5px) scale(1.03)}
+.back{border:5px solid #fef3c7;border-radius:24px;box-shadow:0 10px 0 rgba(0,0,0,.30);
+ background:
+  radial-gradient(circle,rgba(254,243,199,.16) 0 9px,transparent 10px),
+  radial-gradient(circle,rgba(254,243,199,.12) 0 7px,transparent 8px),
+  linear-gradient(150deg,#166534,#14532d 70%);
+ background-size:74px 74px,58px 58px,100% 100%;background-position:8px 6px,40px 34px,0 0}
+.paw{position:relative;width:112px;height:94px}
+.paw i{position:absolute;background:#fef3c7;border-radius:50%;display:block}
+.paw .pad{left:26px;top:38px;width:60px;height:50px;border-radius:50% 50% 46% 46%}
+.paw .t1{left:2px;top:22px;width:24px;height:32px;transform:rotate(-22deg)}
+.paw .t2{left:30px;top:4px;width:26px;height:36px;transform:rotate(-7deg)}
+.paw .t3{left:60px;top:4px;width:26px;height:36px;transform:rotate(7deg)}
+.paw .t4{left:88px;top:22px;width:24px;height:32px;transform:rotate(22deg)}
+.back .q{font-size:27px;font-weight:800;color:#fef3c7;line-height:1.1}
+.face{background:linear-gradient(180deg,#fffef5,#fef9c3);border:5px solid #fff;border-radius:24px;box-shadow:0 10px 0 rgba(0,0,0,.26)}
+.face img{width:106px;height:106px;object-fit:contain;pointer-events:none}
+.face .nm{font-size:31px;font-weight:800;color:#365314;line-height:1}
+.matched{outline:none;box-shadow:0 0 0 8px #facc15,0 10px 0 rgba(0,0,0,.26);background:#dcfce7!important}
 .flip{animation:flipx .32s ease}
 @keyframes flipx{0%{transform:scaleX(1)}50%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Memory Match',prompt:'Find the matching animal pairs!',bg:'bg-stars-night.png',total:6});
+KG.init({title:'Animal Memory',prompt:'Matching jodi dhoondo!',bg:'bg-jungle.png',total:6,
+  hud:'wood',scene:'memory',mascot:'animals/monkey',finishStyle:'jar'});
+var PAW='<div class="paw"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><i class="pad"></i></div><div class="q">Tap me!</div>';
 var ANIMALS=[['dog','Dog'],['cat','Cat'],['cow','Cow'],['duck','Duck'],['elephant','Elephant'],
  ['lion','Lion'],['monkey','Monkey'],['frog','Frog'],['rabbit','Rabbit'],['bear','Bear'],
  ['owl','Owl'],['penguin','Penguin'],['panda','Panda'],['zebra','Zebra'],['giraffe','Giraffe'],
  ['butterfly','Butterfly'],['tiger','Tiger'],['horse','Horse']];
 var chosen=KG.sample(ANIMALS,6);
 var deck=KG.shuffle(chosen.concat(chosen));
+KG.el('div','table',null,KG.play);
 var grid=KG.el('div','grid',null,KG.play);
 var first=null,lock=false,matched=0,pairCards={};
 deck.forEach(function(a){
-  var card=KG.el('div','mcard back','<div class="star">★</div><div class="q">Tap me!</div>',grid);
+  var card=KG.el('div','mcard back',PAW,grid);
   card.dataset.animal=a[0];card.dataset.name=a[1];card.dataset.state='down';
   (pairCards[a[0]]=pairCards[a[0]]||[]).push(card);
   card.addEventListener('click',function(){flip(card);});
@@ -34,27 +54,27 @@ function faceUp(card){
 }
 function faceDown(card){
   card.dataset.state='down';card.className='mcard back flip';
-  card.innerHTML='<div class="star">★</div><div class="q">Tap me!</div>';
+  card.innerHTML=PAW;
 }
 function flip(card){
   if(lock||card.dataset.state!=='down')return;
   faceUp(card);
-  if(!first){first=card;KG.prompt('Now find the other '+card.dataset.name+'!');return;}
+  if(!first){first=card;KG.prompt('Ab doosra '+card.dataset.name+' dhoondo!');return;}
   var a=first,b=card;first=null;
   if(a.dataset.animal===b.dataset.animal){
     lock=true;a.dataset.state='matched';b.dataset.state='matched';
     a.classList.add('matched');b.classList.add('matched');
     KG.correctFx(b);KG.addScore();matched++;
-    KG.prompt('Match! Two '+b.dataset.name+'s!  ('+matched+' / 6)');
+    KG.prompt('Match! Do '+b.dataset.name+'!');
     KG.after(650,function(){
       lock=false;
-      if(matched>=6)KG.finish('Super memory! Sab jodiyan mil gayin! ');
+      if(matched>=6)KG.finish('Super memory! Sab jodiyan mil gayin!');
       else if(KG.params.autoplay)botNextPair();
     });
   }else{
-    lock=true;KG.wrongFx(b);KG.prompt('Not a pair... yaad rakho! ');
+    lock=true;KG.wrongFx(b);KG.prompt('Jodi nahi... yaad rakho!');
     KG.after(800,function(){faceDown(a);faceDown(b);lock=false;
-      KG.prompt('Find the matching animal pairs!');});
+      KG.prompt('Matching jodi dhoondo!');});
   }
 }
 var botPairIdx=0;

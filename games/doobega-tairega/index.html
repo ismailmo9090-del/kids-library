@@ -1,20 +1,69 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doobega ya Tairega - Sink or Float</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
-
-var Doobega={name:'Doobega / Sink',hi:'Doobega',glyph:'↓',color:'#3b82f6'};
-var Tairega={name:'Tairega / Float',hi:'Tairega',glyph:'↑',color:'#22c55e'};
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doobega ya Tairega - Sink or Float</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Cloud HUD + glass tank: ONE big object inside a real water tank,
+   then it visibly sinks to the bottom or floats on the surface. */
+.mini-hero{left:365px;top:-4px;width:550px;height:356px;z-index:3;cursor:default;
+  background:linear-gradient(180deg,rgba(224,242,254,.28) 0 84px,rgba(125,211,252,.55) 86px,rgba(2,132,199,.62));
+  border:9px solid rgba(255,255,255,.92);border-radius:30px;
+  box-shadow:inset 0 0 0 4px rgba(186,230,253,.7),0 20px 34px rgba(3,105,161,.35)}
+.mini-hero:hover{transform:none}
+.mini-hero::before{content:'';position:absolute;left:0;right:0;top:78px;height:14px;
+  background:radial-gradient(ellipse 46px 12px at 12% 50%,rgba(255,255,255,.95) 60%,transparent 62%),
+             radial-gradient(ellipse 46px 12px at 38% 50%,rgba(255,255,255,.9) 60%,transparent 62%),
+             radial-gradient(ellipse 46px 12px at 64% 50%,rgba(255,255,255,.95) 60%,transparent 62%),
+             radial-gradient(ellipse 46px 12px at 88% 50%,rgba(255,255,255,.9) 60%,transparent 62%)}
+.mini-hero::after{content:'';position:absolute;left:26px;top:18px;width:44px;height:250px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.05));transform:rotate(4deg)}
+.mini-hero-img{width:212px;height:212px;margin-top:52px;transition:transform .8s cubic-bezier(.34,1.3,.64,1)}
+.mini-hero.sank .mini-hero-img{transform:translateY(88px) rotate(-7deg)}
+.mini-hero.floated .mini-hero-img{transform:translateY(-34px) rotate(5deg)}
+.mini-hero-q{position:absolute;top:8px;left:0;right:0;font-size:42px;color:#075985;z-index:2;
+  text-shadow:0 3px 0 rgba(255,255,255,.9)}
+.mini-opts{bottom:8px;gap:56px;z-index:3}
+.mini-opt{width:330px;height:196px;border-radius:34px}
+.mini-opt-img{width:112px;height:112px}
+.mini-opt .mini-name{font-size:36px}.mini-opt .mini-hi{display:none}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+var L=KG.params.lang;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
+var Doobega={name:T('Sink','डूबेगा','Doobega'),cat:'nature',icon:'rock-a'};
+var Tairega={name:T('Float','तैरेगा','Tairega'),cat:'vehicles',icon:'sailboat'};
+var ALL=[
+ {q:T('Stone in water?','पत्थर पानी में?','Patthar paani me?'),sink:true,
+  hero:{name:'Stone',cat:'nature',icon:'rock-a'}},
+ {q:T('Leaf in water?','पत्ता पानी में?','Patta paani me?'),sink:false,
+  hero:{name:'Leaf',cat:'nature-weather',icon:'maple-leaf'}},
+ {q:T('Coin in water?','सिक्का पानी में?','Sikka paani me?'),sink:true,
+  hero:{name:'Coin',cat:'objects-tools',icon:'coin'}},
+ {q:T('Wood in water?','लकड़ी पानी में?','Lakdi paani me?'),sink:false,
+  hero:{name:'Wood',cat:'nature',icon:'log'}},
+ {q:T('Apple in water?','सेब पानी में?','Seb paani me?'),sink:false,
+  hero:{name:'Apple',cat:'fruits-food',icon:'apple'}},
+ {q:T('Key in water?','चाबी पानी में?','Chaabi paani me?'),sink:true,
+  hero:{name:'Key',cat:'school-objects-tools',icon:'key'}}];
+var ROUNDS=ALL.slice(0,[4,5,6][KG.params.level-1]).map(function(r){
+ return {q:r.q,hero:r.hero,options:[Doobega,Tairega],answer:r.sink?Doobega.name:Tairega.name};});
 MINI.choice({
- title:'Doobega ya Tairega?',
- prompt:'Paani me daala to kya hoga? Sink or float?',
- bg:'bg-underwater.png',
- finish:'Science star! Tumhe paani ka raaz pata hai!',
- rounds:[
-  {q:'Patthar paani me?',hero:{name:'Patthar / Stone',hi:'Patthar',glyph:'S',color:'#78716c'},options:[Doobega,Tairega],answer:'Doobega / Sink'},
-  {q:'Patta paani me?',hero:{name:'Patta / Leaf',hi:'Patta',cat:'nature-weather',icon:'maple-leaf'},options:[Doobega,Tairega],answer:'Tairega / Float'},
-  {q:'Sikka paani me?',hero:{name:'Sikka / Coin',hi:'Sikka',glyph:'Rs',color:'#f59e0b'},options:[Doobega,Tairega],answer:'Doobega / Sink'},
-  {q:'Lakdi paani me?',hero:{name:'Lakdi / Wood',hi:'Lakdi',glyph:'W',color:'#b45309'},options:[Doobega,Tairega],answer:'Tairega / Float'},
-  {q:'Seb paani me?',hero:{name:'Seb / Apple',hi:'Seb',cat:'fruits-food',icon:'apple'},options:[Doobega,Tairega],answer:'Tairega / Float'},
-  {q:'Chaabi paani me?',hero:{name:'Chaabi / Key',hi:'Chaabi',glyph:'K',color:'#eab308'},options:[Doobega,Tairega],answer:'Doobega / Sink'}
- ]
+ title:T('Sink or Float?','डूबेगा या तैरेगा?','Doobega ya Tairega?'),
+ prompt:T('What will happen in water?','पानी में क्या होगा?','Paani me kya hoga?'),
+ bg:'bg-underwater.png',hud:'cloud',scene:'tank',mascot:'fish',finishStyle:'ocean',
+ finish:T('You know the secret of water!','तुम्हें पानी का राज़ पता है!','Paani ka raaz pata hai!'),
+ props:[
+  {cat:'nature',icon:'seaweed-green-a',x:120,y:330,w:150},
+  {cat:'nature',icon:'seaweed-pink-a',x:1010,y:340,w:140,flip:true},
+  {cat:'nature',icon:'bubble-a',x:190,y:90,w:84,opacity:.85},
+  {cat:'nature',icon:'bubble-a',x:1010,y:70,w:64,opacity:.8},
+  {cat:'animals',icon:'fish',x:1050,y:210,w:130,flip:true}],
+ rounds:ROUNDS
 });
-
+/* Correct answer: object drops to the tank floor or bobs on the surface. */
+var BYQ={};ALL.forEach(function(r){BYQ[r.q]=r;});
+var lastScore=0,lastQ='';
+KG.onTick(function(){
+ var hero=document.querySelector('.mini-hero'),qEl=document.querySelector('.mini-hero-q');
+ if(!hero||!qEl)return;
+ if(qEl.textContent!==lastQ){lastQ=qEl.textContent;hero.classList.remove('sank','floated');}
+ if(KG.state.score!==lastScore){lastScore=KG.state.score;
+  if(BYQ[lastQ])hero.classList.add(BYQ[lastQ].sink?'sank':'floated');}
+});
 </script></body></html>

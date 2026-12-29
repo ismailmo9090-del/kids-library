@@ -1,29 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ret Ka Kila - Sand Castle</title>
-<link rel="stylesheet" href="../_shared/kids.css">
-</head>
-<body>
-<script src="../_shared/kids.js"></script>
-<script src="../_shared/mini.js"></script>
-<script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ret Ka Kila - Sand Castle</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* B5 identity: beach par ret ka kila. Cloud HUD, duck mascot, stars finish.
+   Hissay CSS se bane ret ke minar — battlement upar, darwaza beech wale
+   minar me, aakhir me lal jhanda. Balti aur belcha side props. */
+#kg-stage[data-scene="sand"] #kg-scene-ground{height:250px;
+  background:radial-gradient(ellipse 980px 300px at 50% 140%,#fde68a 54%,#fbbf24 72%,transparent 73%)}
+#kg-stage[data-hud="cloud"] #kg-mascot{width:216px;height:216px;top:96px;left:-16px}
+.mini-build-sand .mini-scene{left:0;top:0;width:1280px;height:442px}
+.mini-build-sand .mini-placed{position:absolute;animation:kg-pop .45s ease}
+.mini-build-sand .mini-placed .mini-name,.mini-build-sand .mini-placed .mini-hi{display:none}
+.mini-build-sand .mini-shape{font-size:0;color:transparent;position:relative;border-radius:12px;
+  box-shadow:inset 0 -16px 0 rgba(146,64,14,.22),0 16px 24px rgba(120,53,15,.25)}
+.mini-build-sand [data-name="Sand Base"] .mini-shape{border-radius:50% 50% 14px 14px/92% 92% 14px 14px;
+  background:radial-gradient(circle at 24% 62%,rgba(255,255,255,.65) 0 3%,transparent 4%),
+    radial-gradient(circle at 74% 54%,rgba(255,255,255,.65) 0 3%,transparent 4%),
+    linear-gradient(180deg,#fde68a,#f59e0b)!important}
+.mini-build-sand [data-name="Left Tower"] .mini-shape,
+.mini-build-sand [data-name="Right Tower"] .mini-shape{
+  background:radial-gradient(ellipse 10% 7% at 50% 42%,#92400e 92%,transparent 96%),
+    repeating-linear-gradient(90deg,#d97706 0 15%,transparent 15% 26%) 0 0/100% 9% no-repeat,
+    linear-gradient(90deg,#fde68a,#fbbf24 58%,#f59e0b)!important}
+.mini-build-sand [data-name="Tall Tower"] .mini-shape{
+  background:radial-gradient(ellipse 20% 17% at 50% 88%,#92400e 92%,transparent 96%),
+    radial-gradient(ellipse 12% 7% at 50% 34%,#92400e 92%,transparent 96%),
+    repeating-linear-gradient(90deg,#d97706 0 15%,transparent 15% 26%) 0 0/100% 8% no-repeat,
+    linear-gradient(90deg,#fde68a,#fbbf24 58%,#f59e0b)!important}
+.mini-build-sand [data-name="Flag"] .mini-shape{background:transparent!important;box-shadow:none;border-radius:0}
+.mini-build-sand [data-name="Flag"] .mini-shape::before{content:'';position:absolute;
+  left:8%;top:0;width:9%;height:100%;background:linear-gradient(90deg,#0e7490,#0891b2);border-radius:6px}
+.mini-build-sand [data-name="Flag"] .mini-shape::after{content:'';position:absolute;
+  left:17%;top:3%;width:80%;height:46%;background:linear-gradient(180deg,#fb7185,#e11d48);
+  clip-path:polygon(0 0,100% 50%,0 100%)}
+/* composition: kila beach par bada */
+.mini-build-sand .mini-placed-0{left:310px;bottom:10px}
+.mini-build-sand .mini-placed-0 .mini-shape{width:660px;height:102px}
+.mini-build-sand .mini-placed-1{left:306px;bottom:52px}
+.mini-build-sand .mini-placed-2{left:794px;bottom:52px}
+.mini-build-sand .mini-placed-1 .mini-shape,.mini-build-sand .mini-placed-2 .mini-shape{width:180px;height:214px}
+.mini-build-sand .mini-placed-3{left:545px;bottom:52px}
+.mini-build-sand .mini-placed-3 .mini-shape{width:190px;height:262px}
+.mini-build-sand .mini-placed-4{left:596px;bottom:314px}
+.mini-build-sand .mini-placed-4 .mini-shape{width:98px;height:90px}
+/* options = balti tray */
+.mini-build-sand .mini-opts{bottom:14px;gap:28px}
+.mini-build-sand .mini-opt{width:302px;height:156px;border:5px solid #7dd3fc;
+  border-radius:22px 22px 44px 44px;background:linear-gradient(180deg,#ffffff,#f0f9ff)}
+.mini-build-sand .mini-opt .mini-shape{width:150px;height:96px}
+.mini-build-sand .mini-opt[data-name="Left Tower"] .mini-shape,
+.mini-build-sand .mini-opt[data-name="Right Tower"] .mini-shape,
+.mini-build-sand .mini-opt[data-name="Tall Tower"] .mini-shape{width:80px;height:106px}
+.mini-build-sand .mini-opt[data-name="Flag"] .mini-shape{width:94px;height:104px}
+.mini-build-sand .mini-opt .mini-name{font-size:30px;color:#075985}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.build({
-  title:'Ret Ka Kila - Sand Castle',
-  prompt:'Sahi hissa chuno, ret ka kila banao!',
+  title:'Ret Ka Kila',
+  prompt:'Ret ka kila banao!',
   bg:'bg-beach.png',
-  scene:'castle',
-  finish:'Ret ka kila ban gaya! Sand castle ready!',
+  hud:'cloud',
+  scene:'sand',
+  mascot:'animals/duck',
+  finishStyle:'stars',
+  finish:'Ret ka kila ban gaya!',
+  props:[
+    {cat:'objects-tools',icon:'bucket',x:-46,y:252,w:348},
+    {cat:'objects-tools',icon:'shovel',x:948,y:206,w:436}
+  ],
   pieces:[
-    {name:'Sand Bucket',hi:'Ret Ki Balti',glyph:'■',color:'#0891b2'},
-    {name:'Castle',hi:'Kila',glyph:'▲',color:'#d97706'},
-    {name:'Tower',hi:'Minar',glyph:'◆',color:'#f59e0b'},
-    {name:'Shell',hi:'Seep',glyph:'●',color:'#ec4899'},
-    {name:'Flag',hi:'Jhanda',glyph:'★',color:'#dc2626'}
+    {name:'Sand Base',color:'#fbbf24'},
+    {name:'Left Tower',color:'#fbbf24'},
+    {name:'Right Tower',color:'#fbbf24'},
+    {name:'Tall Tower',color:'#f59e0b'},
+    {name:'Flag',color:'#e11d48'}
   ]
 });
-</script>
-</body>
-</html>
+</script></body></html>

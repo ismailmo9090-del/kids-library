@@ -1,28 +1,54 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Fruit Memory Match</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.mem-card{position:absolute;width:200px;height:160px;border-radius:58px;cursor:pointer;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 30px rgba(0,0,0,.22);border:6px solid #fff;overflow:hidden}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fruit Memory Match</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Identity: gulabi-cream mithaas table, gol-gol cards, peeche phal wala pattern
+   (animal memory se bilkul alag: rang, golai, pattern sab doosra) */
+.table{position:absolute;left:30px;top:8px;width:1060px;height:596px;border-radius:76px;pointer-events:none;
+ background-color:#fff7ed;
+ background-image:radial-gradient(circle,rgba(244,114,182,.34) 0 13px,transparent 14px),
+  radial-gradient(circle,rgba(251,191,36,.36) 0 10px,transparent 11px);
+ background-size:96px 96px,76px 76px;background-position:10px 8px,52px 44px;
+ border:15px solid #f9a8d4;box-shadow:0 20px 38px rgba(157,23,77,.28),inset 0 0 0 5px #fff,inset 0 0 54px rgba(249,168,212,.45)}
+.mem-card{position:absolute;border-radius:64px;cursor:pointer;border:6px solid #fff;overflow:hidden;
+ box-shadow:0 11px 0 rgba(157,23,77,.24),0 18px 30px rgba(157,23,77,.20);
+ transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
+.mem-card:hover{transform:translateY(-5px) scale(1.03)}
 .mem-face{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.mem-front{background:linear-gradient(160deg,#fffbeb,#fef3c7)}
-.mem-front img{width:104px;height:104px}
-.mem-name{font-size:27px;font-weight:800;color:#9a3412;line-height:1}
-.mem-back{background:radial-gradient(circle at 25% 30%,#fda4af 0 16px,transparent 17px),radial-gradient(circle at 75% 70%,#fcd34d 0 16px,transparent 17px),radial-gradient(circle at 70% 22%,#86efac 0 13px,transparent 14px),radial-gradient(circle at 28% 78%,#93c5fd 0 13px,transparent 14px),linear-gradient(150deg,#f97316,#ec4899)}
-.mem-pat{font-size:36px;line-height:1.25;opacity:.85;text-align:center}
-.mem-card.matched{outline:8px solid #22c55e;background:#dcfce7}
+.mem-front{background:linear-gradient(160deg,#ffffff,#fdf2f8)}
+.mem-front img{width:106px;height:106px;object-fit:contain;pointer-events:none}
+.mem-name{font-size:29px;font-weight:800;color:#9d174d;line-height:1}
+.mem-back{
+ background:
+  radial-gradient(circle,rgba(255,255,255,.5) 0 10px,transparent 11px),
+  radial-gradient(circle,rgba(253,224,71,.55) 0 8px,transparent 9px),
+  linear-gradient(150deg,#f9a8d4,#ec4899 72%);
+ background-size:66px 66px,52px 52px,100% 100%;background-position:6px 4px,36px 30px,0 0}
+.mem-back .row{display:flex;gap:6px;align-items:center}
+.mem-back .row img{width:66px;height:66px;object-fit:contain;pointer-events:none}
+.mem-back .q{font-size:30px;font-weight:800;color:#fff;line-height:1.15;text-shadow:0 3px 0 rgba(157,23,77,.4)}
+.mem-card.matched{outline:none;box-shadow:0 0 0 9px #22c55e,0 11px 0 rgba(157,23,77,.24)}
+.mem-card.kg-correct{outline:none!important}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Fruit Memory Match',prompt:'Yaad karo!  Remember the fruits!',bg:'bg-farm.png',total:6});
+KG.init({title:'Fruit Memory',prompt:'Yaad karo! Fruits dekho!',bg:'bg-confetti.png',total:6,
+  hud:'candy',scene:'memory',mascot:'animals/rabbit',finishStyle:'cake'});
 var FRUITS=['apple','banana','mango','orange','grapes','strawberry','watermelon','pineapple','pear','peach','lemon','cherries'];
 var chosen=KG.sample(FRUITS,6);
 var deck=KG.shuffle(chosen.concat(chosen));
 var cards=[],open=[],lock=true,peeking=true,anims=[];
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+KG.el('div','table',null,KG.play);
 deck.forEach(function(name,i){
   var col=i%4,row=Math.floor(i/4);
   var c=KG.el('div','mem-card',null,KG.play);
-  c.style.left=(213+col*218)+'px';c.style.top=(44+row*178)+'px';
-  c.style.width='200px';c.style.height='160px';
+  c.style.left=(94+col*236)+'px';c.style.top=(40+row*180)+'px';
+  c.style.width='216px';c.style.height='160px';
   var front=KG.el('div','mem-face mem-front',null,c);
   KG.icon('fruits-food',name,'',front);
   KG.el('div','mem-name',cap(name),front);
-  var back=KG.el('div','mem-face mem-back','<div class="mem-pat"><br></div>',c);
+  var back=KG.el('div','mem-face mem-back',null,c);
+  var rowEl=KG.el('div','row',null,back);
+  KG.icon('fruits-food','apple','',rowEl);
+  KG.icon('fruits-food','orange','',rowEl);
+  KG.icon('fruits-food','strawberry','',rowEl);
+  KG.el('div','q','Tap me!',back);
   back.style.display='none';
   var card={el:c,front:front,back:back,name:name,faceUp:true,matched:false,shake:0};
   cards.push(card);
@@ -61,9 +87,9 @@ function tap(card){
         a.el.classList.add('matched');b.el.classList.add('matched');
         KG.correctFx(a.el);KG.correctFx(b.el);KG.addScore();
         lock=false;
-        if(KG.state.score>=6){KG.prompt('Sab mil gaya!  All pairs found!');
-          KG.after(900,function(){KG.finish('Fruit Memory Champion! ');});}
-        else KG.prompt('Match! ★ '+(6-KG.state.score)+' pairs left!');
+        if(KG.state.score>=6){KG.prompt('Sab mil gaya! All pairs found!');
+          KG.after(900,function(){KG.finish('Fruit Memory Champion!');});}
+        else KG.prompt('Match! '+(6-KG.state.score)+' jodi baaki!');
       });
     }else{
       KG.after(800,function(){
@@ -72,7 +98,7 @@ function tap(card){
           a.faceUp=b.faceUp=false;flip(a,false);flip(b,false);
           KG.after(340,function(){lock=false;});
         });
-        KG.prompt('Try again!  Find the same fruits!');
+        KG.prompt('Try again! Same phal dhoondo!');
       });
     }
   }
@@ -82,11 +108,10 @@ KG.after(3200,function(){
   peeking=false;
   cards.forEach(function(c){c.faceUp=false;flip(c,false);});
   KG.sfx('whoosh');
-  KG.prompt('Find the matching pairs! ');
+  KG.prompt('Matching jodi dhoondo!');
   KG.after(450,function(){
     lock=false;
     if(KG.params.autoplay){
-      /* Bot flips each true pair, about 3.3s per pair. */
       var byName={};
       cards.forEach(function(c){(byName[c.name]=byName[c.name]||[]).push(c);});
       chosen.forEach(function(name){

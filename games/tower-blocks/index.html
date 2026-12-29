@@ -1,30 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tower Blocks - Block Tower</title>
-<link rel="stylesheet" href="../_shared/kids.css">
-</head>
-<body>
-<script src="../_shared/kids.js"></script>
-<script src="../_shared/mini.js"></script>
-<script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tower Blocks - Block Tower</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* B5 identity: classroom ke board ke saamne bada block tower. Chalk HUD,
+   mascot none, medal finish. Blocks asli lakdi ke khilona blocks jaise —
+   gol kinare, bevel, beech me safed gola nishan. Tower scene ke beech
+   me bada khada hota hai, bada block neeche, chhota upar. */
+#kg-stage[data-scene="tower"] #kg-scene-ground{height:190px;
+  background:repeating-linear-gradient(90deg,rgba(120,53,15,.35) 0 4px,transparent 4px 170px),
+    linear-gradient(180deg,rgba(217,164,65,.0),rgba(180,120,40,.55) 34%,rgba(146,64,14,.85))}
+.mini-build-tower .mini-scene{left:290px;top:0;width:700px;height:452px;
+  flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:0;
+  padding-bottom:10px;
+  background:radial-gradient(ellipse 360px 70px at 50% 97%,rgba(15,23,42,.35),transparent 70%),
+    radial-gradient(ellipse 430px 430px at 50% 52%,rgba(254,249,195,.30),transparent 72%)}
+.mini-build-tower .mini-placed{margin-top:-7px;animation:kg-pop .45s ease}
+.mini-build-tower .mini-placed .mini-name,.mini-build-tower .mini-placed .mini-hi{display:none}
+.mini-build-tower .mini-shape{font-size:0;color:transparent;border-radius:18px;position:relative;
+  box-shadow:inset 0 8px 0 rgba(255,255,255,.45),inset 0 -12px 0 rgba(0,0,0,.18),
+    inset 0 0 0 7px rgba(255,255,255,.30),0 12px 20px rgba(15,23,42,.25)}
+.mini-build-tower .mini-shape::after{content:'';position:absolute;left:50%;top:50%;
+  width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  background:rgba(255,255,255,.55);box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)}
+/* tower: neeche sabse bada, upar sabse chhota — poori scene unchai */
+.mini-build-tower .mini-placed-0 .mini-shape{width:478px;height:98px}
+.mini-build-tower .mini-placed-1 .mini-shape{width:428px;height:90px}
+.mini-build-tower .mini-placed-2 .mini-shape{width:378px;height:82px}
+.mini-build-tower .mini-placed-3 .mini-shape{width:330px;height:76px}
+.mini-build-tower .mini-placed-4 .mini-shape{width:284px;height:70px}
+.mini-build-tower .mini-placed-5 .mini-shape{width:240px;height:64px}
+/* options = block tray */
+.mini-build-tower .mini-opts{bottom:14px;gap:28px}
+.mini-build-tower .mini-opt{width:302px;height:156px;border:5px solid #fde68a;border-radius:22px;
+  background:linear-gradient(180deg,#ffffff,#fffbeb)}
+.mini-build-tower .mini-opt .mini-shape{width:196px;height:82px}
+.mini-build-tower .mini-opt[data-name="Biggest"] .mini-shape{width:232px}
+.mini-build-tower .mini-opt[data-name="Big"] .mini-shape{width:212px}
+.mini-build-tower .mini-opt[data-name="Middle"] .mini-shape{width:192px}
+.mini-build-tower .mini-opt[data-name="Small"] .mini-shape{width:172px}
+.mini-build-tower .mini-opt[data-name="Smaller"] .mini-shape{width:152px}
+.mini-build-tower .mini-opt[data-name="Smallest"] .mini-shape{width:132px}
+.mini-build-tower .mini-opt .mini-name{font-size:30px;color:#78350f}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.build({
-  title:'Tower Blocks - Block Tower',
-  prompt:'Bada se chhota block lagao!',
-  bg:'bg-sky-clouds.png',
-  scene:'generic',
+  title:'Tower Blocks',
+  prompt:'Bada block pehle lagao!',
+  bg:'bg-classroom-board.png',
+  hud:'chalk',
+  scene:'tower',
+  mascot:'none',
+  finishStyle:'medal',
   finish:'Tower ban gaya! Great tower!',
   pieces:[
-    {name:'Biggest Block',hi:'Sabse Bada Block',glyph:'■',color:'#dc2626'},
-    {name:'Big Block',hi:'Bada Block',glyph:'●',color:'#f97316'},
-    {name:'Middle Block',hi:'Beech Wala Block',glyph:'▲',color:'#ca8a04'},
-    {name:'Small Block',hi:'Chhota Block',glyph:'★',color:'#16a34a'},
-    {name:'Smaller Block',hi:'Aur Chhota Block',glyph:'◆',color:'#2563eb'},
-    {name:'Smallest Block',hi:'Sabse Chhota Block',glyph:'♥',color:'#9333ea'}
+    {name:'Biggest',color:'#dc2626'},
+    {name:'Big',color:'#f97316'},
+    {name:'Middle',color:'#eab308'},
+    {name:'Small',color:'#22c55e'},
+    {name:'Smaller',color:'#3b82f6'},
+    {name:'Smallest',color:'#a855f7'}
   ]
 });
-</script>
-</body>
-</html>
+</script></body></html>

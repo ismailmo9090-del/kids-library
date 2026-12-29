@@ -1,92 +1,88 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Kapde Rang Sorting</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.sort({
- "title": "Kapde Rang Sorting",
- "prompt": "Kapda uske rang wali tokri me dalo! Sort the clothes by colour!",
- "bg": "bg-sky-clouds.png",
- "rounds": 8,
- "finish": "Kapde alag ho gaye! Dhulai ke liye taiyaar!",
- "bins": [
-  {
-   "id": "laal",
-   "name": "Red Clothes",
-   "hi": "Laal Kapde",
-   "color": "#ef4444"
-  },
-  {
-   "id": "neela",
-   "name": "Blue Clothes",
-   "hi": "Neela Kapde",
-   "color": "#3b82f6"
-  },
-  {
-   "id": "hara",
-   "name": "Green Clothes",
-   "hi": "Hara Kapde",
-   "color": "#22c55e"
-  }
- ],
- "items": [
-  {
-   "name": "Red T-Shirt",
-   "hi": "Laal T-Shirt",
-   "bin": "laal",
-   "color": "#ef4444",
-   "glyph": "T"
-  },
-  {
-   "name": "Red Kurta",
-   "hi": "Laal Kurta",
-   "bin": "laal",
-   "color": "#dc2626",
-   "glyph": "K"
-  },
-  {
-   "name": "Red Cap",
-   "hi": "Laal Topi",
-   "bin": "laal",
-   "color": "#f87171",
-   "glyph": "∩"
-  },
-  {
-   "name": "Blue T-Shirt",
-   "hi": "Neeli T-Shirt",
-   "bin": "neela",
-   "color": "#3b82f6",
-   "glyph": "T"
-  },
-  {
-   "name": "Blue Kurta",
-   "hi": "Neela Kurta",
-   "bin": "neela",
-   "color": "#2563eb",
-   "glyph": "K"
-  },
-  {
-   "name": "Blue Cap",
-   "hi": "Neeli Topi",
-   "bin": "neela",
-   "color": "#60a5fa",
-   "glyph": "∩"
-  },
-  {
-   "name": "Green T-Shirt",
-   "hi": "Hari T-Shirt",
-   "bin": "hara",
-   "color": "#22c55e",
-   "glyph": "T"
-  },
-  {
-   "name": "Green Kurta",
-   "hi": "Hara Kurta",
-   "bin": "hara",
-   "color": "#16a34a",
-   "glyph": "K"
-  },
-  {
-   "name": "Green Cap",
-   "hi": "Hari Topi",
-   "bin": "hara",
-   "color": "#4ade80",
-   "glyph": "∩"
-  }
- ]
-});</script></body></html>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapde Sorting</title>
+<link rel="stylesheet" href="../_shared/kids.css">
+<style>
+/* Clothesline: the garment hangs from the line with two clothespins,
+   colour baskets with woven stripes wait below */
+.mini-sort-clothesline .mini-pile{top:34px}
+.mini-sort-clothesline .mini-item{width:330px;height:300px;background:transparent;border:none;box-shadow:none}
+.mini-sort-clothesline .mini-item::before,.mini-sort-clothesline .mini-item::after{
+  content:'';position:absolute;top:-6px;width:20px;height:52px;border-radius:7px;z-index:3;
+  background:linear-gradient(180deg,#fbbf24,#d97706);border:4px solid #92400e;box-shadow:0 5px 8px rgba(0,0,0,.25)}
+.mini-sort-clothesline .mini-item::before{left:96px;transform:rotate(-5deg)}
+.mini-sort-clothesline .mini-item::after{right:96px;transform:rotate(5deg)}
+.mini-sort-clothesline .mini-item-img{width:216px;height:216px}
+.mini-sort-clothesline .mini-item .mini-name,.mini-sort-clothesline .mini-item .mini-hi{
+  background:rgba(255,255,255,.94);border-radius:999px;padding:1px 22px;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.mini-sort-clothesline .mini-bin{width:300px;height:202px;border-width:7px;
+  background:repeating-linear-gradient(0deg,#fef3c7 0 26px,#fde68a 26px 33px),
+             repeating-linear-gradient(90deg,rgba(180,83,9,.38) 0 14px,transparent 14px 46px);
+  box-shadow:0 14px 0 rgba(120,53,15,.25),0 24px 34px rgba(30,60,30,.28)}
+.mini-sort-clothesline .mini-bin-img{width:100px;height:100px}
+.mini-sort-clothesline .mini-shape{background:transparent!important;box-shadow:none!important}
+.mini-sort-clothesline .mini-shape svg{width:100%;height:100%;display:block;
+  filter:drop-shadow(0 12px 10px rgba(30,60,90,.32))}
+</style></head><body>
+<script src="../_shared/kids.js"></script>
+<script src="../_shared/mini.js"></script>
+<script>
+MINI.sort({
+ title:'Kapde Sorting',
+ prompt:'Kapda rang wali tokri me dalo!',
+ bg:'bg-sky-clouds.png', rounds:8,
+ hud:'cloud', scene:'clothesline', mascot:'chick', finishStyle:'stars',
+ finish:'Kapde alag ho gaye! Shabash!',
+ props:[
+  {cat:'nature',icon:'tree',x:-16,y:330,w:180},
+  {cat:'nature',icon:'tree',x:1116,y:330,w:180,flip:true}],
+ bins:[
+  {id:'laal', name:'Red',  hi:'Laal', color:'#ef4444',glyph:' '},
+  {id:'neela',name:'Blue', hi:'Neela',color:'#3b82f6',glyph:' '},
+  {id:'hara', name:'Green',hi:'Hara', color:'#22c55e',glyph:' '}],
+ items:[
+  {name:'Red Shirt',  hi:'Laal Kameez', bin:'laal', color:'#ef4444',glyph:' '},
+  {name:'Red Kurta',  hi:'Laal Kurta',  bin:'laal', color:'#dc2626',glyph:' '},
+  {name:'Red Cap',    hi:'Laal Topi',   bin:'laal', color:'#f87171',glyph:' '},
+  {name:'Blue Shirt', hi:'Neeli Kameez',bin:'neela',color:'#3b82f6',glyph:' '},
+  {name:'Blue Kurta', hi:'Neela Kurta', bin:'neela',color:'#2563eb',glyph:' '},
+  {name:'Blue Cap',   hi:'Neeli Topi',  bin:'neela',color:'#60a5fa',glyph:' '},
+  {name:'Green Shirt',hi:'Hari Kameez', bin:'hara', color:'#22c55e',glyph:' '},
+  {name:'Green Kurta',hi:'Hara Kurta',  bin:'hara', color:'#16a34a',glyph:' '},
+  {name:'Green Cap',  hi:'Hari Topi',   bin:'hara', color:'#4ade80',glyph:' '}]
+});
+/* Real garment shapes in the exact sorting colour */
+function clothSVG(name,c){
+ var shade='rgba(0,0,0,.18)', lite='rgba(255,255,255,.35)';
+ if(/Cap/.test(name))return '<svg viewBox="0 0 200 200">'
+  +'<path d="M32 128 Q34 52 100 50 Q166 52 168 128Z" fill="'+c+'" stroke="'+shade+'" stroke-width="6"/>'
+  +'<path d="M100 50 L100 128 M58 66 Q66 100 64 128 M142 66 Q134 100 136 128" stroke="'+shade+'" stroke-width="5" fill="none"/>'
+  +'<ellipse cx="100" cy="50" rx="13" ry="9" fill="'+c+'" stroke="'+shade+'" stroke-width="5"/>'
+  +'<path d="M14 140 Q100 116 186 140 Q186 162 100 160 Q14 162 14 140Z" fill="'+c+'" stroke="'+shade+'" stroke-width="6"/>'
+  +'<ellipse cx="72" cy="84" rx="26" ry="13" fill="'+lite+'" transform="rotate(-18 72 84)"/></svg>';
+ if(/Kurta/.test(name))return '<svg viewBox="0 0 200 200">'
+  +'<path d="M64 26 L34 44 L48 96 L62 88 L62 178 L138 178 L138 88 L152 96 L166 44 L136 26 Q100 46 64 26Z"'
+  +' fill="'+c+'" stroke="'+shade+'" stroke-width="6" stroke-linejoin="round"/>'
+  +'<path d="M100 44 L100 178" stroke="'+shade+'" stroke-width="5"/>'
+  +'<circle cx="100" cy="66" r="6" fill="#fff"/><circle cx="100" cy="94" r="6" fill="#fff"/><circle cx="100" cy="122" r="6" fill="#fff"/>'
+  +'<path d="M62 160 L138 160" stroke="'+lite+'" stroke-width="9"/>'
+  +'<ellipse cx="80" cy="70" rx="14" ry="30" fill="'+lite+'"/></svg>';
+ return '<svg viewBox="0 0 200 200">'
+  +'<path d="M66 28 L26 58 L52 100 L68 88 L68 176 L132 176 L132 88 L148 100 L174 58 L134 28 Q100 52 66 28Z"'
+  +' fill="'+c+'" stroke="'+shade+'" stroke-width="6" stroke-linejoin="round"/>'
+  +'<path d="M68 156 L132 156" stroke="'+shade+'" stroke-width="6"/>'
+  +'<path d="M40 74 L60 96 M160 74 L140 96" stroke="'+shade+'" stroke-width="5"/>'
+  +'<ellipse cx="86" cy="86" rx="15" ry="34" fill="'+lite+'"/></svg>';
+}
+function dress(){
+ document.querySelectorAll('.mini-shape:not([data-d])').forEach(function(s){
+  s.dataset.d='1';
+  var card=s.closest('.kg-card');
+  var name=card?((card.querySelector('.mini-name')||{}).textContent||''):'';
+  s.innerHTML=clothSVG(name,s.style.background||'#ef4444');
+ });
+}
+new MutationObserver(dress).observe(document.querySelector('.mini-pile'),{childList:true});
+dress();
+</script></body></html>

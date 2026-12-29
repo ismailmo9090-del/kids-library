@@ -1,21 +1,48 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surprise Anda Kholo</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
-
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surprise Anda Kholo</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Speech HUD + twig nest: eggs sit IN one big nest, chick mascot talks. */
+#kg-mascot{width:124px;height:124px}
+.mini-grid{left:120px;right:60px;top:8px;gap:18px 24px;z-index:3}
+.mini-reveal-nest .mini-reveal{width:238px;height:224px;border:none;box-shadow:none;
+  background:radial-gradient(ellipse 210px 120px at 50% 88%,rgba(146,64,14,.55),transparent 70%)}
+.mini-reveal-nest .mini-reveal:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.mini-reveal-img{width:176px;height:176px}
+.mini-reveal .mini-name{font-size:30px;background:rgba(255,251,235,.94);border:3px solid #b45309;
+  border-radius:999px;padding:1px 18px;margin-top:-16px;z-index:2}
+.mini-reveal .mini-hi{display:none}
+.mini-reveal.kg-correct{background:radial-gradient(ellipse 210px 120px at 50% 88%,rgba(34,197,94,.5),transparent 70%)}
+#nest{position:absolute;left:170px;right:110px;bottom:6px;height:428px;z-index:2;pointer-events:none;
+  border-radius:50% 50% 46% 46%/72% 72% 30% 30%;
+  background:
+   repeating-linear-gradient(18deg,transparent 0 26px,rgba(69,26,3,.55) 26px 33px,transparent 33px 58px),
+   repeating-linear-gradient(-22deg,transparent 0 30px,rgba(120,53,15,.6) 30px 38px,transparent 38px 64px),
+   radial-gradient(ellipse 520px 190px at 50% 108%,#92400e 58%,#78350f 76%,transparent 77%);
+  filter:drop-shadow(0 16px 14px rgba(69,26,3,.35))}
+#nest::before{content:'';position:absolute;left:6%;right:6%;top:16px;height:74px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 40%,rgba(69,26,3,.75),rgba(120,53,15,.25) 68%,transparent 72%)}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+var L=KG.params.lang;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
 MINI.reveal({
- title:'Surprise Anda Kholo',
- prompt:'Har anda tap karo, andar kaun hai? Tap each egg!',
- bg:'bg-grass-park.png',
- finish:'Sab janwar bahar aa gaye! Hello friends!',
- cover:{name:'Anda Tap Karo!',hi:'Egg',cat:'fruits-food',icon:'egg',color:'#fef3c7'},
+ title:T('Surprise Eggs','सरप्राइज़ अंडे','Surprise Anda'),
+ prompt:T('Tap an egg! Who is inside?','अंडा छुओ! अंदर कौन है?','Anda tap karo! Andar kaun?'),
+ bg:'bg-grass-park.png',hud:'speech',scene:'nest',mascot:'chick',finishStyle:'stars',
+ finish:T('All the animals are out!','सब जानवर बाहर आ गए!','Sab janwar bahar aa gaye!'),
+ props:[
+  {cat:'nature',icon:'tree',x:6,y:120,w:170,opacity:.9},
+  {cat:'nature',icon:'bush',x:1110,y:330,w:150},
+  {cat:'nature',icon:'red-flower',x:1146,y:120,w:92},
+  {cat:'nature',icon:'yellow-flower',x:44,y:330,w:84}],
+ cover:{name:T('Tap me!','छुओ!','Tap karo!'),cat:'fruits-food',icon:'egg',color:'#fef3c7'},
  items:[
   {name:'Dog',hi:'Kutta',cat:'animals',icon:'dog'},
   {name:'Cat',hi:'Billi',cat:'animals',icon:'cat'},
   {name:'Elephant',hi:'Haathi',cat:'animals',icon:'elephant'},
   {name:'Lion',hi:'Sher',cat:'animals',icon:'lion'},
-  {name:'Butterfly',hi:'Titli',cat:'animals',icon:'butterfly'},
-  {name:'Fish',hi:'Machli',cat:'animals',icon:'fish'},
   {name:'Duck',hi:'Batkh',cat:'animals',icon:'duck'},
-  {name:'Rabbit',hi:'Khargosh',cat:'animals',icon:'rabbit'}
- ]
+  {name:'Rabbit',hi:'Khargosh',cat:'animals',icon:'rabbit'},
+  {name:'Penguin',hi:'Penguin',cat:'animals',icon:'penguin'},
+  {name:'Panda',hi:'Panda',cat:'animals',icon:'panda'}]
 });
-
+var nest=KG.el('div',null,null,KG.play);nest.id='nest';
 </script></body></html>

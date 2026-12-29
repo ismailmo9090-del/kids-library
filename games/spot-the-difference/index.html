@@ -1,16 +1,30 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spot the Difference</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.panel{position:absolute;top:18px;width:592px;height:566px;border:8px solid #fff;border-radius:40px;box-shadow:0 12px 0 rgba(0,0,0,.18);padding:16px 20px}
-#p1{left:30px;background:linear-gradient(180deg,rgba(125,211,252,.92),rgba(187,247,208,.94))}
-#p2{right:30px;background:linear-gradient(180deg,rgba(253,224,171,.94),rgba(254,215,226,.94))}
-.plabel{text-align:center;font-size:42px;font-weight:800;color:#312e81;line-height:1.1;margin-bottom:12px}
-.pgrid{display:grid;grid-template-columns:repeat(4,124px);grid-template-rows:repeat(3,138px);gap:14px;justify-content:center}
-.cell{background:rgba(255,255,255,.72);border:4px solid rgba(255,255,255,.9);border-radius:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
-.cell img{width:104px;height:104px}
-.found{outline:9px solid #dc2626!important;background:#fef9c3!important}
-.found:after{content:'⭕';position:absolute;right:-8px;top:-24px;font-size:44px}
-.vs{position:absolute;left:606px;top:262px;width:68px;height:68px;border-radius:50%;background:#7c3aed;color:#fff;border:5px solid #fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 7px 0 rgba(0,0,0,.2)}
+/* Identity: park me do lakdi-frame wali tasveerein side by side */
+.panel{position:absolute;top:22px;width:578px;height:466px;padding:20px 14px;
+ border:16px solid #92400e;border-radius:26px;
+ background:linear-gradient(180deg,#bae6fd 0 52%,#bbf7d0 78%,#86efac);
+ box-shadow:0 16px 30px rgba(69,26,3,.35),inset 0 0 0 4px #fbbf24,inset 0 0 44px rgba(255,255,255,.5)}
+#p1{left:42px}#p2{right:42px}
+.plabel{position:absolute;left:50%;top:-24px;transform:translateX(-50%);white-space:nowrap;
+ font-size:29px;font-weight:800;color:#451a03;line-height:1.1;padding:3px 26px;border-radius:999px;
+ background:linear-gradient(180deg,#fde68a,#f59e0b);border:4px solid #92400e;box-shadow:0 6px 0 rgba(0,0,0,.22);z-index:3}
+.pgrid{display:grid;grid-template-columns:repeat(4,122px);grid-template-rows:repeat(3,128px);gap:13px;justify-content:center;margin-top:8px}
+.cell{background:rgba(255,255,255,.78);border:4px solid rgba(255,255,255,.95);border-radius:20px;
+ display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;
+ box-shadow:0 6px 0 rgba(30,80,50,.18);transition:transform .15s cubic-bezier(.34,1.56,.64,1)}
+.cell:hover{transform:scale(1.05)}
+.cell img{width:98px;height:98px;object-fit:contain;pointer-events:none}
+.found{outline:none!important;background:#fef9c3!important;box-shadow:0 0 0 8px #dc2626,0 6px 0 rgba(30,80,50,.18)}
+.found:after{content:'';position:absolute;right:-14px;top:-18px;width:32px;height:32px;border-radius:50%;
+ background:#fff;border:8px solid #dc2626;box-shadow:0 5px 8px rgba(0,0,0,.25)}
+.cell.kg-wrong{outline:none!important;box-shadow:0 0 0 8px #f87171,0 6px 0 rgba(30,80,50,.18)}
+.vs{position:absolute;left:604px;top:226px;width:72px;height:72px;border-radius:50%;
+ background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;border:6px solid #fff;
+ font-size:31px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:6;
+ box-shadow:0 8px 0 rgba(0,0,0,.22)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Spot the Difference',prompt:'Find the one different picture!',bg:'bg-beach.png',total:5});
+KG.init({title:'Spot the Difference',prompt:'Find the different picture!',bg:'bg-grass-park.png',total:5,
+  hud:'minimal',scene:'park',mascot:'animals/cat',finishStyle:'medal'});
 var POOL=[
  ['nature-weather','sun'],['nature-weather','cloud'],['nature-weather','rainbow'],['nature-weather','tree'],
  ['nature-weather','sunflower'],['nature-weather','palm-tree'],['nature-weather','star'],['nature-weather','snowflake'],
@@ -41,7 +55,7 @@ KG.el('div','vs','VS',KG.play);
 function showRound(){
   lock=false;correctEls=[];
   var r=rounds[round];
-  KG.prompt('One picture is different! Tap it!  ('+(round+1)+' / 5)');
+  KG.prompt('Find the different picture!');
   panels.forEach(function(grid,panelIdx){
     grid.innerHTML='';
     for(var i=0;i<12;i++){
@@ -60,14 +74,14 @@ function showRound(){
 }
 function choose(cell,isDiff){
   if(lock)return;
-  if(!isDiff){KG.wrongFx(cell);KG.prompt('Same hai! Dono pictures ko milaao ');return;}
+  if(!isDiff){KG.wrongFx(cell);KG.prompt('Same hai! Dono pictures milaao');return;}
   lock=true;KG.addScore();
   correctEls.forEach(function(c){c.classList.add('found');KG.wiggle(c);});
   KG.correctFx(cell);
-  KG.prompt('Yes! That is the different one! ');
+  KG.prompt('Yes! Different wala mil gaya!');
   round++;
   KG.after(1800,function(){
-    if(round>=5)KG.finish('Detective eyes! Sab farq mil gaye! ');else showRound();
+    if(round>=5)KG.finish('Detective eyes! Sab farq mil gaye!');else showRound();
   });
 }
 showRound();

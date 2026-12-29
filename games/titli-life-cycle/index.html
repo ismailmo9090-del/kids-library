@@ -1,16 +1,93 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Titli Life Cycle - Butterfly</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
-
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titli Life Cycle - Butterfly</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Cloud HUD + one GIANT veined leaf on a branch. BOTH rows live ON the
+   leaf: order slots (little leaves, small number badge) along the top of
+   the leaf, big stage cards below them. Flowers frame the leaf corners. */
+#branch{position:absolute;left:-60px;top:52px;width:290px;height:26px;z-index:0;
+  pointer-events:none;border-radius:999px;transform:rotate(15deg);
+  background:linear-gradient(180deg,#a16207,#713f12 60%,#57300c);
+  box-shadow:0 14px 22px rgba(20,83,45,.35)}
+#bigLeaf{position:absolute;left:64px;top:78px;width:1152px;height:512px;z-index:0;pointer-events:none;
+  border-radius:88% 14px 88% 14px;transform:rotate(-2deg);
+  background:
+   radial-gradient(circle at 88% 30%,rgba(255,255,255,.55) 0 12px,transparent 13px),
+   radial-gradient(circle at 93% 52%,rgba(255,255,255,.45) 0 9px,transparent 10px),
+   radial-gradient(circle at 84% 68%,rgba(255,255,255,.4) 0 10px,transparent 11px),
+   repeating-linear-gradient(116deg,transparent 0 92px,rgba(220,252,231,.20) 93px 98px,transparent 99px 188px),
+   repeating-linear-gradient(64deg,transparent 0 118px,rgba(20,83,45,.16) 119px 124px,transparent 125px 240px),
+   radial-gradient(ellipse 760px 340px at 38% 32%,#4ade80,#16a34a 72%,#15803d);
+  border:7px solid rgba(220,252,231,.9);
+  box-shadow:0 26px 40px rgba(20,83,45,.4),inset -30px -34px 0 rgba(20,83,45,.22)}
+/* central vein */
+#bigLeaf::before{content:'';position:absolute;left:3%;right:3%;top:49%;height:11px;border-radius:999px;
+  background:rgba(220,252,231,.8);transform:rotate(-3deg);
+  box-shadow:0 3px 0 rgba(20,83,45,.25)}
+#bigLeaf::after{content:'';position:absolute;left:-66px;bottom:14px;width:130px;height:28px;border-radius:999px;
+  background:#15803d;transform:rotate(24deg)}
+/* order slots ON the leaf */
+.kg-prop[src*="flower"],.kg-prop[src*="grass"],.kg-prop[src*="mushroom"]{transform:scale(2.2)}
+.kg-prop[src*="bee"]{transform:scale(1.7) scaleX(-1)}
+.mini-order-row{top:94px;gap:24px;z-index:4}
+.mini-order-leaf .mini-slot{position:relative;width:188px;height:156px;
+  font-size:0;color:transparent;
+  background:
+   linear-gradient(128deg,transparent 47%,rgba(22,163,74,.35) 48% 51%,transparent 52%),
+   rgba(240,253,244,.94);
+  border:6px dashed #15803d;border-radius:70% 14px 70% 14px;
+  box-shadow:0 12px 24px rgba(20,83,45,.3)}
+.mini-order-leaf .mini-slot::after{position:absolute;left:10px;top:8px;z-index:3;
+  width:38px;height:38px;border-radius:50%;background:#16a34a;color:#fff;
+  border:3px solid #fff;font-size:24px;font-weight:800;line-height:34px;text-align:center;
+  box-shadow:0 4px 0 rgba(20,83,45,.4)}
+.mini-order-leaf .mini-slot:nth-child(1)::after{content:'1'}
+.mini-order-leaf .mini-slot:nth-child(2)::after{content:'2'}
+.mini-order-leaf .mini-slot:nth-child(3)::after{content:'3'}
+.mini-order-leaf .mini-slot:nth-child(4)::after{content:'4'}
+.mini-order-leaf .mini-slot.filled{background:#fff;border-style:solid;border-color:#22c55e;
+  box-shadow:0 0 0 5px rgba(34,197,94,.55),0 12px 24px rgba(20,83,45,.3)}
+.mini-slot-img{width:138px;height:138px;position:relative;z-index:2}
+.mini-slot-img[src*="butterfly"]{transform:scale(1.14)}
+.mini-slot-img[src*="caterpillar"]{transform:scale(1.06)}
+/* stage cards ON the leaf, hero size */
+.mini-grid{left:54px;right:54px;top:272px!important;gap:22px;z-index:4}
+.mini-reveal{width:268px;height:292px;background:rgba(255,255,255,.97);border:6px solid #fff;
+  border-radius:64% 20px 64% 20px;box-shadow:0 14px 0 rgba(20,83,45,.28),0 24px 36px rgba(20,83,45,.3)}
+.mini-reveal-img{width:204px;height:204px}
+.mini-reveal-img[src*="butterfly"]{transform:scale(1.16)}
+.mini-reveal-img[src*="caterpillar"]{transform:scale(1.08)}
+.mini-reveal .mini-name{font-size:34px;color:#14532d}
+.mini-reveal .mini-hi{display:none}
+.mini-reveal.kg-correct{outline:none!important;background:#dcfce7!important;
+  box-shadow:0 0 0 7px #22c55e,0 14px 0 rgba(20,83,45,.28)}
+/* Cocoon: a real hanging oval shape, not a glyph in a square. */
+.mini-reveal .mini-shape{width:112px;height:188px;color:transparent;text-shadow:none;
+  border-radius:48% 48% 52% 52%/38% 38% 62% 62%;
+  background:repeating-linear-gradient(180deg,#e7e5e4 0 24px,#a8a29e 24px 33px)!important;
+  border:5px solid #fff;box-shadow:inset -14px -18px 0 rgba(0,0,0,.14),0 14px 20px rgba(20,83,45,.3)}
+.mini-slot .mini-shape{width:78px;height:126px;color:transparent;text-shadow:none;
+  border-radius:48% 48% 52% 52%/38% 38% 62% 62%;
+  background:repeating-linear-gradient(180deg,#e7e5e4 0 17px,#a8a29e 17px 24px)!important;border:4px solid #fff}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+var L=KG.params.lang;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
 MINI.order({
- title:'Titli Life Cycle',
- prompt:'Titli banne ka sahi kram tap karo! Butterfly life cycle',
- bg:'bg-jungle.png',
- finish:'Titli ud gayi! Butterfly life cycle complete!',
+ title:T('Butterfly Life','तितली की कहानी','Titli Life Cycle'),
+ prompt:T('Tap the stages in order!','क्रम से छुओ!','Sahi kram me tap karo!'),
+ bg:'bg-jungle.png',hud:'cloud',scene:'leaf',mascot:'none',finishStyle:'garden',
+ finish:T('The butterfly flew away!','तितली उड़ गई!','Titli ud gayi!'),
+ props:[
+  {cat:'animals',icon:'bee',x:26,y:92,w:106,z:3},
+  {cat:'nature',icon:'red-flower',x:1132,y:104,w:118,z:3},
+  {cat:'nature',icon:'purple-flower',x:2,y:448,w:142,z:3},
+  {cat:'nature',icon:'yellow-flower',x:1136,y:448,w:142,z:3},
+  {cat:'nature',icon:'mushroom',x:30,y:520,w:84,z:3},
+  {cat:'nature',icon:'grass',x:1046,y:522,w:140,z:3}],
  items:[
-  {name:'Anda / Egg',hi:'Anda',cat:'fruits-food',icon:'egg'},
-  {name:'Illi / Caterpillar',hi:'Illi',glyph:'C',color:'#22c55e'},
-  {name:'Cocoon',hi:'Cocoon',glyph:'O',color:'#d6d3d1'},
-  {name:'Titli / Butterfly',hi:'Titli',cat:'animals',icon:'butterfly'}
- ]
+  {name:T('Egg','अंडा','Anda'),cat:'animals',icon:'egg'},
+  {name:T('Caterpillar','इल्ली','Illi'),cat:'animals',icon:'caterpillar'},
+  {name:'Cocoon',glyph:'',color:'#d6d3d1'},
+  {name:T('Butterfly','तितली','Titli'),cat:'animals',icon:'butterfly'}]
 });
-
+var branch=KG.el('div',null,null,KG.play);branch.id='branch';
+var leaf=KG.el('div',null,null,KG.play);leaf.id='bigLeaf';
 </script></body></html>

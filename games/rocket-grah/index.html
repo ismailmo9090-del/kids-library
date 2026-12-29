@@ -1,1 +1,64 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Rocket aur Grah</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.order({title:'Rocket aur Grah',prompt:'Grahon ko sahi kram me lagao!',bg:'bg-stars-night.png',finish:'Space yatra poori!',items:[{name:'Budh',hi:'Mercury',color:'#a8a29e',glyph:'●'},{name:'Shukra',hi:'Venus',color:'#f59e0b',glyph:'●'},{name:'Prithvi',hi:'Earth',color:'#2563eb',glyph:'●'},{name:'Mangal',hi:'Mars',color:'#dc2626',glyph:'●'},{name:'Brihaspati',hi:'Jupiter',color:'#ea580c',glyph:'●'},{name:'Shani',hi:'Saturn',color:'#eab308',glyph:'◎'}]});</script></body></html>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rocket aur Grah</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Minimal HUD + space: planet slots ride an orbit ring around the sun,
+   choices are big glossy planets, rocket hero parked at the side. */
+#orbit{position:absolute;left:120px;top:-96px;width:1040px;height:420px;z-index:2;pointer-events:none;
+  border:6px dashed rgba(196,181,253,.75);border-radius:50%;transform:rotate(-4deg)}
+#orbit2{position:absolute;left:250px;top:-40px;width:780px;height:320px;z-index:2;pointer-events:none;
+  border:5px dashed rgba(125,211,252,.55);border-radius:50%;transform:rotate(3deg)}
+#rocket{position:absolute;right:6px;top:252px;width:196px;height:196px;z-index:3;pointer-events:none;
+  object-fit:contain;transform:rotate(18deg);filter:drop-shadow(0 18px 16px rgba(15,23,42,.55))}
+.mini-order-row{top:26px;gap:18px;z-index:3}
+.mini-order-space .mini-slot{width:150px;height:150px;font-size:50px;color:#ede9fe;
+  background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.4),rgba(76,29,149,.55) 72%);
+  border:6px dashed rgba(196,181,253,.95)}
+.mini-order-space .mini-slot.filled{background:rgba(255,255,255,.14);border-style:solid;border-color:#facc15}
+.mini-slot-img{width:132px;height:132px}
+.mini-grid{left:36px;right:170px;top:252px;gap:16px;z-index:3}
+.mini-reveal{width:158px;height:224px;background:transparent;border:none;box-shadow:none}
+.mini-reveal:hover{transform:translateY(-7px)}
+.mini-reveal-img{width:146px;height:146px}
+.mini-reveal .mini-name{font-size:29px;color:#fff;text-shadow:0 3px 0 rgba(15,23,42,.65)}
+.mini-reveal .mini-hi{font-size:22px;color:#c4b5fd;text-shadow:0 2px 0 rgba(15,23,42,.65)}
+.mini-shape{border-radius:50%;color:transparent;border:5px solid rgba(255,255,255,.9);
+  box-shadow:inset -20px -22px 0 rgba(0,0,0,.24),inset 16px 16px 0 rgba(255,255,255,.38),0 16px 24px rgba(15,23,42,.5)}
+/* Saturn keeps its ring. */
+.mini-reveal[data-planet="Shani"] .mini-shape{position:relative}
+.mini-reveal[data-planet="Shani"] .mini-shape::after{content:'';position:absolute;left:-34px;right:-34px;
+  top:44%;height:34px;border:9px solid rgba(253,224,71,.9);border-radius:50%;transform:rotate(-14deg)}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+var L=KG.params.lang;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
+function P(name,hi,color){return {name:name,hi:hi,glyph:'',color:color};}
+MINI.order({
+ title:T('Rocket and Planets','रॉकेट और ग्रह','Rocket aur Grah'),
+ prompt:T('Put the planets in order!','ग्रह क्रम से लगाओ!','Grah sahi kram me lagao!'),
+ bg:'bg-stars-night.png',hud:'minimal',scene:'space',mascot:'none',finishStyle:'rocket',
+ finish:T('Space journey complete!','अंतरिक्ष यात्रा पूरी!','Space yatra poori!'),
+ props:[
+  {cat:'nature',icon:'sun',x:545,y:-52,w:190,opacity:.95},
+  {cat:'nature',icon:'moon-full',x:1120,y:30,w:110},
+  {cat:'nature-weather',icon:'ringed-planet',x:60,y:330,w:130,opacity:.95}],
+ items:[
+  P('Budh','Mercury','#a8a29e'),
+  P('Shukra','Venus','#f59e0b'),
+  P('Prithvi','Earth','#2563eb'),
+  P('Mangal','Mars','#dc2626'),
+  P('Brihaspati','Jupiter','#ea580c'),
+  P('Shani','Saturn','#eab308')]
+});
+var o1=KG.el('div',null,null,KG.play);o1.id='orbit';
+var o2=KG.el('div',null,null,KG.play);o2.id='orbit2';
+var rocket=KG.el('img',null,null,KG.play);rocket.id='rocket';rocket.alt='';
+rocket.src=KG.iconSrc('vehicles','spaceship');
+/* Tag planet cards so Saturn can be styled; also paint Earth two-tone. */
+document.querySelectorAll('.mini-reveal').forEach(function(c){
+ var n=c.querySelector('.mini-name');if(!n)return;
+ c.dataset.planet=n.textContent;
+ if(n.textContent==='Prithvi'){var s=c.querySelector('.mini-shape');
+  if(s)s.style.background='radial-gradient(circle at 34% 36%,#22c55e 0 26%,transparent 27%),'+
+   'radial-gradient(circle at 66% 62%,#16a34a 0 22%,transparent 23%),#2563eb';}
+ if(n.textContent==='Brihaspati'){var s2=c.querySelector('.mini-shape');
+  if(s2)s2.style.background='repeating-linear-gradient(180deg,#ea580c 0 24px,#fdba74 24px 40px,#c2410c 40px 58px)';}
+});
+</script></body></html>

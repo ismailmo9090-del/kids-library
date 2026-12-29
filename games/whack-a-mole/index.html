@@ -1,32 +1,54 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Whack-a-Hamster</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.hole{position:absolute;width:330px;height:182px;overflow:hidden;cursor:pointer}
-.mound{position:absolute;left:15px;bottom:-58px;width:300px;height:150px;border-radius:50%;background:radial-gradient(ellipse at 50% 32%,#a16207,#713f12 72%);box-shadow:inset 0 14px 0 rgba(74,222,128,.85)}
-.pit{position:absolute;left:82px;bottom:34px;width:166px;height:56px;border-radius:50%;background:#2b1608}
-.mole{position:absolute;left:77px;top:0;width:176px;height:176px;z-index:3;cursor:pointer}
-.mole img{width:172px;height:172px}
-.flower{position:absolute;font-size:40px;z-index:1}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Whack-a-Hamster</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Field identity: ghaas ka maidan, mitti ke bil, hamster pop */
+.field{position:absolute;left:-90px;right:-90px;top:118px;bottom:-70px;z-index:0;
+ border-radius:50% 50% 0 0/190px 190px 0 0;
+ background:linear-gradient(180deg,#86efac,#4ade80 34%,#22c55e 72%,#16a34a);
+ box-shadow:inset 0 14px 0 rgba(255,255,255,.35)}
+.hole{position:absolute;width:330px;height:184px;overflow:hidden;cursor:pointer;z-index:3}
+.mound{position:absolute;left:10px;bottom:4px;width:310px;height:98px;border-radius:50%;z-index:1;
+ background:
+ radial-gradient(circle 7px at 24% 42%,rgba(69,26,3,.45) 62%,transparent 63%),
+ radial-gradient(circle 6px at 68% 30%,rgba(69,26,3,.4) 62%,transparent 63%),
+ radial-gradient(circle 8px at 82% 52%,rgba(69,26,3,.35) 62%,transparent 63%),
+ radial-gradient(ellipse at 50% 38%,#c2701d,#92400e 68%,#78350f);
+ box-shadow:inset 0 8px 0 rgba(255,255,255,.18),0 10px 14px rgba(20,83,45,.35)}
+.pit{position:absolute;left:80px;bottom:32px;width:170px;height:50px;border-radius:50%;z-index:2;
+ background:radial-gradient(ellipse at 50% 42%,#170b02,#2b1608 72%);
+ box-shadow:inset 0 10px 16px rgba(0,0,0,.75),0 4px 0 rgba(255,255,255,.14)}
+.mole{position:absolute;left:67px;top:0;width:196px;height:196px;z-index:3;cursor:pointer}
+.mole img{width:194px;height:194px}
+.lip{position:absolute;left:68px;bottom:14px;width:194px;height:46px;border-radius:50%;z-index:4;pointer-events:none;
+ background:
+ radial-gradient(circle 6px at 30% 30%,rgba(69,26,3,.5) 62%,transparent 63%),
+ radial-gradient(circle 7px at 62% 24%,rgba(69,26,3,.45) 62%,transparent 63%),
+ radial-gradient(ellipse at 50% 22%,#b45309,#78350f 72%);
+ box-shadow:inset 0 6px 0 rgba(255,255,255,.20)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Whack-a-Hamster',prompt:'Hamster ko tap karo!  Tap the hamster!',bg:'bg-grass-park.png',total:12});
-var holes=[],CHEERS=['Wah! ★','Super! ','Bahut badhiya! ','Yes! ','Shabash! '];
-['','','','','',''].forEach(function(f,i){
-  var d=KG.el('div','flower',f,KG.play);
-  d.style.left=(70+i*215)+'px';d.style.top=(i%2?548:16)+'px';
-});
+KG.init({title:'Whack-a-Hamster',prompt:'Tap the hamster!',bg:'bg-sky-clouds.png',total:12,
+ hud:'wood',scene:'field',mascot:'none',finishStyle:'trophy'});
+var holes=[],CHEERS=['Wah!','Super!','Bahut badhiya!','Yes!','Shabash!'];
+KG.el('div','field',null,KG.play);
+/* Phool aur ghaas kinaron par — beech saaf maidan */
+KG.props([
+ {cat:'nature',icon:'purple-flower',x:-8,y:238,w:112},{cat:'nature',icon:'yellow-flower',x:1176,y:238,w:112},
+ {cat:'nature',icon:'purple-flower',x:-8,y:452,w:112},{cat:'nature',icon:'purple-flower',x:1176,y:452,w:112},
+ {cat:'nature',icon:'grass',x:430,y:500,w:88},{cat:'nature',icon:'grass',x:762,y:500,w:88}]);
 for(var r=0;r<3;r++)for(var c=0;c<3;c++){
   (function(idx){
     var h=KG.el('div','hole',null,KG.play);
-    h.style.left=(135+c*340)+'px';h.style.top=(14+r*196)+'px';
-    h.style.width='330px';h.style.height='182px';
+    h.style.left=(95+c*380)+'px';h.style.top=(10+r*196)+'px';
+    h.style.width='330px';h.style.height='184px';
     KG.el('div','mound',null,h);
     KG.el('div','pit',null,h);
-    holes.push({el:h,cx:135+c*340+165,cy:14+r*196+78});
+    KG.el('div','lip',null,h);
+    holes.push({el:h,cx:95+c*380+165,cy:10+r*196+72});
     h.addEventListener('click',function(){hit(idx);});
   })(r*3+c);
 }
 var moleEl=KG.el('div','mole',null,holes[4].el);
-moleEl.style.width='176px';moleEl.style.height='176px';
+moleEl.style.width='196px';moleEl.style.height='196px';
 KG.icon('animals','hamster','',moleEl);
-moleEl.style.transform='translateY(185px)';
+moleEl.style.transform='translateY(205px)';
 var active=-1,spawnAt=-9999,hitDone=true,hitAt=0,lastHole=-1;
 function spawn(){
   if(KG.state.done||KG.state.score>=12)return;
@@ -34,6 +56,8 @@ function spawn(){
   if(idx===lastHole)idx=(idx+KG.int(1,8))%9;
   lastHole=idx;active=idx;hitDone=false;spawnAt=KG.state.time;
   holes[idx].el.appendChild(moleEl);
+  /* lip hamesha mole ke aage rahe — bil se nikalta lage */
+  holes[idx].el.appendChild(holes[idx].el.querySelector('.lip'));
   moleEl.style.opacity='1';
   KG.sfx('whoosh');
   if(KG.params.autoplay)KG.botClick(moleEl,150);
@@ -47,7 +71,7 @@ function hit(idx){
   KG.addScore();KG.sfx('ding');
   KG.burst(holes[idx].cx,holes[idx].cy+112,24);
   KG.prompt(KG.pick(CHEERS)+' '+KG.state.score+' / 12');
-  if(KG.state.score>=12)KG.after(850,function(){KG.finish('Hamster tap champion! ');});
+  if(KG.state.score>=12)KG.after(850,function(){KG.finish('Hamster tap champion!');});
 }
 moleEl.addEventListener('click',function(){hit(active);});
 KG.onTick(function(dt,time){
@@ -55,14 +79,14 @@ KG.onTick(function(dt,time){
   var age=time-spawnAt,y;
   if(hitDone&&KG.state.score>0&&hitAt>=spawnAt){
     var hk=Math.min(1,(time-hitAt)/380);
-    moleEl.style.transform='translateY('+(hk*150).toFixed(1)+'px) rotate('+(hk*40).toFixed(1)+'deg) scale('+(1-hk*0.35).toFixed(3)+')';
+    moleEl.style.transform='translateY('+(4+hk*150).toFixed(1)+'px) rotate('+(hk*40).toFixed(1)+'deg) scale('+(1-hk*0.35).toFixed(3)+')';
     moleEl.style.opacity=String(1-hk*0.5);
     return;
   }
-  if(age<210){var k=age/210;y=185-(185-6)*(1-Math.pow(1-k,3));}
-  else if(age<1300){y=6+Math.sin(time/130)*5;}
-  else if(age<1520){var k2=(age-1300)/220;y=6+(185-6)*k2*k2;}
-  else y=185;
+  if(age<210){var k=age/210;y=205-(205-4)*(1-Math.pow(1-k,3));}
+  else if(age<1300){y=4+Math.sin(time/130)*5;}
+  else if(age<1520){var k2=(age-1300)/220;y=4+(205-4)*k2*k2;}
+  else y=205;
   moleEl.style.transform='translateY('+y.toFixed(1)+'px)';
 });
 KG.after(800,spawn);

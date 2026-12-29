@@ -1,46 +1,93 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Bubble Pop Colours</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.bubble{position:absolute;border-radius:50%;cursor:pointer;border:4px solid rgba(255,255,255,.85);box-shadow:inset -16px -20px 34px rgba(255,255,255,.35),inset 12px 14px 24px rgba(255,255,255,.5),0 8px 18px rgba(0,0,0,.18)}
-.bubble::before{content:'';position:absolute;left:20%;top:14%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-24deg)}
-#counter{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;background:rgba(255,255,255,.95);border:5px solid #fff;border-radius:999px;padding:8px 34px;font-size:38px;font-weight:800;color:#0c4a6e;box-shadow:0 8px 0 rgba(0,0,0,.16);white-space:nowrap;z-index:20}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bubble Pop Colours</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* IDENTITY: underwater pond. Minimal HUD (prompt pill floats at bottom),
+   pond scene, fish mascot, ocean finish. Few, BIG glossy bubbles rising
+   through calm water; seaweed + fish props, no cards anywhere. */
+#kg-play>.bubble{position:absolute;border-radius:50%;cursor:pointer;z-index:3;
+  border:4px solid rgba(255,255,255,.9);
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,.12) 34%),
+    radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--c) 52%,transparent),color-mix(in srgb,var(--c) 94%,transparent) 80%);
+  box-shadow:inset -18px -22px 36px rgba(255,255,255,.35),inset 12px 16px 28px rgba(255,255,255,.45),
+    0 14px 26px rgba(3,60,100,.30)}
+.bubble::before{content:'';position:absolute;left:19%;top:13%;width:27%;height:17%;border-radius:50%;
+  background:rgba(255,255,255,.92);transform:rotate(-24deg)}
+.bubble::after{content:'';position:absolute;right:16%;bottom:14%;width:12%;height:9%;border-radius:50%;
+  background:rgba(255,255,255,.55);transform:rotate(-24deg)}
+.bubble.kg-correct,.bubble.kg-wrong{outline:none!important}
+.bubble.kg-wrong{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,.12) 34%),
+  radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--c) 52%,transparent),color-mix(in srgb,var(--c) 94%,transparent) 80%)!important}
+.bubble.kg-wiggle{animation:bub-wobble .38s ease 2}
+@keyframes bub-wobble{0%,100%{transform:scale(1,1)}30%{transform:scale(1.1,.9)}65%{transform:scale(.92,1.08)}}
+#kg-play>#dots{position:absolute;left:50%;transform:translateX(-50%);top:2px;z-index:4;
+  display:flex;gap:14px;background:rgba(4,47,80,.45);border-radius:999px;padding:10px 20px}
+#dots .dot{width:30px;height:30px;border-radius:50%;border:4px solid rgba(255,255,255,.9);
+  background:transparent;box-shadow:inset -4px -5px 8px rgba(255,255,255,.35)}
+#dots .dot.on{background:var(--c);box-shadow:0 0 14px var(--c)}
+#kg-play>.swim-fish{position:absolute;z-index:2;pointer-events:none;
+  filter:drop-shadow(0 10px 10px rgba(3,60,100,.35))}
+#kg-mascot{width:172px;height:172px;left:8px;bottom:40px}
+#kg-stage[data-scene="pond"] #kg-scene-ground{height:148px}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Bubble Pop Colours',prompt:'Pop the bubbles!',bg:'bg-underwater.png',total:10});
+KG.init({title:'Bubble Pop Colours',prompt:'Pop the bubbles!',bg:'bg-underwater.png',total:10,
+  hud:'minimal',scene:'pond',mascot:'animals/fish',finishStyle:'ocean'});
+/* engine hides the mascot under minimal HUD; this game's identity wants
+   the fish, so wake it up explicitly */
+var mascotEl=document.getElementById('kg-mascot');
+mascotEl.src=KG.renderSrc('animals','fish');mascotEl.style.display='block';
+KG.props([
+  {cat:'nature',icon:'seaweed-green-a',x:18,y:430,w:170,opacity:.95},
+  {cat:'nature',icon:'seaweed-pink-a',x:1090,y:440,w:160,opacity:.95},
+  {cat:'nature',icon:'seaweed-orange-a',x:950,y:500,w:130,opacity:.85},
+  {cat:'nature',icon:'rock-a',x:180,y:540,w:150,opacity:.9},
+  {cat:'nature',icon:'rock-a',x:1010,y:556,w:120,opacity:.85,flip:true}
+]);
 KG.setScore(0);
 var COLOURS=[
- {name:'RED',hindi:'Laal',css:'rgba(239,68,68,.62)'},
- {name:'BLUE',hindi:'Neela',css:'rgba(59,130,246,.62)'},
- {name:'GREEN',hindi:'Hara',css:'rgba(34,197,94,.62)'},
- {name:'YELLOW',hindi:'Peela',css:'rgba(250,204,21,.66)'},
- {name:'PURPLE',hindi:'Baingani',css:'rgba(168,85,247,.62)'},
- {name:'PINK',hindi:'Gulabi',css:'rgba(236,72,153,.62)'}];
+ {name:'RED',hindi:'Laal',css:'#ef4444'},
+ {name:'BLUE',hindi:'Neela',css:'#3b82f6'},
+ {name:'GREEN',hindi:'Hara',css:'#22c55e'},
+ {name:'YELLOW',hindi:'Peela',css:'#eab308'},
+ {name:'PURPLE',hindi:'Baingani',css:'#a855f7'},
+ {name:'PINK',hindi:'Gulabi',css:'#ec4899'}];
 var targets=KG.sample(COLOURS,2),round=0,popped=0,bubbles=[],nextBot=1800;
-var counter=KG.el('div',null,'',KG.play);counter.id='counter';
+var dots=KG.el('div',null,null,KG.play);dots.id='dots';
+for(var di=0;di<5;di++)KG.el('div','dot',null,dots);
+var fishes=[];
+[['animals','fish-orange',900,120,110,1],['animals','fish-pink',140,210,92,-1]].forEach(function(f){
+  var img=KG.icon(f[0],f[1],'swim-fish',KG.play);
+  img.style.width=f[4]+'px';img.style.height=f[4]+'px';
+  fishes.push({el:img,x:f[2],y:f[3],dir:f[5],ph:KG.rand(0,6.28)});
+});
 function showPrompt(){
   var t=targets[round];
   KG.prompt('Pop 5 '+t.name+' bubbles! ('+t.hindi+')');
-  counter.textContent=' '+t.name+': '+'●'.repeat(popped)+'○'.repeat(5-popped)+'  '+popped+' / 5';
+  dots.style.setProperty('--c',t.css);
+  Array.prototype.forEach.call(dots.children,function(d,i){
+    d.classList.toggle('on',i<popped);
+  });
 }
-function makeBubble(forceTarget,y){
+function makeBubble(forceTarget,y,x){
   if(round>=2)return null;
   var t=targets[round];
   var col=forceTarget?t:(KG.rng()<0.42?t:KG.pick(COLOURS));
-  var size=KG.int(92,142);
+  var size=KG.int(116,160);
   var el=KG.el('div','bubble',null,KG.play);
-  el.style.width=el.style.height=size+'px';el.style.background=col.css;
-  var b={el:el,col:col,size:size,x:KG.rand(30,1280-30-size),y:(y==null?KG.rand(430,640):y),
-         vy:KG.rand(34,56),phase:KG.rand(0,6.28),dead:false};
+  el.style.width=el.style.height=size+'px';
+  el.style.setProperty('--c',col.css);
+  var b={el:el,col:col,size:size,x:(x==null?KG.rand(36,1280-36-size):x),y:(y==null?KG.rand(470,600):y),
+         vy:KG.rand(26,42),phase:KG.rand(0,6.28),dead:false};
   el.style.left=b.x+'px';el.style.top=b.y+'px';
   el.onclick=function(){
     if(b.dead)return;
     if(b.col===targets[round]){
-      b.dead=true;KG.sfx('pop');KG.burst(b.x+b.size/2,b.y+b.size/2+112,24);
+      b.dead=true;KG.sfx('pop');KG.burst(b.x+b.size/2,b.y+b.size/2+70,24);
       el.remove();bubbles=bubbles.filter(function(o){return o!==b;});
       KG.addScore();popped++;
       if(popped>=5){
         round++;popped=0;
-        if(round>=2){KG.prompt('All bubbles popped! ');counter.textContent=' 10 / 10 ★';KG.after(650,function(){KG.finish('Bubble champion! ');});return;}
-        // make sure plenty of the new target colour is floating
+        if(round>=2){Array.prototype.forEach.call(dots.children,function(d){d.classList.add('on');});KG.prompt('All bubbles popped!');KG.after(650,function(){KG.finish('Bubble champion!');});return;}
         var need=7;
-        bubbles.forEach(function(o){if(need>0&&o.col!==targets[round]){o.col=targets[round];o.el.style.background=o.col.css;need--;}});
+        bubbles.forEach(function(o){if(need>0&&o.col!==targets[round]){
+          o.col=targets[round];o.el.style.setProperty('--c',o.col.css);need--;}});
         KG.sfx('magic');
       }
       showPrompt();
@@ -48,24 +95,30 @@ function makeBubble(forceTarget,y){
   };
   bubbles.push(b);return b;
 }
-for(var i=0;i<15;i++)makeBubble(i<7,KG.rand(30,560));
+for(var i=0;i<10;i++)makeBubble(i<5,36+(i%2)*238+KG.int(-16,16),52+Math.floor(i/2)*238+KG.int(-24,24));
 showPrompt();
-// keep the tank topped up
 (function topUp(){
   KG.after(1100,function(){
-    if(!KG.state.done&&bubbles.length<16)makeBubble(false);
+    if(!KG.state.done&&bubbles.length<11)makeBubble(false);
     if(!KG.state.done)topUp();
   });
 })();
 KG.onTick(function(dt,time){
   bubbles.slice().forEach(function(b){
     b.y-=b.vy*dt/1000;
-    if(b.y<-b.size-10){b.y=620;b.x=KG.rand(30,1280-30-b.size);}
+    if(b.y<-b.size-10){b.y=600;b.x=KG.rand(36,1280-36-b.size);}
     b.el.style.top=b.y+'px';
-    b.el.style.left=(b.x+Math.sin(time/650+b.phase)*16)+'px';
+    b.el.style.left=(b.x+Math.sin(time/650+b.phase)*15)+'px';
+  });
+  fishes.forEach(function(f){
+    f.x+=f.dir*dt*0.028;
+    if(f.x>1160)f.dir=-1;if(f.x<20)f.dir=1;
+    f.el.style.left=f.x+'px';
+    f.el.style.top=(f.y+Math.sin(time/700+f.ph)*12)+'px';
+    f.el.style.transform='scaleX('+(f.dir>0?1:-1)+')';
   });
   if(KG.params.autoplay&&!KG.state.done&&time>=nextBot){
-    var cands=bubbles.filter(function(b){return !b.dead&&b.col===targets[round]&&b.y>40&&b.y<500;});
+    var cands=bubbles.filter(function(b){return !b.dead&&b.col===targets[round]&&b.y>30&&b.y<480;});
     if(cands.length){
       cands.sort(function(a,b){return b.y-a.y;});
       KG.botClick(cands[0].el,0);

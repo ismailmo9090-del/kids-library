@@ -73,8 +73,8 @@ Search: `python3 tools/find.py "3d kutta"`.
 ## Naye trending-format games (32 naye, kul 54)
 
 Research note: dal-chawal/anaaj sorting asli preschool activity hai —
-mile hue anaaj ko rang/aakar se katoriyon me alag — dal-chawal game me kul 16 cheezein hain: chawal, arhar/moong/masoor/urad dal, chana, kala chana, rajma, matar, sarso, makka, gehun, bajra, til, moongphali, lobia. Level 1 me 3, level 2 me 5, level 3 me 8 dabbe seed se badal-badal kar aate hain
-karna fine-motor + early maths sikhata hai (sources: learnwithplay.in
+mile hue anaaj ko rang/aakar se katoriyon me alag karna fine-motor +
+early maths sikhata hai (sources: learnwithplay.in
 dal sorting bowls; ilchipilchi.com Montessori dal/rice sorting;
 babyjunctions.in early maths 3-5). Kids video ke proven formats —
 satisfying sorting, mystery/surprise reveal, colour-mixing science,
@@ -88,10 +88,41 @@ counting real objects, search-and-find, craft builds
 | Cooking/pretend | ice-cream-banao, pizza-banao, cake-sajao, juice-banao, doctor-daant-saaf, car-wash, bazaar-shopping, janwar-nahlao |
 | Surprise/science/discovery | surprise-anda-kholo, rang-milao, doobega-tairega, beej-se-phool, titli-life-cycle, machli-pakdo, jcb-khudai-khazana, rocket-grah, ball-pit-rang-dhoondo |
 
-Sab naye games theme/lang/level/seed/autoplay + 50 presets ke saath
-aate hain. Kuch games (anaaj, sikke, kila ke hisse) me asli photo asset
-nahi hai isliye bade rang-birange shape/glyph design use hue hain —
-jahan 3D render/sprite mila wahan wahi laga hai.
+Sab games theme/lang/level/seed/autoplay + 50 presets ke saath aate hain.
+
+## Dal-Chawal Alag Karo — asli mechanic
+
+Ek badi steel tray me **sirf 2 type ke daane mixed** hote hain
+(chana+chawal, rajma+matar, sarso+bajra... kul 16 grain types:
+chawal, arhar/moong/masoor/urad dal, chana, kala chana, rajma, matar,
+sarso, makka, gehun, bajra, til, moongphali, lobia — seed pair chunta
+hai). **Do sticks** daana pinch karke uthate hain aur uske apne bowl
+me dalte hain; dono bowls counter ke saath bharte dikhte hain.
+Level 1: 16 daane, alag dikhne wale pair. Level 2: 22. Level 3: 28,
+milte-julte pair (moong+masoor, til+chawal). Manual: daana tap karo,
+phir sahi bowl tap karo; galat bowl par daana wapas tray me.
+
+## Har game ki alag pehchan (identity system)
+
+Design rules pehle seekhe gaye, phir rebuild hua:
+`docs/GAME-DESIGN-RULES.md` (18 golden rules, design system, quality
+checklist, asset licences). Har game ka apna HUD style (10: wood sign,
+cloud bubble, chalkboard, ribbon, ticket, speech bubble, road sign,
+candy label, kitchen tag, minimal), apna scene/layout, apna mascot
+(ya koi nahi) aur apna finish style (trophy/fireworks/jar/parade/
+medal/cake/rocket/garden/ocean/stars) — same moon/dog/prompt-bar
+sab par nahi hai. Theme badalne se background/mood badalta hai,
+game ki pehchan bani rehti hai — isiliye 50 presets/game asli hain.
+
+| Category | Scene identities |
+|---|---|
+| Learning | ABC open-sky balloons, number sunset zigzag path, alphabet train station+coaches, bubble underwater pond, counting orchard crate, colour paint pot+blobs, shape chalkboard holes, pattern bead garland |
+| Quiz/memory | animal jungle spotlight+stones, vehicle road-signs, shadow sunset silhouette, odd-one picnic blanket, big/small woven baskets, feed-animal food tray, spot-difference framed pictures, memory green paw-felt vs pink fruit table |
+| Action | catch-fruit tree canopy+basket, whack grass holes, hedge maze, simon stage curtains+pads, fruit-splash flying fruits |
+| Sorting | dal-chawal tray+sticks+bowls, moti jewellery velvet, kachra park dustbins, kapde clothesline, button sewing hoop, sikke piggy counter coins, sabzi-phal market crates, kamra room shelf |
+| Build | kila hill castle, khazana cave chests, tower blocks, ret-kila beach, snowman, domino track, marble ramps |
+| Cooking/pretend | ice-cream parlour arch+shelves, pizza base, cake stand, juice glass, doctor big tooth clinic, car-wash garage, janwar tub, bazaar stall |
+| Discovery | surprise nest eggs, rang mixing bowl, doobega glass tank, beej garden pots, titli giant leaf, machli pond rod, JCB construction mounds, rocket planet orbit, ball-pit |
 
 ## Saare games
 

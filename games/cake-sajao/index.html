@@ -1,17 +1,109 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cake Sajao - Decorate Cake</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cake Sajao - Decorate Cake</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* FIX1 identity: bakery parlour (ice-cream pilot pattern). Candy HUD,
+   rabbit mascot, cake finish. Calm pale wall panel + scalloped awning +
+   wooden counter; theme bg frames the scene at the edges. Hero = cake
+   stack BIG in a narrow arch on a plate stand, pieces 230-500px, full
+   stack ~63% of scene height. */
+#kg-stage[data-scene="cake"] #kg-scene-ground{height:608px;
+  background-image:
+    radial-gradient(circle at 32px 0,#f472b6 31px,transparent 32px),
+    radial-gradient(circle at 96px 0,#fff7ed 31px,transparent 32px),
+    repeating-linear-gradient(90deg,#f472b6 0 64px,#fff7ed 64px 128px),
+    linear-gradient(180deg,rgba(157,23,77,.28),rgba(157,23,77,0)),
+    linear-gradient(180deg,#fff7ed,#fde68a),
+    repeating-linear-gradient(90deg,rgba(69,26,3,.16) 0 3px,transparent 3px 128px),
+    linear-gradient(180deg,#b45309,#92400e);
+  background-size:128px 32px,128px 32px,100% 56px,100% 30px,100% 14px,100% 148px,100% 148px;
+  background-position:0 56px,0 56px,0 0,0 86px,0 446px,0 460px,0 460px;
+  background-repeat:repeat-x,repeat-x,no-repeat,no-repeat,no-repeat,repeat-x,no-repeat}
+#kg-stage[data-scene="cake"] #kg-scene-ground::before{content:'';position:absolute;
+  left:72px;right:72px;top:84px;bottom:158px;border-radius:36px;
+  border:6px solid rgba(249,168,212,.85);
+  background:
+    radial-gradient(circle,rgba(244,114,182,.10) 0 7px,transparent 8px),
+    linear-gradient(180deg,#fffaf0,#fdf2f8 70%,#fce7f3);
+  background-size:92px 92px,100% 100%;
+  box-shadow:0 14px 30px rgba(157,23,77,.18),inset 0 0 0 8px rgba(255,255,255,.65)}
+/* wooden display shelves left + right of the arch (props sit on them) */
+#kg-stage[data-scene="cake"] #kg-scene-ground::after{content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(180deg,#d97706,#92400e),linear-gradient(180deg,#d97706,#92400e),
+    linear-gradient(180deg,#d97706,#92400e),linear-gradient(180deg,#d97706,#92400e),
+    linear-gradient(180deg,rgba(69,26,3,.35),transparent),linear-gradient(180deg,rgba(69,26,3,.35),transparent),
+    linear-gradient(180deg,rgba(69,26,3,.35),transparent),linear-gradient(180deg,rgba(69,26,3,.35),transparent);
+  background-size:300px 16px,300px 16px,300px 16px,300px 16px,284px 14px,284px 14px,284px 14px,284px 14px;
+  background-position:104px 236px,876px 236px,104px 380px,876px 380px,
+    112px 252px,884px 252px,112px 396px,884px 396px;
+  background-repeat:no-repeat}
+#kg-stage[data-scene="cake"] #kg-decor{opacity:.14}
+/* bakery arch the cake is built in — narrow, hero fills it */
+.mini-build-cake .mini-scene{left:380px;top:-4px;width:520px;height:456px;
+  background:radial-gradient(ellipse 260px 84px at 50% 94%,rgba(157,23,77,.28),transparent 70%),
+    radial-gradient(circle at 50% 54%,rgba(249,168,212,.42),transparent 66%),
+    linear-gradient(180deg,#fffbeb,#fce7f3);
+  border:7px solid #f9a8d4;border-radius:260px 260px 30px 30px;
+  box-shadow:0 18px 36px rgba(157,23,77,.22),inset 0 0 0 10px #fff}
+/* plate + stand under the stack */
+.mini-build-cake .mini-scene::before{content:'';position:absolute;left:50%;bottom:30px;transform:translateX(-50%);
+  width:520px;height:56px;border-radius:50%;z-index:0;
+  background:radial-gradient(ellipse at 50% 38%,#ffffff,#fce7f3 62%,#f9a8d4 100%);
+  box-shadow:0 16px 26px rgba(157,23,77,.30)}
+.mini-build-cake .mini-scene::after{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:170px;height:46px;z-index:0;
+  background:linear-gradient(180deg,#f9a8d4,#ec4899);
+  clip-path:polygon(38% 0,62% 0,78% 78%,100% 100%,0 100%,22% 78%)}
+.mini-build-cake .mini-placed{position:absolute;left:50%;transform:translateX(-50%);z-index:2}
+.mini-build-cake .mini-placed .mini-name,.mini-build-cake .mini-placed .mini-hi{display:none}
+.mini-build-cake .mini-placed-0{bottom:-85px}
+.mini-build-cake .mini-placed-0 .mini-placed-img{width:500px;height:500px}
+.mini-build-cake .mini-placed-1{bottom:75px}
+.mini-build-cake .mini-placed-1 .mini-placed-img{width:270px;height:270px}
+.mini-build-cake .mini-placed-2{bottom:155px}
+.mini-build-cake .mini-placed-2 .mini-placed-img{width:300px;height:300px}
+.mini-build-cake .mini-placed-3{bottom:195px}
+.mini-build-cake .mini-placed-3 .mini-placed-img{width:270px;height:270px}
+.mini-build-cake .mini-placed-4{bottom:238px}
+.mini-build-cake .mini-placed-4 .mini-placed-img{width:250px;height:250px}
+.mini-build-cake .mini-placed-5{bottom:275px}
+.mini-build-cake .mini-placed-5 .mini-placed-img{width:230px;height:230px}
+/* shelf display pieces: muted a touch so the hero stack stays hero */
+.mini-build-cake .kg-prop{filter:saturate(.88) drop-shadow(0 10px 10px rgba(157,23,77,.28))}
+.mini-build-cake .mini-opts{bottom:12px;gap:28px}
+.mini-build-cake .mini-opt{width:300px;height:150px;position:relative;overflow:hidden;
+  border:5px solid #f9a8d4;border-radius:24px 24px 42px 42px;
+  background:linear-gradient(180deg,#ffffff,#fdf2f8);padding-top:16px}
+.mini-build-cake .mini-opt::before{content:'';position:absolute;top:0;left:0;right:0;height:16px;
+  background:repeating-linear-gradient(90deg,#f472b6 0 28px,#fff 28px 56px)}
+.mini-build-cake .mini-opt-img{width:104px;height:104px}
+.mini-build-cake .mini-opt .mini-name{font-size:30px;color:#9d174d}
+#kg-stage[data-hud="candy"] #kg-mascot{width:122px;height:122px;top:118px;right:16px}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.build({
   title:'Cake Sajao',
-  prompt:'Cake sajao! Party ke liye taiyaar karo - Decorate the cake!',
+  prompt:'Cake sajao! Ek ek karke lagao',
   bg:'bg-confetti.png',
-  scene:'generic',
-  finish:'Cake saj gaya! Happy Birthday! Shabash!',
+  hud:'candy',
+  scene:'cake',
+  mascot:'animals/rabbit',
+  finishStyle:'cake',
+  finish:'Cake saj gaya! Happy Birthday!',
+  /* bakery shelf display: two shelves each side of the arch.
+     Play coords (stage y = y + 112); shelf planks at stage y 348/492. */
+  props:[
+    {cat:'fruits-food',icon:'strawberry',x:118,y:128,w:128},
+    {cat:'fruits-food',icon:'cookie',x:262,y:156,w:128},
+    {cat:'fruits-food',icon:'grapes',x:170,y:294,w:128},
+    {cat:'fruits-food',icon:'donut',x:892,y:166,w:128},
+    {cat:'fruits-food',icon:'cherries',x:1042,y:138,w:112},
+    {cat:'fruits-food',icon:'strawberry',x:960,y:294,w:128}
+  ],
   pieces:[
-    {name:'Cake Base',hi:'Cake Base',cat:'fruits-food',icon:'birthday-cake'},
-    {name:'Cream',hi:'Safed Cream',color:'#f8fafc',glyph:'~'},
-    {name:'Strawberry',hi:'Strawberry',cat:'fruits-food',icon:'strawberry'},
-    {name:'Candle',hi:'Mombatti',color:'#f59e0b',glyph:'I'},
-    {name:'Cherry',hi:'Cherry',color:'#dc2626',glyph:'●'},
-    {name:'Party Flag',hi:'Party Jhanda',color:'#7c3aed',glyph:'▲'}
+    {name:'Cake',cat:'fruits-food',icon:'birthday-cake'},
+    {name:'Strawberry',cat:'fruits-food',icon:'strawberry'},
+    {name:'Donut',cat:'fruits-food',icon:'donut'},
+    {name:'Cookie',cat:'fruits-food',icon:'cookie'},
+    {name:'Grapes',cat:'fruits-food',icon:'grapes'},
+    {name:'Cherries',cat:'fruits-food',icon:'cherries'}
   ]
 });
 </script></body></html>

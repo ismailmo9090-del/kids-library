@@ -1,15 +1,28 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shadow Match</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.stage-card{position:absolute;left:440px;top:2px;width:400px;height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff7ed,#ffedd5)}
-.stage-card img{width:252px;height:252px;transition:filter .3s}
-.shadow{filter:brightness(0);opacity:.75}
-.name{font-size:46px;font-weight:800;color:#9a3412;line-height:1;min-height:50px}
-.opts{position:absolute;left:0;right:0;top:392px;display:flex;justify-content:center;gap:28px}
-.opt{width:272px;height:190px;display:flex;align-items:center;justify-content:center}
-.opt img{width:150px;height:150px}
-.sun{position:absolute;left:120px;top:70px;font-size:92px}
-.moon{position:absolute;right:120px;top:70px;font-size:82px}
+/* Identity: sunset — badi kaali parchaai (silhouette) sooraj ke saamne, options sooraj-disc */
+#kg-props img.dim{filter:brightness(.38) saturate(.75)}
+.glow{position:absolute;left:430px;top:-30px;width:420px;height:420px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,247,220,.88) 0 38%,rgba(254,215,170,.42) 60%,transparent 72%)}
+.hero{position:absolute;left:440px;top:0;width:400px;height:372px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.hero img{width:300px;height:300px;object-fit:contain;transition:filter .35s}
+#kg-play img.shadow{filter:brightness(0) opacity(.86)}
+.hero-shadow{width:250px;height:32px;margin-top:-24px;border-radius:50%;background:radial-gradient(ellipse,rgba(69,26,3,.45),transparent 70%)}
+.name{margin-top:0;min-width:220px;text-align:center;font-size:42px;font-weight:800;line-height:1.1;color:#ffedd5;
+ background:linear-gradient(180deg,#9a3412,#7c2d12);border:4px solid #fed7aa;border-radius:999px;padding:2px 30px;
+ box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.opts{position:absolute;left:0;right:0;top:384px;display:flex;justify-content:center;gap:44px}
+.opt{width:146px;height:146px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;
+ background:radial-gradient(circle at 42% 34%,#fffbeb,#fde68a 72%,#f59e0b);
+ border:6px solid rgba(255,255,255,.95);
+ box-shadow:0 12px 0 rgba(124,45,18,.35),inset 0 -12px 20px rgba(217,119,6,.35);
+ transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
+.opt:hover{transform:translateY(-6px) scale(1.05)}
+.opt img{width:104px;height:104px;object-fit:contain;pointer-events:none}
+.opt.kg-correct{outline:none!important;box-shadow:0 0 0 9px #22c55e,0 12px 0 rgba(124,45,18,.35)}
+.opt.kg-wrong{outline:none!important;box-shadow:0 0 0 9px #f87171,0 12px 0 rgba(124,45,18,.35)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Shadow Match',prompt:'Whose shadow is this?',bg:'bg-sunset.png',total:6});
+KG.init({title:'Shadow Match',prompt:'Whose shadow is this?',bg:'bg-sunset.png',total:6,
+  hud:'minimal',scene:'shadow',mascot:'none',finishStyle:'stars'});
 var POOL=[
  ['animals','elephant','Elephant'],['animals','giraffe','Giraffe'],['animals','penguin','Penguin'],
  ['animals','owl','Owl'],['animals','rabbit','Rabbit'],['animals','butterfly','Butterfly'],
@@ -20,22 +33,22 @@ var POOL=[
  ['vehicles','tractor','Tractor'],['vehicles','rocket','Rocket'],['vehicles','ship','Ship'],
  ['vehicles','sailboat','Sailboat'],['vehicles','train','Train']];
 var rounds=KG.sample(POOL,6),round=0,lock=false,correctEl=null,answer=null;
-KG.el('div','sun kg-bob','',KG.play);
-KG.el('div','moon kg-bob','',KG.play);
-var card=KG.el('div','kg-card stage-card',null,KG.play);
-var big=KG.icon('animals','elephant','shadow kg-bob',card);
-var nameEl=KG.el('div','name','? ? ?',card);
+KG.el('div','glow',null,KG.play);
+var hero=KG.el('div','hero',null,KG.play);
+var big=KG.icon('animals','elephant','shadow kg-bob',hero);
+KG.el('div','hero-shadow',null,hero);
+var nameEl=KG.el('div','name','?',hero);
 var opts=KG.el('div','opts',null,KG.play);
 function showRound(){
   lock=false;answer=rounds[round];
-  KG.prompt('Whose shadow is this?  ('+(round+1)+' / 6)');
+  KG.prompt('Whose shadow is this?');
   big.src=KG.iconSrc(answer[0],answer[1]);big.alt='shadow';
-  big.classList.add('shadow');nameEl.textContent='? ? ?';
+  big.classList.add('shadow');nameEl.textContent='?';
   opts.innerHTML='';
   var sameCat=POOL.filter(function(p){return p[0]===answer[0]&&p[1]!==answer[1];});
   var choices=KG.shuffle([answer].concat(KG.sample(sameCat,3)));
   choices.forEach(function(p){
-    var c=KG.el('div','kg-card opt',null,opts);
+    var c=KG.el('div','opt',null,opts);
     KG.icon(p[0],p[1],'',c);
     if(p[1]===answer[1])correctEl=c;
     c.addEventListener('click',function(){choose(c,p);});
@@ -45,14 +58,14 @@ function showRound(){
 }
 function choose(c,p){
   if(lock)return;
-  if(p[1]!==answer[1]){KG.wrongFx(c);KG.prompt('No... look at the shape again! ');return;}
+  if(p[1]!==answer[1]){KG.wrongFx(c);KG.prompt('No... shape phir dekho!');return;}
   lock=true;KG.correctFx(c);KG.addScore();
   big.classList.remove('shadow');nameEl.textContent=answer[2]+'!';
-  KG.prompt('Yes! The shadow is a '+answer[2]+'! ');KG.sfx('magic');
-  var ctr=KG.centerOf(card);KG.burst(ctr.x,ctr.y,30);
+  KG.prompt('Yes! It is a '+answer[2]+'!');KG.sfx('magic');
+  var ctr=KG.centerOf(hero);KG.burst(ctr.x,ctr.y,30);
   round++;
   KG.after(1700,function(){
-    if(round>=6)KG.finish('Shadow detective! Bahut badhiya! ');else showRound();
+    if(round>=6)KG.finish('Shadow detective! Bahut badhiya!');else showRound();
   });
 }
 showRound();

@@ -1,14 +1,33 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animal Quiz</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.hero{position:absolute;left:430px;top:6px;width:420px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.94)}
-.hero img{width:238px;height:238px}
-.reveal{font-size:52px;font-weight:800;color:#7c3aed;line-height:1;min-height:56px}
-.opts{position:absolute;left:0;right:0;top:408px;display:flex;justify-content:center;gap:36px}
-.opt{width:352px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.opt .en{font-size:54px;font-weight:800;color:#312e81;line-height:1}
-.opt .hi{font-size:34px;font-weight:800;color:#db2777;line-height:1.15}
-.side{position:absolute;top:120px;font-size:74px}
+/* Identity: jungle spotlight — bada hero beech me, naam wale patthar (stones) neeche */
+.spot{position:absolute;left:405px;top:-30px;width:470px;height:470px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,251,220,.95) 0 42%,rgba(254,240,138,.45) 62%,transparent 72%)}
+.hero{position:absolute;left:440px;top:2px;width:400px;height:392px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.hero img{width:332px;height:332px;object-fit:contain}
+.hero-shadow{width:240px;height:34px;margin-top:-26px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,60,30,.4),transparent 70%)}
+.reveal{margin-top:2px;min-width:230px;text-align:center;font-size:40px;white-space:nowrap;font-weight:800;line-height:1.1;color:#166534;
+ background:linear-gradient(180deg,#fffef5,#fef9c3);border:4px solid #65a30d;border-radius:999px;padding:4px 30px;
+ box-shadow:0 6px 0 rgba(0,0,0,.16)}
+.opts{position:absolute;left:190px;right:36px;top:442px;display:flex;justify-content:center;gap:34px}
+.opt{position:relative;width:318px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
+ border-radius:48% 52% 46% 54%/64% 66% 34% 36%;border:5px solid rgba(255,255,255,.9);
+ background:radial-gradient(ellipse 90% 80% at 50% 32%,#f5f5f4,#d6d3d1 58%,#a8a29e);
+ box-shadow:0 12px 0 rgba(60,50,30,.28),inset 0 -14px 22px rgba(87,83,78,.35),inset 0 8px 14px rgba(255,255,255,.8);
+ transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
+.opt:hover{transform:translateY(-6px) scale(1.03)}
+.opt:before{content:'';position:absolute;right:26px;top:12px;width:44px;height:22px;background:#4ade80;
+ border-radius:100% 4px 100% 4px;transform:rotate(-24deg);box-shadow:inset 0 -4px 0 rgba(22,101,52,.35)}
+.opt .en{font-size:52px;font-weight:800;color:#365314;line-height:1}
+.opt .hi{font-size:31px;font-weight:800;color:#b45309;line-height:1.15}
+.opt.kg-correct{outline:none!important;box-shadow:0 0 0 9px #22c55e,0 12px 0 rgba(60,50,30,.28)}
+.opt.kg-wrong{outline:none!important;box-shadow:0 0 0 9px #f87171,0 12px 0 rgba(60,50,30,.28)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' Animal Quiz',prompt:'Who is this animal?',bg:'bg-jungle.png',total:6});
+KG.init({title:'Animal Quiz',prompt:'Who is this?',bg:'bg-jungle.png',total:6,
+  hud:'speech',scene:'quiz',mascot:'animals/giraffe',finishStyle:'trophy'});
+KG.props([
+ {cat:'nature',icon:'oak-tree',x:26,y:26,w:216},
+ {cat:'nature',icon:'palm-tree',x:1036,y:18,w:216,flip:true},
+]);
 var ANIMALS=[
  ['dog','Dog','Kutta'],['cat','Cat','Billi'],['cow','Cow','Gaay'],['duck','Duck','Batakh'],
  ['elephant','Elephant','Haathi'],['lion','Lion','Sher'],['tiger','Tiger','Baagh'],['monkey','Monkey','Bandar'],
@@ -16,21 +35,21 @@ var ANIMALS=[
  ['sheep','Sheep','Bhed'],['owl','Owl','Ullu'],['penguin','Penguin','Penguin'],['panda','Panda','Panda'],
  ['zebra','Zebra','Zebra'],['giraffe','Giraffe','Giraffe'],['butterfly','Butterfly','Titli'],['fish','Fish','Machhli']];
 var rounds=KG.sample(ANIMALS,6),round=0,lock=false,correctEl=null,answer=null;
-KG.el('div','side','',KG.play).style.left='150px';
-KG.el('div','side','',KG.play).style.right='150px';
-var hero=KG.el('div','kg-card hero',null,KG.play);
+KG.el('div','spot',null,KG.play);
+var hero=KG.el('div','hero',null,KG.play);
 var heroIcon=KG.icon('animals','dog','kg-bob',hero);
-var reveal=KG.el('div','reveal','? ? ?',hero);
+KG.el('div','hero-shadow',null,hero);
+var reveal=KG.el('div','reveal','?',hero);
 var opts=KG.el('div','opts',null,KG.play);
 function showRound(){
   lock=false;answer=rounds[round];
-  KG.prompt('Who is this animal?  ('+(round+1)+' / 6)');
+  KG.prompt('Who is this?');
   heroIcon.src=KG.iconSrc('animals',answer[0]);heroIcon.alt=answer[1];
-  reveal.textContent='? ? ?';reveal.style.color='#94a3b8';
+  reveal.textContent='?';reveal.style.color='#a3a380';
   opts.innerHTML='';
   var others=KG.sample(ANIMALS.filter(function(a){return a[0]!==answer[0];}),2);
   KG.shuffle([answer].concat(others)).forEach(function(a){
-    var card=KG.el('div','kg-card opt','<div class="en">'+a[1]+'</div><div class="hi">'+a[2]+'</div>',opts);
+    var card=KG.el('div','opt','<div class="en">'+a[1]+'</div><div class="hi">'+a[2]+'</div>',opts);
     if(a[0]===answer[0])correctEl=card;
     card.addEventListener('click',function(){choose(card,a);});
   });
@@ -39,14 +58,14 @@ function showRound(){
 }
 function choose(card,a){
   if(lock)return;
-  if(a[0]!==answer[0]){KG.wrongFx(card);KG.prompt('Try again! Dhyaan se dekho ');return;}
+  if(a[0]!==answer[0]){KG.wrongFx(card);KG.prompt('Try again! Dhyaan se dekho');return;}
   lock=true;KG.correctFx(card);KG.addScore();
-  reveal.textContent=answer[1]+' • '+answer[2];reveal.style.color='#7c3aed';
-  KG.prompt('Yes! It is a '+answer[1]+'! ');KG.wiggle(hero);
+  reveal.textContent=answer[1]+' - '+answer[2];reveal.style.color='#166534';
+  KG.prompt('Yes! It is a '+answer[1]+'!');KG.wiggle(hero);
   var c=KG.centerOf(hero);KG.burst(c.x,c.y,30);
   round++;
   KG.after(1700,function(){
-    if(round>=6)KG.finish('You know all the animals! ');else showRound();
+    if(round>=6)KG.finish('You know all the animals!');else showRound();
   });
 }
 showRound();

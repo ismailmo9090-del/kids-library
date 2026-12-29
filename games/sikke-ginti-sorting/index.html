@@ -1,119 +1,75 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Sikke Ginti Sorting</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.sort({
- "title": "Sikke Ginti Sorting",
- "prompt": "Sikka sahi gullak me dalo! Put the coin in the right piggy bank!",
- "bg": "bg-stars-night.png",
- "rounds": 8,
- "finish": "Gullak bhar gayi! Sikke ginne me champion!",
- "bins": [
-  {
-   "id": "ek",
-   "name": "1 Rupee",
-   "hi": "1 Rupya",
-   "color": "#9ca3af"
-  },
-  {
-   "id": "do",
-   "name": "2 Rupees",
-   "hi": "2 Rupya",
-   "color": "#6b7280"
-  },
-  {
-   "id": "paanch",
-   "name": "5 Rupees",
-   "hi": "5 Rupya",
-   "color": "#d97706"
-  },
-  {
-   "id": "das",
-   "name": "10 Rupees",
-   "hi": "10 Rupya",
-   "color": "#f59e0b"
-  }
- ],
- "items": [
-  {
-   "name": "1 Rupee Coin",
-   "hi": "1 Rupya Sikka",
-   "bin": "ek",
-   "color": "#9ca3af",
-   "glyph": "1"
-  },
-  {
-   "name": "New 1 Rupee Coin",
-   "hi": "Naya 1 Rupya Sikka",
-   "bin": "ek",
-   "color": "#a8b0bc",
-   "glyph": "1"
-  },
-  {
-   "name": "Shiny 1 Rupee Coin",
-   "hi": "Chamkeela 1 Rupya Sikka",
-   "bin": "ek",
-   "color": "#8b95a5",
-   "glyph": "1"
-  },
-  {
-   "name": "2 Rupee Coin",
-   "hi": "2 Rupya Sikka",
-   "bin": "do",
-   "color": "#6b7280",
-   "glyph": "2"
-  },
-  {
-   "name": "New 2 Rupee Coin",
-   "hi": "Naya 2 Rupya Sikka",
-   "bin": "do",
-   "color": "#7c8594",
-   "glyph": "2"
-  },
-  {
-   "name": "Shiny 2 Rupee Coin",
-   "hi": "Chamkeela 2 Rupya Sikka",
-   "bin": "do",
-   "color": "#5b6472",
-   "glyph": "2"
-  },
-  {
-   "name": "5 Rupee Coin",
-   "hi": "5 Rupya Sikka",
-   "bin": "paanch",
-   "color": "#d97706",
-   "glyph": "5"
-  },
-  {
-   "name": "New 5 Rupee Coin",
-   "hi": "Naya 5 Rupya Sikka",
-   "bin": "paanch",
-   "color": "#b45309",
-   "glyph": "5"
-  },
-  {
-   "name": "Shiny 5 Rupee Coin",
-   "hi": "Chamkeela 5 Rupya Sikka",
-   "bin": "paanch",
-   "color": "#f59e0b",
-   "glyph": "5"
-  },
-  {
-   "name": "10 Rupee Coin",
-   "hi": "10 Rupya Sikka",
-   "bin": "das",
-   "color": "#ca8a04",
-   "glyph": "10"
-  },
-  {
-   "name": "New 10 Rupee Coin",
-   "hi": "Naya 10 Rupya Sikka",
-   "bin": "das",
-   "color": "#eab308",
-   "glyph": "10"
-  },
-  {
-   "name": "Shiny 10 Rupee Coin",
-   "hi": "Chamkeela 10 Rupya Sikka",
-   "bin": "das",
-   "color": "#a16207",
-   "glyph": "10"
-  }
- ]
-});</script></body></html>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sikke Sorting</title>
+<link rel="stylesheet" href="../_shared/kids.css">
+<style>
+/* Shop counter: big shiny coins, round coin jars on the counter */
+.mini-sort-counter .mini-item{width:326px;height:292px;
+  background:linear-gradient(180deg,#fffbeb,#fef3c7);border-color:#d97706}
+.mini-sort-counter .mini-item-img{width:198px;height:198px}
+.mini-sort-counter .mini-bin{width:240px;height:240px;border-width:7px;border-style:dashed;
+  background:radial-gradient(circle at 50% 38%,#ffffff,#fef3c7 78%);
+  box-shadow:0 14px 0 rgba(120,53,15,.28),0 24px 34px rgba(80,40,5,.3)}
+.mini-sort-counter .mini-bin-img{width:118px;height:118px}
+.mini-sort-counter .mini-shape{background:transparent!important;box-shadow:none!important}
+.mini-sort-counter .mini-shape svg{width:100%;height:100%;display:block;
+  filter:drop-shadow(0 11px 10px rgba(90,50,5,.38))}
+</style></head><body>
+<script src="../_shared/kids.js"></script>
+<script src="../_shared/mini.js"></script>
+<script>
+MINI.sort({
+ title:'Sikke Sorting',
+ prompt:'Sikka sahi gullak me dalo!',
+ bg:'bg-sunset.png', rounds:8,
+ hud:'ticket', scene:'counter', mascot:'pig', finishStyle:'trophy',
+ finish:'Gullak bhar gayi! Shabash!',
+ props:[
+  {cat:'objects-tools',icon:'money-notes',x:44,y:52,w:150},
+  {cat:'objects-tools',icon:'wallet',x:1076,y:34,w:134},
+  {cat:'school-objects-tools',icon:'coin',x:176,y:292,w:82}],
+ bins:[
+  {id:'ek',    name:'₹1', hi:'1 Rupya', color:'#94a3b8',glyph:'1'},
+  {id:'do',    name:'₹2', hi:'2 Rupya', color:'#64748b',glyph:'2'},
+  {id:'paanch',name:'₹5', hi:'5 Rupya', color:'#d97706',glyph:'5'},
+  {id:'das',   name:'₹10',hi:'10 Rupya',color:'#b45309',glyph:'10'}],
+ items:[
+  {name:'1 Rupee', hi:'1 Rupya Sikka', bin:'ek',    color:'#cbd5e1',glyph:'1'},
+  {name:'1 Rupee', hi:'1 Rupya Sikka', bin:'ek',    color:'#e2e8f0',glyph:'1'},
+  {name:'2 Rupee', hi:'2 Rupya Sikka', bin:'do',    color:'#cbd5e1',glyph:'2'},
+  {name:'2 Rupee', hi:'2 Rupya Sikka', bin:'do',    color:'#e2e8f0',glyph:'2'},
+  {name:'5 Rupee', hi:'5 Rupya Sikka', bin:'paanch',color:'#facc15',glyph:'5'},
+  {name:'5 Rupee', hi:'5 Rupya Sikka', bin:'paanch',color:'#fde047',glyph:'5'},
+  {name:'10 Rupee',hi:'10 Rupya Sikka',bin:'das',   color:'#facc15',glyph:'10'},
+  {name:'10 Rupee',hi:'10 Rupya Sikka',bin:'das',   color:'#fde047',glyph:'10'}]
+});
+/* Real coins: silver 1/2, gold 5, gold-ring silver-centre 10 */
+var coinSeq=0;
+function coinSVG(n){
+ var gold=(n==='5'||n==='10');
+ var stops=gold?['#fef9c3','#facc15','#d97706']:['#ffffff','#e2e8f0','#94a3b8'];
+ var ink=gold?'#92400e':'#475569', id='cg'+n+(coinSeq++);
+ var s='<svg viewBox="0 0 200 200"><defs><radialGradient id="'+id+'" cx="38%" cy="32%" r="80%">'
+  +'<stop offset="0%" stop-color="'+stops[0]+'"/><stop offset="55%" stop-color="'+stops[1]+'"/>'
+  +'<stop offset="100%" stop-color="'+stops[2]+'"/></radialGradient></defs>'
+  +'<circle cx="100" cy="100" r="84" fill="url(#'+id+')" stroke="'+stops[2]+'" stroke-width="7"/>';
+ if(n==='10')s+='<circle cx="100" cy="100" r="56" fill="#f1f5f9" stroke="#d97706" stroke-width="6"/>';
+ s+='<circle cx="100" cy="100" r="70" fill="none" stroke="'+ink+'" stroke-width="4" stroke-dasharray="3 9" opacity=".55"/>'
+  +'<ellipse cx="66" cy="56" rx="30" ry="15" fill="#ffffff" opacity=".65" transform="rotate(-24 66 56)"/>'
+  +'<text x="100" y="88" text-anchor="middle" font-family="Baloo2,Fredoka,sans-serif" font-size="30" font-weight="800" fill="'+ink+'">₹</text>'
+  +'<text x="100" y="152" text-anchor="middle" font-family="Baloo2,Fredoka,sans-serif" font-size="'+(n==='10'?'58':'66')+'" font-weight="800" fill="'+ink+'">'+n+'</text></svg>';
+ return s;
+}
+function dress(){
+ document.querySelectorAll('.mini-shape:not([data-d])').forEach(function(s){
+  s.dataset.d='1';
+  var card=s.closest('.kg-card');
+  var name=card?((card.querySelector('.mini-name')||{}).textContent||''):'';
+  var n=(name.match(/\d+/)||['1'])[0];
+  s.innerHTML=coinSVG(n);
+ });
+}
+new MutationObserver(dress).observe(document.querySelector('.mini-pile'),{childList:true});
+dress();
+</script></body></html>

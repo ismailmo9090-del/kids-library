@@ -1,30 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kile Ka Khazana - Castle Treasure</title>
-<link rel="stylesheet" href="../_shared/kids.css">
-</head>
-<body>
-<script src="../_shared/kids.js"></script>
-<script src="../_shared/mini.js"></script>
-<script>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kile Ka Khazana - Castle Treasure</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* B5 identity: kile ke neeche gufa ka khazana kamra. Wood HUD, parrot
+   mascot, trophy finish. Band sandook bade lakdi ke dabbe hain; khulne
+   par sunehri roshni ke saath asli khazana dikhta hai — sikka, heera,
+   mukut, chaabi, moti-gem aur note. Gufa ki deewarein kinaro par hain,
+   beech se theme ka background dikhta rehta hai. */
+#kg-stage[data-scene="treasure"] #kg-scene-ground{height:608px;
+  background:conic-gradient(from 135deg at 50% 0,rgba(41,24,12,.92) 90deg,transparent 0) 0 0/150px 84px repeat-x,
+    radial-gradient(ellipse 900px 300px at 50% 122%,rgba(120,53,15,.92) 54%,rgba(69,26,3,.96) 72%,transparent 73%),
+    radial-gradient(ellipse 780px 540px at 50% 44%,transparent 56%,rgba(41,24,12,.82) 82%)}
+#kg-stage[data-hud="wood"] #kg-mascot{width:224px;height:224px;right:-8px;bottom:-6px}
+.mini-reveal-treasure .mini-grid{left:104px;right:104px;top:16px;gap:24px}
+.mini-reveal-treasure .mini-reveal{width:336px;height:218px;border:6px solid #facc15;border-radius:26px;
+  background:repeating-linear-gradient(90deg,rgba(69,26,3,.35) 0 4px,transparent 4px 64px),
+    linear-gradient(180deg,#b45309,#78350f);
+  box-shadow:0 12px 0 rgba(0,0,0,.28),0 22px 36px rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.35)}
+.mini-reveal-treasure .mini-reveal-img{width:152px;height:152px;object-fit:contain}
+.mini-reveal-treasure .mini-reveal .mini-name{font-size:31px;color:#fde047}
+.mini-reveal-treasure .mini-reveal[data-open="1"]{
+  background:radial-gradient(circle at 50% 40%,#fffbeb,#fde68a 72%,#f59e0b)!important;
+  border-color:#fff7ed}
+.mini-reveal-treasure .mini-reveal[data-open="1"] .mini-name{color:#78350f}
+.mini-reveal-treasure .mini-reveal[data-open="1"] .mini-hi{color:#b45309;font-size:25px}
+</style></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>
 MINI.reveal({
-  title:'Kile Ka Khazana - Castle Treasure',
-  prompt:'Darwaza kholo, khazana dekho!',
+  title:'Kile Ka Khazana',
+  prompt:'Sandook kholo, khazana dekho!',
   bg:'bg-stars-night.png',
-  finish:'Saara khazana mil gaya! Treasure found!',
-  cover:{name:'Castle Door Kholo',hi:'Kila Darwaza',glyph:'▲',color:'#7c3aed'},
+  hud:'wood',
+  scene:'treasure',
+  mascot:'animals/parrot',
+  finishStyle:'trophy',
+  finish:'Saara khazana mil gaya!',
+  props:[
+    {cat:'objects-tools',icon:'barrel',x:-64,y:386,w:248}
+  ],
+  cover:{name:'Sandook Kholo',cat:'objects-tools',icon:'treasure-chest',color:'#92400e'},
   items:[
-    {name:'Gold Coin',hi:'Sona Sikka',glyph:'●',color:'#f59e0b'},
-    {name:'Diamond',hi:'Heera',glyph:'★',color:'#0891b2'},
-    {name:'Crown',hi:'Mukut',glyph:'▲',color:'#d97706'},
-    {name:'Key',hi:'Chaabi',glyph:'◆',color:'#9333ea'},
-    {name:'Pearl',hi:'Moti',glyph:'●',color:'#ec4899'},
-    {name:'Treasure Box',hi:'Khazana Box',glyph:'■',color:'#92400e'}
+    {name:'Gold Coin',hi:'Sona Sikka',cat:'objects-tools',icon:'coin',color:'#f59e0b'},
+    {name:'Diamond',hi:'Heera',cat:'school-objects-tools',icon:'gem',color:'#0891b2'},
+    {name:'Crown',hi:'Mukut',cat:'school-objects-tools',icon:'crown',color:'#d97706'},
+    {name:'Old Key',hi:'Purani Chaabi',cat:'school-objects-tools',icon:'old-key',color:'#9333ea'},
+    {name:'Gift',hi:'Tohfa',cat:'school-objects-tools',icon:'gift',color:'#ec4899'},
+    {name:'Money',hi:'Paise',cat:'objects-tools',icon:'money-notes',color:'#16a34a'}
   ]
 });
-</script>
-</body>
-</html>
+</script></body></html>
