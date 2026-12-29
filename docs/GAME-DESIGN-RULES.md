@@ -572,3 +572,65 @@ Sources: PN Scripts — https://blog.pnscripts.com/making-a-browser-game-feel-go
 game-feel/juice stack — https://learning.nepa-ai.com/256-aesthetics-juice-game-feel ;
 anticipation/reveal pacing — https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-913281 ;
 kids format ideas (peekaboo, guess-the-sound, dress-up) — https://clipytoons.com/guides/kids-youtube-video-ideas
+
+## 9. Real gameplay — physical core action (2026-12-29 user verdict)
+
+User ka saaf verdict: "click karne pe JCB khud shuru ho gaya; click karne
+pe JCB aage badhe, bucket se khode. Real jaise games hote hain waise banao.
+Bas 2D type bana diya, click karne pe khul jata hai — bacche nahi rukenge."
+Aur: "koi bhi game ye nahi rehna chahiye bas sab me card click karte raho.
+Jo game jaise banta hai waise banna chahiye."
+
+**Audit (pehle ki haalat):** 59 games me se 31 shared MINI templates par the
+(sort/build/choice/order/reveal/tapTargets) — sab ka core verb ek hi tha:
+sahi card tap karo, cheez khul/ud jati hai. Custom 28 me bhi zyadaatar
+tap-correct-option hi tha. Layout/scene alag hona gameplay nahi hai.
+
+**Rule — har game ka PHYSICAL core action:** player lagatar kuch *karta*
+hai — move, drag, dig, scrub, pour, stack, aim, reel, steer, swipe,
+trace, knock, drive. Quiz/learning goal rehta hai, lekin jawab card tap
+se nahi, action se milta hai (character jawab tak jata hai, cheez drag
+karke sahi jagah girti hai, gaadi chalti hai, bucket khodta hai).
+Autoplay bot wahi physical action visibly karta hai (cursor drag path,
+vehicle movement, scrub zig-zag) — video me "khelna" dikhna chahiye,
+"khulna" nahi.
+
+**Research se seekha:**
+- Direct manipulation: object hamesha dikhai de, usi par physical gesture
+  se action ho, feedback turant mile (Shneiderman). Grab-and-drag hi
+  bacche ke liye "main kar raha hoon" wala feel hai.
+- Lekin drag 3-6 saal ke liye sabse mushkil gesture hai (sustained hold +
+  path + precise release). Isliye: **bade snap-zone, generous drop
+  radius, tap fallback** (tap-select phir tap-target bhi chale), ghost-hand
+  demo, galat drop par cheez spring-back — saza kabhi nahi. NN/g: young
+  kids ke liye ≥2cm targets, tap+drag dono allow karo.
+- Construction/vehicle toddler apps (Little Diggers, My Machines,
+  Little Builders) ka pattern: drag bucket into dirt, load truck, hold
+  big button to drive, scrub sponge to wash, crane swing+release, bade
+  arrow buttons, machine goal ke paas khud park ho jati hai taaki chhote
+  haath ko aim na karna pade. JCB game isi pattern par hai.
+- Sorting me touch-hold-drag-release hi core motor task hai, classification
+  uske andar chhupa hai (waste-sorting virtual lab study, 5-6 saal):
+  drag distance, release precision aur reject-and-return feedback hi
+  seekh hai — card tap se ye gayab ho jata hai.
+
+**Engine support (games/_shared/kids.js):** `KG.makeDraggable` (pointer
+drag, snap-zone highlight, spring-back), `KG.makeScrubbable` (ragadne se
+progress), bot ke liye `KG.botDrag` (cursor cheez utha ke arc path par le
+jata hai), `KG.botScrub` (zig-zag ragad), `KG.botPath` (steer/swipe/reel
+path). Har naya game inhi se bane; naya template tabhi jab core verb
+sach me naya ho.
+
+**Zero-tolerance audit:** GAMES.md me har 59 game ki table hai — game,
+physical core action, manual control, bot action. Jo game ab bhi
+"tap-correct-card" hai, wo done nahi hai.
+
+Sources:
+- Toddler UI/drag research — https://www.sundargautam.com.np/blog/designing-ui-for-toddlers-ux-lessons/
+- Kinder (3-6) interaction research — https://math.kilowatto.com/en/research/mc-20-ui-ages-3-6-kinder/
+- Gesture simplicity for kids — https://www.abdullahgamedev.com/bible/topics/gesture-simplicity/
+- Sesame Workshop preschool touch best practices — https://regmedia.co.uk/2012/12/19/sesame_street_best_practices.pdf
+- Little Diggers (drag bucket, drive, scrub wash) — https://apps.apple.com/sn/app/little-diggers/id6817076523
+- My Machines: Building Site (excavator arrows, auto-park) — https://apps.apple.com/sn/app/my-machines-building-site/id6834106237
+- Little Builders for Kids — https://apps.apple.com/us/app/little-builders-for-kids/id875242534?platform=ipad
+- Waste-sorting drag motor study — https://e-journal.undikma.ac.id/index.php/jurnalkependidikan/article/view/22468

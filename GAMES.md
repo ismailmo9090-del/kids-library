@@ -102,6 +102,75 @@ Level 1: 16 daane, alag dikhne wale pair. Level 2: 22. Level 3: 28,
 milte-julte pair (moong+masoor, til+chawal). Manual: daana tap karo,
 phir sahi bowl tap karo; galat bowl par daana wapas tray me.
 
+## Real gameplay audit — har game ka physical core action (zero tolerance)
+
+User ka rule: koi game "bas card click karte raho" nahi rehna chahiye.
+Neeche har 59 game ka core action hai. Drag games me tap fallback sirf
+accessibility ke liye hai (tap-select → tap-target), primary action drag
+hai; pop/flip/hit games me target physically move/flip/hit hota hai.
+
+| Game | Physical core action | Manual control | Autoplay bot |
+|---|---|---|---|
+| `abc-balloon-pop` | Aim + pop wandering balloon | tap moving balloon | cursor chases + pops |
+| `akshar-tracing` | Finger trace letter path | drag along dotted path | botPath traces path |
+| `alphabet-train` | Drag letter ticket onto coach | drag ticket | botDrag ticket→coach, train drives |
+| `animal-quiz` | Drag name stone to animal | drag stone | botDrag stone→animal |
+| `baja-bajao` | Rhythm timing hit | hit instrument on beat | timed hit, note flies |
+| `ball-pit-rang-dhoondo` | Scrub/dig through ball pit | ragdo sponge se | bot scrub zig-zag |
+| `barf-ka-aadmi` | Drag snow parts, stack snowman | drag piece to scene | botDrag piece→scene, drop-bounce |
+| `bazaar-shopping` | Drag item to shopping answer | drag hero/item | botDrag |
+| `beej-se-phool` | Drag stages into numbered pots | drag card→slot | botDrag card→slot |
+| `big-small-sort` | Drag item into big/small basket | drag item | botDrag item→basket |
+| `bubble-pop-colours` | Aim + pop drifting bubble | tap moving bubble | cursor chases + pops |
+| `button-aakar-sorting` | Drag button into shape jar | drag button | botDrag button→jar |
+| `cake-sajao` | Drag decoration onto cake | drag piece | botDrag piece→cake |
+| `car-wash` | Scrub foam/mud off car | sponge ragdo | bot scrub, foam clears |
+| `catch-the-fruit` | Steer basket under falling fruit | drag basket / arrow keys | botPath steers basket |
+| `colour-match` | Drag paint blob, pour into pot | drag blob | botDrag blob→pot, pot fills |
+| `counting-fruits` | Drag fruits one-by-one into crate | drag each fruit | botDrag each fruit, count badges |
+| `dal-chawal-alag-karo` | Sticks pinch-carry grain to bowl | drag grain, sticks follow | sticks pinch/carry/drop |
+| `doctor-daant-saaf` | Scrub germs off tooth | brush ragdo | bot scrub, germs clear |
+| `domino-girao` | Drag domino into numbered slot | drag domino | botDrag domino→slot |
+| `doobega-tairega` | Drag object into sink/float tank zone | drag hero card | botDrag hero→zone, splash |
+| `feed-the-animal` | Drag food plate to mouth | drag plate | botDrag plate→mouth, chew |
+| `fruit-slice-tap` | Swipe blade slices flying fruit | swipe | botPath swipe, halves fly |
+| `ice-cream-banao` | Drag scoops onto cone stack | drag scoop | botDrag scoop→cone |
+| `janwar-nahlao` | Scrub pet in tub, bubbles | ragdo | bot scrub |
+| `jcb-khudai-khazana` | Drive JCB, bucket digs, dump in truck | Aage/Peeche/Khodo/Daalo buttons | bot presses buttons, JCB drives/digs/dumps |
+| `juice-banao` | Drag fruit, juice fills glass | drag piece | botDrag piece→glass |
+| `kachra-alag-karo` | Drag litter into dustbin | drag item | botDrag item→bin |
+| `kamra-saaf-karo` | Drag toys to shelf bins | drag item | botDrag item→shelf |
+| `kapde-rang-sorting` | Drag clothes into colour basket | drag garment | botDrag garment→basket |
+| `kila-banao` | Drag castle pieces, stack fort | drag piece | botDrag piece→scene |
+| `kile-ka-khazana` | Scrub/rub chest cover open (crack stages) | ragdo / 3 tap-crack | bot scrub zig-zag |
+| `machli-pakdo` | Drag fish/answer to pond hero | drag option | botDrag option→hero |
+| `marble-run` | Drag ramp pieces into place | drag piece | botDrag piece→scene |
+| `mausam-kapde` | Drag clothes onto kid | drag clothing | botDrag clothing→kid |
+| `maze-monkey-banana` | Monkey walks step-by-step | swipe direction / D-pad | bot swipe, monkey walks |
+| `memory-match-animals` | Deal + flip cards, pair flies to shelf | tap card to flip | bot flips pair, shelf collects |
+| `memory-match-fruits` | Deal + flip cards, pair flies to shelf | tap card to flip | bot flips pair, shelf collects |
+| `moti-rang-sorting` | Drag bead into colour bin | drag bead | botDrag bead→bin |
+| `number-balloon-pop` | Aim + pop wandering balloon in order | tap moving balloon | cursor chases + pops |
+| `odd-one-out` | Drag odd plate into basket | drag plate | botDrag plate→basket |
+| `pattern-complete` | Drag bead onto string slot | drag bead | botDrag bead→slot |
+| `peekaboo-darwaza` | Knock 3x + drag door open | knock, drag door | bot knocks + drags open |
+| `pizza-banao` | Drag toppings onto pizza base | drag topping | botDrag topping→pizza |
+| `rang-milao` | Drag paint colour into mixing bowl | drag colour | botDrag colour→bowl |
+| `ret-ka-kila` | Drag sand pieces, stack castle | drag piece | botDrag piece→scene |
+| `rocket-grah` | Drag planet into orbit slot | drag planet | botDrag planet→slot |
+| `sabzi-phal-bazaar-sorting` | Drag produce into crates | drag item | botDrag item→crate |
+| `shadow-match` | Drag animal onto its shadow | drag disc | botDrag disc→shadow |
+| `shape-sorter` | Drag piece into matching hole | drag piece | botDrag piece→hole, drop-through |
+| `sikke-ginti-sorting` | Drag coin into coin jar | drag coin | botDrag coin→jar |
+| `simon-colours` | Hit pads in rhythm sequence | hit pad | bot hits pads in sequence |
+| `spot-the-difference` | Drag magnifier lens, dwell on difference | drag lens | botPath scans, stops on difference |
+| `surprise-anda-kholo` | Rub egg, crack stages, hatch | ragdo / 3 tap-crack | bot scrub zig-zag |
+| `titli-life-cycle` | Drag stage cards into slots | drag card | botDrag card→slot |
+| `tower-blocks` | Drag blocks, stack tower | drag block | botDrag block→scene, wobble |
+| `traffic-light-road` | Hold GO pedal, drive, brake at red | hold GO / STOP | bot holds GO, car drives/stops |
+| `vehicle-quiz` | Drag sign board to vehicle | drag sign | botDrag sign→vehicle |
+| `whack-a-mole` | Hammer follows pointer, swing hit | move + press hammer | botPath hammer + swing |
+
 ## Har game ki alag pehchan (identity system)
 
 Design rules pehle seekhe gaye, phir rebuild hua:
