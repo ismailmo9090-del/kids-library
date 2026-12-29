@@ -1,56 +1,73 @@
-# AGENT-GUIDE — kids video ke liye sound kaise chunna hai
+# AGENT-GUIDE — kids video ke liye asset kaise chunna hai
 
-Ye private library hai. Video banate time BGM/SFX yahin se lo; bahar se
-random copyrighted music mat uthao, aur YouTube Audio Library ke files ko
-repo me kabhi mat daalo (standalone distribution mana hai — guide dekho).
+Ye public library hai apne agent ke liye. Video banate time assets yahin se
+lo; bahar se random copyrighted music/characters mat uthao, aur YouTube
+Audio Library ke files repo me kabhi mat daalo (standalone distribution mana
+hai — `YOUTUBE-AUDIO-LIBRARY-GUIDE.md` dekho). Tools kahan se milenge aur
+video kaise render hoga: `AGENT-TOOLS.md`.
 
-## Chunne ka tareeka (har scene ke liye)
+## Chunne ka tareeka
 
-1. Scene ka mood ek shabd me socho: khushi, padhai, hasi, kahani, neend, jeet.
-2. `python3 tools/find.py "<shabd>"` chalao — Hinglish bhi chalega:
-   `sahi jawab`, `galat jawab`, `kahani`, `neend`, `janwar`, `jaadu`,
-   `barish`, `gaadi`, `pop`, `taali`.
-   Ya `catalog.json` padh kar `tags` / `category` se match karo.
-3. BGM category guide:
-   - Khel / dance / khushi wala scene: `bgm/01-happy-playful`
-   - ABC, ginti, padhai, class: `bgm/02-learning-abc-numbers`
-   - Comedy / cartoon harkat: `bgm/03-funny-cartoon`
-   - Kahani, mystery, khoj: `bgm/04-adventure-story`
-   - Neend, shaant, bedtime: `bgm/05-calm-lullaby`
-   - Intro, outro, jeet, celebration: `bgm/06-intro-outro-celebration`
-4. SFX moments:
-   - Button / chunav / pop: `sfx/01-pop-click`
-   - Scene badalna / sweep: `sfx/02-whoosh-transition`
-   - Sahi jawab / jeet / taali / ghanti: `sfx/03-ding-correct-celebration`
-   - Galat jawab (error), boing, hasi: `sfx/04-boing-funny-cartoon`
-   - Janwar ki awaaz: `sfx/05-animals`
-   - Barish, samundar, mausam: `sfx/06-nature-weather`
-   - Train, gaadi, siren, horn: `sfx/07-vehicles`
-   - Jaadu, chamak, kitaab, sikke: `sfx/08-magic-sparkle`
+1. Scene ko ek-do shabd me socho: kutta, seb, bus, kahani, sahi jawab.
+2. `python3 tools/find.py "<shabd>"` chalao — Hinglish chalega. Type chahiye
+   to aage likho: `icon seb`, `sprite kutta`, `3d gaadi`, `bgm khushi`,
+   `sfx ding`, `card abc`, `background barish`.
+3. Ya `catalog.json` padh kar `type` + `category` + `tags` se match karo.
+
+## Video type ke hisaab se (scene -> asset + BGM + SFX)
+
+| Video type | Tasveer | BGM | SFX |
+|---|---|---|---|
+| ABC / akshar | `assets/cards/alphabet/` + `icon` usi cheez ka (A=seb) | `bgm/02-learning-abc-numbers` | pop har letter par, ding sahi par |
+| Ginti 1-20 | `assets/cards/numbers/` (stars ginti ke barabar) | `bgm/02-learning-abc-numbers` | pop/tick har number, taali ant me |
+| Janwar | `assets/3d/animals` ya `assets/sprites/animals` + icon | `bgm/01-happy-playful` | `sfx/05-animals` (billi, haathi, murga) + boing |
+| Phal / khana | `assets/3d/fruits-food` + `assets/sprites/fruits-food` | `bgm/01-happy-playful` | pop, ding |
+| Gaadi / vehicles | `assets/3d/vehicles` (car, bus, school bus, cycle, bike, train, hawai jahaz) + icon | `bgm/01-happy-playful` / adventure | `sfx/07-vehicles` horn/train, whoosh |
+| Rang / aakar | `assets/icons/shapes-symbols` + `assets/sprites/characters-shapes` | `bgm/02-learning-abc-numbers` | pop, magic sparkle |
+| Kahani / story | `assets/backgrounds/` scene + sprite/3D character | `bgm/04-adventure-story` | whoosh scene badalne par, jaadu |
+| Hasi / cartoon | emotions icons + funny sprites | `bgm/03-funny-cartoon` | boing, galat jawab error, hasi |
+| Neend / lullaby | `bg-stars-night` background + chand/taara icon | `bgm/05-calm-lullaby` | halka ding, koi tez SFX nahi |
+| Intro / outro / jeet | title card (`tools/make_title_card.py`) | `bgm/06-intro-outro-celebration` | taali, celebration jingle |
+
+## BGM category guide
+
+- Khel / dance / khushi: `bgm/01-happy-playful`
+- ABC, ginti, padhai: `bgm/02-learning-abc-numbers`
+- Comedy / cartoon: `bgm/03-funny-cartoon`
+- Kahani, mystery, khoj: `bgm/04-adventure-story`
+- Neend, shaant, bedtime: `bgm/05-calm-lullaby`
+- Intro, outro, jeet: `bgm/06-intro-outro-celebration`
+
+## SFX moments
+
+- Button / chunav / pop: `sfx/01-pop-click`
+- Scene badalna / sweep: `sfx/02-whoosh-transition`
+- Sahi jawab / jeet / taali / ghanti: `sfx/03-ding-correct-celebration`
+- Galat jawab (error), boing, hasi: `sfx/04-boing-funny-cartoon`
+- Janwar ki awaaz: `sfx/05-animals`
+- Barish, samundar, mausam: `sfx/06-nature-weather`
+- Train, gaadi, siren, horn: `sfx/07-vehicles`
+- Jaadu, chamak, kitaab, sikke: `sfx/08-magic-sparkle`
 
 ## Volume guidance
 
-- BGM hamesha awaaz (voiceover) ke **neeche** rakho: aam taur par voice se
-  lagbhag 18-24 dB neeche (editor me BGM track volume ~10-20% se shuru karo,
-  phir kaan se check karo — bacche ko shabd saaf sunai dene chahiye).
+- BGM hamesha awaaz (voiceover) ke **neeche**: voice se lagbhag 18-24 dB
+  neeche (editor me BGM volume ~10-20% se shuru karo, kaan se check karo).
+  `tools/slideshow.py` default BGM volume 0.18 rakhta hai.
 - Intro/outro me BGM thoda tez chal sakta hai jab koi bol nahi raha ho.
-- SFX chhote aur saaf rakho; ek moment par ek hi bada SFX, BGM ko us pal
-  halka sa duck (neeche) kar do taaki ding/pop saaf sune.
-- Poora video ek hi BGM par mat chalao agar scene ka mood badal raha hai;
-  mood badle to category badlo, crossfade 0.5-1 second rakho.
+- Ek moment par ek hi bada SFX; BGM ko us pal halka duck kar do.
+- Mood badle to BGM category badlo, crossfade 0.5-1 second.
 
 ## Credit rule (lazmi)
 
-- CC BY file use ki (saari BGM CC BY hai) to uski exact credit line
-  `ATTRIBUTIONS.md` se copy karke video description me daalna **lazmi** hai.
-- CC0 / public domain SFX ke liye credit zaroori nahi.
-- Kaunsi file kahan use hui, ye video ke notes me likh lo taaki copyright
-  claim aaye to `catalog.json` se licence + source link dikha sako.
-  "Kabhi claim nahi aayega" aisa daava kabhi mat karo.
+- CC BY file use ki (saari BGM, Twemoji icons, kuch SFX/3D) to exact credit
+  line `ATTRIBUTIONS.md` se video description me daalna **lazmi** hai.
+- CC0 / public domain / OFL / apne cards-backgrounds par credit zaroori nahi.
+- Kaunsi file kahan use hui, notes me likh lo — claim aaye to `catalog.json`
+  se licence + source dikha sakte ho. "Kabhi claim nahi aayega" mat kaho.
 
 ## Nayi file jodni ho to
 
-Sirf CC0 / public domain / CC BY file jodo (NC/ND/SA nahi), naam is pattern
-par rakho `bgm-<mood>-NNN_<title>_<creator>_cc-by.mp3` ya
-`sfx-<type>-NNN_<title>_<creator>_cc0.mp3`, aur `catalog.json`,
+Sirf CC0 / public domain / CC BY / OFL / original file jodo (NC/ND/SA aur
+copyrighted characters nahi), naam saaf rakho, aur `catalog.json`,
 `catalog.csv`, `CATALOG.md`, `ATTRIBUTIONS.md` update karo.
