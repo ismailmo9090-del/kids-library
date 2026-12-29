@@ -510,3 +510,10 @@ img.kg-icon, .kg-option img, #kg-play img{filter:drop-shadow(0 14px 14px rgba(30
 .mini-placed{animation:kg-pop .45s cubic-bezier(.34,1.8,.64,1) backwards}
 /* fly/pop-out transitions ko entrance/idle animation se bachao */
 .mini-item.mini-fly,.mini-pop-out{animation:none!important}
+
+/* REAL GAMEPLAY: drag/scrub/drop states */
+.kg-draggable{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.kg-dragging{cursor:grabbing!important;z-index:60!important;filter:drop-shadow(0 26px 22px rgba(15,23,42,.4));animation:none!important}
+.kg-drop-hot{outline:7px dashed #22c55e!important;outline-offset:4px;scale:1.045}
+#kg-cursor.grab .ring{transform:scale(.6);background:#22c55e}
+.kg-scrub-tool{position:absolute;z-index:55;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(15,23,42,.35))}

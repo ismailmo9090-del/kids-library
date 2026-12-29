@@ -260,20 +260,130 @@ function comboPop(){
 }
 function centerOf(e){const r=e.getBoundingClientRect(),sr=stage.getBoundingClientRect(),k=1280/sr.width;
   return{x:(r.left+r.width/2-sr.left)*k,y:(r.top+r.height/2-sr.top)*k};}
-function botClick(elm,delay){botQueue.push({elm,delay:delay||0});pumpBot();}
+function botClick(elm,delay){botQueue.push({type:'click',elm,delay:delay||0});pumpBot();}
+/* REAL GAMEPLAY bot: cursor item ko pakad ke arc path par target tak le jata hai,
+   item cursor ke saath chalta hai, phir drop callback. Manual drag jaisa hi dikhta hai. */
+function botDrag(elm,target,delay,onDrop){botQueue.push({type:'drag',elm,target,delay:delay||0,onDrop});pumpBot();}
+/* Bot scrub: cursor element ke upar zig-zag ragadta hai, pointermove events bhejta hai. */
+function botScrub(elm,delay,passes){botQueue.push({type:'scrub',elm,delay:delay||0,passes:passes||3});pumpBot();}
+/* Bot path: cursor diye gaye points par chalta hai (steer/swipe/reel), onMove(x,y,k) callback. */
+function botPath(points,delay,dur,onMove,onDone){botQueue.push({type:'path',points,delay:delay||0,dur:dur||1400,onMove,onDone});pumpBot();}
 function pumpBot(){if(botBusy||!botQueue.length||state.done)return;
   if(state.time<900){botBusy=true;after(900-state.time,()=>{botBusy=false;pumpBot();});return;}
   botBusy=true;
   const job=botQueue.shift();
-  const start=()=>{if(!document.body.contains(job.elm)){botBusy=false;pumpBot();return;}
-    const c=centerOf(job.elm),from={x:cursorPos.x,y:cursorPos.y},t0=state.time,dur=520;
+  const finishJob=(wait)=>after(wait||180,()=>{cursor.classList.remove('click','grab');
+    botBusy=false;pumpBot();});
+  const moveTo=(to,dur,onUpdate,done)=>{
+    const from={x:cursorPos.x,y:cursorPos.y},t0=state.time;
+    cursorAnim={t0,dur,from,to,onUpdate,done};};
+  const start=()=>{
+    if(job.type==='path'){
+      const pts=job.points;if(!pts||!pts.length){finishJob(0);return;}
+      moveTo(pts[0],420,null,()=>{
+        cursor.classList.add('grab');
+        const t0=state.time;
+        cursorAnim={t0,dur:job.dur,from:pts[0],to:pts[pts.length-1],
+          onUpdate:(k)=>{const seg=Math.min(pts.length-2,Math.floor(k*(pts.length-1)));
+            const lk=k*(pts.length-1)-seg,a=pts[seg],b=pts[seg+1];
+            cursorPos.x=a.x+(b.x-a.x)*lk;cursorPos.y=a.y+(b.y-a.y)*lk;placeCursor();
+            if(job.onMove)job.onMove(cursorPos.x,cursorPos.y,k);},
+          done:()=>{if(job.onDone)job.onDone();finishJob(200);}};});
+      return;}
+    if(!document.body.contains(job.elm)){finishJob(0);return;}
+    const c=centerOf(job.elm);
     job.elm.classList.add('kg-hint');
-    cursorAnim={t0,dur,from,to:c,done:()=>{cursor.classList.add('click');
+    moveTo(c,480,null,()=>{
       job.elm.classList.remove('kg-hint');ring(c.x,c.y,'#ec4899');
-      job.elm.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
-      job.elm.click();
-      after(180,()=>{cursor.classList.remove('click');botBusy=false;pumpBot();});}};};
+      if(job.type==='click'){
+        cursor.classList.add('click');
+        job.elm.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
+        job.elm.click();finishJob(180);return;}
+      if(job.type==='scrub'){
+        cursor.classList.add('grab');
+        const r=job.elm.getBoundingClientRect(),sr=stage.getBoundingClientRect(),k2=1280/sr.width;
+        const x0=(r.left-sr.left)*k2+30,x1=(r.right-sr.left)*k2-30;
+        const y0=(r.top-sr.top)*k2+r.height*k2*0.3,y1=(r.top-sr.top)*k2+r.height*k2*0.72;
+        const pts=[];for(let i=0;i<job.passes;i++){pts.push({x:i%2?x0:x1,y:y0+(y1-y0)*i/Math.max(1,job.passes-1)});}
+        const t0=state.time;
+        cursorAnim={t0,dur:job.passes*520,from:cursorPos,to:pts[pts.length-1],
+          onUpdate:(kk)=>{const seg=Math.min(pts.length-2,Math.floor(kk*(pts.length-1)));
+            const lk=kk*(pts.length-1)-seg,a=pts[seg],b=pts[seg+1];
+            cursorPos.x=a.x+(b.x-a.x)*lk;cursorPos.y=a.y+(b.y-a.y)*lk;placeCursor();
+            job.elm.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,
+              clientX:sr.left+cursorPos.x/k2,clientY:sr.top+cursorPos.y/k2}));},
+          done:()=>{job.elm.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));finishJob(200);}};
+        return;}
+      /* drag */
+      cursor.classList.add('grab');sfx('click');
+      const t=centerOf(job.target);
+      const base=job.elm.style.transform||'';
+      job.elm.classList.add('kg-dragging');
+      const t0=state.time;
+      cursorAnim={t0,dur:1150,from:{x:c.x,y:c.y},to:t,
+        onUpdate:(kk,e)=>{const arc=Math.sin(kk*Math.PI)*90;
+          cursorPos.x=c.x+(t.x-c.x)*e;cursorPos.y=c.y+(t.y-c.y)*e-arc;placeCursor();
+          job.elm.style.transform=base+' translate('+((t.x-c.x)*e)+'px,'+((t.y-c.y)*e-arc)+'px) scale(1.06) rotate('+((kk-.5)*7)+'deg)';},
+        done:()=>{job.elm.classList.remove('kg-dragging');
+          ring(t.x,t.y,'#22c55e');
+          if(job.onDrop)job.onDrop();
+          after(120,()=>{job.elm.style.transform=base;});
+          finishJob(260);}};
+    });};
   if(job.delay)after(job.delay,start);else start();}
+/* Manual drag: pointer se item uthao, bade snap-zone par chhodo.
+   targets=[{el,id}], onDrop(id,elm) sahi/galat game decide karega (return false = wapas).
+   Tap fallback: bina move kiye tap = select, phir target tap bhi chalta hai (game side). */
+function makeDraggable(elm,opts){
+  opts=opts||{};elm.classList.add('kg-draggable');elm.style.touchAction='none';
+  let sx=0,sy=0,dx=0,dy=0,dragging=false,base='';
+  elm.addEventListener('pointerdown',e=>{
+    if(opts.enabled&&!opts.enabled())return;
+    dragging=true;sx=e.clientX;sy=e.clientY;dx=0;dy=0;base=elm.style.transform||'';
+    elm.classList.add('kg-dragging');try{elm.setPointerCapture&&e.pointerId!=null&&elm.setPointerCapture(e.pointerId);}catch(err){}
+    sfx('click');e.preventDefault();});
+  elm.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const sr=stage.getBoundingClientRect(),k=1280/sr.width;
+    dx=(e.clientX-sx)*k;dy=(e.clientY-sy)*k;
+    elm.style.transform=base+' translate('+dx+'px,'+dy+'px) scale(1.06) rotate('+(dx*0.012)+'deg)';
+    (opts.targets||[]).forEach(t=>{const c=centerOf(t.el),o=centerOf(elm);
+      t.el.classList.toggle('kg-drop-hot',Math.hypot(c.x-o.x,c.y-o.y)<(opts.snap||190));});});
+  const up=e=>{
+    if(!dragging)return;dragging=false;
+    const dropCenter=centerOf(elm);
+    elm.classList.remove('kg-dragging');
+    (opts.targets||[]).forEach(t=>t.el.classList.remove('kg-drop-hot'));
+    const moved=Math.hypot(dx,dy);
+    if(moved<14){elm.style.transform=base;if(opts.onTap)opts.onTap(elm);return;}
+    let best=null,bd=1e9;const o=dropCenter;
+    (opts.targets||[]).forEach(t=>{const c=centerOf(t.el),d=Math.hypot(c.x-o.x,c.y-o.y);
+      if(d<bd){bd=d;best=t;}});
+    if(best&&bd<(opts.snap||210)){
+      const ok=opts.onDrop?opts.onDrop(best.id,elm,best.el):true;
+      if(ok===false){elm.style.transition='transform .45s cubic-bezier(.34,1.56,.64,1)';
+        elm.style.transform=base;after(470,()=>{elm.style.transition='';});}
+    }else{
+      elm.style.transition='transform .45s cubic-bezier(.34,1.56,.64,1)';
+      elm.style.transform=base;after(470,()=>{elm.style.transition='';});
+      if(opts.onMiss)opts.onMiss(elm);}
+  };
+  elm.addEventListener('pointerup',up);elm.addEventListener('pointercancel',up);
+  return elm;}
+/* Scrub helper: element par ragadne se progress badhta hai (foam/gandagi saaf).
+   onProgress(0..1), onDone(). Bot pointermove bhi yahi chalata hai. */
+function makeScrubbable(elm,opts){
+  opts=opts||{};let prog=0,last=null,down=params.autoplay;
+  elm.style.touchAction='none';
+  elm.addEventListener('pointerdown',e=>{down=true;last={x:e.clientX,y:e.clientY};});
+  elm.addEventListener('pointermove',e=>{
+    if(!down&&!params.autoplay)return;
+    if(last)prog+=Math.hypot(e.clientX-last.x,e.clientY-last.y)/(opts.distance||1400);
+    last={x:e.clientX,y:e.clientY};
+    if(opts.onProgress)opts.onProgress(Math.min(1,prog));
+    if(prog>=1&&!elm.dataset.scrubDone){elm.dataset.scrubDone='1';if(opts.onDone)opts.onDone();}});
+  elm.addEventListener('pointerup',()=>{down=false;last=null;});
+  return {get progress(){return Math.min(1,prog);}};}
 function wiggle(e){e.classList.remove('kg-wiggle');void e.offsetWidth;e.classList.add('kg-wiggle');}
 function correctFx(e){
   state.streak++;
@@ -317,8 +427,9 @@ function step(ms){const dt=ms*params.speed*[0.85,1,1.3][params.level-1];state.ti
   while(timers.length&&timers[0].at<=state.time){const t=timers.shift();t.fn();}
   if(cursorAnim){const k=Math.min(1,(state.time-cursorAnim.t0)/cursorAnim.dur);
     const e=1-Math.pow(1-k,3);
-    cursorPos.x=cursorAnim.from.x+(cursorAnim.to.x-cursorAnim.from.x)*e;
-    cursorPos.y=cursorAnim.from.y+(cursorAnim.to.y-cursorAnim.from.y)*e;placeCursor();
+    if(cursorAnim.onUpdate)cursorAnim.onUpdate(k,e);
+    else{cursorPos.x=cursorAnim.from.x+(cursorAnim.to.x-cursorAnim.from.x)*e;
+    cursorPos.y=cursorAnim.from.y+(cursorAnim.to.y-cursorAnim.from.y)*e;placeCursor();}
     if(k>=1){const d=cursorAnim.done;cursorAnim=null;d();}}
   particles=particles.filter(p=>{p.life+=dt;if(p.life>p.max||p.y>780){p.e.remove();return false;}
     p.vy+=p.grav*dt/1000;p.rot+=p.vr*dt/1000;
@@ -357,7 +468,7 @@ function props(list){
 }
 window.KG={params,THEMES,PALETTES,state,init,el,icon,iconSrc,sfx,prompt,setScore,addScore,after,onTick,props,
  get cfg(){return gameCfg;},
- botClick,wiggle,correctFx,wrongFx,finish,burst,ring,sparkle,sparkleBurst,centerOf,renderSrc,stripEmoji,
+ botClick,botDrag,botScrub,botPath,makeDraggable,makeScrubbable,wiggle,correctFx,wrongFx,finish,burst,ring,sparkle,sparkleBurst,centerOf,renderSrc,stripEmoji,
  get play(){return play;},get stage(){return stage;},
  rng,rand:(a,b)=>a+rng()*(b-a),int:(a,b)=>Math.floor(a+rng()*(b-a+1)),
  pick:a=>a[Math.floor(rng()*a.length)],
