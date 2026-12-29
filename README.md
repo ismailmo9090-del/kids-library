@@ -7,14 +7,17 @@ A public library of kids-video assets for an agent on a lightweight system:
 music, sound effects, icons, sprites, 3D models, backgrounds, learning
 cards and fonts, organised so the right asset is found in seconds.
 
-**Kul 1,137 assets + 22 games:**
+**Kul 2,470 assets + 22 games:**
 - **60 BGM** (6 category, har me 10)
 - **91 sound effects** (8 category)
 - **532 SVG icons** (Twemoji, CC BY 4.0)
 - **287 PNG sprites** (transparent, CC0)
 - **102 3D models** (GLB, low-poly)
-- **16 backgrounds + 46 cards** (A–Z alphabet, 1–20 numbers, 1280×720)
-- **3 kid fonts** (Baloo 2, Fredoka, Comic Neue — OFL)
+- **16 backgrounds + 1,378 cards** (ABC 8 styles, numbers, Hindi
+  swar/vyanjan/matra/ginti, rang, aakar, janwar, phal, sabzi, gaadi,
+  shareer, parivaar, din-mahine, ulte shabd, tracing — 13 styles,
+  1280×720; poori list `CARDS.md`, generator `tools/make_cards.py`)
+- **4 kid fonts** (Baloo 2, Fredoka, Comic Neue, Hind Bold Devanagari — OFL)
 - **22 kids games** (`games/` — ABC, ginti, janwar, phal, rang, aakar,
   gaadi, memory, maze…; autoplay bot khud khelta hai, seed badlo = nayi video)
 
@@ -25,7 +28,8 @@ Har file ka naam alag aur khud samjhane wala hai, jaise
 ## Turant asset kaise dhundhein / Find in seconds
 
 1. **Find tool (sabse tez):** `python3 tools/find.py "kutta"`
-   Try: `seb`, `bus`, `cycle`, `aam`, `3d gaadi`, `abc`, `kahani`,
+   Try: `seb`, `bus`, `cycle`, `aam`, `3d gaadi`, `abc`, `hindi ka`,
+   `varnamala`, `matra`, `sabzi`, `abc rainbow`, `kahani`,
    `sahi jawab`, `neend`, `janwar`, `jaadu`. Hindi/Hinglish bhi chalta hai.
    Type naam likho to sirf wahi type milega: `icon seb`, `3d bus`, `bgm khushi`.
 2. **Folder:** neeche wale category folders kholo.
@@ -81,10 +85,14 @@ Sirf Chromium + FFmpeg chahiye, koi pip install / npm / internet nahi
   objects-tools 23 (GLB)
 - `assets/backgrounds/` — 16 scenes (sky, park, rainbow, classroom,
   underwater, farm, road-city, beach, jungle, snow, sunset…)
-- `assets/cards/` — alphabet A–Z (26), numbers 1–20 (20)
-- `assets/fonts/` — Baloo 2, Fredoka, Comic Neue
+- `assets/cards/` — 1,378 cards: purane alphabet/numbers (46) +
+  `<set>/<style>/` packs (1,332) — ABC, numbers, Hindi varnamala/matra/
+  ginti, rang, aakar, janwar, phal, sabzi, gaadi, shareer, parivaar,
+  din-mahine, ulte shabd, tracing (`CARDS.md`)
+- `assets/fonts/` — Baloo 2, Fredoka, Comic Neue, Hind Bold (Devanagari)
 - `games/` — 22 games + `_shared/` engine + har game ka `thumbnail.png`
-- `tools/` — find.py, make_title_card.py, slideshow.py, render_game.py,
+- `tools/` — find.py, make_cards.py, make_title_card.py, slideshow.py,
+  render_game.py,
   render_all_games.py
 - `examples/` — title card, slideshow MP4, `examples/games/` me 3 game videos
 - `licenses/` — har pack ki licence file

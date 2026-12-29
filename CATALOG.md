@@ -1425,3 +1425,30 @@ Poori detail, title ideas aur render commands: `GAMES.md`.
 | Monkey Maze (Bandar ka Rasta) | Problem solving, directions | 5-8 | `games/maze-monkey-banana/index.html` |
 | Simon Colours (Rang Yaad Rakho) | Memory sequence, colours | 5-8 | `games/simon-colours/index.html` |
 | Fruit Splash (Phal Phodo) | Reaction, fruit names | 4-8 | `games/fruit-slice-tap/index.html` |
+
+## Learning cards (multi-style packs)
+
+Total new cards: **1332** (1280x720 WebP). Full table: `CARDS.md`. Generator: `tools/make_cards.py`.
+
+| Set | Styles | Cards |
+|---|---|---|
+| abc | candy-dots, chalkboard, jungle, notebook-lines, pastel-soft, rainbow-bold, space-stars, underwater | 208 |
+| animals | jungle, pastel-soft, photo-icon-big | 72 |
+| body-parts | notebook-lines, pastel-soft, photo-icon-big | 48 |
+| colours | pastel-soft, photo-icon-big, rainbow-bold | 36 |
+| days-months | geometric-shapes, notebook-lines, rainbow-bold | 57 |
+| family | balloon-party, pastel-soft, photo-icon-big | 30 |
+| fruits | candy-dots, farm, photo-icon-big | 54 |
+| hindi-ginti | candy-dots, geometric-shapes, pastel-soft, rainbow-bold | 80 |
+| hindi-matra | chalkboard, notebook-lines, rainbow-bold | 36 |
+| hindi-swar | chalkboard, farm, jungle, pastel-soft, photo-icon-big, rainbow-bold | 78 |
+| hindi-vyanjan | chalkboard, farm, jungle, pastel-soft, photo-icon-big, rainbow-bold | 216 |
+| numbers | candy-dots, chalkboard, geometric-shapes, pastel-soft, rainbow-bold, space-stars | 120 |
+| numbers-0-100 | notebook-lines, rainbow-bold | 40 |
+| opposites | geometric-shapes, pastel-soft, rainbow-bold | 36 |
+| shapes | geometric-shapes, photo-icon-big, rainbow-bold | 30 |
+| tracing-abc | tracing-outline | 26 |
+| tracing-hindi | tracing-outline | 49 |
+| tracing-numbers | tracing-outline | 20 |
+| vegetables | farm, pastel-soft, photo-icon-big | 54 |
+| vehicles | photo-icon-big, rainbow-bold, space-stars | 42 |

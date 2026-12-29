@@ -18,8 +18,8 @@ video kaise render hoga: `AGENT-TOOLS.md`.
 
 | Video type | Tasveer | BGM | SFX |
 |---|---|---|---|
-| ABC / akshar | `assets/cards/alphabet/` + `icon` usi cheez ka (A=seb) | `bgm/02-learning-abc-numbers` | pop har letter par, ding sahi par |
-| Ginti 1-20 | `assets/cards/numbers/` (stars ginti ke barabar) | `bgm/02-learning-abc-numbers` | pop/tick har number, taali ant me |
+| ABC / akshar | `assets/cards/abc/<style>/` (8 styles) ya purana `assets/cards/alphabet/` | `bgm/02-learning-abc-numbers` | pop har letter par, ding sahi par |
+| Ginti 1-20 | `assets/cards/numbers/<style>/` (stars ginti ke barabar), Hindi ginti `assets/cards/hindi-ginti/` | `bgm/02-learning-abc-numbers` | pop/tick har number, taali ant me |
 | Janwar | `assets/3d/animals` ya `assets/sprites/animals` + icon | `bgm/01-happy-playful` | `sfx/05-animals` (billi, haathi, murga) + boing |
 | Phal / khana | `assets/3d/fruits-food` + `assets/sprites/fruits-food` | `bgm/01-happy-playful` | pop, ding |
 | Gaadi / vehicles | `assets/3d/vehicles` (car, bus, school bus, cycle, bike, train, hawai jahaz) + icon | `bgm/01-happy-playful` / adventure | `sfx/07-vehicles` horn/train, whoosh |
@@ -87,3 +87,15 @@ copyrighted characters nahi), naam saaf rakho, aur `catalog.json`,
    12s preview bana kar jodo.
 6. Description me CC BY credit lazmi (BGM + Twemoji icons):
    `ATTRIBUTIONS.md` se copy-paste karo.
+
+
+## Learning cards (1,378)
+
+Poori list, sets × styles table aur video ideas: `CARDS.md`. Style badlo =
+nayi video (ABC rainbow / chalkboard / underwater / space...). Hindi ke
+liye `assets/cards/hindi-swar/`, `hindi-vyanjan/`, `hindi-matra/`,
+`hindi-ginti/`; topic ke liye colours/shapes/animals/fruits/vegetables/
+vehicles/body-parts/family/days-months/opposites; likhna sikhane ke liye
+`tracing-*`. Apna size/style chahiye to generator:
+`python3 tools/make_cards.py --set hindi-vyanjan --style jungle --size 1080x1920 --out work/shorts`
+(Shorts ke liye 1080x1920). Dhundo: `find.py "hindi ka"`, `"matra"`, `"sabzi"`.

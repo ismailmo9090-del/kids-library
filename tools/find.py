@@ -56,6 +56,15 @@ SYN = {
     "game": "game khel", "khel": "game khel playful", "gubbara": "balloon game pop",
     "balloon": "balloon game pop", "yaadash": "memory game", "pakdo": "catch game",
     "phodo": "pop game balloon bubble", "milao": "match game", "dhundho": "find game spot odd",
+    "hindi": "hindi varnamala swar vyanjan matra ginti card",
+    "varnamala": "hindi swar vyanjan varnamala card",
+    "swar": "hindi swar varnamala card", "vyanjan": "hindi vyanjan varnamala card",
+    "matra": "hindi matra card", "sabzi": "vegetables sabzi card",
+    "rainbow": "rainbow rainbow-bold card", "card": "card cards",
+    "cards": "card cards", "tracing": "tracing card worksheet likhna",
+    "likhna": "tracing card worksheet", "shareer": "body shareer card",
+    "parivaar": "family parivaar card", "mahine": "months mahine card",
+    "ulta": "opposites ulta-shabd card",
 }
 
 TYPE_WORDS = {"bgm", "sfx", "icon", "sprite", "3d", "background", "card", "font", "game",
