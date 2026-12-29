@@ -93,13 +93,13 @@ SETS["numbers-0-100"] = ("Numbers 0-100", [I(str(n),str(n),w,f"{n} - {w}",None,
     for n,w in [(0,"Zero")]+[(i,NUM_WORDS[i]) for i in range(1,10)]+
     [(10,"Ten"),(20,"Twenty"),(30,"Thirty"),(40,"Forty"),(50,"Fifty"),
      (60,"Sixty"),(70,"Seventy"),(80,"Eighty"),(90,"Ninety"),(100,"Hundred")]])
-SETS["hindi-swar"] = ("Hindi Swar", [I(s,b,f"{b} से {w}",f"{b} - {w}",ic,
+SETS["hindi-swar"] = ("Hindi स्वर", [I(s,b,f"{b} से {w}",f"{b} - {w}",ic,
     ["hindi","varnamala","swar",h]) for s,b,w,h,ic in SWAR])
-SETS["hindi-vyanjan"] = ("Hindi Vyanjan", [I(s,b,f"{b} से {w}",f"{b} - {w}",ic,
+SETS["hindi-vyanjan"] = ("Hindi व्यंजन", [I(s,b,f"{b} से {w}",f"{b} - {w}",ic,
     ["hindi","varnamala","vyanjan",h]) for s,b,w,h,ic in VYANJAN])
-SETS["hindi-matra"] = ("Hindi Matra", [I(s,ex,f"क + {m} = {ex}",f"{ex} - {w}",None,
+SETS["hindi-matra"] = ("Hindi मात्रा", [I(s,ex,f"क + {m} = {ex}",f"{ex} - {w}",None,
     ["hindi","matra",h]) for s,m,ex,w,h in MATRA])
-SETS["hindi-ginti"] = ("Hindi Ginti 1-20", [I(str(n),deva_num(n),HINDI_NUM[n],
+SETS["hindi-ginti"] = ("Hindi गिनती १-२०", [I(str(n),deva_num(n),HINDI_NUM[n],
     f"{deva_num(n)} - {HINDI_NUM[n]}",None,["hindi","ginti","numbers"],count=n) for n in range(1,21)])
 
 COLOURS = [("red","Red","लाल",(231,76,60)),("blue","Blue","नीला",(52,152,219)),
@@ -108,16 +108,16 @@ COLOURS = [("red","Red","लाल",(231,76,60)),("blue","Blue","नीला",(
  ("purple","Purple","बैंगनी",(155,89,182)),("brown","Brown","भूरा",(165,105,60)),
  ("black","Black","काला",(45,45,55)),("white","White","सफेद",(245,245,245)),
  ("grey","Grey","धूसर",(149,165,166)),("golden","Golden","सुनहरा",(212,175,55))]
-SETS["colours"] = ("Colours / Rang", [I(s,big,sub,f"{big} - {sub}",None,
+SETS["colours"] = ("Colours / रंग", [I(s,big,sub,f"{big} - {sub}",None,
     ["colours","color","rang",s],swatch=c) for s,big,sub,c in COLOURS])
 SHAPES = [("circle","Circle","गोला","circle"),("square","Square","वर्ग","square"),
  ("triangle","Triangle","त्रिभुज","triangle"),("rectangle","Rectangle","आयत","rectangle"),
  ("star","Star","तारा","star"),("heart","Heart","दिल","heart"),
  ("oval","Oval","अंडाकार","oval"),("diamond","Diamond","हीरा","diamond"),
  ("pentagon","Pentagon","पंचभुज","pentagon"),("hexagon","Hexagon","षट्भुज","hexagon")]
-SETS["shapes"] = ("Shapes / Aakar", [I(s,big,sub,f"{big} - {sub}",None,
+SETS["shapes"] = ("Shapes / आकार", [I(s,big,sub,f"{big} - {sub}",None,
     ["shapes","aakar",s],shape=sh) for s,big,sub,sh in SHAPES])
-SETS["animals"] = ("Animals / Janwar", topic([
+SETS["animals"] = ("Animals / जानवर", topic([
  ("dog","Dog","कुत्ता","Dog - कुत्ता","dog"),("cat","Cat","बिल्ली","Cat - बिल्ली","cat"),
  ("cow","Cow","गाय","Cow - गाय","cow"),("elephant","Elephant","हाथी","Elephant - हाथी","elephant"),
  ("lion","Lion","शेर","Lion - शेर","lion"),("tiger","Tiger","बाघ","Tiger - बाघ","tiger"),
@@ -131,7 +131,7 @@ SETS["animals"] = ("Animals / Janwar", topic([
  ("turtle","Turtle","कछुआ","Turtle - कछुआ","turtle"),("butterfly","Butterfly","तितली","Butterfly - तितली","butterfly"),
  ("goat","Goat","बकरी","Goat - बकरी","goat"),("pig","Pig","सुअर","Pig - सुअर","pig")],
  ["animals","janwar"]))
-SETS["fruits"] = ("Fruits / Phal", topic([
+SETS["fruits"] = ("Fruits / फल", topic([
  ("apple","Apple","सेब","Apple - सेब","apple"),("banana","Banana","केला","Banana - केला","banana"),
  ("mango","Mango","आम","Mango - आम","mango"),("orange","Orange","संतरा","Orange - संतरा","orange"),
  ("grapes","Grapes","अंगूर","Grapes - अंगूर","grapes"),("watermelon","Watermelon","तरबूज","Watermelon - तरबूज","watermelon"),
@@ -142,7 +142,7 @@ SETS["fruits"] = ("Fruits / Phal", topic([
  ("melon","Melon","खरबूजा","Melon - खरबूजा","melon"),("blueberries","Blueberries","ब्लूबेरी","Blueberries","blueberries"),
  ("avocado","Avocado","एवोकाडो","Avocado","avocado"),("papaya","Papaya","पपीता","Papaya - पपीता",None)],
  ["fruits","phal","fruit"]))
-SETS["vegetables"] = ("Vegetables / Sabzi", topic([
+SETS["vegetables"] = ("Vegetables / सब्ज़ी", topic([
  ("potato","Potato","आलू","Potato - आलू","potato"),("tomato","Tomato","टमाटर","Tomato - टमाटर","tomato"),
  ("carrot","Carrot","गाजर","Carrot - गाजर","carrot"),("onion","Onion","प्याज","Onion - प्याज","onion"),
  ("cucumber","Cucumber","खीरा","Cucumber - खीरा","cucumber"),("corn","Corn","मक्का","Corn - मक्का","corn"),
@@ -153,7 +153,7 @@ SETS["vegetables"] = ("Vegetables / Sabzi", topic([
  ("peas","Peas","मटर","Peas - मटर",None),("pumpkin","Pumpkin","कद्दू","Pumpkin - कद्दू",None),
  ("radish","Radish","मूली","Radish - मूली",None),("ginger","Ginger","अदरक","Ginger - अदरक",None),
  ("chilli","Chilli","मिर्च","Chilli - मिर्च",None)], ["vegetables","sabzi","veg"]))
-SETS["vehicles"] = ("Vehicles / Gaadi", topic([
+SETS["vehicles"] = ("Vehicles / गाड़ी", topic([
  ("car","Car","कार","Car - कार","car"),("bus","Bus","बस","Bus - बस","bus"),
  ("bicycle","Bicycle","साइकिल","Bicycle - साइकिल","bicycle"),("motorcycle","Motorcycle","मोटरसाइकिल","Motorcycle","motorcycle"),
  ("train","Train","रेलगाड़ी","Train - रेलगाड़ी","train"),("aeroplane","Aeroplane","हवाई जहाज","Aeroplane - हवाई जहाज","aeroplane"),
@@ -162,7 +162,7 @@ SETS["vehicles"] = ("Vehicles / Gaadi", topic([
  ("fire-engine","Fire Engine","दमकल","Fire Engine - दमकल","fire-engine"),("police-car","Police Car","पुलिस कार","Police Car","police-car"),
  ("auto-rickshaw","Auto Rickshaw","ऑटो","Auto Rickshaw - ऑटो","auto-rickshaw"),
  ("helicopter","Helicopter","हेलीकॉप्टर","Helicopter","helicopter")], ["vehicles","gaadi","transport"]))
-SETS["body-parts"] = ("Body Parts / Shareer", topic([
+SETS["body-parts"] = ("Body Parts / शरीर", topic([
  ("eye","Eye","आँख","Eye - आँख","eye"),("ear","Ear","कान","Ear - कान","ear"),
  ("nose","Nose","नाक","Nose - नाक","nose"),("mouth","Mouth","मुँह","Mouth - मुँह","mouth"),
  ("tongue","Tongue","जीभ","Tongue - जीभ","tongue"),("tooth","Tooth","दाँत","Tooth - दाँत","tooth"),
@@ -172,7 +172,7 @@ SETS["body-parts"] = ("Body Parts / Shareer", topic([
  ("hair","Hair","बाल","Hair - बाल",None),("neck","Neck","गर्दन","Neck - गर्दन",None),
  ("finger","Finger","उंगली","Finger - उंगली",None),("leg","Leg","टाँग","Leg - टाँग",None)],
  ["body","shareer","body-parts"]))
-SETS["family"] = ("Family / Parivaar", topic([
+SETS["family"] = ("Family / परिवार", topic([
  ("mother","Mother","माँ","Mother - माँ","woman"),("father","Father","पिता","Father - पिता","man"),
  ("baby","Baby","बच्चा","Baby - बच्चा","baby"),("boy","Boy","लड़का","Boy - लड़का","boy"),
  ("girl","Girl","लड़की","Girl - लड़की","girl"),("grandfather","Grandfather","दादा","Grandfather - दादा","old-man"),
@@ -186,7 +186,7 @@ MONTHS = [("january","January","जनवरी"),("february","February","फर
  ("april","April","अप्रैल"),("may","May","मई"),("june","June","जून"),("july","July","जुलाई"),
  ("august","August","अगस्त"),("september","September","सितंबर"),("october","October","अक्टूबर"),
  ("november","November","नवंबर"),("december","December","दिसंबर")]
-SETS["days-months"] = ("Days & Months / Din-Mahine",
+SETS["days-months"] = ("Days & Months / दिन-महीने",
  [I(s,big,sub,f"{big} - {sub}","calendar" if False else None,["days","din","week"]) for s,big,sub in DAYS] +
  [I(s,big,sub,f"{big} - {sub}",None,["months","mahine","year"]) for s,big,sub in MONTHS])
 OPPOSITES = [("big-small","Big / Small","बड़ा / छोटा"),("hot-cold","Hot / Cold","गरम / ठंडा"),
@@ -195,11 +195,11 @@ OPPOSITES = [("big-small","Big / Small","बड़ा / छोटा"),("hot-col
  ("open-close","Open / Close","खुला / बंद"),("near-far","Near / Far","पास / दूर"),
  ("tall-short","Tall / Short","लंबा / छोटा"),("wet-dry","Wet / Dry","गीला / सूखा"),
  ("heavy-light","Heavy / Light","भारी / हल्का"),("inside-outside","Inside / Outside","अंदर / बाहर")]
-SETS["opposites"] = ("Opposite Words / Ulte Shabd",
+SETS["opposites"] = ("Opposite Words / उल्टे शब्द",
  [I(s,big,sub,f"{big} - {sub}",None,["opposites","ulta-shabd"]) for s,big,sub in OPPOSITES])
 SETS["tracing-abc"] = ("Tracing ABC", SETS["abc"][1])
 SETS["tracing-numbers"] = ("Tracing Numbers", SETS["numbers"][1])
-SETS["tracing-hindi"] = ("Tracing Hindi Varnamala", SETS["hindi-swar"][1] + SETS["hindi-vyanjan"][1])
+SETS["tracing-hindi"] = ("Tracing Hindi वर्णमाला", SETS["hindi-swar"][1] + SETS["hindi-vyanjan"][1])
 
 STYLES = ["rainbow-bold","pastel-soft","chalkboard","notebook-lines","candy-dots",
  "jungle","underwater","space-stars","farm","geometric-shapes","balloon-party",
