@@ -24,7 +24,7 @@
  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
 .spot.l{left:150px;transform:rotate(13deg)}
 .spot.r{right:150px;transform:rotate(-13deg)}
-.pad{position:absolute;width:224px;height:224px;border-radius:50%;z-index:3;
+.pad{position:absolute;width:244px;height:244px;border-radius:50%;z-index:3;
  border:8px solid #fff;cursor:pointer;color:#fff;
  display:flex;flex-direction:column;align-items:center;justify-content:center;
  box-shadow:0 14px 0 rgba(0,0,0,.32),0 24px 34px rgba(0,0,0,.35),inset 0 -18px 0 rgba(0,0,0,.16)}
@@ -54,19 +54,21 @@ KG.el('div','floor',null,KG.play);
   s.style.left=p[0]+'px';s.style.top=p[1]+'px';
 });
 var PADS=[
- {name:'Red',light:'#fca5a5',color:'#ef4444',dark:'#b91c1c',shape:'●',sfx:'pop',x:330,y:34},
- {name:'Blue',light:'#93c5fd',color:'#3b82f6',dark:'#1d4ed8',shape:'▲',sfx:'click',x:726,y:34},
- {name:'Green',light:'#86efac',color:'#22c55e',dark:'#15803d',shape:'■',sfx:'whoosh',x:330,y:318},
- {name:'Yellow',light:'#fde68a',color:'#eab308',dark:'#a16207',shape:'★',sfx:'magic',x:726,y:318}];
+ {name:'Red',light:'#fca5a5',color:'#ef4444',dark:'#b91c1c',shape:'●',sfx:'pop',x:312,y:24},
+ {name:'Blue',light:'#93c5fd',color:'#3b82f6',dark:'#1d4ed8',shape:'▲',sfx:'click',x:724,y:24},
+ {name:'Green',light:'#86efac',color:'#22c55e',dark:'#15803d',shape:'■',sfx:'whoosh',x:312,y:322},
+ {name:'Yellow',light:'#fde68a',color:'#eab308',dark:'#a16207',shape:'★',sfx:'magic',x:724,y:322}];
 var padEls=PADS.map(function(p,i){
   var el=KG.el('div','pad','<div class="shape">'+p.shape+'</div><div class="pname">'+p.name+'</div>',KG.play);
   el.style.left=p.x+'px';el.style.top=p.y+'px';
-  el.style.width='224px';el.style.height='224px';
+  el.style.width='244px';el.style.height='244px';
   el.style.background='radial-gradient(circle at 33% 25%,rgba(255,255,255,.85),rgba(255,255,255,0) 42%),linear-gradient(180deg,'+p.light+','+p.color+' 55%,'+p.dark+')';
   el.addEventListener('pointerdown',function(){press(i);});
   return el;
 });
 var hub=KG.el('div','hub','<div class="star">★</div><div class="round">Simon</div>',KG.play);
+KG.props([{cat:'characters-shapes',icon:'robot-blue-jump',x:138,y:356,w:168},
+ {cat:'characters-shapes',icon:'robot-yellow-jump',x:974,y:356,w:168}]);
 KG.el('div','curtain l',null,KG.play);
 KG.el('div','curtain r',null,KG.play);
 KG.el('div','valance',null,KG.play);
@@ -77,7 +79,7 @@ function ripple(i,big){
   for(var r=0;r<(big?3:2);r++){
     var el=KG.el('div','ripple',null,KG.play);
     el.style.borderColor=p.color;
-    el.style.left=(p.x+112)+'px';el.style.top=(p.y+112)+'px';
+    el.style.left=(p.x+122)+'px';el.style.top=(p.y+122)+'px';
     ripples.push({el:el,t:-r*130,big:big});
   }
 }

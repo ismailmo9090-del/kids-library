@@ -15,8 +15,8 @@
 .pit{position:absolute;left:80px;bottom:32px;width:170px;height:50px;border-radius:50%;z-index:2;
  background:radial-gradient(ellipse at 50% 42%,#170b02,#2b1608 72%);
  box-shadow:inset 0 10px 16px rgba(0,0,0,.75),0 4px 0 rgba(255,255,255,.14)}
-.mole{position:absolute;left:67px;top:0;width:196px;height:196px;z-index:3;cursor:pointer}
-.mole img{width:194px;height:194px}
+.mole{position:absolute;left:49px;top:-24px;width:232px;height:232px;z-index:3;cursor:pointer;filter:drop-shadow(0 14px 12px rgba(69,26,3,.4))}
+.mole img{width:230px;height:230px}
 .lip{position:absolute;left:68px;bottom:14px;width:194px;height:46px;border-radius:50%;z-index:4;pointer-events:none;
  background:
  radial-gradient(circle 6px at 30% 30%,rgba(69,26,3,.5) 62%,transparent 63%),
@@ -24,8 +24,8 @@
  radial-gradient(ellipse at 50% 22%,#b45309,#78350f 72%);
  box-shadow:inset 0 6px 0 rgba(255,255,255,.20)}
 .hole{cursor:default}
-.hammer{position:absolute;width:140px;height:140px;z-index:40;pointer-events:none;transform-origin:50% 92%;filter:drop-shadow(0 16px 14px rgba(69,26,3,.4))}
-.hammer img{width:140px;height:140px;object-fit:contain}
+.hammer{position:absolute;width:172px;height:172px;z-index:40;pointer-events:none;transform-origin:50% 92%;filter:drop-shadow(0 16px 14px rgba(69,26,3,.4))}
+.hammer img{width:170px;height:170px;object-fit:contain}
 #kg-play{cursor:none}
 </style></head><body><script src="../_shared/kids.js"></script><script>
 KG.init({title:'Whack-a-Hamster',prompt:'Hammer ghumao, hamster ko bonk karo!',bg:'bg-sky-clouds.png',total:12,
@@ -36,7 +36,10 @@ KG.el('div','field',null,KG.play);
 KG.props([
  {cat:'nature',icon:'purple-flower',x:-8,y:238,w:112},{cat:'nature',icon:'yellow-flower',x:1176,y:238,w:112},
  {cat:'nature',icon:'purple-flower',x:-8,y:452,w:112},{cat:'nature',icon:'purple-flower',x:1176,y:452,w:112},
- {cat:'nature',icon:'grass',x:430,y:500,w:88},{cat:'nature',icon:'grass',x:762,y:500,w:88}]);
+ {cat:'nature',icon:'grass',x:430,y:500,w:88},{cat:'nature',icon:'grass',x:762,y:500,w:88},
+ {cat:'nature',icon:'house-1',x:1046,y:-64,w:252},{cat:'nature',icon:'oak-tree',x:-96,y:-72,w:300},
+{cat:'nature',icon:'bush',x:-30,y:520,w:190},
+ {cat:'nature',icon:'bush',x:1120,y:520,w:190}]);
 for(var r=0;r<3;r++)for(var c=0;c<3;c++){
   (function(idx){
     var h=KG.el('div','hole',null,KG.play);
@@ -49,7 +52,7 @@ for(var r=0;r<3;r++)for(var c=0;c<3;c++){
   })(r*3+c);
 }
 var moleEl=KG.el('div','mole',null,holes[4].el);
-moleEl.style.width='196px';moleEl.style.height='196px';
+moleEl.style.width='232px';moleEl.style.height='232px';
 KG.icon('animals','hamster','',moleEl);
 moleEl.style.transform='translateY(205px)';
 /* Physical core: bada hammer pointer ke saath ghoomta hai, dabane par
@@ -71,7 +74,7 @@ function spawn(){
   /* lip hamesha mole ke aage rahe — bil se nikalta lage */
   holes[idx].el.appendChild(holes[idx].el.querySelector('.lip'));
   moleEl.style.opacity='1';
-  KG.sfx('whoosh');
+  KG.burst(holes[idx].cx,holes[idx].cy+150,14);KG.sfx('whoosh');
   if(KG.params.autoplay){
     /* Bot hammer ko hamster tak le jaakar swing karta hai */
     var hx=holes[idx].cx,hy=holes[idx].cy+112;
@@ -138,5 +141,5 @@ KG.onTick(function(dt,time){
   else y=205;
   moleEl.style.transform='translateY('+y.toFixed(1)+'px)';
 });
-KG.after(800,spawn);
+KG.after(350,spawn);
 </script></body></html>

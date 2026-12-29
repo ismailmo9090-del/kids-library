@@ -7,8 +7,8 @@
   background:repeating-linear-gradient(90deg,rgba(69,26,3,.30) 0 4px,transparent 4px 190px),
     linear-gradient(180deg,#d97706 0 14px,#b45309 15px 54px,#92400e 55px,#78350f)}
 .mini-build-marble .mini-scene{left:0;top:0;width:1280px;height:448px;background:none}
-.mini-build-marble .mini-scene::before{content:'';position:absolute;left:196px;top:16px;
-  width:56px;height:56px;border-radius:50%;z-index:6;
+.mini-build-marble .mini-scene::before{content:'';position:absolute;left:188px;top:6px;
+  width:74px;height:74px;border-radius:50%;z-index:6;
   background:radial-gradient(circle at 34% 30%,#fecdd3,#e11d48 58%,#881337);
   box-shadow:0 12px 18px rgba(15,23,42,.35)}
 .mini-build-marble .mini-placed{position:absolute;animation:kg-pop .45s ease}
@@ -70,6 +70,11 @@ MINI.build({
   mascot:'none',
   finishStyle:'medal',
   finish:'Marble run ban gaya! Goli chal padi!',
+  props:[
+    {cat:'objects-tools',icon:'bookcase',x:-56,y:120,w:300},
+    {cat:'objects-tools',icon:'lamp',x:1080,y:96,w:220},
+    {cat:'objects-tools',icon:'potted-plant',x:1120,y:400,w:170},
+    {cat:'objects-tools',icon:'books',x:24,y:440,w:180}],
   pieces:[
     {name:'Top Ramp',color:'#dc2626'},
     {name:'Middle Ramp',color:'#d97706'},

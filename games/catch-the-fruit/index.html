@@ -23,7 +23,7 @@
  box-shadow:inset 0 6px 0 rgba(255,255,255,.25)}
 .basket .pile{position:absolute;left:17px;top:6px;width:250px;z-index:2;
  display:flex;flex-wrap:wrap;justify-content:center}
-.basket .pile img{width:58px;height:58px;object-fit:contain;margin:-10px -6px}
+.basket .pile img{width:70px;height:70px;object-fit:contain;margin:-10px -6px}
 .basket .body{position:absolute;left:12px;top:82px;width:260px;height:114px;z-index:1;
  clip-path:polygon(0 0,100% 0,87% 100%,13% 100%);
  background:
@@ -35,8 +35,8 @@
  box-shadow:0 8px 14px rgba(69,26,3,.35)}
 .basket .shadow{position:absolute;left:32px;bottom:-14px;width:220px;height:34px;z-index:0;
  border-radius:50%;background:rgba(20,83,45,.35)}
-.fruit{position:absolute;width:132px;height:132px;z-index:6}
-.fruit img{width:130px;height:130px}
+.fruit{position:absolute;width:152px;height:152px;z-index:6;filter:drop-shadow(0 14px 12px rgba(20,83,45,.35))}
+.fruit img{width:150px;height:150px}
 .basket{cursor:grab;transform-origin:50% 88%}
 </style></head><body><script src="../_shared/kids.js"></script><script>
 KG.init({title:'Catch the Fruit',prompt:'Basket drag karo, phal pakdo!',bg:'bg-sky-clouds.png',total:10,
@@ -50,7 +50,9 @@ KG.props([
  {cat:'fruits-food',icon:'apple',x:150,y:34,w:56},{cat:'fruits-food',icon:'orange',x:360,y:14,w:56},
  {cat:'fruits-food',icon:'apple',x:590,y:40,w:56},{cat:'fruits-food',icon:'lemon',x:800,y:16,w:56},
  {cat:'fruits-food',icon:'orange',x:1010,y:38,w:56},
- {cat:'nature',icon:'purple-flower',x:96,y:452,w:132},{cat:'nature',icon:'yellow-flower',x:1052,y:452,w:132}]);
+ {cat:'nature',icon:'purple-flower',x:96,y:452,w:132},{cat:'nature',icon:'yellow-flower',x:1052,y:452,w:132},
+ {cat:'nature',icon:'oak-tree',x:-110,y:-90,w:360},{cat:'nature',icon:'tree',x:1030,y:-90,w:360},
+ {cat:'nature',icon:'bush',x:-30,y:500,w:210},{cat:'nature',icon:'bush',x:1100,y:500,w:210}]);
 var basketEl=KG.el('div','basket',null,KG.play);
 basketEl.innerHTML='<div class="shadow"></div><div class="handle"></div><div class="pile"></div><div class="body"></div><div class="rim"></div>';
 var pileEl=basketEl.querySelector('.pile');

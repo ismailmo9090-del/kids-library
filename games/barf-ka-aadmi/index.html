@@ -2,8 +2,11 @@
 /* B5 identity: barf par bada snowman. Cloud HUD, penguin mascot, stars
    finish. Teen barf ke gole (aankhein, button bane hue), phir lal scarf,
    asli gajar naak aur topi. Snowman scene ki poori unchai leta hai. */
-#kg-stage[data-scene="snow"] #kg-scene-ground{height:250px;
-  background:radial-gradient(ellipse 980px 300px at 50% 140%,#ffffff 56%,#e0f2fe 74%,transparent 75%)}
+#kg-stage[data-scene="snow"] #kg-scene-ground{height:608px;
+  background:linear-gradient(165deg,transparent 0 300px,rgba(147,197,253,.55) 301px 430px,transparent 431px),
+   linear-gradient(195deg,transparent 0 270px,rgba(125,211,252,.5) 271px 420px,transparent 421px),
+   radial-gradient(ellipse 980px 300px at 50% 118%,#ffffff 56%,#e0f2fe 74%,transparent 75%)}
+.mini-build-snow .mini-ghost{opacity:.5}
 #kg-stage[data-hud="cloud"] #kg-mascot{width:200px;height:200px;top:auto;left:auto;right:2px;bottom:2px}
 .mini-build-snow .mini-scene{left:0;top:0;width:1280px;height:448px}
 .mini-build-snow .mini-placed{position:absolute;animation:kg-pop .45s ease}
@@ -66,8 +69,9 @@ MINI.build({
   finishStyle:'stars',
   finish:'Barf ka aadmi ban gaya!',
   props:[
-    {cat:'nature',icon:'tree-pine-snow',x:44,y:196,w:196},
-    {cat:'nature',icon:'tree-pine-snow',x:1052,y:238,w:158}
+    {cat:'nature',icon:'tree-pine-snow',x:30,y:150,w:270},
+    {cat:'nature',icon:'tree-pine-snow',x:1000,y:190,w:220},
+    {cat:'nature',icon:'house-2',x:96,y:360,w:190}
   ],
   pieces:[
     {name:'Big Snowball',color:'#e0f2fe'},

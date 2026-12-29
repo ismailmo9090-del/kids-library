@@ -97,7 +97,17 @@
    ' border-radius:999px;background:radial-gradient(circle at 20% 60%,#fff 0 12px,transparent 13px),',
    ' radial-gradient(circle at 50% 35%,#fff 0 15px,transparent 16px),',
    ' radial-gradient(circle at 80% 60%,#fff 0 12px,transparent 13px)}',
-   '.mini-target .mini-target-img{transition:transform .2s ease}'
+   '.mini-target .mini-target-img{transition:transform .2s ease}',
+   '.mini-ghost-note{}',
+   '.mini-ghost{opacity:.34;filter:saturate(.45);pointer-events:none}',
+   '.mini-ghost .mini-name,.mini-ghost .mini-hi{display:none!important}',
+   '#kg-play .mini-item-img{width:206px;height:206px}',
+   '#kg-play .mini-hero-img{width:212px;height:212px}',
+   '#kg-play .mini-opt-img{width:134px;height:134px}',
+   '#kg-play .mini-reveal-img{width:154px;height:154px}',
+   '#kg-play .mini-bin-img{width:114px;height:114px}',
+   '#kg-play .mini-slot-img{width:136px;height:136px}',
+   '#kg-play .mini-item,#kg-play .mini-hero{box-shadow:0 26px 40px rgba(15,23,42,.30),inset 0 -14px 0 rgba(15,23,42,.08)}'
   ].join('\n');
   document.head.appendChild(s);
 })();
@@ -229,6 +239,14 @@ function build(cfg){
   var step=0,lock=false,correctEl=null,selected=null;
   var scene=KG.el('div','mini-scene mini-scene-'+(cfg.scene||'generic'),null,KG.play);
   KG.el('div','mini-scene-chip',L('Drop it here!','यहाँ रखो!','Yahan rakho!'),scene);
+  /* Ghost preview: poori bani hui cheez halki si pehle se dikhe taaki
+     pehle frame me hi hero/scene samajh aaye (flagship games jaisa).
+     cfg.ghost===false se band. Placed piece ghost ki jagah leta hai. */
+  var ghosts=[];
+  if(cfg.ghost!==false)cfg.pieces.forEach(function(p,i){
+    var g=KG.el('div','mini-placed mini-ghost mini-placed-'+i,null,scene);
+    g.dataset.name=p.name||'';img(g,p,'mini-placed-img');label(g,p);ghosts.push(g);
+  });
   var opts=KG.el('div','mini-opts',null,KG.play);
   /* accessibility fallback: piece tap (select), phir scene tap */
   scene.addEventListener('click',function(){
@@ -272,6 +290,9 @@ function build(cfg){
     var placed=KG.el('div','mini-placed mini-placed-drop mini-placed-'+step,null,scene);
     placed.dataset.name=p.name||'';
     img(placed,p,'mini-placed-img');label(placed,p);
+    if(ghosts[step]){scene.insertBefore(placed,ghosts[step]);ghosts[step].remove();}
+    var pc=KG.centerOf(placed);
+    KG.ring(pc.x,pc.y+70,'#f59e0b');KG.sparkleBurst(pc.x,pc.y-40,7);
     step++;KG.after(1000,function(){
       if(step>=cfg.pieces.length){scene.classList.add('mini-done');KG.finish(cfg.finish||'Ban gaya! Bahut badhiya!');}
       else show();});

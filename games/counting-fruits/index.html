@@ -57,7 +57,10 @@
 KG.init({title:'Counting Fruits',prompt:'Count the fruits!',bg:'bg-farm.png',total:4,
   hud:'wood',scene:'orchard',mascot:'animals/rabbit',finishStyle:'garden'});
 KG.props([
-  {cat:'nature',icon:'oak-tree',x:-14,y:-8,w:252,opacity:.95},
+  {cat:'nature',icon:'oak-tree',x:-60,y:-40,w:340,opacity:.95},
+  {cat:'nature',icon:'tree',x:1080,y:300,w:240,opacity:.95},
+  {cat:'nature',icon:'fence',x:60,y:330,w:320,opacity:.9},
+  {cat:'objects-tools',icon:'bucket',x:150,y:430,w:170},
   {cat:'nature',icon:'red-flower',x:70,y:520,w:104,opacity:.95},
   {cat:'nature',icon:'yellow-flower',x:250,y:536,w:92,opacity:.95},
 ]);
@@ -79,7 +82,7 @@ function newRound(){
   var sign=KG.el('div',null,fruit[1],KG.play);sign.id='pile-sign';roundEls.push(sign);
   var bubble=KG.el('div',null,'0',KG.play);bubble.id='count-bubble';roundEls.push(bubble);
   /* crate ke andar landing slots (play coords: crate left408 top36) */
-  var size=136,cols=Math.ceil(n/2),slots=[];
+  var size=156,cols=Math.ceil(n/2),slots=[];
   for(var i=0;i<n;i++){
     var col=i%cols,rowI=Math.floor(i/cols);
     slots.push({x:408+(760-cols*158)/2+col*158+11,y:36+46+rowI*146});

@@ -9,12 +9,12 @@
     radial-gradient(ellipse 900px 300px at 50% 122%,rgba(120,53,15,.92) 54%,rgba(69,26,3,.96) 72%,transparent 73%),
     radial-gradient(ellipse 780px 540px at 50% 44%,transparent 56%,rgba(41,24,12,.82) 82%)}
 #kg-stage[data-hud="wood"] #kg-mascot{width:224px;height:224px;right:-8px;bottom:-6px}
-.mini-reveal-treasure .mini-grid{left:104px;right:104px;top:16px;gap:24px}
-.mini-reveal-treasure .mini-reveal{width:336px;height:218px;border:6px solid #facc15;border-radius:26px;
+.mini-reveal-treasure .mini-grid{left:82px;right:82px;top:10px;gap:22px}
+.mini-reveal-treasure .mini-reveal{width:338px;height:230px;border:6px solid #facc15;border-radius:26px;
   background:repeating-linear-gradient(90deg,rgba(69,26,3,.35) 0 4px,transparent 4px 64px),
     linear-gradient(180deg,#b45309,#78350f);
   box-shadow:0 12px 0 rgba(0,0,0,.28),0 22px 36px rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.35)}
-.mini-reveal-treasure .mini-reveal-img{width:152px;height:152px;object-fit:contain}
+.mini-reveal-treasure .mini-reveal-img{width:166px;height:166px;object-fit:contain}
 .mini-reveal-treasure .mini-reveal .mini-name{font-size:31px;color:#fde047}
 .mini-reveal-treasure .mini-reveal[data-open="1"]{
   background:radial-gradient(circle at 50% 40%,#fffbeb,#fde68a 72%,#f59e0b)!important;
@@ -32,13 +32,15 @@ MINI.reveal({
   finishStyle:'trophy',
   finish:'Saara khazana mil gaya!',
   props:[
-    {cat:'objects-tools',icon:'barrel',x:-64,y:386,w:248}
+    {cat:'objects-tools',icon:'barrel',x:-64,y:386,w:248},
+    {cat:'objects-tools',icon:'treasure-chest',x:1086,y:420,w:220},
+    {cat:'nature',icon:'campfire',x:36,y:470,w:170}
   ],
   cover:{name:'Sandook Kholo',cat:'objects-tools',icon:'treasure-chest',color:'#92400e'},
   items:[
     {name:'Gold Coin',hi:'Sona Sikka',cat:'objects-tools',icon:'coin',color:'#f59e0b'},
-    {name:'Diamond',hi:'Heera',cat:'school-objects-tools',icon:'gem',color:'#0891b2'},
-    {name:'Crown',hi:'Mukut',cat:'school-objects-tools',icon:'crown',color:'#d97706'},
+    {name:'Diamond',hi:'Heera',glyph:'◆',color:'#0891b2'},
+    {name:'Crown',hi:'Mukut',glyph:'♛',color:'#d97706'},
     {name:'Old Key',hi:'Purani Chaabi',cat:'school-objects-tools',icon:'old-key',color:'#9333ea'},
     {name:'Gift',hi:'Tohfa',cat:'school-objects-tools',icon:'gift',color:'#ec4899'},
     {name:'Money',hi:'Paise',cat:'objects-tools',icon:'money-notes',color:'#16a34a'}

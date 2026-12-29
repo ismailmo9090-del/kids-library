@@ -2,7 +2,7 @@
 <title>Ball Pit Rang Dhoondo</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 /* Candy HUD + ball pit: a rimmed pit FULL of glossy balls,
    only the red ones pop. Monkey mascot watches from the corner. */
-#pit{position:absolute;left:44px;right:44px;top:150px;bottom:14px;z-index:2;pointer-events:none;
+#pit{position:absolute;left:36px;right:36px;top:126px;bottom:8px;z-index:2;pointer-events:none;
   border-radius:60px 60px 44px 44px;border:14px solid #db2777;
   background:
    radial-gradient(circle 44px at 8% 84%,#3b82f6 62%,transparent 64%),
@@ -15,9 +15,9 @@
    linear-gradient(180deg,rgba(253,242,248,.35),rgba(219,39,119,.28));
   box-shadow:inset 0 22px 0 rgba(255,255,255,.5),0 22px 36px rgba(131,24,67,.3)}
 .mini-field{z-index:3}
-.mini-target{width:158px}
-.mini-tap-ballpit .mini-target-img{width:148px;height:148px;padding:0;background:transparent}
-.mini-target .mini-shape{width:148px;height:148px;border-radius:50%;color:transparent;position:relative;
+.mini-target{width:172px}
+.mini-tap-ballpit .mini-target-img{width:164px;height:164px;padding:0;background:transparent}
+.mini-target .mini-shape{width:164px;height:164px;border-radius:50%;color:transparent;position:relative;
   border:6px solid #fff;
   box-shadow:inset -22px -26px 0 rgba(0,0,0,.18),inset 18px 18px 0 rgba(255,255,255,.35),0 16px 22px rgba(30,27,75,.3)}
 .mini-target .mini-shape::before{content:'';position:absolute;left:30px;top:24px;width:44px;height:30px;
@@ -45,8 +45,8 @@ MINI.tapTargets({
 });
 var pit=KG.el('div',null,null,KG.play);pit.id='pit';
 /* Keep every ball INSIDE the pit: two neat rows, seed-shuffled. */
-var spots=KG.shuffle([[84,176],[274,176],[464,176],[654,176],[844,176],[1034,176],
- [84,344],[274,344],[464,344],[654,344],[844,344],[1034,344]]);
+var spots=KG.shuffle([[70,150],[262,196],[454,146],[646,198],[838,150],[1030,194],
+ [86,352],[278,398],[470,348],[662,400],[854,352],[1046,396]]);
 document.querySelectorAll('.mini-target').forEach(function(c,i){
  c.style.left=spots[i%spots.length][0]+'px';c.style.top=spots[i%spots.length][1]+'px';});
 </script></body></html>

@@ -12,12 +12,12 @@
  border:5px solid #fff;box-shadow:0 9px 0 rgba(120,40,40,.22),inset 0 0 0 5px rgba(254,205,211,.8);
  transition:transform .16s cubic-bezier(.34,1.56,.64,1),opacity .3s}
 .cell:hover{transform:scale(1.06)}
-.cell img{width:116px;height:116px;object-fit:contain;pointer-events:none}
+.cell img{width:134px;height:134px;filter:drop-shadow(0 10px 10px rgba(120,40,40,.3))}object-fit:contain;pointer-events:none}
 .faded{opacity:.32}
 .cell.kg-correct{outline:none!important;box-shadow:0 0 0 10px #22c55e,0 9px 0 rgba(120,40,40,.22)}
 .cell.kg-dragging{transition:none}
 #basket{position:absolute;left:34px;top:368px;width:224px;z-index:3;text-align:center}
-#basket img{width:196px;height:196px;object-fit:contain;pointer-events:none;
+#basket img{width:228px;height:228px;object-fit:contain;pointer-events:none;
  filter:drop-shadow(0 14px 14px rgba(60,30,10,.35))}
 #basket .bsign{display:inline-block;margin-top:-26px;background:linear-gradient(180deg,#b45309,#92400e);
  border:5px solid #fef3c7;border-radius:16px;color:#fef3c7;font-size:31px;font-weight:800;
@@ -29,7 +29,8 @@
 KG.init({title:'Odd One Out',prompt:'Drag the different one to the basket!',bg:'bg-grass-park.png',total:6,
   hud:'ticket',scene:'table',mascot:'animals/penguin',finishStyle:'jar'});
 KG.props([
- {cat:'nature',icon:'oak-tree',x:24,y:84,w:196},
+ {cat:'nature',icon:'oak-tree',x:-30,y:40,w:300},{cat:'nature',icon:'tree',x:1030,y:60,w:270},
+ {cat:'nature',icon:'bush',x:1040,y:470,w:200},{cat:'fruits-food',icon:'apple',x:1080,y:380,w:110},
  {cat:'nature',icon:'tree',x:1062,y:14,w:196,flip:true},
 ]);
 var basket=KG.el('div',null,null,KG.play);basket.id='basket';

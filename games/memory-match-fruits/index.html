@@ -13,7 +13,7 @@
 .mem-card:hover{transform:translateY(-5px) scale(1.03)}
 .mem-face{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .mem-front{background:linear-gradient(160deg,#ffffff,#fdf2f8)}
-.mem-front img{width:106px;height:106px;object-fit:contain;pointer-events:none}
+.mem-front img{width:124px;height:124px;object-fit:contain;pointer-events:none}
 .mem-name{font-size:29px;font-weight:800;color:#9d174d;line-height:1}
 .mem-back{
  background:
@@ -22,7 +22,7 @@
   linear-gradient(150deg,#f9a8d4,#ec4899 72%);
  background-size:66px 66px,52px 52px,100% 100%;background-position:6px 4px,36px 30px,0 0}
 .mem-back .row{display:flex;gap:6px;align-items:center}
-.mem-back .row img{width:66px;height:66px;object-fit:contain;pointer-events:none}
+.mem-back .row img{width:112px;height:112px;filter:drop-shadow(0 10px 10px rgba(157,23,77,.4))}object-fit:contain;pointer-events:none}
 .mem-back .q{font-size:30px;font-weight:800;color:#fff;line-height:1.15;text-shadow:0 3px 0 rgba(157,23,77,.4)}
 .mem-card.matched{outline:none;box-shadow:0 0 0 9px #22c55e,0 11px 0 rgba(157,23,77,.24)}
 .mem-card.kg-correct{outline:none!important}
@@ -41,6 +41,9 @@ var deck=KG.shuffle(chosen.concat(chosen));
 var cards=[],open=[],lock=true,peeking=true,anims=[],dealT=0,dealt=false;
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 KG.el('div','table',null,KG.play);
+KG.props([{cat:'fruits-food',icon:'pineapple',x:-36,y:400,w:210},
+ {cat:'fruits-food',icon:'watermelon',x:1110,y:-30,w:200},
+ {cat:'fruits-food',icon:'grapes',x:1140,y:440,w:160}]);
 /* Collection basket-shelf: mili jodi ud kar yahan sajti hai */
 var shelf=KG.el('div','shelf','<div class="shelf-title">My Fruits</div>',KG.play);
 var slotEls=[];
@@ -56,8 +59,6 @@ deck.forEach(function(name,i){
   KG.el('div','mem-name',cap(name),front);
   var back=KG.el('div','mem-face mem-back',null,c);
   var rowEl=KG.el('div','row',null,back);
-  KG.icon('fruits-food','apple','',rowEl);
-  KG.icon('fruits-food','orange','',rowEl);
   KG.icon('fruits-food','strawberry','',rowEl);
   KG.el('div','q','Tap me!',back);
   back.style.display='none';
