@@ -125,3 +125,9 @@ img.kg-icon, .kg-option img, #kg-play img{filter:drop-shadow(0 14px 14px rgba(30
 .mini-slot{width:150px;height:150px;border-radius:26px;border:5px dashed rgba(255,255,255,.9);background:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:#fff}
 .mini-slot.filled{background:#fff;border-style:solid;border-color:#22c55e}
 .mini-slot-img{width:128px;height:128px;object-fit:contain}
+.mini-bins-many{gap:16px;bottom:10px}
+.mini-bins-many .mini-bin{height:172px;border-width:6px}
+.mini-bins-many .mini-bin-img{width:64px;height:64px;font-size:34px;border-radius:18px}
+.mini-bins-many .mini-name{font-size:23px}
+.mini-bins-many .mini-hi{font-size:21px}
+.mini-item .mini-shape{width:190px;height:190px;font-size:96px}

@@ -1,119 +1,360 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Dal Chawal Alag Karo</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.sort({
  "title": "Dal Chawal Alag Karo",
- "prompt": "Sahi dabbe me dalo! Put the grain in the right box!",
+ "prompt": "Sahi dabbe me dalo! Put it in the right box!",
  "bg": "bg-farm.png",
- "rounds": 8,
- "finish": "Sorting champion! Dal chawal sab alag ho gaya!",
+ "binPool": true,
+ "alwaysBins": [
+  "chawal"
+ ],
+ "binsPerLevel": [
+  3,
+  5,
+  8
+ ],
+ "roundsByLevel": [
+  6,
+  10,
+  14
+ ],
+ "finish": "Sorting champion! Saara anaaj alag ho gaya!",
  "bins": [
   {
    "id": "chawal",
    "name": "Rice",
-   "hi": "Chawal",
-   "color": "#d9c49a"
+   "hi": "चावल",
+   "color": "#e7d8ae",
+   "glyph": "///"
   },
   {
-   "id": "dal",
-   "name": "Dal",
-   "hi": "Dal",
-   "color": "#eab308"
+   "id": "arhar-dal",
+   "name": "Arhar Dal",
+   "hi": "अरहर दाल",
+   "color": "#f59e0b",
+   "glyph": "∴"
+  },
+  {
+   "id": "moong-dal",
+   "name": "Moong Dal",
+   "hi": "मूंग दाल",
+   "color": "#facc15",
+   "glyph": "∴"
+  },
+  {
+   "id": "masoor-dal",
+   "name": "Masoor Dal",
+   "hi": "मसूर दाल",
+   "color": "#f97316",
+   "glyph": "◐"
   },
   {
    "id": "chana",
    "name": "Chickpea",
-   "hi": "Chana",
-   "color": "#92400e"
+   "hi": "चना",
+   "color": "#d6a35c",
+   "glyph": "●"
+  },
+  {
+   "id": "kala-chana",
+   "name": "Black Chickpea",
+   "hi": "काला चना",
+   "color": "#78350f",
+   "glyph": "●"
   },
   {
    "id": "rajma",
    "name": "Kidney Bean",
-   "hi": "Rajma",
-   "color": "#b91c1c"
+   "hi": "राजमा",
+   "color": "#b91c1c",
+   "glyph": "◗"
+  },
+  {
+   "id": "matar",
+   "name": "Green Peas",
+   "hi": "मटर",
+   "color": "#22c55e",
+   "glyph": "●●"
+  },
+  {
+   "id": "sarso",
+   "name": "Mustard Seeds",
+   "hi": "सरसों",
+   "color": "#713f12",
+   "glyph": "•••"
+  },
+  {
+   "id": "makka",
+   "name": "Corn",
+   "hi": "मक्का",
+   "color": "#eab308",
+   "glyph": "▦"
+  },
+  {
+   "id": "gehun",
+   "name": "Wheat",
+   "hi": "गेहूं",
+   "color": "#ca8a04",
+   "glyph": "♧"
+  },
+  {
+   "id": "bajra",
+   "name": "Pearl Millet",
+   "hi": "बाजरा",
+   "color": "#a8a29e",
+   "glyph": "∴"
+  },
+  {
+   "id": "til",
+   "name": "Sesame Seeds",
+   "hi": "तिल",
+   "color": "#fef3c7",
+   "glyph": "⁚"
+  },
+  {
+   "id": "moongphali",
+   "name": "Peanut",
+   "hi": "मूंगफली",
+   "color": "#d97706",
+   "glyph": "◍"
+  },
+  {
+   "id": "lobia",
+   "name": "Black-eyed Pea",
+   "hi": "लोबिया",
+   "color": "#fde68a",
+   "glyph": "◉"
+  },
+  {
+   "id": "urad-dal",
+   "name": "Urad Dal",
+   "hi": "उड़द दाल",
+   "color": "#44403c",
+   "glyph": "◐"
   }
  ],
  "items": [
   {
    "name": "Basmati Rice",
-   "hi": "Basmati Chawal",
+   "hi": "बासमती चावल",
    "bin": "chawal",
-   "color": "#d9c49a",
+   "color": "#e7d8ae",
    "glyph": "///"
   },
   {
    "name": "Long Rice",
-   "hi": "Lambe Chawal",
+   "hi": "लंबे चावल",
    "bin": "chawal",
-   "color": "#cbb98a",
-   "glyph": "|||"
-  },
-  {
-   "name": "Small Rice",
-   "hi": "Chhote Chawal",
-   "bin": "chawal",
-   "color": "#e0cfa3",
-   "glyph": "≋"
-  },
-  {
-   "name": "Moong Dal",
-   "hi": "Moong Dal",
-   "bin": "dal",
-   "color": "#eab308",
-   "glyph": "∴"
+   "color": "#e7d8ae",
+   "glyph": "///"
   },
   {
    "name": "Arhar Dal",
-   "hi": "Arhar Dal",
-   "bin": "dal",
+   "hi": "अरहर दाल",
+   "bin": "arhar-dal",
    "color": "#f59e0b",
    "glyph": "∴"
   },
   {
-   "name": "Chana Dal",
-   "hi": "Chana Dal",
-   "bin": "dal",
-   "color": "#d97706",
+   "name": "Toor Dal",
+   "hi": "तूर दाल",
+   "bin": "arhar-dal",
+   "color": "#f59e0b",
    "glyph": "∴"
   },
   {
-   "name": "Black Chickpea",
-   "hi": "Kala Chana",
+   "name": "Moong Dal",
+   "hi": "मूंग दाल",
+   "bin": "moong-dal",
+   "color": "#facc15",
+   "glyph": "∴"
+  },
+  {
+   "name": "Dhuli Moong",
+   "hi": "धुली मूंग",
+   "bin": "moong-dal",
+   "color": "#facc15",
+   "glyph": "∴"
+  },
+  {
+   "name": "Masoor Dal",
+   "hi": "मसूर दाल",
+   "bin": "masoor-dal",
+   "color": "#f97316",
+   "glyph": "◐"
+  },
+  {
+   "name": "Laal Masoor",
+   "hi": "लाल मसूर",
+   "bin": "masoor-dal",
+   "color": "#f97316",
+   "glyph": "◐"
+  },
+  {
+   "name": "Kabuli Chana",
+   "hi": "काबुली चना",
    "bin": "chana",
+   "color": "#d6a35c",
+   "glyph": "●"
+  },
+  {
+   "name": "Safed Chana",
+   "hi": "सफ़ेद चना",
+   "bin": "chana",
+   "color": "#d6a35c",
+   "glyph": "●"
+  },
+  {
+   "name": "Kala Chana",
+   "hi": "काला चना",
+   "bin": "kala-chana",
    "color": "#78350f",
    "glyph": "●"
   },
   {
-   "name": "Kabuli Chana",
-   "hi": "Safed Chana",
-   "bin": "chana",
-   "color": "#b45309",
+   "name": "Bhuna Chana",
+   "hi": "भुना चना",
+   "bin": "kala-chana",
+   "color": "#78350f",
    "glyph": "●"
   },
   {
-   "name": "Roasted Chana",
-   "hi": "Bhuna Chana",
-   "bin": "chana",
-   "color": "#92400e",
-   "glyph": "●"
-  },
-  {
-   "name": "Red Rajma",
-   "hi": "Laal Rajma",
+   "name": "Laal Rajma",
+   "hi": "लाल राजमा",
    "bin": "rajma",
    "color": "#b91c1c",
    "glyph": "◗"
   },
   {
-   "name": "Big Rajma",
-   "hi": "Bade Rajma",
+   "name": "Bade Rajma",
+   "hi": "बड़े राजमा",
    "bin": "rajma",
-   "color": "#991b1b",
+   "color": "#b91c1c",
    "glyph": "◗"
   },
   {
-   "name": "Small Rajma",
-   "hi": "Chhote Rajma",
-   "bin": "rajma",
-   "color": "#dc2626",
-   "glyph": "◗"
+   "name": "Hare Matar",
+   "hi": "हरे मटर",
+   "bin": "matar",
+   "color": "#22c55e",
+   "glyph": "●●"
+  },
+  {
+   "name": "Matar Dana",
+   "hi": "मटर दाना",
+   "bin": "matar",
+   "color": "#22c55e",
+   "glyph": "●●"
+  },
+  {
+   "name": "Sarso Dana",
+   "hi": "सरसों दाना",
+   "bin": "sarso",
+   "color": "#713f12",
+   "glyph": "•••"
+  },
+  {
+   "name": "Kaali Sarso",
+   "hi": "काली सरसों",
+   "bin": "sarso",
+   "color": "#713f12",
+   "glyph": "•••"
+  },
+  {
+   "name": "Makka Dana",
+   "hi": "मक्का दाना",
+   "bin": "makka",
+   "color": "#eab308",
+   "glyph": "▦"
+  },
+  {
+   "name": "Peeli Makka",
+   "hi": "पीली मक्का",
+   "bin": "makka",
+   "color": "#eab308",
+   "glyph": "▦"
+  },
+  {
+   "name": "Gehun Dana",
+   "hi": "गेहूं दाना",
+   "bin": "gehun",
+   "color": "#ca8a04",
+   "glyph": "♧"
+  },
+  {
+   "name": "Sunehra Gehun",
+   "hi": "सुनहरा गेहूं",
+   "bin": "gehun",
+   "color": "#ca8a04",
+   "glyph": "♧"
+  },
+  {
+   "name": "Bajra Dana",
+   "hi": "बाजरा दाना",
+   "bin": "bajra",
+   "color": "#a8a29e",
+   "glyph": "∴"
+  },
+  {
+   "name": "Chhota Bajra",
+   "hi": "छोटा बाजरा",
+   "bin": "bajra",
+   "color": "#a8a29e",
+   "glyph": "∴"
+  },
+  {
+   "name": "Safed Til",
+   "hi": "सफ़ेद तिल",
+   "bin": "til",
+   "color": "#fef3c7",
+   "glyph": "⁚"
+  },
+  {
+   "name": "Til Dana",
+   "hi": "तिल दाना",
+   "bin": "til",
+   "color": "#fef3c7",
+   "glyph": "⁚"
+  },
+  {
+   "name": "Moongphali",
+   "hi": "मूंगफली",
+   "bin": "moongphali",
+   "color": "#d97706",
+   "glyph": "◍"
+  },
+  {
+   "name": "Badi Moongphali",
+   "hi": "बड़ी मूंगफली",
+   "bin": "moongphali",
+   "color": "#d97706",
+   "glyph": "◍"
+  },
+  {
+   "name": "Lobia",
+   "hi": "लोबिया",
+   "bin": "lobia",
+   "color": "#fde68a",
+   "glyph": "◉"
+  },
+  {
+   "name": "Safed Lobia",
+   "hi": "सफ़ेद लोबिया",
+   "bin": "lobia",
+   "color": "#fde68a",
+   "glyph": "◉"
+  },
+  {
+   "name": "Urad Dal",
+   "hi": "उड़द दाल",
+   "bin": "urad-dal",
+   "color": "#44403c",
+   "glyph": "◐"
+  },
+  {
+   "name": "Kaali Urad",
+   "hi": "काली उड़द",
+   "bin": "urad-dal",
+   "color": "#44403c",
+   "glyph": "◐"
   }
  ]
 });</script></body></html>

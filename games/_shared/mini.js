@@ -18,14 +18,33 @@ function head(cfg){KG.init(cfg);}
 /* SORT: beech me item, neeche bins. Sahi bin tap karo.
    cfg: {title,prompt,bg,bins:[{id,name,hi,color,cat,icon}],items:[{...bin:'id'}],rounds} */
 function sort(cfg){
-  head({title:cfg.title,prompt:cfg.prompt,bg:cfg.bg,total:cfg.rounds||8});
-  var rounds=KG.sample(cfg.items,cfg.rounds||8),round=0,lock=false,cur=null,binEls={};
+  /* binPool: bins ki badi list me se level ke hisaab se subset (seed se badalta hai).
+     alwaysBins wale hamesha rahenge. roundsByLevel se rounds bhi level-wise. */
+  var binsList=cfg.bins,items=cfg.items;
+  var totalRounds=(cfg.roundsByLevel&&cfg.roundsByLevel[KG.params.level-1])||cfg.rounds||8;
+  if(cfg.binPool){
+    var want=(cfg.binsPerLevel&&cfg.binsPerLevel[KG.params.level-1])||4;
+    var always=cfg.bins.filter(function(b){return (cfg.alwaysBins||[]).indexOf(b.id)>=0;});
+    var rest=KG.sample(cfg.bins.filter(function(b){return (cfg.alwaysBins||[]).indexOf(b.id)<0;}),Math.max(0,want-always.length));
+    binsList=KG.shuffle(always.concat(rest));
+    var ids={};binsList.forEach(function(b){ids[b.id]=1;});
+    items=cfg.items.filter(function(it){return ids[it.bin];});
+  }
+  head({title:cfg.title,prompt:cfg.prompt,bg:cfg.bg,total:totalRounds});
+  var rounds;
+  if(cfg.binPool){
+    var first=binsList.map(function(b){return KG.pick(items.filter(function(it){return it.bin===b.id;}));});
+    var extra=KG.sample(items,Math.max(0,totalRounds-first.length));
+    rounds=KG.shuffle(first.concat(extra)).slice(0,totalRounds);
+  }else rounds=KG.sample(items,totalRounds);
+  var round=0,lock=false,cur=null,binEls={};
   var pile=KG.el('div','mini-pile',null,KG.play);
-  var bins=KG.el('div','mini-bins',null,KG.play);
-  cfg.bins.forEach(function(b){
+  var bins=KG.el('div','mini-bins'+(binsList.length>4?' mini-bins-many':''),null,KG.play);
+  binsList.forEach(function(b){
     var el=KG.el('div','kg-card mini-bin',null,bins);
     el.style.borderColor=b.color||'#fff';
-    if(b.cat&&b.icon)img(el,b,'mini-bin-img');
+    if(binsList.length>4)el.style.width=Math.floor((1180-(binsList.length-1)*16)/binsList.length)+'px';
+    if((b.cat&&b.icon)||b.glyph)img(el,b,'mini-bin-img');
     label(el,b);binEls[b.id]=el;
     el.addEventListener('click',function(){choose(b,el);});
   });

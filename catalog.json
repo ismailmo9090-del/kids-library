@@ -61040,15 +61040,26 @@
   "tags": [
    "alag",
    "anaaj",
+   "anaaj-alag",
+   "bajra",
+   "chana",
    "chawal",
    "dal",
    "game",
+   "gehun",
    "karo",
    "khel",
+   "lobia",
+   "makka",
+   "matar",
+   "moongphali",
+   "rajma",
    "rice",
-   "sorting"
+   "sarso",
+   "sorting",
+   "til"
   ],
-  "size_kb": 2.2,
+  "size_kb": 6.7,
   "notes": "Age 3-7. Play: open index.html. Autoplay: ?autoplay=1&seed=123&theme=jungle&lang=hinglish&level=1 Render: python3 tools/render_game.py dal-chawal-alag-karo --seed 7 --theme candy --out work/video.mp4 Presets: games/presets.json (50 per game)"
  },
  {

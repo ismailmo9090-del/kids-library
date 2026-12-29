@@ -73,7 +73,7 @@ Search: `python3 tools/find.py "3d kutta"`.
 ## Naye trending-format games (32 naye, kul 54)
 
 Research note: dal-chawal/anaaj sorting asli preschool activity hai —
-mile hue chawal, dal, chana, rajma ko rang/aakar se katoriyon me alag
+mile hue anaaj ko rang/aakar se katoriyon me alag — dal-chawal game me kul 16 cheezein hain: chawal, arhar/moong/masoor/urad dal, chana, kala chana, rajma, matar, sarso, makka, gehun, bajra, til, moongphali, lobia. Level 1 me 3, level 2 me 5, level 3 me 8 dabbe seed se badal-badal kar aate hain
 karna fine-motor + early maths sikhata hai (sources: learnwithplay.in
 dal sorting bowls; ilchipilchi.com Montessori dal/rice sorting;
 babyjunctions.in early maths 3-5). Kids video ke proven formats —
