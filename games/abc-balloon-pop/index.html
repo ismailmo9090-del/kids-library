@@ -1,37 +1,82 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> ABC Balloon Pop</title><link rel="stylesheet" href="../_shared/kids.css"><style>
-.balloon{position:absolute;width:158px;height:196px;cursor:pointer}
-.balloon .body{position:absolute;left:4px;top:0;width:150px;height:178px;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;border:5px solid rgba(255,255,255,.9);box-shadow:inset -22px -18px 0 rgba(0,0,0,.14),0 12px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
-.balloon .body::before{content:'';position:absolute;left:26px;top:22px;width:34px;height:52px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-18deg)}
-.balloon .letter{font-size:92px;font-weight:800;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25);line-height:1}
-.balloon .knot{position:absolute;left:69px;top:174px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:16px solid rgba(0,0,0,.35)}
-.balloon .string{position:absolute;left:77px;top:188px;width:4px;height:64px;background:repeating-linear-gradient(rgba(60,40,90,.65) 0 7px,transparent 7px 13px);border-radius:4px}
-.balloon.popped{opacity:0;transform:scale(1.5);transition:opacity .18s,transform .18s;pointer-events:none}
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABC Balloon Pop</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* PILOT identity: open-sky scene. Cloud HUD, parrot mascot, parade finish.
+   Six big glossy balloons in one gentle arc, lots of sky whitespace,
+   hills/sun/clouds come from bg-sky-clouds + sky scene ground. */
+/* #kg-play>* in shared CSS forces position:relative — outrank it */
+#kg-play>.balloon{position:absolute;cursor:pointer;z-index:3}
+#kg-stage[data-hud="cloud"] #kg-mascot{width:148px;height:148px;top:118px;left:0}
+.balloon .body{position:relative;margin:0 auto;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;
+  border:4px solid rgba(255,255,255,.92);
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.9),rgba(255,255,255,0) 44%),
+    linear-gradient(158deg,color-mix(in srgb,var(--c) 52%,#fff),var(--c) 56%,color-mix(in srgb,var(--c) 74%,#000));
+  box-shadow:inset -18px -22px 34px rgba(0,0,0,.18),inset 10px 14px 26px rgba(255,255,255,.35),
+    0 18px 26px rgba(3,105,161,.28);
+  display:flex;align-items:center;justify-content:center;transition:transform .18s}
+.balloon:hover .body{transform:scale(1.045)}
+.balloon .letter{font-weight:800;color:#fff;line-height:1;
+  text-shadow:0 4px 0 rgba(0,0,0,.22),0 10px 22px rgba(0,0,0,.25)}
+.balloon .knot{margin:-3px auto 0;width:0;height:0;
+  border-left:12px solid transparent;border-right:12px solid transparent;
+  border-bottom:17px solid color-mix(in srgb,var(--c) 78%,#000)}
+.balloon .string{display:block;margin:0 auto;width:30px;height:80px;overflow:visible}
+.balloon.popped{opacity:0;transform:scale(1.45);transition:opacity .18s,transform .18s;pointer-events:none}
+/* shared correct/wrong outlines are rectangles — balloons wobble instead */
+.balloon.kg-correct,.balloon.kg-wrong{outline:none!important;background:transparent!important}
+.balloon.kg-wiggle{animation:none}
+.balloon.kg-wiggle .body{animation:balloon-wobble .38s ease 2}
+@keyframes balloon-wobble{0%,100%{transform:rotate(0) scale(1)}
+  25%{transform:rotate(-7deg) scale(.95)}75%{transform:rotate(7deg) scale(.95)}}
+#kg-play>.pop-ring{position:absolute;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;
+  border:10px solid var(--c);pointer-events:none;z-index:4;animation:pop-ring .45s ease-out forwards}
+@keyframes pop-ring{from{transform:scale(.35);opacity:.95}to{transform:scale(1.5);opacity:0}}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:' ABC Balloon Pop',prompt:'Pop the letter!',bg:'bg-balloons.png',total:8});
+KG.init({title:'ABC Balloon Pop',prompt:'Pop the letter!',bg:'bg-sky-clouds.png',total:8,
+  hud:'cloud',scene:'sky',mascot:'animals/parrot',finishStyle:'parade'});
+/* soft cloud props for depth (props layer survives rounds: we only
+   remove balloon elements, never wipe KG.play) */
+KG.props([
+  {cat:'nature',icon:'cloud-2',x:30,y:318,w:196,opacity:.6},
+  {cat:'nature',icon:'cloud-4',x:1046,y:330,w:202,opacity:.55},
+  {cat:'nature',icon:'cloud-1',x:540,y:442,w:164,opacity:.4}
+]);
 KG.setScore(0);
-var COLS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#ec4899','#a855f7','#06b6d4','#f97316'];
+var COLS=['#f43f5e','#f59e0b','#10b981','#0ea5e9','#8b5cf6','#ec4899'];
 var LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+/* one arc of six slots: x, y, balloon width — varied heights/sizes,
+   bottom half of the sky stays empty */
+var SLOTS=[[150,66,186],[352,136,164],[540,54,204],[748,132,170],[932,62,192],[1108,140,158]];
 var round=0,locked=false,items=[];
 var targets=KG.sample(LETTERS,8);
-function layout(){var pts=[];for(var r=0;r<2;r++)for(var c=0;c<3;c++)pts.push({x:110+c*400+KG.int(-35,35),y:18+r*285+KG.int(-12,12)});return KG.shuffle(pts);}
 function newRound(){
-  locked=false;KG.play.innerHTML='';items=[];
-  if(round>=8){KG.finish('You popped all the letters! ');return;}
+  locked=false;
+  items.forEach(function(it){it.el.remove();});items=[];
+  if(round>=8){KG.finish('You popped all the letters!');return;}
   var target=targets[round];
-  KG.prompt('Pop the letter '+target+'!  ('+(round+1)+' / 8)');
+  KG.prompt('Pop the letter '+target+'!');
   var others=KG.sample(LETTERS.filter(function(l){return l!==target;}),5);
   var letters=KG.shuffle([target].concat(others));
-  var cols=KG.shuffle(COLS),pts=layout(),correctEl=null;
+  var cols=KG.shuffle(COLS),slots=KG.shuffle(SLOTS),correctEl=null;
   letters.forEach(function(letter,i){
+    var x=slots[i][0],y=slots[i][1],w=slots[i][2],h=Math.round(w*1.16);
     var b=KG.el('div','balloon',null,KG.play);
-    b.style.left=pts[i].x+'px';b.style.top=pts[i].y+'px';
-    b.innerHTML='<div class="body" style="background:'+cols[i]+'"><span class="letter">'+letter+'</span></div><div class="knot"></div><div class="string"></div>';
-    items.push({el:b,x:pts[i].x,y:pts[i].y,phase:KG.rand(0,6.28),speed:KG.rand(1.1,1.7)});
+    b.style.left=x+'px';b.style.top=y+'px';b.style.width=w+'px';
+    b.style.setProperty('--c',cols[i]);
+    b.innerHTML='<div class="body" style="width:'+w+'px;height:'+h+'px">'
+      +'<span class="letter" style="font-size:'+Math.round(w*0.52)+'px;transform:rotate('+KG.int(-4,4)+'deg)">'+letter+'</span></div>'
+      +'<div class="knot"></div>'
+      +'<svg class="string" viewBox="0 0 30 80"><path d="M15 0 C 4 22, 26 44, 15 80" fill="none" '
+      +'stroke="rgba(71,85,105,.55)" stroke-width="3.5" stroke-dasharray="0.1 8" stroke-linecap="round"/></svg>';
+    items.push({el:b,x:x,y:y,phase:KG.rand(0,6.28),speed:KG.rand(0.9,1.35)});
     if(letter===target)correctEl=b;
     b.onclick=function(){
       if(locked)return;
       if(letter===target){
-        locked=true;KG.sfx('pop');KG.correctFx(b);b.classList.add('popped');KG.addScore();round++;
+        locked=true;KG.sfx('pop');KG.correctFx(b);b.classList.add('popped');
+        var ring=KG.el('div','pop-ring',null,KG.play);
+        ring.style.left=(x+w/2)+'px';ring.style.top=(y+h/2)+'px';
+        ring.style.setProperty('--c',cols[i]);
+        KG.after(480,function(){ring.remove();});
+        KG.addScore();round++;
         KG.after(750,newRound);
       }else{KG.wrongFx(b);}
     };
@@ -41,8 +86,8 @@ function newRound(){
 KG.onTick(function(dt,time){
   items.forEach(function(it){
     if(!document.body.contains(it.el))return;
-    it.el.style.top=(it.y+Math.sin(time/1000*it.speed+it.phase)*13)+'px';
-    it.el.style.left=(it.x+Math.cos(time/1000*it.speed*0.7+it.phase)*7)+'px';
+    it.el.style.top=(it.y+Math.sin(time/1000*it.speed+it.phase)*11)+'px';
+    it.el.style.left=(it.x+Math.cos(time/1000*it.speed*0.7+it.phase)*6)+'px';
   });
 });
 newRound();

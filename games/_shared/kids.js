@@ -76,14 +76,27 @@ function iconSrc(cat,name){return renderSrc(cat,name)||'../../assets/icons/'+cat
 function icon(cat,name,cls,parent){const i=el('img','kg-icon '+(cls||''),null,parent);i.src=iconSrc(cat,name);i.alt=name;return i;}
 function sfx(name){if(params.render)return;try{const a=new Audio(SFX[name]||SFX.click);a.volume=.55;a.play().catch(()=>{});}catch(e){}}
 function fit(){if(!stage)return;const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+k+')';}
+const HUDS=['wood','cloud','chalk','ribbon','ticket','speech','road','candy','kitchen','minimal'];
+const FINISHES={stars:['animals','monkey'],trophy:['objects-tools','treasure-chest'],
+ fireworks:['vehicles','spaceship'],jar:['fruits-food','birthday-cake'],
+ parade:['animals','elephant'],medal:['animals','lion'],cake:['fruits-food','ice-cream'],
+ rocket:['vehicles','spaceship'],garden:['nature','red-flower'],ocean:['animals','fish']};
+const MASCOTS=['cat','parrot','rabbit','panda','penguin','fox','elephant','giraffe','tiger','zebra','cow','duck','bee','chick','deer','pig'];
+function hashStr(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h;}
+let gameCfg={};
 function init(cfg){
-  cfg=cfg||{};state.total=cfg.total||0;
+  cfg=cfg||{};gameCfg=cfg;state.total=cfg.total||0;
+  const h=hashStr(stripEmoji(cfg.title)||'game');
+  cfg.hud=HUDS.indexOf(cfg.hud)>=0?cfg.hud:HUDS[h%HUDS.length];
+  cfg.scene=(cfg.scene||'generic').toLowerCase().replace(/[^a-z0-9-]/g,'');
+  cfg.finishStyle=FINISHES[cfg.finishStyle]?cfg.finishStyle:Object.keys(FINISHES)[h%Object.keys(FINISHES).length];
   document.title=stripEmoji(cfg.title)||'Kids Game';
   const fav=document.createElement('link');fav.rel='icon';fav.href='data:,';document.head.appendChild(fav);
   const wrap=el('div',null,null,document.body);wrap.id='kg-wrap';
   stage=el('div',null,null,wrap);stage.id='kg-stage';
   const th=THEMES[params.theme];
   stage.dataset.theme=params.theme||'default';
+  stage.dataset.hud=cfg.hud;stage.dataset.scene=cfg.scene;stage.dataset.finish=cfg.finishStyle;
   stage.dataset.decor=th?th.decor:'dots';
   stage.style.backgroundImage="url('../../assets/backgrounds/"+(th?th.bg:(cfg.bg||'bg-sky-clouds.png'))+"')";
   if(th&&th.filter)stage.style.filter=th.filter;
@@ -91,18 +104,27 @@ function init(cfg){
   stage.style.setProperty('--kg-accent',pal?pal[0]:(th?th.accent:'#7c3aed'));
   stage.style.setProperty('--kg-title-bg',pal?pal[1]:(th?th.title:'#7c3aed'));
   stage.style.setProperty('--kg-border',th?th.border:'#facc15');
+  const ground=el('div',null,null,stage);ground.id='kg-scene-ground';
   const hud=el('div',null,null,stage);hud.id='kg-hud';
   const decor=el('div',null,null,stage);decor.id='kg-decor';
-  const mascot=el('img',null,null,stage);mascot.id='kg-mascot';mascot.src=renderSrc('animals','dog');mascot.alt='mascot';
+  const mascot=el('img',null,null,stage);mascot.id='kg-mascot';mascot.alt='mascot';
+  if(cfg.mascot==='none'||cfg.hud==='minimal'||cfg.hud==='kitchen'){mascot.style.display='none';}
+  else{
+    let mc='animals',mn=MASCOTS[h%MASCOTS.length];
+    if(cfg.mascot){const parts=String(cfg.mascot).split('/');if(parts.length>1){mc=parts[0];mn=parts.slice(1).join('/');}else mn=parts[0];}
+    const src=renderSrc(mc,mn);if(src)mascot.src=src;else mascot.style.display='none';
+  }
   const t=el('div',null,stripEmoji(cfg.title)||'Kids Game',hud);t.id='kg-title';
   promptEl=el('div',null,stripEmoji(cfg.prompt)||'Let us play!',hud);promptEl.dataset.lang=params.lang;promptEl.id='kg-prompt';
   scoreEl=el('div',null,'★ 0',hud);scoreEl.id='kg-score';
   const prog=el('div',null,'<div id="kg-progress-fill"></div>',stage);prog.id='kg-progress';
-  play=el('div',null,null,stage);play.id='kg-play';
+  play=el('div',null,null,stage);play.id='kg-play';play.className='scene-'+cfg.scene;
+  const propsLayer=el('div',null,null,play);propsLayer.id='kg-props';
   cursor=el('div',null,'<div class="ring"></div><div class="dot"></div>',stage);cursor.id='kg-cursor';
   if(params.autoplay)cursor.style.display='block';
   placeCursor();
-  finishEl=el('div',null,'<div class="panel"><img class="finish-mascot" src="'+renderSrc('animals','monkey')+'"><div class="stars">★★★</div><h1>'+({en:'Great Job!',hi:'शाबाश!',hinglish:'Great Job!'}[params.lang])+'</h1><p>'+({en:'Well done!',hi:'बहुत बढ़िया!',hinglish:'Bahut Badhiya!'}[params.lang])+'</p></div>',stage);
+  const fin=FINISHES[cfg.finishStyle];
+  finishEl=el('div',null,'<div class="panel finish-'+cfg.finishStyle+'"><img class="finish-mascot" src="'+renderSrc(fin[0],fin[1])+'"><div class="stars">★★★</div><h1>'+({en:'Great Job!',hi:'शाबाश!',hinglish:'Great Job!'}[params.lang])+'</h1><p>'+({en:'Well done!',hi:'बहुत बढ़िया!',hinglish:'Bahut Badhiya!'}[params.lang])+'</p></div>',stage);
   finishEl.id='kg-finish';
   addEventListener('resize',fit);fit();
   state.ready=true;
@@ -154,7 +176,21 @@ function step(ms){const dt=ms*params.speed*[0.85,1,1.3][params.level-1];state.ti
     p.e.style.left=p.x+'px';p.e.style.top=p.y+'px';p.e.style.opacity=1-p.life/p.max;return true;});
   tickers.forEach(f=>f(dt,state.time));
 }
-window.KG={params,THEMES,PALETTES,state,init,el,icon,iconSrc,sfx,prompt,setScore,addScore,after,onTick,
+function props(list){
+  const layer=document.getElementById('kg-props');if(!layer||!list)return;
+  list.forEach(function(pr){
+    const i=el('img','kg-prop '+(pr.cls||''),null,layer);
+    i.src=iconSrc(pr.cat,pr.icon);i.alt='';
+    i.style.left=(pr.x||0)+'px';i.style.top=(pr.y||0)+'px';
+    i.style.width=(pr.w||160)+'px';i.style.height=(pr.w||160)+'px';
+    if(pr.opacity!=null)i.style.opacity=pr.opacity;
+    if(pr.flip)i.style.transform='scaleX(-1)';
+    if(pr.rot)i.style.transform=(pr.flip?'scaleX(-1) ':'')+'rotate('+pr.rot+'deg)';
+    if(pr.z!=null)i.style.zIndex=pr.z;
+  });
+}
+window.KG={params,THEMES,PALETTES,state,init,el,icon,iconSrc,sfx,prompt,setScore,addScore,after,onTick,props,
+ get cfg(){return gameCfg;},
  botClick,wiggle,correctFx,wrongFx,finish,burst,centerOf,renderSrc,stripEmoji,
  get play(){return play;},get stage(){return stage;},
  rng,rand:(a,b)=>a+rng()*(b-a),int:(a,b)=>Math.floor(a+rng()*(b-a+1)),

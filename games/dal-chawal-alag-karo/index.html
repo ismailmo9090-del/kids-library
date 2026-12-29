@@ -1,360 +1,481 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Dal Chawal Alag Karo</title><link rel="stylesheet" href="../_shared/kids.css"></head><body><script src="../_shared/kids.js"></script><script src="../_shared/mini.js"></script><script>MINI.sort({
- "title": "Dal Chawal Alag Karo",
- "prompt": "Sahi dabbe me dalo! Put it in the right box!",
- "bg": "bg-farm.png",
- "binPool": true,
- "alwaysBins": [
-  "chawal"
- ],
- "binsPerLevel": [
-  3,
-  5,
-  8
- ],
- "roundsByLevel": [
-  6,
-  10,
-  14
- ],
- "finish": "Sorting champion! Saara anaaj alag ho gaya!",
- "bins": [
-  {
-   "id": "chawal",
-   "name": "Rice",
-   "hi": "चावल",
-   "color": "#e7d8ae",
-   "glyph": "///"
-  },
-  {
-   "id": "arhar-dal",
-   "name": "Arhar Dal",
-   "hi": "अरहर दाल",
-   "color": "#f59e0b",
-   "glyph": "∴"
-  },
-  {
-   "id": "moong-dal",
-   "name": "Moong Dal",
-   "hi": "मूंग दाल",
-   "color": "#facc15",
-   "glyph": "∴"
-  },
-  {
-   "id": "masoor-dal",
-   "name": "Masoor Dal",
-   "hi": "मसूर दाल",
-   "color": "#f97316",
-   "glyph": "◐"
-  },
-  {
-   "id": "chana",
-   "name": "Chickpea",
-   "hi": "चना",
-   "color": "#d6a35c",
-   "glyph": "●"
-  },
-  {
-   "id": "kala-chana",
-   "name": "Black Chickpea",
-   "hi": "काला चना",
-   "color": "#78350f",
-   "glyph": "●"
-  },
-  {
-   "id": "rajma",
-   "name": "Kidney Bean",
-   "hi": "राजमा",
-   "color": "#b91c1c",
-   "glyph": "◗"
-  },
-  {
-   "id": "matar",
-   "name": "Green Peas",
-   "hi": "मटर",
-   "color": "#22c55e",
-   "glyph": "●●"
-  },
-  {
-   "id": "sarso",
-   "name": "Mustard Seeds",
-   "hi": "सरसों",
-   "color": "#713f12",
-   "glyph": "•••"
-  },
-  {
-   "id": "makka",
-   "name": "Corn",
-   "hi": "मक्का",
-   "color": "#eab308",
-   "glyph": "▦"
-  },
-  {
-   "id": "gehun",
-   "name": "Wheat",
-   "hi": "गेहूं",
-   "color": "#ca8a04",
-   "glyph": "♧"
-  },
-  {
-   "id": "bajra",
-   "name": "Pearl Millet",
-   "hi": "बाजरा",
-   "color": "#a8a29e",
-   "glyph": "∴"
-  },
-  {
-   "id": "til",
-   "name": "Sesame Seeds",
-   "hi": "तिल",
-   "color": "#fef3c7",
-   "glyph": "⁚"
-  },
-  {
-   "id": "moongphali",
-   "name": "Peanut",
-   "hi": "मूंगफली",
-   "color": "#d97706",
-   "glyph": "◍"
-  },
-  {
-   "id": "lobia",
-   "name": "Black-eyed Pea",
-   "hi": "लोबिया",
-   "color": "#fde68a",
-   "glyph": "◉"
-  },
-  {
-   "id": "urad-dal",
-   "name": "Urad Dal",
-   "hi": "उड़द दाल",
-   "color": "#44403c",
-   "glyph": "◐"
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Dal Chawal Alag Karo</title>
+<link rel="stylesheet" href="../_shared/kids.css">
+<style>
+  /* ===== Kitchen table identity ===== */
+  #kg-play .dc-table{position:absolute;left:34px;right:34px;top:16px;bottom:12px;border-radius:38px;overflow:hidden;
+    background:
+      repeating-linear-gradient(90deg,rgba(60,32,8,.28) 0 3px,transparent 3px 168px),
+      repeating-linear-gradient(0deg,rgba(255,220,170,.05) 0 7px,transparent 7px 15px),
+      linear-gradient(180deg,#b07a3e 0%,#9a6530 34%,#8a5527 68%,#7a4a20 100%);
+    box-shadow:inset 0 0 0 6px rgba(70,40,12,.55),inset 0 18px 34px rgba(255,225,180,.28),
+      inset 0 -26px 44px rgba(40,20,4,.45),0 22px 44px rgba(30,15,40,.35)}
+  #kg-play .dc-runner{position:absolute;left:0;right:0;top:214px;height:186px;opacity:.42;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 26px,transparent 26px 52px),
+      linear-gradient(180deg,transparent,var(--kg-border,#facc15) 18%,var(--kg-border,#facc15) 82%,transparent);
+    border-top:5px dashed rgba(255,255,255,.55);border-bottom:5px dashed rgba(255,255,255,.55)}
+  /* ===== Steel tray ===== */
+  #kg-play .dc-tray{position:absolute;left:356px;top:70px;width:568px;height:408px;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 42%,#f4f6f8 0%,#d7dde3 46%,#aeb8c2 74%,#8d99a6 92%,#79858f 100%);
+    box-shadow:0 26px 40px rgba(35,18,4,.45),inset 0 0 0 10px #c3ccd5,inset 0 0 0 16px #939faa,
+      inset 0 22px 44px rgba(255,255,255,.75),inset 0 -34px 54px rgba(70,82,96,.5)}
+  #kg-play .dc-tray::before{content:'';position:absolute;inset:34px 44px;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 40%,#eef1f4,#ccd4dc 62%,#a7b2bd 100%);
+    box-shadow:inset 0 14px 30px rgba(90,104,120,.45),inset 0 -10px 22px rgba(255,255,255,.8)}
+  #kg-play .dc-tray::after{content:'';position:absolute;inset:34px 44px;border-radius:50%;opacity:.35;
+    background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 26px,rgba(120,134,148,.35) 27px 28px)}
+  /* ===== Bowls ===== */
+  #kg-play .dc-bowl{position:absolute;width:272px;height:216px;cursor:pointer}
+  #kg-play .dc-bowl svg{position:absolute;left:0;top:0;width:272px;height:216px;overflow:visible;pointer-events:none}
+  #kg-play .dc-bowl-front{z-index:46}
+  #kg-play .dc-bowl-hit{position:absolute;width:292px;height:330px;z-index:48;cursor:pointer;border-radius:36px}
+  #kg-play .dc-bowl-hit.glow{box-shadow:0 0 0 6px var(--kg-border,#facc15),0 0 34px 8px var(--kg-border,#facc15);
+    background:rgba(255,255,255,.10)}
+  #kg-play .dc-label{position:absolute;width:262px;z-index:50;pointer-events:none;text-align:center;
+    background:linear-gradient(180deg,#fffdf4,#ffedb8);border:5px solid var(--kg-accent,#ea580c);
+    border-radius:24px;box-shadow:0 8px 0 rgba(60,32,8,.35);padding:5px 8px 7px}
+  #kg-play .dc-label .row{display:flex;align-items:center;justify-content:center;gap:8px}
+  #kg-play .dc-label .sample{width:40px;height:40px;flex:0 0 auto}
+  #kg-play .dc-label .sample svg{width:40px;height:40px}
+  #kg-play .dc-label .big{font-size:35px;font-weight:800;color:#5b2c0c;line-height:1.02}
+  #kg-play .dc-label .small{font-size:21px;font-weight:800;color:#9a5a1e;line-height:1.05}
+  #kg-play .dc-label .count{display:inline-block;margin-top:3px;font-size:24px;font-weight:800;color:#fff;
+    background:var(--kg-accent,#ea580c);border-radius:999px;padding:0 18px;line-height:1.25;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+  /* ===== Grains ===== */
+  #kg-play .dc-grain{position:absolute;left:0;top:0;cursor:pointer;will-change:transform}
+  #kg-play .dc-grain svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    filter:drop-shadow(0 3px 3px rgba(60,40,10,.35));pointer-events:none}
+  #kg-play .dc-grain.held{cursor:default}
+  #kg-play .dc-grain.held svg{filter:drop-shadow(0 14px 10px rgba(60,40,10,.4))}
+  #kg-play .dc-grain.done{cursor:default}
+  /* ===== Sticks ===== */
+  #kg-play .dc-sticks{position:absolute;left:0;top:0;width:1280px;height:608px;z-index:70;pointer-events:none;overflow:visible}
+</style>
+</head>
+<body>
+<script src="../_shared/kids.js"></script>
+<script>
+(function(){
+'use strict';
+/* ================= Grain catalogue (16 types) ================= */
+var GRAINS={
+ 'chawal':     {en:'Rice',           hi:'चावल',        hg:'Chawal',     w:37},
+ 'arhar-dal':  {en:'Arhar Dal',      hi:'अरहर दाल',    hg:'Arhar Dal',  w:44},
+ 'moong-dal':  {en:'Moong Dal',      hi:'मूंग दाल',    hg:'Moong Dal',  w:44},
+ 'masoor-dal': {en:'Masoor Dal',     hi:'मसूर दाल',    hg:'Masoor Dal', w:44},
+ 'urad-dal':   {en:'Urad Dal',       hi:'उड़द दाल',    hg:'Urad Dal',   w:44},
+ 'chana':      {en:'Chickpea',       hi:'चना',         hg:'Chana',      w:48},
+ 'kala-chana': {en:'Black Chickpea', hi:'काला चना',    hg:'Kala Chana', w:44},
+ 'rajma':      {en:'Kidney Bean',    hi:'राजमा',       hg:'Rajma',      w:52},
+ 'matar':      {en:'Green Pea',      hi:'मटर',         hg:'Matar',      w:44},
+ 'sarso':      {en:'Mustard Seed',   hi:'सरसों',       hg:'Sarso',      w:27},
+ 'makka':      {en:'Corn',           hi:'मक्का',       hg:'Makka',      w:42},
+ 'gehun':      {en:'Wheat',          hi:'गेहूं',       hg:'Gehun',      w:41},
+ 'bajra':      {en:'Pearl Millet',   hi:'बाजरा',       hg:'Bajra',      w:35},
+ 'til':        {en:'Sesame Seed',    hi:'तिल',         hg:'Til',        w:29},
+ 'moongphali': {en:'Peanut',         hi:'मूंगफली',     hg:'Moongphali', w:56},
+ 'lobia':      {en:'Black-eyed Pea', hi:'लोबिया',      hg:'Lobia',      w:46}
+};
+/* Pairs per level: L1 very different, L2 medium, L3 look-alikes */
+var PAIRS={
+ 1:[['chana','chawal'],['rajma','matar'],['moongphali','sarso'],['makka','urad-dal'],
+    ['rajma','chawal'],['matar','kala-chana'],['moongphali','til'],['chana','matar']],
+ 2:[['arhar-dal','matar'],['gehun','rajma'],['lobia','masoor-dal'],['kala-chana','makka'],
+    ['moong-dal','chana'],['bajra','rajma'],['til','kala-chana'],['gehun','sarso']],
+ 3:[['moong-dal','masoor-dal'],['sarso','bajra'],['til','chawal'],['arhar-dal','masoor-dal'],
+    ['urad-dal','kala-chana'],['gehun','bajra'],['moong-dal','arhar-dal'],['chana','lobia']]
+};
+var COUNTS={1:16,2:22,3:28};           /* total grains in the tray */
+var lang=KG.params.lang, level=KG.params.level;
+var pair=KG.pick(PAIRS[level]).slice();
+if(KG.rng()<0.5)pair.reverse();          /* seed also decides left/right */
+var total=COUNTS[level], perType=total/2;
+
+var TXT={
+ start:{en:'Pick a grain with the sticks!',
+        hi:'सींक से एक दाना उठाओ!',
+        hinglish:'Seek se ek dana uthao!'},
+ choose:{en:'Now tap the right bowl!',
+         hi:'अब सही कटोरा चुनो!',
+         hinglish:'Ab sahi katora chuno!'},
+ wrong:{en:'Oops! That bowl is for the other grain.',
+        hi:'अरे! यह कटोरा दूसरे दाने का है।',
+        hinglish:'Are! Ye katora dusre dane ka hai.'},
+ pickFirst:{en:'First pick a grain from the tray!',
+            hi:'पहले थाली से एक दाना उठाओ!',
+            hinglish:'Pehle thaali se ek dana uthao!'},
+ good:{en:'Well sorted!',hi:'बहुत बढ़िया!',hinglish:'Bahut badhiya!'},
+ finish:{en:'Tray is empty — every grain sorted!',
+         hi:'थाली खाली — सारे दाने अलग हो गए!',
+         hinglish:'Thaali khaali — saare dane alag ho gaye!'}
+};
+function nameOf(id){var g=GRAINS[id];return lang==='hi'?g.hi:(lang==='en'?g.en:g.hg);}
+function subOf(id){var g=GRAINS[id];return lang==='hi'?g.en:g.hi;}
+
+var play=KG.init({title:'Dal Chawal Alag Karo',prompt:TXT.start[lang],bg:'bg-farm.png',
+  total:total,hud:'kitchen',mascot:'none',finish:'jar',finishStyle:'jar',scene:'kitchen'});
+if(KG.params.autoplay){var cur=document.getElementById('kg-cursor');if(cur)cur.style.display='none';}
+KG.setScore(0);
+
+/* ================= Grain artwork (inline SVG per type) ================= */
+function grainSVG(id){
+  var s='<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">';
+  switch(id){
+   case 'chawal':
+     s+='<ellipse cx="30" cy="30" rx="9" ry="25" fill="#fffdf2" stroke="#d9c9a3" stroke-width="2"/>'
+       +'<path d="M30 9 L30 51" stroke="#e3d3ab" stroke-width="2.4" stroke-linecap="round"/>'
+       +'<ellipse cx="26.5" cy="22" rx="2.6" ry="12" fill="#ffffff" opacity=".9"/>';
+     break;
+   case 'arhar-dal':
+     s+='<path d="M10 32 Q12 14 30 13 Q48 14 50 32 Q48 47 30 48 Q12 47 10 32Z" fill="#f6a51c" stroke="#c97a08" stroke-width="2.4"/>'
+       +'<ellipse cx="23" cy="24" rx="8" ry="5" fill="#ffc95e" opacity=".85"/>';
+     break;
+   case 'moong-dal':
+     s+='<path d="M10 32 Q12 14 30 13 Q48 14 50 32 Q48 47 30 48 Q12 47 10 32Z" fill="#f7d038" stroke="#cfa50f" stroke-width="2.4"/>'
+       +'<ellipse cx="23" cy="24" rx="8" ry="5" fill="#ffe98a" opacity=".9"/>';
+     break;
+   case 'masoor-dal':
+     s+='<path d="M10 32 Q12 14 30 13 Q48 14 50 32 Q48 47 30 48 Q12 47 10 32Z" fill="#f06a1d" stroke="#bf4c0c" stroke-width="2.4"/>'
+       +'<ellipse cx="23" cy="24" rx="8" ry="5" fill="#ff9a4d" opacity=".85"/>';
+     break;
+   case 'urad-dal':
+     s+='<path d="M10 32 Q12 14 30 13 Q48 14 50 32 Q48 47 30 48 Q12 47 10 32Z" fill="#3d3833" stroke="#211d1a" stroke-width="2.4"/>'
+       +'<ellipse cx="23" cy="24" rx="8" ry="5" fill="#6b6259" opacity=".8"/>'
+       +'<circle cx="34" cy="34" r="3" fill="#e8dcc4"/>';
+     break;
+   case 'chana':
+     s+='<circle cx="29" cy="33" r="20" fill="#e3b877" stroke="#b98544" stroke-width="2.4"/>'
+       +'<path d="M38 17 Q47 10 45 20 Q43 27 36 25Z" fill="#eec98e" stroke="#b98544" stroke-width="2.2"/>'
+       +'<ellipse cx="22" cy="26" rx="7" ry="5" fill="#f6dca8" opacity=".9"/>';
+     break;
+   case 'kala-chana':
+     s+='<circle cx="29" cy="33" r="19" fill="#6e3f16" stroke="#472708" stroke-width="2.4"/>'
+       +'<path d="M37 18 Q46 11 44 21 Q42 27 35 26Z" fill="#7d4c1e" stroke="#472708" stroke-width="2.2"/>'
+       +'<ellipse cx="22" cy="26" rx="6.5" ry="4.6" fill="#96602a" opacity=".9"/>';
+     break;
+   case 'rajma':
+     s+='<path d="M16 14 Q40 6 47 24 Q52 40 38 48 Q20 56 12 42 Q6 28 16 14Z" fill="#b91c1c" stroke="#7f1212" stroke-width="2.4"/>'
+       +'<ellipse cx="27" cy="30" rx="6" ry="9" fill="#f3e2c7" transform="rotate(-18 27 30)"/>'
+       +'<ellipse cx="20" cy="19" rx="7" ry="4" fill="#e05252" opacity=".8" transform="rotate(-24 20 19)"/>';
+     break;
+   case 'matar':
+     s+='<circle cx="30" cy="30" r="20" fill="#35b84b" stroke="#1e7d31" stroke-width="2.4"/>'
+       +'<circle cx="22" cy="21" r="6.5" fill="#a7ecb2" opacity=".95"/>'
+       +'<path d="M14 42 Q30 52 46 42" stroke="#1e7d31" stroke-width="2.4" fill="none" opacity=".55"/>';
+     break;
+   case 'sarso':
+     s+='<circle cx="30" cy="30" r="17" fill="#5b3a14" stroke="#38220a" stroke-width="2.4"/>'
+       +'<circle cx="23" cy="22" r="5" fill="#9a6c33" opacity=".95"/>';
+     break;
+   case 'makka':
+     s+='<path d="M17 12 Q30 6 43 12 L46 42 Q44 53 30 53 Q16 53 14 42Z" fill="#f7c117" stroke="#d19a06" stroke-width="2.4"/>'
+       +'<path d="M23 11 L24 50 M30 9 L30 52 M37 11 L36 50" stroke="#e0a90a" stroke-width="2.4"/>'
+       +'<ellipse cx="24" cy="20" rx="4" ry="8" fill="#ffe27a" opacity=".9"/>';
+     break;
+   case 'gehun':
+     s+='<ellipse cx="30" cy="30" rx="14" ry="24" fill="#d9a03c" stroke="#a8741f" stroke-width="2.4"/>'
+       +'<path d="M30 9 Q26 30 30 51" stroke="#a8741f" stroke-width="2.6" fill="none"/>'
+       +'<ellipse cx="23.5" cy="22" rx="3.4" ry="11" fill="#f2c96e" opacity=".9"/>';
+     break;
+   case 'bajra':
+     s+='<ellipse cx="30" cy="30" rx="15" ry="20" fill="#9aa578" stroke="#6d7a52" stroke-width="2.4"/>'
+       +'<circle cx="30" cy="14" r="3.4" fill="#5d4a2a"/>'
+       +'<ellipse cx="24" cy="24" rx="4.6" ry="8" fill="#c3cda4" opacity=".9"/>';
+     break;
+   case 'til':
+     s+='<path d="M30 6 Q46 26 44 40 Q42 54 30 54 Q18 54 16 40 Q14 26 30 6Z" fill="#f7ead0" stroke="#d3ba8a" stroke-width="2.4"/>'
+       +'<ellipse cx="25" cy="32" rx="3.6" ry="9" fill="#ffffff" opacity=".9"/>';
+     break;
+   case 'moongphali':
+     s+='<path d="M30 5 Q44 8 43 22 Q42 30 38 33 Q44 38 42 48 Q39 57 29 56 Q18 55 17 45 Q16 37 21 33 Q15 29 16 19 Q17 7 30 5Z"'
+       +' fill="#dfa95e" stroke="#b07c36" stroke-width="2.4"/>'
+       +'<g fill="#b07c36" opacity=".75"><circle cx="25" cy="16" r="2"/><circle cx="34" cy="20" r="2"/>'
+       +'<circle cx="28" cy="26" r="2"/><circle cx="24" cy="42" r="2"/><circle cx="33" cy="46" r="2"/>'
+       +'<circle cx="29" cy="38" r="2"/></g>'
+       +'<ellipse cx="24" cy="15" rx="4" ry="7" fill="#f4cd8f" opacity=".85"/>';
+     break;
+   case 'lobia':
+     s+='<ellipse cx="30" cy="30" rx="17" ry="22" fill="#f3e3bd" stroke="#c9ab72" stroke-width="2.4"/>'
+       +'<ellipse cx="30" cy="30" rx="6.5" ry="9" fill="#2b2118"/>'
+       +'<ellipse cx="22" cy="20" rx="4" ry="8" fill="#fff6dd" opacity=".9"/>';
+     break;
   }
- ],
- "items": [
-  {
-   "name": "Basmati Rice",
-   "hi": "बासमती चावल",
-   "bin": "chawal",
-   "color": "#e7d8ae",
-   "glyph": "///"
-  },
-  {
-   "name": "Long Rice",
-   "hi": "लंबे चावल",
-   "bin": "chawal",
-   "color": "#e7d8ae",
-   "glyph": "///"
-  },
-  {
-   "name": "Arhar Dal",
-   "hi": "अरहर दाल",
-   "bin": "arhar-dal",
-   "color": "#f59e0b",
-   "glyph": "∴"
-  },
-  {
-   "name": "Toor Dal",
-   "hi": "तूर दाल",
-   "bin": "arhar-dal",
-   "color": "#f59e0b",
-   "glyph": "∴"
-  },
-  {
-   "name": "Moong Dal",
-   "hi": "मूंग दाल",
-   "bin": "moong-dal",
-   "color": "#facc15",
-   "glyph": "∴"
-  },
-  {
-   "name": "Dhuli Moong",
-   "hi": "धुली मूंग",
-   "bin": "moong-dal",
-   "color": "#facc15",
-   "glyph": "∴"
-  },
-  {
-   "name": "Masoor Dal",
-   "hi": "मसूर दाल",
-   "bin": "masoor-dal",
-   "color": "#f97316",
-   "glyph": "◐"
-  },
-  {
-   "name": "Laal Masoor",
-   "hi": "लाल मसूर",
-   "bin": "masoor-dal",
-   "color": "#f97316",
-   "glyph": "◐"
-  },
-  {
-   "name": "Kabuli Chana",
-   "hi": "काबुली चना",
-   "bin": "chana",
-   "color": "#d6a35c",
-   "glyph": "●"
-  },
-  {
-   "name": "Safed Chana",
-   "hi": "सफ़ेद चना",
-   "bin": "chana",
-   "color": "#d6a35c",
-   "glyph": "●"
-  },
-  {
-   "name": "Kala Chana",
-   "hi": "काला चना",
-   "bin": "kala-chana",
-   "color": "#78350f",
-   "glyph": "●"
-  },
-  {
-   "name": "Bhuna Chana",
-   "hi": "भुना चना",
-   "bin": "kala-chana",
-   "color": "#78350f",
-   "glyph": "●"
-  },
-  {
-   "name": "Laal Rajma",
-   "hi": "लाल राजमा",
-   "bin": "rajma",
-   "color": "#b91c1c",
-   "glyph": "◗"
-  },
-  {
-   "name": "Bade Rajma",
-   "hi": "बड़े राजमा",
-   "bin": "rajma",
-   "color": "#b91c1c",
-   "glyph": "◗"
-  },
-  {
-   "name": "Hare Matar",
-   "hi": "हरे मटर",
-   "bin": "matar",
-   "color": "#22c55e",
-   "glyph": "●●"
-  },
-  {
-   "name": "Matar Dana",
-   "hi": "मटर दाना",
-   "bin": "matar",
-   "color": "#22c55e",
-   "glyph": "●●"
-  },
-  {
-   "name": "Sarso Dana",
-   "hi": "सरसों दाना",
-   "bin": "sarso",
-   "color": "#713f12",
-   "glyph": "•••"
-  },
-  {
-   "name": "Kaali Sarso",
-   "hi": "काली सरसों",
-   "bin": "sarso",
-   "color": "#713f12",
-   "glyph": "•••"
-  },
-  {
-   "name": "Makka Dana",
-   "hi": "मक्का दाना",
-   "bin": "makka",
-   "color": "#eab308",
-   "glyph": "▦"
-  },
-  {
-   "name": "Peeli Makka",
-   "hi": "पीली मक्का",
-   "bin": "makka",
-   "color": "#eab308",
-   "glyph": "▦"
-  },
-  {
-   "name": "Gehun Dana",
-   "hi": "गेहूं दाना",
-   "bin": "gehun",
-   "color": "#ca8a04",
-   "glyph": "♧"
-  },
-  {
-   "name": "Sunehra Gehun",
-   "hi": "सुनहरा गेहूं",
-   "bin": "gehun",
-   "color": "#ca8a04",
-   "glyph": "♧"
-  },
-  {
-   "name": "Bajra Dana",
-   "hi": "बाजरा दाना",
-   "bin": "bajra",
-   "color": "#a8a29e",
-   "glyph": "∴"
-  },
-  {
-   "name": "Chhota Bajra",
-   "hi": "छोटा बाजरा",
-   "bin": "bajra",
-   "color": "#a8a29e",
-   "glyph": "∴"
-  },
-  {
-   "name": "Safed Til",
-   "hi": "सफ़ेद तिल",
-   "bin": "til",
-   "color": "#fef3c7",
-   "glyph": "⁚"
-  },
-  {
-   "name": "Til Dana",
-   "hi": "तिल दाना",
-   "bin": "til",
-   "color": "#fef3c7",
-   "glyph": "⁚"
-  },
-  {
-   "name": "Moongphali",
-   "hi": "मूंगफली",
-   "bin": "moongphali",
-   "color": "#d97706",
-   "glyph": "◍"
-  },
-  {
-   "name": "Badi Moongphali",
-   "hi": "बड़ी मूंगफली",
-   "bin": "moongphali",
-   "color": "#d97706",
-   "glyph": "◍"
-  },
-  {
-   "name": "Lobia",
-   "hi": "लोबिया",
-   "bin": "lobia",
-   "color": "#fde68a",
-   "glyph": "◉"
-  },
-  {
-   "name": "Safed Lobia",
-   "hi": "सफ़ेद लोबिया",
-   "bin": "lobia",
-   "color": "#fde68a",
-   "glyph": "◉"
-  },
-  {
-   "name": "Urad Dal",
-   "hi": "उड़द दाल",
-   "bin": "urad-dal",
-   "color": "#44403c",
-   "glyph": "◐"
-  },
-  {
-   "name": "Kaali Urad",
-   "hi": "काली उड़द",
-   "bin": "urad-dal",
-   "color": "#44403c",
-   "glyph": "◐"
+  return s+'</svg>';
+}
+
+/* ================= Scene ================= */
+var TRAY={x:640,y:274,rx:192,ry:124};
+var BOWL_X=[186,1094], BOWL_Y=366;      /* interior centre */
+var table=KG.el('div','dc-table',null,play);
+KG.el('div','dc-runner',null,table);
+KG.el('div','dc-tray',null,play);
+
+function bowlBackSVG(){
+  return '<svg viewBox="0 0 272 216">'
+   +'<defs><radialGradient id="dcIn" cx="50%" cy="38%" r="72%">'
+   +'<stop offset="0%" stop-color="#7a3c1c"/><stop offset="70%" stop-color="#5c2a10"/>'
+   +'<stop offset="100%" stop-color="#40200c"/></radialGradient>'
+   +'<linearGradient id="dcBody" x1="0" y1="0" x2="0" y2="1">'
+   +'<stop offset="0%" stop-color="#d97c48"/><stop offset="55%" stop-color="#bc5a2e"/>'
+   +'<stop offset="100%" stop-color="#8f3d1c"/></linearGradient></defs>'
+   +'<ellipse cx="136" cy="204" rx="86" ry="12" fill="rgba(40,20,4,.35)"/>'
+   +'<path d="M8 62 Q14 168 82 196 L190 196 Q258 168 264 62 Q136 108 8 62Z" fill="url(#dcBody)"/>'
+   +'<ellipse cx="136" cy="62" rx="128" ry="56" fill="url(#dcIn)"/>'
+   +'<ellipse cx="136" cy="62" rx="128" ry="56" fill="none" stroke="var(--kg-accent,#ea580c)" stroke-width="8"/>'
+   +'<ellipse cx="136" cy="62" rx="116" ry="47" fill="none" stroke="rgba(255,230,200,.5)" stroke-width="3"/>'
+   +'</svg>';
+}
+function bowlFrontSVG(){
+  return '<svg viewBox="0 0 272 216">'
+   +'<path d="M8 62 Q136 122 264 62 Q258 168 190 196 L82 196 Q14 168 8 62Z" fill="url(#dcBody)"/>'
+   +'<path d="M26 116 Q136 158 246 116 L242 138 Q136 178 30 138Z" fill="var(--kg-accent,#ea580c)" opacity=".85"/>'
+   +'<path d="M40 160 Q136 192 232 160" stroke="rgba(255,230,200,.65)" stroke-width="5" fill="none" stroke-linecap="round"/>'
+   +'<ellipse cx="136" cy="198" rx="56" ry="9" fill="#7a3418"/>'
+   +'</svg>';
+}
+
+var bowls=[];
+pair.forEach(function(id,i){
+  var bx=BOWL_X[i];
+  var back=KG.el('div','dc-bowl',bowlBackSVG(),play);
+  back.style.left=(bx-136)+'px';back.style.top=(BOWL_Y-62)+'px';back.style.zIndex=20;
+  var front=KG.el('div','dc-bowl dc-bowl-front',bowlFrontSVG(),play);
+  front.style.left=(bx-136)+'px';front.style.top=(BOWL_Y-62)+'px';
+  var hit=KG.el('div','dc-bowl-hit',null,play);
+  hit.style.left=(bx-146)+'px';hit.style.top=(BOWL_Y-72)+'px';hit.style.height='302px';
+  var label=KG.el('div','dc-label',
+    '<div class="row"><span class="sample">'+grainSVG(id)+'</span>'
+    +'<span><span class="big">'+nameOf(id)+'</span><br><span class="small">'+subOf(id)+'</span></span></div>'
+    +'<span class="count">0 / '+perType+'</span>',play);
+  label.style.left=(bx-131)+'px';label.style.top=(BOWL_Y+130)+'px';
+  var b={id:id,x:bx,y:BOWL_Y,back:back,front:front,hit:hit,label:label,
+         countEl:label.querySelector('.count'),count:0,shake:0,slots:[]};
+  /* deterministic fill slots inside the bowl mouth */
+  for(var k=0;k<perType;k++){
+    var row=Math.floor(k/5),col=k%5;
+    b.slots.push({x:bx+(col-2)*40+(row%2?16:-6)+KG.rand(-5,5),
+                  y:BOWL_Y-24+row*25+KG.rand(-3,3),
+                  rot:KG.rand(-50,50)});
   }
- ]
-});</script></body></html>
+  hit.addEventListener('click',function(){onBowlTap(i);});
+  bowls.push(b);
+});
+
+/* ================= Grains in one mixed pile ================= */
+var grains=[],placed=[];
+function pileSpot(w){
+  for(var a=0;a<90;a++){
+    var ang=KG.rand(0,Math.PI*2),r=Math.sqrt(KG.rng())*0.94;
+    var x=TRAY.x+Math.cos(ang)*TRAY.rx*r, y=TRAY.y+Math.sin(ang)*TRAY.ry*r;
+    var ok=true;
+    for(var j=0;j<placed.length;j++){
+      var dx=placed[j].x-x,dy=(placed[j].y-y)*1.35;
+      if(dx*dx+dy*dy<Math.pow((placed[j].w+w)*0.37,2)){ok=false;break;}
+    }
+    if(ok)return{x:x,y:y};
+  }
+  return{x:TRAY.x+KG.rand(-160,160),y:TRAY.y+KG.rand(-90,90)};
+}
+var order=KG.shuffle([].concat(
+  Array(perType).fill(0),Array(perType).fill(1)));
+order.forEach(function(typeIdx){
+  var id=pair[typeIdx],w=GRAINS[id].w*KG.rand(0.92,1.1);
+  var spot=pileSpot(w);placed.push({x:spot.x,y:spot.y,w:w});
+  var hitW=Math.max(48,w+14);
+  var e=KG.el('div','dc-grain',grainSVG(id),play);
+  e.style.width=hitW+'px';e.style.height=hitW+'px';
+  var svg=e.querySelector('svg');svg.style.width=w+'px';svg.style.height=w+'px';
+  var g={id:id,type:typeIdx,e:e,w:w,hitW:hitW,x:spot.x,y:spot.y,
+         homeX:spot.x,homeY:spot.y,rot:KG.rand(-160,160),scale:1,state:'tray'};
+  e.style.zIndex=30+Math.round(spot.y/12);
+  e.addEventListener('click',function(){onGrainTap(g);});
+  grains.push(g);drawGrain(g);
+});
+function drawGrain(g){
+  g.e.style.transform='translate('+(g.x-g.hitW/2)+'px,'+(g.y-g.hitW/2)+'px)'
+    +' rotate('+g.rot+'deg) scale('+g.scale+')';
+}
+
+/* ================= Two sticks ================= */
+var sticks=KG.el('div',null,
+ '<svg class="dc-sticks" viewBox="0 0 1280 608">'
+ +'<defs><linearGradient id="dcWood" x1="0" y1="0" x2="1" y2="0">'
+ +'<stop offset="0%" stop-color="#e8b878"/><stop offset="55%" stop-color="#c98d45"/>'
+ +'<stop offset="100%" stop-color="#9c6527"/></linearGradient></defs>'
+ +'<ellipse id="dcShadow" cx="640" cy="300" rx="34" ry="10" fill="rgba(50,30,8,.17)"/>'
+ +'<polygon id="dcStickA" fill="url(#dcWood)" stroke="#7c4a1e" stroke-width="2.4" stroke-linejoin="round"/>'
+ +'<polygon id="dcStickB" fill="url(#dcWood)" stroke="#7c4a1e" stroke-width="2.4" stroke-linejoin="round"/>'
+ +'<line id="dcBand" stroke="var(--kg-accent,#ea580c)" stroke-width="13" stroke-linecap="round"/>'
+ +'<circle id="dcTipA" r="5" fill="#8a5527"/><circle id="dcTipB" r="5" fill="#8a5527"/>'
+ +'</svg>',play);
+var stickA=sticks.querySelector('#dcStickA'),stickB=sticks.querySelector('#dcStickB'),
+    band=sticks.querySelector('#dcBand'),shadow=sticks.querySelector('#dcShadow'),
+    tipA=sticks.querySelector('#dcTipA'),tipB=sticks.querySelector('#dcTipB');
+var DIR={x:-0.287,y:-0.958}, PERP={x:0.958,y:-0.287}, STICK_LEN=470;
+var tip={x:640,y:150,gap:34};            /* pinch point between the two tips */
+function drawSticks(){
+  [1,-1].forEach(function(side,i){
+    var tx=tip.x+PERP.x*tip.gap*side, ty=tip.y+PERP.y*tip.gap*side;
+    var bx=tx+DIR.x*STICK_LEN, by=ty+DIR.y*STICK_LEN;
+    var tw=3.4,bw=10;
+    var pts=(tx+PERP.x*tw)+','+(ty+PERP.y*tw)+' '+(bx+PERP.x*bw)+','+(by+PERP.y*bw)+' '
+           +(bx-PERP.x*bw)+','+(by-PERP.y*bw)+' '+(tx-PERP.x*tw)+','+(ty-PERP.y*tw);
+    (i===0?stickA:stickB).setAttribute('points',pts);
+    var c=i===0?tipA:tipB;c.setAttribute('cx',tx);c.setAttribute('cy',ty);
+  });
+  var d=STICK_LEN*0.58;
+  band.setAttribute('x1',tip.x+PERP.x*(tip.gap+6)+DIR.x*d);
+  band.setAttribute('y1',tip.y+PERP.y*(tip.gap+6)+DIR.y*d);
+  band.setAttribute('x2',tip.x-PERP.x*(tip.gap+6)+DIR.x*d);
+  band.setAttribute('y2',tip.y-PERP.y*(tip.gap+6)+DIR.y*d);
+  shadow.setAttribute('cx',tip.x+8);
+  shadow.setAttribute('cy',Math.min(500,tip.y+118));
+  shadow.setAttribute('rx',30+tip.gap*0.5);
+}
+drawSticks();
+
+/* ================= Animation (game-time, tick driven) ================= */
+var anim=null,fall=null,held=null,busy=false,sorted=0,lastType=1;
+function ease(k){return k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;}
+function moveTip(x,y,gap,dur,arc,cb){
+  anim={t:0,dur:dur,arc:arc||0,cb:cb,
+        fx:tip.x,fy:tip.y,fg:tip.gap,tx:x,ty:y,tg:gap};
+}
+KG.onTick(function(dt,time){
+  if(anim){
+    anim.t+=dt;var k=Math.min(1,anim.t/anim.dur),e=ease(k);
+    tip.x=anim.fx+(anim.tx-anim.fx)*e;
+    tip.y=anim.fy+(anim.ty-anim.fy)*e-Math.sin(k*Math.PI)*anim.arc;
+    tip.gap=anim.fg+(anim.tg-anim.fg)*e;
+    if(k>=1){var cb=anim.cb;anim=null;if(cb)cb();}
+  }else if(held&&!busy){
+    tip.y=held.hoverY+Math.sin(time/420)*5;      /* gentle hover while waiting */
+  }
+  if(held){
+    held.x=tip.x+Math.sin(time/380)*3;
+    held.y=tip.y+8;
+    held.rot=-16+Math.sin(time/380)*7;           /* slight dangle */
+    drawGrain(held);
+  }
+  if(fall){
+    fall.t+=dt;var fk=Math.min(1,fall.t/fall.dur),fe=fk*fk;
+    fall.g.x=fall.fx+(fall.tx-fall.fx)*fe;
+    fall.g.y=fall.fy+(fall.ty-fall.fy)*fe;
+    fall.g.rot=fall.fr+(fall.tr-fall.fr)*fe;
+    fall.g.scale=1-0.22*fe;
+    drawGrain(fall.g);
+    if(fk>=1){var fcb=fall.cb;fall=null;if(fcb)fcb();}
+  }
+  bowls.forEach(function(b){
+    if(b.shake>0){
+      b.shake-=dt;
+      var off=Math.sin(b.shake/38)*10*Math.min(1,b.shake/260);
+      [b.back,b.front,b.label].forEach(function(e){
+        e.style.transform='translateX('+off+'px)';});
+      if(b.shake<=0)[b.back,b.front,b.label].forEach(function(e){e.style.transform='';});
+    }
+  });
+  drawSticks();
+});
+
+function holdGap(g){return Math.max(9,Math.min(19,g.w*0.34));}
+function pinchGrain(g,cb){          /* move over grain, close sticks, lift */
+  moveTip(g.x,g.y-52,32,380,26,function(){
+    moveTip(g.x,g.y-6,holdGap(g),230,0,function(){
+      held=g;g.state='held';g.e.classList.add('held');g.e.style.zIndex=65;
+      KG.sfx('pop');
+      moveTip(g.x,g.y-84,holdGap(g),210,0,function(){
+        g.hoverY=tip.y;cb&&cb();
+      });
+    });
+  });
+}
+function dropIntoBowl(b,cb){        /* carry held grain over bowl, open, drop */
+  var g=held,slot=b.slots[b.count];
+  moveTip(b.x,b.y-96,holdGap(g),480,64,function(){
+    tip.gap=34;held=null;g.e.classList.remove('held');
+    fall={g:g,t:0,dur:210,fx:g.x,fy:g.y,tx:slot.x,ty:slot.y,fr:g.rot,tr:slot.rot,
+      cb:function(){
+        g.state='done';g.e.classList.add('done');g.e.style.zIndex=40+Math.floor(b.count/5);
+        b.count++;sorted++;
+        b.countEl.textContent=b.count+' / '+perType;
+        KG.addScore(1);KG.sfx('ding');KG.burst(b.x,b.y+40,16);
+        moveTip(b.x,b.y-150,34,200,0,function(){cb&&cb();});
+      }};
+  });
+}
+function returnToTray(cb){          /* wrong bowl: carry grain back home */
+  var g=held;
+  moveTip(g.homeX,g.homeY-84,holdGap(g),460,58,function(){
+    moveTip(g.homeX,g.homeY-6,holdGap(g),210,0,function(){
+      held=null;g.state='tray';g.e.classList.remove('held');
+      g.x=g.homeX;g.y=g.homeY;g.rot=KG.rand(-160,160);g.scale=1;
+      g.e.style.zIndex=30+Math.round(g.y/12);drawGrain(g);
+      moveTip(g.homeX,g.homeY-96,34,210,0,function(){cb&&cb();});
+    });
+  });
+}
+function maybeFinish(){
+  if(sorted<total)return false;
+  bowls.forEach(function(b){b.hit.classList.remove('glow');});
+  KG.prompt(TXT.good[lang]);
+  moveTip(640,150,36,520,40,function(){});
+  KG.after(650,function(){KG.finish(TXT.finish[lang]);});
+  return true;
+}
+
+/* ================= Manual play ================= */
+function onGrainTap(g){
+  if(KG.params.autoplay||busy||g.state!=='tray')return;
+  if(held){KG.prompt(TXT.choose[lang]);return;}
+  busy=true;KG.sfx('click');
+  pinchGrain(g,function(){
+    busy=false;KG.prompt(TXT.choose[lang]);
+    bowls.forEach(function(b){b.hit.classList.add('glow');});
+  });
+}
+function onBowlTap(i){
+  if(KG.params.autoplay||busy)return;
+  var b=bowls[i];
+  if(!held){KG.prompt(TXT.pickFirst[lang]);b.shake=380;KG.sfx('wrong');return;}
+  busy=true;
+  bowls.forEach(function(x){x.hit.classList.remove('glow');});
+  if(held.type===i){
+    dropIntoBowl(b,function(){
+      busy=false;
+      if(!maybeFinish())KG.prompt(TXT.start[lang]);
+    });
+  }else{
+    b.shake=520;KG.sfx('wrong');KG.prompt(TXT.wrong[lang]);
+    KG.after(560,function(){
+      returnToTray(function(){busy=false;KG.prompt(TXT.start[lang]);});
+    });
+  }
+}
+
+/* ================= Autoplay bot ================= */
+function botNext(){
+  if(sorted>=total)return;
+  var want=1-lastType;
+  var pool=grains.filter(function(g){return g.state==='tray'&&g.type===want;});
+  if(!pool.length)pool=grains.filter(function(g){return g.state==='tray';});
+  if(!pool.length)return;
+  var g=KG.pick(pool);lastType=g.type;
+  busy=true;
+  pinchGrain(g,function(){
+    dropIntoBowl(bowls[g.type],function(){
+      busy=false;
+      if(!maybeFinish())KG.after(90,botNext);
+    });
+  });
+}
+if(KG.params.autoplay)KG.after(800,botNext);
+})();
+</script>
+</body>
+</html>

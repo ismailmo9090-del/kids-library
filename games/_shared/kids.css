@@ -131,3 +131,197 @@ img.kg-icon, .kg-option img, #kg-play img{filter:drop-shadow(0 14px 14px rgba(30
 .mini-bins-many .mini-name{font-size:23px}
 .mini-bins-many .mini-hi{font-size:21px}
 .mini-item .mini-shape{width:190px;height:190px;font-size:96px}
+
+/* ============================================================
+   IDENTITY SYSTEM v2 — har game ki alag pehchan
+   HUD variants (10) x scene grounds x mascot x finish variants.
+   Design rules: docs/GAME-DESIGN-RULES.md
+   Palette discipline: scene ke 4-5 rang + neutrals, hero bada,
+   HUD budget chhota, whitespace zyada, clutter kam.
+   ============================================================ */
+#kg-decor{opacity:.28}
+#kg-props{position:absolute;inset:0;z-index:1;pointer-events:none}
+.kg-prop{position:absolute;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(30,27,75,.30))}
+#kg-scene-ground{position:absolute;left:0;right:0;bottom:0;height:190px;z-index:7;pointer-events:none}
+#kg-play>#kg-props{z-index:1}
+#kg-mascot{display:block;width:104px;height:104px;left:16px;bottom:10px;z-index:35}
+#kg-progress{top:auto;bottom:0;height:10px;background:rgba(255,255,255,.35)}
+
+/* --- HUD base cleanup --- */
+#kg-hud{gap:14px;padding:12px 22px}
+#kg-title{font-size:31px;padding:7px 20px}
+#kg-prompt{font-size:35px;padding:8px 18px}
+#kg-score{font-size:29px;padding:7px 18px}
+
+/* wood: lakdi ka board sign */
+#kg-stage[data-hud="wood"] #kg-title{background:linear-gradient(180deg,#b45309,#92400e);border:4px solid #78350f;border-radius:14px;color:#fef3c7;transform:rotate(-1.5deg);box-shadow:0 6px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35)}
+#kg-stage[data-hud="wood"] #kg-prompt{background:linear-gradient(180deg,#fffbeb,#fef3c7);border:4px solid #b45309;border-radius:16px;color:#78350f}
+#kg-stage[data-hud="wood"] #kg-score{background:radial-gradient(circle at 35% 30%,#fde68a,#d97706);border:4px solid #92400e;border-radius:50%;width:86px;height:86px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#451a03;padding:0}
+#kg-stage[data-hud="wood"] #kg-mascot{left:auto;right:18px}
+/* cloud: badal bubble */
+#kg-stage[data-hud="cloud"] #kg-title{background:#fff;color:#0369a1;border:none;border-radius:60px 60px 60px 18px;box-shadow:0 8px 18px rgba(3,105,161,.25)}
+#kg-stage[data-hud="cloud"] #kg-prompt{background:rgba(255,255,255,.96);border:none;border-radius:70px 70px 24px 70px;color:#075985;box-shadow:0 10px 22px rgba(3,105,161,.22)}
+#kg-stage[data-hud="cloud"] #kg-score{background:#e0f2fe;color:#0369a1;border:3px solid #fff;border-radius:60px 60px 18px 60px}
+#kg-stage[data-hud="cloud"] #kg-mascot{bottom:auto;top:118px;left:10px;width:92px;height:92px}
+/* chalk: classroom board strip */
+#kg-stage[data-hud="chalk"] #kg-hud{background:linear-gradient(180deg,rgba(20,60,45,.92),rgba(16,48,36,.92));border-bottom:6px solid #92400e;height:104px}
+#kg-stage[data-hud="chalk"] #kg-title{background:transparent;border:3px dashed rgba(255,255,255,.75);border-radius:10px;color:#fff;box-shadow:none}
+#kg-stage[data-hud="chalk"] #kg-prompt{background:transparent;border:none;box-shadow:none;color:#fef9c3;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+#kg-stage[data-hud="chalk"] #kg-score{background:transparent;border:3px dashed rgba(253,224,71,.9);color:#fde047;box-shadow:none;border-radius:12px}
+#kg-stage[data-hud="chalk"] #kg-mascot{left:auto;right:14px;width:96px;height:96px}
+/* ribbon: mela banner */
+#kg-stage[data-hud="ribbon"] #kg-title{background:linear-gradient(180deg,#ef4444,#b91c1c);border:none;border-radius:6px;transform:rotate(-2deg);box-shadow:0 6px 0 rgba(0,0,0,.22)}
+#kg-stage[data-hud="ribbon"] #kg-prompt{background:linear-gradient(180deg,#fff7ed,#ffedd5);border:4px solid #f97316;border-radius:8px;color:#9a3412;transform:rotate(.6deg)}
+#kg-stage[data-hud="ribbon"] #kg-score{background:radial-gradient(circle,#fde047 0 58%,#f59e0b 60%);border:4px dashed #fff;border-radius:50%;width:88px;height:88px;display:flex;align-items:center;justify-content:center;font-size:23px;padding:0;color:#713f12}
+/* ticket: cinema/train ticket stub */
+#kg-stage[data-hud="ticket"] #kg-title{background:#fff7ed;color:#9a3412;border:3px dashed #f97316;border-radius:10px;box-shadow:none}
+#kg-stage[data-hud="ticket"] #kg-prompt{background:#fff;border:3px dashed #94a3b8;border-radius:10px;color:#334155;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+#kg-stage[data-hud="ticket"] #kg-score{background:#334155;color:#fde047;border:3px dashed #fde047;border-radius:10px;transform:rotate(2deg)}
+#kg-stage[data-hud="ticket"] #kg-mascot{left:auto;right:16px;bottom:64px;width:92px;height:92px}
+/* speech: character bol raha hai */
+#kg-stage[data-hud="speech"] #kg-title{background:var(--kg-title-bg,#7c3aed);border:none;border-radius:14px 14px 14px 4px;font-size:27px}
+#kg-stage[data-hud="speech"] #kg-prompt{position:relative;background:#fff;border:4px solid var(--kg-accent,#7c3aed);border-radius:30px;color:#312e81}
+#kg-stage[data-hud="speech"] #kg-prompt::after{content:'';position:absolute;left:56px;bottom:-20px;border:11px solid transparent;border-top:16px solid var(--kg-accent,#7c3aed);border-left:16px solid var(--kg-accent,#7c3aed)}
+#kg-stage[data-hud="speech"] #kg-score{background:#fff;color:var(--kg-title-bg,#7c3aed);border:4px solid var(--kg-accent,#7c3aed)}
+#kg-stage[data-hud="speech"] #kg-mascot{width:150px;height:150px;left:8px;bottom:6px}
+/* road: sadak ka sign board */
+#kg-stage[data-hud="road"] #kg-title{background:#166534;border:4px solid #fff;border-radius:12px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+#kg-stage[data-hud="road"] #kg-prompt{background:#facc15;border:4px solid #713f12;border-radius:14px;color:#451a03;transform:rotate(-.5deg)}
+#kg-stage[data-hud="road"] #kg-score{background:#1e3a8a;color:#fff;border:4px solid #fff;border-radius:12px}
+#kg-stage[data-hud="road"] #kg-mascot{left:auto;right:14px}
+/* candy: mithaas label */
+#kg-stage[data-hud="candy"] #kg-title{background:repeating-linear-gradient(45deg,#ec4899 0 18px,#db2777 18px 36px);border:4px solid #fff;border-radius:999px}
+#kg-stage[data-hud="candy"] #kg-prompt{background:linear-gradient(180deg,#fdf2f8,#fce7f3);border:4px solid #f9a8d4;color:#9d174d;border-radius:999px}
+#kg-stage[data-hud="candy"] #kg-score{background:radial-gradient(circle at 35% 30%,#fbcfe8,#ec4899);color:#fff;border:4px solid #fff;border-radius:50%;width:86px;height:86px;display:flex;align-items:center;justify-content:center;font-size:24px;padding:0}
+#kg-stage[data-hud="candy"] #kg-mascot{bottom:auto;top:120px;left:auto;right:12px;width:92px;height:92px}
+/* kitchen: steel/wood tag, prompt chhota */
+#kg-stage[data-hud="kitchen"] #kg-title{background:linear-gradient(180deg,#e2e8f0,#94a3b8);color:#1e293b;border:3px solid #64748b;border-radius:12px;font-size:28px}
+#kg-stage[data-hud="kitchen"] #kg-prompt{background:rgba(255,251,235,.95);border:3px solid #b45309;color:#78350f;font-size:31px;border-radius:16px}
+#kg-stage[data-hud="kitchen"] #kg-score{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;border:3px solid #92400e;border-radius:16px}
+/* minimal: scene hi hero, HUD chhota */
+#kg-stage[data-hud="minimal"] #kg-hud{height:70px;padding:10px 18px;align-items:flex-start}
+#kg-stage[data-hud="minimal"] #kg-play{top:70px}
+#kg-stage[data-hud="minimal"] #kg-title{font-size:24px;background:rgba(15,23,42,.55);border:none;border-radius:999px;padding:6px 16px;box-shadow:none}
+#kg-stage[data-hud="minimal"] #kg-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;flex:none;font-size:29px;background:rgba(255,255,255,.94);border:none;border-radius:999px;padding:8px 26px;box-shadow:0 10px 24px rgba(0,0,0,.22);white-space:nowrap}
+#kg-stage[data-hud="minimal"] #kg-score{font-size:25px;background:rgba(15,23,42,.55);color:#fde047;border:none;border-radius:999px;padding:6px 16px;box-shadow:none;margin-left:auto}
+
+/* --- Scene grounds: har category ka apna farsh/mahaul --- */
+#kg-stage[data-scene="sky"] #kg-scene-ground{background:radial-gradient(ellipse 420px 120px at 15% 110%,rgba(255,255,255,.95) 60%,transparent 62%),radial-gradient(ellipse 520px 140px at 55% 118%,rgba(255,255,255,.9) 60%,transparent 62%),radial-gradient(ellipse 420px 120px at 90% 110%,rgba(255,255,255,.95) 60%,transparent 62%)}
+#kg-stage[data-scene="train"] #kg-scene-ground{height:150px;background:linear-gradient(180deg,transparent 0 46px,#78716c 47px 58px,transparent 59px 92px,#78716c 93px 104px,transparent 105px),repeating-linear-gradient(90deg,rgba(120,53,15,.85) 0 26px,transparent 26px 74px);background-position:0 0,0 44px;background-size:100% 150px,100% 74px;background-repeat:no-repeat,repeat-x}
+#kg-stage[data-scene="pond"] #kg-scene-ground,#kg-stage[data-scene="underwater"] #kg-scene-ground{height:230px;background:linear-gradient(180deg,rgba(125,211,252,.0),rgba(2,132,199,.55) 34%,rgba(3,105,161,.8));border-top:6px solid rgba(255,255,255,.65);border-radius:50% 50% 0 0/36px 36px 0 0}
+#kg-stage[data-scene="table"] #kg-scene-ground,#kg-stage[data-scene="memory"] #kg-scene-ground{height:300px;background:radial-gradient(ellipse 760px 300px at 50% 118%,#166534 58%,#14532d 72%,transparent 73%)}
+#kg-stage[data-scene="kitchen"] #kg-scene-ground{height:520px;background:repeating-linear-gradient(90deg,rgba(146,64,14,.20) 0 3px,transparent 3px 168px),linear-gradient(180deg,rgba(217,164,65,.0),rgba(180,120,40,.34) 30%,rgba(146,64,14,.48))}
+#kg-stage[data-scene="orchard"] #kg-scene-ground,#kg-stage[data-scene="field"] #kg-scene-ground,#kg-stage[data-scene="park"] #kg-scene-ground{height:170px;background:radial-gradient(ellipse 900px 220px at 50% 130%,#4ade80 55%,#22c55e 72%,transparent 73%)}
+#kg-stage[data-scene="stage"] #kg-scene-ground{height:720px;background:linear-gradient(90deg,rgba(127,29,29,.85) 0 74px,transparent 110px calc(100% - 110px),rgba(127,29,29,.85) calc(100% - 74px)),linear-gradient(180deg,transparent 78%,rgba(69,26,3,.55))}
+#kg-stage[data-scene="maze"] #kg-scene-ground{height:720px;background:radial-gradient(ellipse 700px 420px at 50% 58%,rgba(254,249,195,.35),transparent 70%)}
+#kg-stage[data-scene="market"] #kg-scene-ground{height:720px;background:repeating-linear-gradient(90deg,rgba(239,68,68,.85) 0 64px,rgba(255,255,255,.92) 64px 128px);background-size:100% 74px;background-repeat:no-repeat;background-position:0 104px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))}
+#kg-stage[data-scene="room"] #kg-scene-ground{height:210px;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(180,120,40,.5) 22%,rgba(146,64,14,.72));border-top:8px solid rgba(255,255,255,.8)}
+#kg-stage[data-scene="clinic"] #kg-scene-ground{height:720px;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.5),transparent 46%),linear-gradient(180deg,transparent 76%,rgba(186,230,253,.75))}
+#kg-stage[data-scene="garage"] #kg-scene-ground{height:200px;background:linear-gradient(180deg,rgba(100,116,139,0),rgba(71,85,105,.75) 30%,rgba(51,65,85,.92));border-top:6px dashed rgba(253,224,71,.9)}
+#kg-stage[data-scene="tub"] #kg-scene-ground{height:250px;background:radial-gradient(circle,rgba(255,255,255,.95) 0 22px,transparent 23px),radial-gradient(circle,rgba(255,255,255,.85) 0 15px,transparent 16px),linear-gradient(180deg,rgba(125,211,252,.25),rgba(56,189,248,.65));background-size:150px 90px,110px 80px,100% 100%;border-radius:50% 50% 0 0/44px 44px 0 0}
+#kg-stage[data-scene="nest"] #kg-scene-ground{height:240px;background:radial-gradient(ellipse 680px 240px at 50% 122%,#92400e 52%,#78350f 66%,transparent 67%),repeating-linear-gradient(24deg,transparent 0 34px,rgba(69,26,3,.5) 34px 40px)}
+#kg-stage[data-scene="paint"] #kg-scene-ground{height:190px;background:radial-gradient(circle at 12% 78%,rgba(239,68,68,.75) 0 44px,transparent 45px),radial-gradient(circle at 34% 92%,rgba(59,130,246,.75) 0 52px,transparent 53px),radial-gradient(circle at 62% 82%,rgba(250,204,21,.8) 0 46px,transparent 47px),radial-gradient(circle at 86% 94%,rgba(34,197,94,.75) 0 54px,transparent 55px)}
+#kg-stage[data-scene="tank"] #kg-scene-ground{height:560px;background:linear-gradient(180deg,rgba(186,230,253,.18),rgba(56,189,248,.42) 55%,rgba(2,132,199,.62));border-left:10px solid rgba(255,255,255,.75);border-right:10px solid rgba(255,255,255,.75);margin:0 120px}
+#kg-stage[data-scene="garden"] #kg-scene-ground{height:200px;background:radial-gradient(ellipse 900px 240px at 50% 132%,#78350f 55%,#451a03 72%,transparent 73%)}
+#kg-stage[data-scene="leaf"] #kg-scene-ground{height:720px;background:radial-gradient(ellipse 560px 300px at 18% 88%,rgba(34,197,94,.55) 58%,transparent 60%),radial-gradient(ellipse 620px 320px at 86% 92%,rgba(22,163,74,.5) 58%,transparent 60%)}
+#kg-stage[data-scene="construction"] #kg-scene-ground{height:210px;background:repeating-linear-gradient(45deg,rgba(250,204,21,.9) 0 34px,rgba(15,23,42,.9) 34px 68px);background-size:100% 34px;background-repeat:no-repeat;background-position:0 100%,linear-gradient(180deg,transparent 20%,rgba(217,164,65,.55))}
+#kg-stage[data-scene="space"] #kg-scene-ground{height:260px;background:radial-gradient(ellipse 980px 300px at 50% 138%,#7c3aed 52%,#4c1d95 68%,transparent 69%)}
+#kg-stage[data-scene="ballpit"] #kg-scene-ground{height:250px;background:radial-gradient(circle,rgba(239,68,68,.95) 0 34px,transparent 35px),radial-gradient(circle,rgba(59,130,246,.95) 0 38px,transparent 39px),radial-gradient(circle,rgba(250,204,21,.95) 0 32px,transparent 33px),radial-gradient(circle,rgba(34,197,94,.95) 0 36px,transparent 37px);background-size:150px 110px,180px 120px,140px 105px,170px 115px;background-position:0 60px,70px 90px,130px 50px,40px 120px}
+#kg-stage[data-scene="castle"] #kg-scene-ground{height:200px;background:radial-gradient(ellipse 920px 260px at 50% 136%,#86efac 54%,#4ade80 70%,transparent 71%)}
+#kg-stage[data-scene="snow"] #kg-scene-ground{height:210px;background:radial-gradient(ellipse 900px 260px at 50% 134%,#ffffff 56%,#e0f2fe 72%,transparent 73%)}
+#kg-stage[data-scene="sand"] #kg-scene-ground{height:210px;background:radial-gradient(ellipse 920px 260px at 50% 136%,#fde68a 54%,#f59e0b 72%,transparent 73%)}
+#kg-stage[data-scene="sewing"] #kg-scene-ground{height:720px;background:repeating-linear-gradient(0deg,rgba(236,72,153,.14) 0 3px,transparent 3px 44px),repeating-linear-gradient(90deg,rgba(236,72,153,.14) 0 3px,transparent 3px 44px),linear-gradient(180deg,transparent 62%,rgba(252,231,243,.8))}
+#kg-stage[data-scene="jewellery"] #kg-scene-ground{height:720px;background:radial-gradient(ellipse 820px 520px at 50% 62%,rgba(76,29,149,.55),rgba(46,16,101,.82) 78%)}
+#kg-stage[data-scene="clothesline"] #kg-scene-ground{height:720px;background:linear-gradient(180deg,transparent 150px,rgba(71,85,105,.85) 151px 155px,transparent 156px),radial-gradient(ellipse 900px 220px at 50% 132%,#86efac 55%,transparent 72%)}
+#kg-stage[data-scene="counter"] #kg-scene-ground{height:230px;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(146,64,14,.55) 26%,rgba(120,53,15,.85));border-top:10px solid rgba(254,243,199,.95)}
+#kg-stage[data-scene="quiz"] #kg-scene-ground{height:720px;background:conic-gradient(from 180deg at 50% -10%,transparent 42%,rgba(253,224,71,.30) 50%,transparent 58%),radial-gradient(ellipse 760px 240px at 50% 122%,rgba(49,10,101,.55),transparent 70%)}
+#kg-stage[data-scene="shadow"] #kg-scene-ground{height:720px;background:linear-gradient(180deg,transparent 52%,rgba(69,26,3,.45)),radial-gradient(circle at 82% 22%,rgba(253,224,71,.95) 0 56px,rgba(253,224,71,.25) 57px 120px,transparent 121px)}
+#kg-stage[data-scene="domino"] #kg-scene-ground,#kg-stage[data-scene="marble"] #kg-scene-ground{height:240px;background:linear-gradient(180deg,transparent,rgba(120,53,15,.5) 34%,rgba(120,53,15,.8));border-top:8px solid rgba(254,243,199,.9)}
+
+/* --- Finish variants --- */
+#kg-finish .panel{max-width:860px}
+#kg-finish .finish-trophy{background:linear-gradient(180deg,#fffbeb,#fde68a);border-color:#d97706;border-radius:28px}
+#kg-finish .finish-fireworks{background:linear-gradient(180deg,#1e1b4b,#312e81);border-color:#facc15}
+#kg-finish .finish-fireworks h1{color:#fde047}#kg-finish .finish-fireworks p{color:#e0e7ff}
+#kg-finish .finish-jar{background:linear-gradient(180deg,rgba(224,242,254,.96),rgba(186,230,253,.96));border-color:#0284c7;border-radius:60px 60px 44px 44px}
+#kg-finish .finish-parade{background:repeating-linear-gradient(90deg,#fff 0 56px,#fef3c7 56px 112px);border-color:#ef4444;border-radius:24px}
+#kg-finish .finish-medal{background:radial-gradient(circle at 50% 0,#fef9c3,#fde047 70%);border-color:#b45309;border-radius:50%;padding:64px 92px}
+#kg-finish .finish-cake{background:linear-gradient(180deg,#fdf2f8,#fbcfe8);border-color:#ec4899;border-radius:36px}
+#kg-finish .finish-rocket{background:linear-gradient(180deg,#0f172a,#1e3a8a);border-color:#38bdf8}
+#kg-finish .finish-rocket h1{color:#bae6fd}#kg-finish .finish-rocket p{color:#e0f2fe}
+#kg-finish .finish-garden{background:linear-gradient(180deg,#f0fdf4,#bbf7d0);border-color:#22c55e;border-radius:44px}
+#kg-finish .finish-ocean{background:linear-gradient(180deg,#ecfeff,#a5f3fc);border-color:#0891b2;border-radius:44px}
+
+/* --- Mini template scene identities --- */
+/* SORT: bin = scene ka asli dabba/basket/dustbin */
+.mini-sort .mini-item{width:340px;height:288px}
+.mini-sort-jewellery .mini-bin{background:linear-gradient(180deg,#4c1d95,#2e1065);border-color:#facc15;border-radius:24px}
+.mini-sort-jewellery .mini-bin .mini-name{color:#fde047}.mini-sort-jewellery .mini-bin .mini-hi{color:#f9a8d4}
+.mini-sort-jewellery .mini-item{background:radial-gradient(circle at 50% 38%,#5b21b6,#2e1065 78%);border-color:#facc15}
+.mini-sort-jewellery .mini-item .mini-name{color:#fff}
+.mini-sort-park .mini-bin{border-radius:26px 26px 44px 44px;height:220px}
+.mini-sort-park .mini-bins{bottom:8px}
+.mini-sort-clothesline .mini-item{margin-top:26px}
+.mini-sort-clothesline .mini-bin{border-radius:18px 18px 52px 52px;background:linear-gradient(180deg,#fff,#fef3c7)}
+.mini-sort-counter .mini-bin{border-radius:50%;width:238px;height:238px}
+.mini-sort-counter .mini-bins{bottom:4px}
+.mini-sort-market .mini-bin,.mini-sort-bazaar .mini-bin{background:repeating-linear-gradient(0deg,#fef3c7 0 34px,#fde68a 34px 40px);border-color:#b45309;border-radius:16px}
+.mini-sort-room .mini-bins{left:auto;right:26px;bottom:22px;flex-direction:column;gap:16px}
+.mini-sort-room .mini-bin{width:300px;height:150px;flex-direction:row;gap:14px}
+.mini-sort-room .mini-bin-img{width:84px;height:84px}
+.mini-sort-room .mini-pile{right:360px}
+.mini-sort-sewing .mini-bin{border-radius:50%;width:232px;height:232px;border-style:dashed}
+.mini-sort-sewing .mini-item{border-radius:50%;width:320px;height:320px}
+/* BUILD: pieces scene ke hisaab se judte hain */
+.mini-build .mini-scene{border:none;background:transparent}
+.mini-build-castle .mini-scene,.mini-build-sand .mini-scene{align-items:flex-end}
+.mini-build-tower .mini-scene{flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:0}
+.mini-build-tower .mini-placed{margin-top:-34px}
+.mini-build-cake .mini-scene,.mini-build-icecream .mini-scene{flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:0}
+.mini-build-cake .mini-placed,.mini-build-icecream .mini-placed{margin-top:-58px}
+.mini-build-cake .mini-placed .mini-name,.mini-build-icecream .mini-placed .mini-name,
+.mini-build-tower .mini-placed .mini-name{display:none}
+.mini-build-pizza .mini-scene{background:radial-gradient(circle 168px at 50% 52%,#fde68a 62%,#d97706 78%,transparent 79%)}
+.mini-build-juice .mini-scene{background:linear-gradient(180deg,transparent 8%,rgba(186,230,253,.55) 9% 92%,transparent 93%);width:420px;left:430px;border-radius:24px 24px 70px 70px}
+.mini-build-snow .mini-scene{flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:0}
+.mini-build-snow .mini-placed{margin-top:-46px}
+.mini-build-marble .mini-scene{align-items:center;background:linear-gradient(174deg,transparent 44%,rgba(146,64,14,.85) 45% 52%,transparent 53%),linear-gradient(186deg,transparent 66%,rgba(146,64,14,.85) 67% 74%,transparent 75%)}
+.mini-build .mini-opt{border-radius:24px}
+/* REVEAL: cover = anda / khazana / mitti ka dher */
+.mini-reveal-nest .mini-reveal{border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:linear-gradient(180deg,#fffbeb,#fde68a)}
+.mini-reveal-treasure .mini-reveal{background:linear-gradient(180deg,#b45309,#78350f);border-color:#facc15}
+.mini-reveal-treasure .mini-reveal .mini-name{color:#fde047}
+.mini-reveal-construction .mini-reveal{border-radius:50% 50% 18px 18px;background:linear-gradient(180deg,#d6a35c,#92400e);border-color:#fef3c7}
+.mini-reveal-construction .mini-reveal .mini-name{color:#fff7ed}
+/* TAP: gandagi/germ/bubble scene ke hisaab se */
+.mini-tap-clinic .mini-target-img{border-radius:50%;background:radial-gradient(circle at 38% 32%,#fda4af,#e11d48 72%);padding:16px}
+.mini-tap-garage .mini-target-img{background:radial-gradient(circle at 42% 38%,#a8a29e,#44403c 74%);border-radius:46% 54% 52% 48%;padding:18px}
+.mini-tap-tub .mini-target-img{background:radial-gradient(circle at 40% 34%,#fef3c7,#b45309 76%);border-radius:48% 52% 44% 56%;padding:16px}
+.mini-tap-ballpit .mini-target .mini-name{display:none}
+.mini-tap-ballpit .mini-target-img{border-radius:50%;padding:10px;background:rgba(255,255,255,.35)}
+/* CHOICE: hero scene ke andar, options jars/fish/crates */
+.mini-choice-tank .mini-hero{background:linear-gradient(180deg,rgba(186,230,253,.75),rgba(56,189,248,.75));border-color:#e0f2fe;border-radius:26px}
+.mini-choice-paint .mini-opt{border-radius:22px 22px 40px 40px}
+.mini-choice-pond .mini-hero{background:radial-gradient(ellipse 420px 200px at 50% 62%,rgba(125,211,252,.9),rgba(2,132,199,.75));border:none;border-radius:50%}
+.mini-choice-market .mini-opt{background:repeating-linear-gradient(0deg,#fef3c7 0 34px,#fde68a 34px 40px);border-color:#b45309;border-radius:16px}
+/* ORDER: slots = gamle / domino track / grah orbit / patta */
+.mini-order-garden .mini-slot{border-radius:18px 18px 44px 44px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(146,64,14,.75));border-color:#fef3c7}
+.mini-order-domino .mini-slot{width:96px;height:170px;border-radius:16px}
+.mini-order-space .mini-slot{border-radius:50%;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.75),rgba(76,29,149,.65));border-color:#c4b5fd}
+.mini-order-leaf .mini-slot{border-radius:70% 8px 70% 8px;background:rgba(187,247,208,.65);border-color:#22c55e}
+
+/* HUD fixes from pilot screenshot inspection */
+#kg-prompt{font-size:32px;line-height:1.08;min-width:0}
+#kg-title{max-width:380px;overflow:hidden;text-overflow:ellipsis}
+#kg-stage[data-hud="minimal"] #kg-prompt{top:606px;bottom:auto;max-width:900px;white-space:normal;text-align:center}
+#kg-mascot{width:118px;height:118px}
+.mini-sort-jewellery .mini-shape{border-radius:50%;position:relative;box-shadow:inset -14px -18px 0 rgba(0,0,0,.18),inset 10px 12px 0 rgba(255,255,255,.35),0 16px 24px rgba(0,0,0,.35)}
+.mini-sort-sewing .mini-shape{border-radius:50%;position:relative;box-shadow:inset -10px -12px 0 rgba(0,0,0,.15),0 14px 22px rgba(15,23,42,.25)}
+#kg-stage[data-scene="tower"] #kg-scene-ground{height:200px;background:radial-gradient(ellipse 900px 240px at 50% 134%,rgba(254,243,199,.95) 54%,rgba(217,164,65,.85) 72%,transparent 73%)}
+#kg-stage[data-scene="icecream"] #kg-scene-ground{height:720px;background:repeating-linear-gradient(90deg,rgba(236,72,153,.8) 0 72px,rgba(255,255,255,.92) 72px 144px);background-size:100% 66px;background-repeat:no-repeat;background-position:0 104px}
+#kg-stage[data-scene="cake"] #kg-scene-ground,#kg-stage[data-scene="pizza"] #kg-scene-ground,#kg-stage[data-scene="juice"] #kg-scene-ground{height:230px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(180,120,40,.5) 26%,rgba(146,64,14,.8));border-top:10px solid rgba(255,251,235,.95)}
+#kg-stage[data-scene="treasure"] #kg-scene-ground{height:230px;background:radial-gradient(ellipse 920px 260px at 50% 136%,rgba(120,53,15,.9) 54%,rgba(69,26,3,.95) 72%,transparent 73%)}
+.mini-build-icecream .mini-scene,.mini-build-cake .mini-scene,.mini-build-snow .mini-scene,.mini-build-tower .mini-scene{flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:0}
+
+.kg-round-fx.kg-correct,.kg-round-fx.kg-wrong{outline:none!important}
+#kg-mascot{width:132px;height:132px}
