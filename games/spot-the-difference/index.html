@@ -22,8 +22,13 @@
  background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;border:6px solid #fff;
  font-size:31px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:6;
  box-shadow:0 8px 0 rgba(0,0,0,.22)}
+.cell{cursor:default}
+.cell.lens-hot{box-shadow:0 0 0 7px #facc15,0 0 34px 10px rgba(250,204,21,.85)!important;transform:scale(1.07)}
+.lens{position:absolute;width:190px;height:190px;z-index:30;cursor:grab;touch-action:none}
+.lens-glass{position:absolute;left:0;top:0;width:158px;height:158px;border-radius:50%;border:15px solid #b45309;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(186,230,253,.20) 55%,rgba(125,211,252,.34));box-shadow:0 16px 26px rgba(69,26,3,.38),inset 0 0 0 5px #fbbf24,inset 0 -14px 24px rgba(2,132,199,.22)}
+.lens-handle{position:absolute;left:128px;top:128px;width:96px;height:34px;border-radius:999px;transform:rotate(42deg);transform-origin:8px 50%;background:linear-gradient(180deg,#d97706,#92400e);border:5px solid #78350f;box-shadow:0 10px 16px rgba(69,26,3,.35)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'Spot the Difference',prompt:'Find the different picture!',bg:'bg-grass-park.png',total:5,
+KG.init({title:'Spot the Difference',prompt:'Magnifier ghumao, farq dhoondo!',bg:'bg-grass-park.png',total:5,
   hud:'minimal',scene:'park',mascot:'animals/cat',finishStyle:'medal'});
 var POOL=[
  ['nature-weather','sun'],['nature-weather','cloud'],['nature-weather','rainbow'],['nature-weather','tree'],
@@ -33,7 +38,7 @@ var POOL=[
  ['fruits-food','apple'],['fruits-food','banana'],['fruits-food','grapes'],['fruits-food','strawberry'],
  ['fruits-food','watermelon'],['fruits-food','pineapple'],
  ['vehicles','sailboat'],['vehicles','ship'],['vehicles','aeroplane'],['vehicles','bicycle'],['vehicles','car'],['vehicles','rocket']];
-var round=0,lock=false,correctEls=[];
+var round=0,lock=false,correctEls=[],diffCell=null;
 function makeRound(){
   var scene=KG.sample(POOL,12);
   var diffPos=KG.int(0,11);
@@ -52,37 +57,93 @@ var panels=[];
   panels.push(g);
 });
 KG.el('div','vs','VS',KG.play);
+/* Physical core: magnifier lens ko pakad kar Picture 2 par ghumao.
+   Farq wali jagah ke paas lens chamakta hai; lens wahi roko to mil gaya. */
+var lens=KG.el('div','lens','<div class="lens-glass"></div><div class="lens-handle"></div>',KG.play);
+var lensX=640,lensY=548,lensDrag=false,dwell=0,sparkleAt=0,nearHint=false;
+function placeLens(){
+  lens.style.left=(lensX-95)+'px';lens.style.top=(lensY-95)+'px';
+}
+placeLens();
+lens.addEventListener('pointerdown',function(e){
+  if(lock)return;lensDrag=true;lens.classList.add('kg-dragging');
+  try{lens.setPointerCapture&&e.pointerId!=null&&lens.setPointerCapture(e.pointerId);}catch(err){}
+  KG.sfx('click');e.preventDefault();
+});
+lens.addEventListener('pointermove',function(e){
+  if(!lensDrag)return;
+  var r=KG.play.getBoundingClientRect(),k=1280/r.width;
+  lensX=Math.max(70,Math.min(1210,(e.clientX-r.left)*k));
+  lensY=Math.max(40,Math.min(590,(e.clientY-r.top)*k));
+  placeLens();
+});
+function lensUp(){lensDrag=false;lens.classList.remove('kg-dragging');}
+lens.addEventListener('pointerup',lensUp);
+lens.addEventListener('pointercancel',lensUp);
 function showRound(){
-  lock=false;correctEls=[];
+  lock=false;correctEls=[];dwell=0;nearHint=false;
   var r=rounds[round];
-  KG.prompt('Find the different picture!');
+  KG.prompt('Magnifier ghumao! Picture 2 me farq dhoondo!');
   panels.forEach(function(grid,panelIdx){
     grid.innerHTML='';
     for(var i=0;i<12;i++){
-      (function(i){
-        var isDiff=i===r.diffPos;
-        var item=(panelIdx===1&&isDiff)?r.replacement:r.scene[i];
-        var cell=KG.el('div','cell',null,grid);
-        KG.icon(item[0],item[1],'',cell);
-        if(isDiff)correctEls.push(cell);
-        cell.addEventListener('click',function(){choose(cell,isDiff);});
-      })(i);
+      var isDiff=i===r.diffPos;
+      var item=(panelIdx===1&&isDiff)?r.replacement:r.scene[i];
+      var cell=KG.el('div','cell',null,grid);
+      KG.icon(item[0],item[1],'',cell);
+      if(isDiff){correctEls.push(cell);if(panelIdx===1)diffCell=cell;}
     }
   });
   KG.sfx('whoosh');
-  if(KG.params.autoplay)KG.botClick(correctEls[round%2],3000);
+  if(KG.params.autoplay){
+    /* Bot lens ko Picture 2 par row-row ghumata hai, farq par rukta hai.
+       Stage coords: play y + 112. Panel 2 grid approx x 700..1190. */
+    var dc=KG.centerOf(diffCell);
+    var pts=[{x:lensX,y:lensY+112},{x:730,y:150+112}];
+    var rows=[150,278,406];
+    rows.forEach(function(ry,ri){
+      if(ri%2===0){pts.push({x:1160,y:ry+112});}
+      else{pts.push({x:730,y:ry+112});}
+      if(ri<2)pts.push({x:ri%2===0?1160:730,y:rows[ri+1]+112});
+    });
+    pts.push({x:dc.x,y:dc.y});
+    KG.botPath(pts,400,3000,function(x,y){
+      lensX=x;lensY=y-112;placeLens();
+    },function(){/* lens farq par ruka hai — dwell tick found karega */});
+  }
 }
-function choose(cell,isDiff){
-  if(lock)return;
-  if(!isDiff){KG.wrongFx(cell);KG.prompt('Same hai! Dono pictures milaao');return;}
-  lock=true;KG.addScore();
-  correctEls.forEach(function(c){c.classList.add('found');KG.wiggle(c);});
-  KG.correctFx(cell);
+function found(){
+  if(lock)return;lock=true;
+  correctEls.forEach(function(c){c.classList.add('found');c.classList.remove('lens-hot');KG.wiggle(c);});
+  KG.correctFx(diffCell);KG.addScore();
+  var dc=KG.centerOf(diffCell);KG.sparkleBurst(dc.x,dc.y,12);KG.ring(dc.x,dc.y,'#dc2626');
   KG.prompt('Yes! Different wala mil gaya!');
   round++;
-  KG.after(1800,function(){
+  KG.after(1300,function(){
     if(round>=5)KG.finish('Detective eyes! Sab farq mil gaye!');else showRound();
   });
 }
+KG.onTick(function(dt,time){
+  if(lock||!diffCell)return;
+  var dc=KG.centerOf(diffCell);
+  var dist=Math.hypot(dc.x-lensX,dc.y-(lensY+112));
+  if(dist<190){
+    /* lens farq ke paas — chamak aur ishara */
+    if(time-sparkleAt>130){sparkleAt=time;KG.sparkle(dc.x+(KG.rng()-.5)*70,dc.y+(KG.rng()-.5)*70);}
+    diffCell.classList.add('lens-hot');
+    if(!nearHint){nearHint=true;KG.prompt('Chamak raha hai! Lens yahi roko!');KG.sfx('magic');}
+  }else{
+    diffCell.classList.remove('lens-hot');
+    if(nearHint&&dist>260){nearHint=false;KG.prompt('Magnifier ghumao! Picture 2 me farq dhoondo!');}
+  }
+  if(dist<95){
+    dwell+=dt;
+    lens.style.transform='scale('+(1+Math.min(0.12,dwell/650*0.12)).toFixed(3)+')';
+    if(dwell>=650){lens.style.transform='';found();}
+  }else{
+    dwell=Math.max(0,dwell-dt*1.6);
+    if(!lensDrag)lens.style.transform='';
+  }
+});
 showRound();
 </script></body></html>

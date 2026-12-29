@@ -25,8 +25,10 @@
 #kg-play>#tray{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;width:380px;height:44px;
   z-index:2;background:linear-gradient(180deg,#d97706,#92400e);border:6px solid #78350f;
   border-radius:999px;box-shadow:0 12px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.45)}
+#piece.kg-dragging{transition:none}
+.hole{cursor:default}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'Shape Sorter',prompt:'Find the shape!',bg:'bg-classroom-board.png',total:8,
+KG.init({title:'Shape Sorter',prompt:'Drag the shape into its hole!',bg:'bg-classroom-board.png',total:8,
   hud:'chalk',scene:'table',mascot:'animals/panda',finishStyle:'medal'});
 KG.props([
   {cat:'objects-tools',icon:'books',x:20,y:420,w:168,opacity:.95},
@@ -46,60 +48,80 @@ function svgFor(shape,fill,stroke,dash){
 }
 var seq=KG.shuffle(SHAPES).concat(KG.sample(SHAPES,2));
 if(seq[6]===seq[5])seq[6]=SHAPES[(SHAPES.indexOf(seq[6])+1)%6];
-var round=0,locked=false,piece=null,fly=null,pieceBase={x:532,y:330};
+var round=0,locked=false,piece=null,dropAnim=null,pieceBase={x:532,y:330};
 var board=KG.el('div',null,'<div class="screw" style="left:12px;top:12px"></div>'
   +'<div class="screw" style="right:12px;top:12px"></div>'
   +'<div class="screw" style="left:12px;bottom:12px"></div>'
   +'<div class="screw" style="right:12px;bottom:12px"></div>',KG.play);
 board.id='board';
-var holeX={};
+var holeEls={};
 SHAPES.forEach(function(shape,i){
-  var x=26+i*188;holeX[shape.name]=56+x;
+  var x=26+i*188;
   var h=KG.el('div','hole',svgFor(shape,'rgba(0,0,0,.38)','rgba(255,255,255,.92)',true)
     +'<div class="hname">'+shape.name+'</div>',board);
   h.style.left=x+'px';h.dataset.shape=shape.name;
-  h.onclick=function(){
-    if(locked||round>=8)return;
-    var target=seq[round];
-    if(shape===target){
-      locked=true;KG.sfx('whoosh');
-      fly={fromX:pieceBase.x,fromY:pieceBase.y,toX:holeX[shape.name]-20,toY:64,
-           t0:KG.state.time,dur:650};
-      KG.after(680,function(){
-        KG.correctFx(h);
-        h.querySelector('svg').outerHTML=svgFor(target,target.col,'#ffffff',false);
-        if(piece)piece.style.opacity='0';
-        KG.addScore();round++;
-        KG.after(320,nextPiece);
-      });
-    }else KG.wrongFx(h);
-  };
+  holeEls[shape.name]=h;
 });
 var tray=KG.el('div',null,null,KG.play);tray.id='tray';
+/* Physical core: piece ko utha kar sahi hole me ghusao — snap, phir
+   piece chhota hokar hole ke andar gir jata hai (drop-through). */
+function commitDrop(holeEl){
+  if(locked)return;locked=true;
+  var target=seq[round];
+  var c=KG.centerOf(holeEl.querySelector('svg'));
+  /* piece ko hole ke center par rakho (play coords = stage - 112) */
+  piece.style.left=(c.x-108)+'px';piece.style.top=(c.y-112-108)+'px';
+  piece.style.transform='scale(0.62)';
+  KG.sfx('whoosh');
+  dropAnim={t:0,holeEl:holeEl,target:target,cx:c.x,cy:c.y};
+}
+function finishDrop(){
+  var d=dropAnim;dropAnim=null;
+  d.holeEl.querySelector('svg').outerHTML=svgFor(d.target,d.target.col,'#ffffff',false);
+  if(piece)piece.style.opacity='0';
+  KG.correctFx(d.holeEl);KG.sfx('ding');
+  KG.prompt('Yes! '+d.target.name+' hole me gaya!');
+  KG.addScore();round++;
+  KG.after(650,nextPiece);
+}
 function nextPiece(){
-  locked=false;fly=null;
+  locked=false;dropAnim=null;
   if(round>=8){KG.finish('All shapes sorted!');return;}
   var target=seq[round];
-  KG.prompt('Find the '+target.name+'!');
+  KG.prompt('Drag the '+target.name+' into its hole!');
   if(piece)piece.remove();
   piece=KG.el('div',null,svgFor(target,target.col,'#ffffff',false),KG.play);
   piece.id='piece';
   piece.style.left=pieceBase.x+'px';piece.style.top=pieceBase.y+'px';
-  var holeEl=document.querySelector('[data-shape="'+target.name+'"]');
-  if(KG.params.autoplay)KG.botClick(holeEl,1900);
+  var targets=SHAPES.map(function(s){return{el:holeEls[s.name],id:s.name};});
+  KG.makeDraggable(piece,{targets:targets,snap:200,
+    enabled:function(){return!locked;},
+    onDrop:function(id,elm,holeEl){
+      if(id===target.name){commitDrop(holeEl);return true;}
+      KG.wrongFx(holeEl);
+      KG.prompt('Ye '+id+' hai! '+target.name+' wala hole dhoondo!');
+      return false; /* galat hole — piece wapas tray par spring karega */
+    },
+    onTap:function(){KG.wiggle(piece);KG.prompt('Piece ko pakad kar hole tak drag karo!');},
+    onMiss:function(){KG.prompt('Hole ke bilkul upar chhodo!');}});
+  if(KG.params.autoplay)
+    KG.botDrag(piece,holeEls[target.name],500,function(){commitDrop(holeEls[target.name]);});
 }
 KG.onTick(function(dt,time){
-  if(!piece)return;
-  if(fly){
-    var k=Math.min(1,(time-fly.t0)/fly.dur),e=1-Math.pow(1-k,3);
-    var x=fly.fromX+(fly.toX-fly.fromX)*e;
-    var y=fly.fromY+(fly.toY-fly.fromY)*e-Math.sin(k*Math.PI)*70;
-    piece.style.left=x+'px';piece.style.top=y+'px';
-    piece.style.transform='scale('+(1-0.4*e)+') rotate('+(e*14)+'deg)';
-  }else if(!locked){
-    piece.style.top=(pieceBase.y+Math.sin(time/560)*9)+'px';
-    piece.style.transform='rotate('+(Math.sin(time/800)*4)+'deg)';
+  if(dropAnim&&piece){
+    dropAnim.t+=dt;var k=Math.min(1,dropAnim.t/520);
+    /* snap ke baad piece sikud kar hole me doobta hai */
+    var sc=0.62*(1-k*0.55),sink=k*k*26;
+    piece.style.transform='scale('+sc.toFixed(3)+') rotate('+(k*10).toFixed(1)+'deg)';
+    piece.style.top=(dropAnim.cy-112-108+sink)+'px';
+    piece.style.opacity=String(1-k*0.9);
+    if(k>=1)finishDrop();
+    return;
   }
+  if(!piece||locked)return;
+  if(piece.classList.contains('kg-dragging'))return; /* haath/bot ke paas hai */
+  piece.style.top=(pieceBase.y+Math.sin(time/560)*9)+'px';
+  piece.style.transform='rotate('+(Math.sin(time/800)*4)+'deg)';
 });
 nextPiece();
 </script></body></html>

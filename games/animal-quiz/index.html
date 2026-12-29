@@ -15,6 +15,9 @@
  box-shadow:0 12px 0 rgba(60,50,30,.28),inset 0 -14px 22px rgba(87,83,78,.35),inset 0 8px 14px rgba(255,255,255,.8);
  transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
 .opt:hover{transform:translateY(-6px) scale(1.03)}
+.opt.kg-dragging{transition:none}
+.hero.kg-correct{outline:none!important;background:transparent!important}
+.hero.kg-drop-hot{outline:none!important;scale:1.03}
 .opt:before{content:'';position:absolute;right:26px;top:12px;width:44px;height:22px;background:#4ade80;
  border-radius:100% 4px 100% 4px;transform:rotate(-24deg);box-shadow:inset 0 -4px 0 rgba(22,101,52,.35)}
 .opt .en{font-size:52px;font-weight:800;color:#365314;line-height:1}
@@ -43,7 +46,7 @@ var reveal=KG.el('div','reveal','?',hero);
 var opts=KG.el('div','opts',null,KG.play);
 function showRound(){
   lock=false;answer=rounds[round];
-  KG.prompt('Who is this?');
+  KG.prompt('Who is this? Drag the right name to it!');
   heroIcon.src=KG.iconSrc('animals',answer[0]);heroIcon.alt=answer[1];
   reveal.textContent='?';reveal.style.color='#a3a380';
   opts.innerHTML='';
@@ -51,20 +54,30 @@ function showRound(){
   KG.shuffle([answer].concat(others)).forEach(function(a){
     var card=KG.el('div','opt','<div class="en">'+a[1]+'</div><div class="hi">'+a[2]+'</div>',opts);
     if(a[0]===answer[0])correctEl=card;
-    card.addEventListener('click',function(){choose(card,a);});
+    KG.makeDraggable(card,{targets:[{el:hero,id:'hero'}],snap:280,
+      enabled:function(){return !lock;},
+      onDrop:function(){
+        if(lock)return false;
+        if(a[0]!==answer[0]){KG.wrongFx(card);
+          KG.prompt('Try again! Dhyaan se dekho, sahi naam drag karo');
+          return false;} /* galat patthar wapas ludhak jata hai */
+        choose(card,a);return true;
+      },
+      onTap:function(){KG.wiggle(card);KG.prompt('Naam wale patthar ko janwar tak drag karo!');}});
   });
   KG.sfx('whoosh');
-  if(KG.params.autoplay)KG.botClick(correctEl,2100);
+  if(KG.params.autoplay)KG.botDrag(correctEl,hero,1500,function(){choose(correctEl,answer);});
 }
 function choose(card,a){
   if(lock)return;
-  if(a[0]!==answer[0]){KG.wrongFx(card);KG.prompt('Try again! Dhyaan se dekho');return;}
-  lock=true;KG.correctFx(card);KG.addScore();
+  lock=true;KG.correctFx(hero);KG.addScore();
+  /* naam patthar janwar ke paas pahunch ke plate me ghul jata hai */
+  card.style.transition='opacity .45s,scale .45s';card.style.opacity='0';card.style.scale='.55';
   reveal.textContent=answer[1]+' - '+answer[2];reveal.style.color='#166534';
   KG.prompt('Yes! It is a '+answer[1]+'!');KG.wiggle(hero);
   var c=KG.centerOf(hero);KG.burst(c.x,c.y,30);
   round++;
-  KG.after(1700,function(){
+  KG.after(1450,function(){
     if(round>=6)KG.finish('You know all the animals!');else showRound();
   });
 }

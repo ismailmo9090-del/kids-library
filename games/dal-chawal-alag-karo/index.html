@@ -50,7 +50,7 @@
     pointer-events:none;transform-origin:50% 88%;opacity:.3;
     box-shadow:inset 0 10px 18px rgba(255,255,255,.45),inset 0 -14px 20px rgba(40,20,4,.35)}
   /* ===== Grains ===== */
-  #kg-play .dc-grain{position:absolute;left:0;top:0;cursor:pointer;will-change:transform}
+  #kg-play .dc-grain{position:absolute;left:0;top:0;cursor:grab;touch-action:none;will-change:transform}
   #kg-play .dc-grain svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
     filter:drop-shadow(0 3px 3px rgba(60,40,10,.35));pointer-events:none}
   #kg-play .dc-grain.held{cursor:default}
@@ -131,12 +131,12 @@ var FILL_COL={'chawal':'#f3e5c0','arhar-dal':'#f6a51c','moong-dal':'#f7d038',
  'gehun':'#d9a03c','bajra':'#9aa578','til':'#f7ead0','moongphali':'#dfa95e','lobia':'#e8d5a8'};
 
 var TXT={
- start:{en:'Pick a grain with the sticks!',
-        hi:'सींक से एक दाना उठाओ!',
-        hinglish:'Seek se ek dana uthao!'},
- choose:{en:'Now tap the right bowl!',
-         hi:'अब सही कटोरा चुनो!',
-         hinglish:'Ab sahi katora chuno!'},
+ start:{en:'Drag a grain with the sticks!',
+        hi:'सींक से दाना खींचकर ले जाओ!',
+        hinglish:'Seek se dana kheechkar le jao!'},
+ choose:{en:'Drop it in the right bowl!',
+         hi:'सही कटोरे में छोड़ो!',
+         hinglish:'Sahi katore me chhodo!'},
  wrong:{en:'Oops! That bowl is for the other grain.',
         hi:'अरे! यह कटोरा दूसरे दाने का है।',
         hinglish:'Are! Ye katora dusre dane ka hai.'},
@@ -332,6 +332,7 @@ order.forEach(function(typeIdx){
          homeX:spot.x,homeY:spot.y,rot:KG.rand(-160,160),scale:1,state:'tray'};
   e.style.zIndex=30+Math.round(spot.y/12);
   e.addEventListener('click',function(){onGrainTap(g);});
+  e.addEventListener('pointerdown',function(ev){startDrag(g,ev);});
   grains.push(g);drawGrain(g);
 });
 function drawGrain(g){
@@ -426,12 +427,13 @@ KG.onTick(function(dt,time){
 });
 
 function holdGap(g){return Math.max(9,Math.min(19,g.w*0.34));}
-function pinchGrain(g,cb){          /* move over grain, close sticks, lift */
-  moveTip(g.x,g.y-56,34,330,30,function(){
-    moveTip(g.x,g.y-6,Math.max(7,holdGap(g)-2.5),200,0,function(){
+function pinchGrain(g,cb,fast){     /* move over grain, close sticks, lift */
+  var f=fast?0.42:1;
+  moveTip(g.x,g.y-56,34,330*f,30,function(){
+    moveTip(g.x,g.y-6,Math.max(7,holdGap(g)-2.5),200*f,0,function(){
       held=g;g.state='held';g.e.classList.add('held');g.e.style.zIndex=65;
       g.popT=0;KG.sfx('pop');KG.sparkle(g.x,g.y+104);
-      moveTip(g.x,g.y-88,holdGap(g)+1,185,0,function(){
+      moveTip(g.x,g.y-88,holdGap(g)+1,185*f,0,function(){
         g.hoverY=tip.y;cb&&cb();
       });
     });
@@ -479,7 +481,65 @@ function maybeFinish(){
   return true;
 }
 
-/* ================= Manual play ================= */
+/* ================= Manual play: sticks se drag-carry ================= */
+var dragState=null;
+function playPos(ev){var r=play.getBoundingClientRect();
+  return{x:(ev.clientX-r.left)*(1280/r.width),y:(ev.clientY-r.top)*(608/r.height)};}
+function startDrag(g,ev){
+  if(KG.params.autoplay||busy||held||g.state!=='tray')return;
+  ev.preventDefault();
+  var p=playPos(ev);
+  dragState={g:g,sx:p.x,sy:p.y,x:p.x,y:p.y,moved:0,down:true,ready:false};
+  busy=true;KG.sfx('click');
+  pinchGrain(g,function(){
+    if(!dragState||dragState.g!==g)return;
+    dragState.ready=true;
+    bowls.forEach(function(b){b.hit.classList.add('glow');});
+    KG.prompt(TXT.choose[lang]);
+    if(!dragState.down)finishDrag();   /* pinch se pehle chhod diya tha */
+  },true);
+}
+addEventListener('pointermove',function(ev){
+  if(!dragState||!dragState.down)return;
+  var p=playPos(ev);
+  dragState.moved=Math.max(dragState.moved,
+    Math.hypot(p.x-dragState.sx,p.y-dragState.sy));
+  dragState.x=p.x;dragState.y=p.y;
+  if(dragState.ready&&held===dragState.g){
+    anim=null;
+    tip.x=Math.max(70,Math.min(1210,p.x));
+    tip.y=Math.max(60,Math.min(520,p.y-64));
+    bowls.forEach(function(b){
+      b.hit.classList.toggle('glow',
+        Math.hypot(p.x-b.x,p.y-b.y)<230);});
+  }
+});
+addEventListener('pointerup',function(ev){
+  if(!dragState)return;
+  dragState.down=false;
+  var p=playPos(ev);dragState.x=p.x;dragState.y=p.y;
+  if(dragState.ready)finishDrag();
+});
+function finishDrag(){
+  var ds=dragState;dragState=null;
+  if(!held||held!==ds.g){busy=false;return;}
+  if(ds.moved<26){           /* sirf tap: daana utha rahe, katora tap karo */
+    busy=false;held.hoverY=tip.y;
+    bowls.forEach(function(b){b.hit.classList.add('glow');});
+    return;
+  }
+  var best=-1,bd=1e9;
+  bowls.forEach(function(b,i){
+    var d=Math.hypot(ds.x-b.x,ds.y-b.y);
+    if(d<bd){bd=d;best=i;}});
+  busy=false;
+  if(best>=0&&bd<230){onBowlTap(best);return;}
+  /* kahin aur chhoda: daana thaali me wapas */
+  busy=true;
+  bowls.forEach(function(b){b.hit.classList.remove('glow');});
+  KG.prompt(TXT.start[lang]);
+  returnToTray(function(){busy=false;});
+}
 function onGrainTap(g){
   if(KG.params.autoplay||busy||g.state!=='tray')return;
   if(held){KG.prompt(TXT.choose[lang]);return;}

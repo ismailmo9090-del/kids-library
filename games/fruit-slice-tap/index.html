@@ -2,7 +2,9 @@
 #kg-play{touch-action:none}
 /* Orchard-sky identity: khula aasmaan, door pedon ki kataar, phal arc me udte hue
    (catch-the-fruit se alag — yahan canopy nahi, horizon hai) */
-.fly{position:absolute;width:152px;height:152px;z-index:6;cursor:pointer}
+.fly{position:absolute;width:152px;height:152px;z-index:6;pointer-events:none}
+#blade{position:absolute;left:0;top:0;width:1280px;height:608px;z-index:9;pointer-events:none;overflow:visible}
+.slash{position:absolute;height:16px;border-radius:999px;z-index:8;pointer-events:none;background:linear-gradient(90deg,transparent,#fff 30%,#bae6fd 55%,#fff 75%,transparent);box-shadow:0 0 24px 6px rgba(186,230,253,.9)}
 .fly img{width:150px;height:150px}
 .half{position:absolute;width:152px;height:152px;z-index:6;pointer-events:none}
 .half img{width:150px;height:150px}
@@ -10,7 +12,7 @@
 .drop{position:absolute;border-radius:50% 50% 60% 60%;z-index:5;pointer-events:none}
 #kg-mascot{width:188px;height:188px;left:2px;bottom:0}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'Fruit Splash',prompt:'Tap the flying fruits!',bg:'bg-sky-clouds.png',total:15,
+KG.init({title:'Fruit Splash',prompt:'Swipe to slice the flying fruits!',bg:'bg-sky-clouds.png',total:15,
  hud:'ribbon',scene:'orchard',mascot:'animals/parrot',finishStyle:'cake'});
 /* Horizon: chhote ped + baad + phool, upar bada khula aasmaan */
 KG.props([
@@ -27,6 +29,10 @@ var JUICE={apple:'#ef4444',banana:'#f59e0b',mango:'#f59e0b',orange:'#fb923c',gra
  strawberry:'#ec4899',watermelon:'#f43f5e',pineapple:'#eab308',pear:'#84cc16',peach:'#fb923c',
  lemon:'#eab308',cherries:'#dc2626'};
 var GRAV=720,fruits=[],fx=[],spawned=0;
+var blade=KG.el('div',null,'<svg width="1280" height="608"><polyline id="trail-glow" fill="none" stroke="rgba(56,189,248,.55)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><polyline id="trail" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',KG.play);
+blade.id='blade';
+var trailEl=blade.querySelector('#trail'),trailGlow=blade.querySelector('#trail-glow');
+var trail=[],bladePrev=null,bladeDown=false,botBusy=false;
 function spawn(){
   if(KG.state.done)return;
   var name=FRUITS[spawned%FRUITS.length];spawned++;
@@ -39,23 +45,26 @@ function spawn(){
     vy:-KG.rand(860,940),
     rot:0,spin:KG.rand(-140,140),hit:false,splatted:false};
   el.style.left=(x-76)+'px';el.style.top='640px';
-  el.addEventListener('pointerdown',function(){splash(f);});
   fruits.push(f);
-  if(KG.params.autoplay)KG.botClick(el,60);
 }
-function splash(f){
-  if(f.hit||KG.state.done)return;
+function splash(f,ang){
+  if(f.hit||KG.state.done||KG.state.score>=15)return;
   f.hit=true;
   KG.addScore();KG.sfx(KG.state.score%2?'pop':'magic');
   KG.burst(f.x,f.y+76+112,26);
-  KG.prompt('Splash! '+KG.state.score+' / 15');
+  KG.prompt('Sliced! '+KG.state.score+' / 15');
+  var sl=KG.el('div','slash',null,KG.play);
+  sl.style.width='340px';sl.style.left=(f.x-170)+'px';sl.style.top=(f.y+68)+'px';
+  sl.style.transform='rotate('+((ang||0)*180/Math.PI)+'deg)';
+  fx.push({el:sl,t:0,kind:'slash'});
   /* Do juicy hisse + ras ki boondein */
   [-1,1].forEach(function(side){
     var h=KG.el('div','half',null,KG.play);
     h.style.width='152px';h.style.height='152px';
     KG.icon('fruits-food',f.name,'',h);
     h.style.clipPath=side<0?'inset(0 50% 0 0)':'inset(0 0 0 50%)';
-    fx.push({el:h,x:f.x,y:f.y,vx:side*190+f.vx,vy:-160,rot:0,spin:side*260,t:0,kind:'half'});
+    var px=-Math.sin(ang||0),py=Math.cos(ang||0);
+    fx.push({el:h,x:f.x,y:f.y,vx:side*210*px+f.vx,vy:-120+side*210*py,rot:f.rot,spin:side*300,t:0,kind:'half'});
   });
   var j=KG.el('div','juice',null,KG.play);
   j.style.background=JUICE[f.name]||'#f59e0b';
@@ -73,15 +82,59 @@ function splash(f){
 function spawnIfNeeded(){
   if(KG.state.done)return;
   var active=fruits.filter(function(f){return !f.hit;}).length;
-  if(KG.state.score+active<15)spawn();
+  if(active<5&&KG.state.score<15)spawn();
 }
 function checkSpawn(){
   if(KG.state.done)return;
   spawnIfNeeded();
-  KG.after(850,spawnIfNeeded);
-  KG.after(1700,checkSpawn);
+  KG.after(375,spawnIfNeeded);
+  KG.after(750,checkSpawn);
+}
+function segDist(px,py,a,b){
+  var dx=b.x-a.x,dy=b.y-a.y,L2=dx*dx+dy*dy||1;
+  var t=Math.max(0,Math.min(1,((px-a.x)*dx+(py-a.y)*dy)/L2));
+  return Math.hypot(px-(a.x+dx*t),py-(a.y+dy*t));
+}
+function bladeMove(x,y){
+  var cur={x:x,y:y};
+  trail.push({x:x,y:y,t:KG.state.time});
+  if(bladePrev&&Math.hypot(x-bladePrev.x,y-bladePrev.y)>16){
+    var ang=Math.atan2(y-bladePrev.y,x-bladePrev.x);
+    fruits.slice().forEach(function(f){
+      if(!f.hit&&segDist(f.x,f.y+76,bladePrev,cur)<124)splash(f,ang);
+    });
+  }
+  bladePrev=cur;
+}
+function playPos(e){var r=KG.play.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*(1280/r.width),y:(e.clientY-r.top)*(608/r.height)};}
+KG.play.addEventListener('pointerdown',function(e){
+  bladeDown=true;var p=playPos(e);bladePrev=null;bladeMove(p.x,p.y);});
+KG.play.addEventListener('pointermove',function(e){
+  if(!bladeDown)return;var p=playPos(e);bladeMove(p.x,p.y);});
+addEventListener('pointerup',function(){bladeDown=false;bladePrev=null;});
+/* Bot: phal ke apex par asli swipe — cursor blade trail ke saath kaat-ta hai */
+function botSwipe(){
+  if(!KG.params.autoplay||botBusy||KG.state.done)return;
+  var f=null;
+  fruits.forEach(function(c){
+    if(!c.hit&&c.vy>-330&&c.vy<310&&c.y<460&&(!f||c.y<f.y))f=c;});
+  if(!f)return;
+  botBusy=true;
+  var dt=0.72; /* approach+swipe: fine aur coarse dono step par line phal se guzre */
+  var cx=f.x+f.vx*dt,cy=f.y+76+f.vy*dt+0.5*GRAV*dt*dt;
+  var dir=f.x<640?1:-1;
+  var pts=[{x:cx-dir*340,y:cy+255+112},{x:cx,y:cy+112},
+           {x:cx+dir*340,y:cy-255+112}];
+  bladePrev=null;
+  KG.botPath(pts,0,300,function(x,y){bladeMove(x,y-112);},
+    function(){botBusy=false;bladePrev=null;});
 }
 KG.onTick(function(dt){
+  botSwipe();
+  trail=trail.filter(function(p){return KG.state.time-p.t<190;});
+  var tp=trail.map(function(p){return p.x.toFixed(0)+','+p.y.toFixed(0);}).join(' ');
+  trailEl.setAttribute('points',tp);trailGlow.setAttribute('points',tp);
   var s=dt/1000;
   fruits=fruits.filter(function(f){
     if(f.hit)return false;
@@ -99,7 +152,10 @@ KG.onTick(function(dt){
   });
   fx=fx.filter(function(p){
     p.t+=dt;
-    if(p.kind==='half'){
+    if(p.kind==='slash'){
+      p.el.style.opacity=String(Math.max(0,1-p.t/300));
+      if(p.t>300){p.el.remove();return false;}
+    }else if(p.kind==='half'){
       p.vy+=900*s;p.x+=p.vx*s;p.y+=p.vy*s;p.rot+=p.spin*s;
       p.el.style.left=(p.x-76)+'px';p.el.style.top=p.y+'px';
       p.el.style.transform='rotate('+p.rot.toFixed(1)+'deg)';

@@ -65,6 +65,10 @@
 .blob .tag{position:absolute;left:0;right:0;bottom:16px;text-align:center;
   font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.55)}
 .blob.kg-correct{outline:8px solid #22c55e!important}
+.blob.kg-dragging{transition:none}
+#pot-wrap.kg-drop-hot{outline:none!important;scale:1.03}
+#pot-wrap.kg-correct{outline:none!important;background:transparent!important}
+#pot .paint-top,#pot .drip{transition:background .55s}
 .blob.kg-wrong{outline:8px solid #f87171!important}
 </style></head><body><script src="../_shared/kids.js"></script><script>
 KG.init({title:'Colour Match',prompt:'Find the colour!',bg:'bg-confetti.png',total:8,
@@ -92,21 +96,32 @@ function newRound(){
   roundEls.forEach(function(e){e.remove();});roundEls=[];
   if(round>=8){KG.finish('Colour superstar!');return;}
   var target=order[round];
-  KG.prompt('Tap '+target.hindi+' / '+target.name+'!');
+  KG.prompt('Drag '+target.hindi+' / '+target.name+' paint into the pot!');
   var wrap=KG.el('div',null,null,KG.play);wrap.id='pot-wrap';roundEls.push(wrap);
   var brush=KG.icon('objects-tools','paintbrush','brush',wrap);
   var drips='';
   [[36,86,34],[104,128,40],[196,74,32],[252,108,36]].forEach(function(d){
     drips+='<div class="drip" style="left:'+d[0]+'px;width:'+d[2]+'px;height:'+d[1]
-      +'px;background:'+target.css+'"></div>';
+      +'px;background:rgba(148,163,184,.35)"></div>';
   });
   var pot=KG.el('div',null,'<div class="body">'+drips
     +'<div class="label"><div class="hi">'+target.hindi+'</div>'
     +'<div class="en">'+target.name+'</div></div></div>'
-    +'<div class="lid-rim"></div><div class="paint-top" style="background:'+target.css+'"></div>',wrap);
+    +'<div class="lid-rim"></div><div class="paint-top" style="background:#cbd5e1"></div>',wrap);
   pot.id='pot';
   var grid=KG.el('div',null,null,KG.play);grid.id='grid';roundEls.push(grid);
   var correctEl=null;
+  function pourBlob(b){
+    /* sahi rang ghada me girta hai: pot bhar jata hai, drips rang jaati hain */
+    locked=true;KG.addScore();round++;
+    b.style.transition='opacity .4s,scale .4s';b.style.opacity='0';b.style.scale='.4';
+    pot.querySelector('.paint-top').style.background=target.css;
+    Array.prototype.forEach.call(pot.querySelectorAll('.drip'),function(d){
+      d.style.background=target.css;});
+    KG.correctFx(wrap);
+    KG.prompt('Yes! '+target.hindi+' / '+target.name+'! Pot bhar gaya!');
+    KG.after(800,newRound);
+  }
   KG.shuffle(COLOURS).forEach(function(col,i){
     var b=KG.el('div','blob','<div class="tag">'+col.name+'</div>',grid);
     b.style.background=col.css;b.style.borderRadius=BLOBS[i];
@@ -114,18 +129,23 @@ function newRound(){
     if(col.name==='Yellow'||col.name==='White')b.querySelector('.tag').style.color='#713f12';
     items.push({el:b,phase:i*0.7});
     if(col===target)correctEl=b;
-    b.onclick=function(){
-      if(locked)return;
-      if(col===target){locked=true;KG.correctFx(b);KG.addScore();round++;
-        KG.prompt('Yes! '+target.hindi+' / '+target.name+'!');KG.after(750,newRound);}
-      else KG.wrongFx(b);
-    };
+    KG.makeDraggable(b,{targets:[{el:wrap,id:'pot'}],snap:300,
+      enabled:function(){return !locked;},
+      onDrop:function(){
+        if(locked)return false;
+        if(col===target){pourBlob(b);return true;}
+        KG.wrongFx(b);KG.wiggle(wrap);
+        KG.prompt('Woh '+col.name+' hai! '+target.hindi+' wala pot me daalo!');
+        return false; /* galat rang wapas shelf par */
+      },
+      onTap:function(){KG.wiggle(b);KG.prompt('Rang ko pakad ke pot tak drag karo!');}});
   });
-  if(KG.params.autoplay)KG.botClick(correctEl,1900);
+  if(KG.params.autoplay)KG.botDrag(correctEl,wrap,1150,function(){pourBlob(correctEl);});
 }
 KG.onTick(function(dt,time){
   items.forEach(function(it){
     if(!document.body.contains(it.el))return;
+    if(it.el.classList.contains('kg-dragging'))return;
     it.el.style.transform='translateY('+(Math.sin(time/620+it.phase)*6)+'px)';
   });
 });

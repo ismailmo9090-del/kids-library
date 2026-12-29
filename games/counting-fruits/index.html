@@ -35,12 +35,31 @@
 .sign::before{left:14px}.sign::after{right:14px}
 .sign.kg-correct{background:#bbf7d0!important;border-color:#16a34a;color:#14532d!important}
 .sign.kg-wrong{background:#fecaca!important}
+#kg-play>.fruit{position:absolute;z-index:5;cursor:grab}
+#kg-play>.fruit::before{content:'';position:absolute;inset:5%;border-radius:50%;
+ background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.92),rgba(254,243,199,.78) 72%,rgba(254,243,199,0));
+ border:4px solid rgba(255,255,255,.85);box-shadow:0 10px 18px rgba(60,30,10,.25)}
+#kg-play>.fruit img{position:relative;z-index:1}
+#kg-play>.fruit.landed{cursor:default}
+#crate.kg-drop-hot{outline:none!important;scale:1.02}
+#crate.kg-drop-hot .rim{box-shadow:0 0 0 7px rgba(34,197,94,.75),0 8px 14px rgba(0,0,0,.22)}
+#kg-play>#count-bubble{position:absolute;left:452px;top:424px;z-index:6;width:150px;height:150px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 34% 28%,#fef9c3,#facc15 62%,#d97706);
+  border:7px solid #fff;box-shadow:0 14px 26px rgba(0,0,0,.28);
+  font-size:78px;font-weight:800;color:#451a03}
+#count-bubble.kg-correct{background:radial-gradient(circle at 34% 28%,#fef9c3,#facc15 62%,#d97706)!important;outline:8px solid #22c55e!important}
+#kg-play>#pile-sign{position:absolute;left:648px;top:466px;z-index:2;
+  background:linear-gradient(180deg,#b45309,#92400e);border:5px solid #fef3c7;border-radius:16px;
+  color:#fef3c7;font-size:30px;font-weight:800;padding:5px 20px;transform:rotate(-2deg);
+  box-shadow:0 8px 0 rgba(0,0,0,.22)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'Counting Fruits',prompt:'Count the fruits!',bg:'bg-farm.png',total:6,
+KG.init({title:'Counting Fruits',prompt:'Count the fruits!',bg:'bg-farm.png',total:4,
   hud:'wood',scene:'orchard',mascot:'animals/rabbit',finishStyle:'garden'});
 KG.props([
-  {cat:'nature',icon:'red-flower',x:70,y:430,w:120,opacity:.95},
-  {cat:'nature',icon:'yellow-flower',x:216,y:478,w:100,opacity:.95},
+  {cat:'nature',icon:'oak-tree',x:-14,y:-8,w:252,opacity:.95},
+  {cat:'nature',icon:'red-flower',x:70,y:520,w:104,opacity:.95},
+  {cat:'nature',icon:'yellow-flower',x:250,y:536,w:92,opacity:.95},
 ]);
 KG.setScore(0);
 var FRUITS=[['apple','Apples'],['banana','Bananas'],['grapes','Grapes'],['strawberry','Strawberries'],['orange','Oranges'],['mango','Mangoes'],['pear','Pears'],['lemon','Lemons']];
@@ -48,56 +67,74 @@ var round=0,locked=false,items=[],roundEls=[];
 function newRound(){
   locked=false;items=[];
   roundEls.forEach(function(e){e.remove();});roundEls=[];
-  if(round>=6){KG.finish('Super counting!');return;}
-  var fruit=fruitOrder[round],n=KG.int(2,10);
-  KG.prompt('How many '+fruit[1]+'?');
+  if(round>=4){KG.finish('Super counting!');return;}
+  var fruit=fruitOrder[round];
+  /* level tier ke hisaab se ginti: chhote bacche 2-5, bade 4-8 */
+  var n=KG.int(1+KG.params.level,4+KG.params.level);
+  var counted=0;
+  KG.prompt('Drag the '+fruit[1]+' into the crate, one by one!');
   var crate=KG.el('div',null,'<div class="back"></div><div class="hay"></div><div class="rim"></div>'
     +'<div class="post l"></div><div class="post r"></div>',KG.play);
   crate.id='crate';roundEls.push(crate);
-  /* fruits piled inside the crate, big enough to count one by one */
-  var size=(n<=5)?184:144,slots=[];
-  if(n<=5){
-    var x0=(760-(n-1)*172-size)/2;
-    for(var c=0;c<n;c++)slots.push({x:x0+c*172+KG.int(-8,8),y:112+KG.int(-14,14)});
-  }else{
-    for(var r=0;r<2;r++)for(var c2=0;c2<5;c2++)
-      slots.push({x:46+c2*144+KG.int(-10,10),y:36+r*158+KG.int(-8,8),row:r});
-    slots=KG.shuffle(slots).slice(0,n).sort(function(a,b){return a.row-b.row||a.x-b.x;});
+  var sign=KG.el('div',null,fruit[1],KG.play);sign.id='pile-sign';roundEls.push(sign);
+  var bubble=KG.el('div',null,'0',KG.play);bubble.id='count-bubble';roundEls.push(bubble);
+  /* crate ke andar landing slots (play coords: crate left408 top36) */
+  var size=136,cols=Math.ceil(n/2),slots=[];
+  for(var i=0;i<n;i++){
+    var col=i%cols,rowI=Math.floor(i/cols);
+    slots.push({x:408+(760-cols*158)/2+col*158+11,y:36+46+rowI*146});
+  }
+  /* orchard pile: ped ke neeche 2 column me phal */
+  var pile=[];
+  for(var j=0;j<n;j++)pile.push({x:40+(j%2)*164+KG.int(-7,7),y:26+Math.floor(j/2)*140+KG.int(-6,6)});
+  pile=KG.shuffle(pile);
+  function landFruit(f){
+    if(f.dataset.landed||locked)return;
+    f.dataset.landed='1';f.classList.add('landed');
+    var slot=slots[counted];counted++;
+    f.style.left=slot.x+'px';f.style.top=slot.y+'px';f.style.transform='';
+    f.querySelector('.badge').textContent=String(counted);
+    f.classList.add('counted');
+    bubble.textContent=String(counted);
+    KG.sfx('pop');
+    var c={x:slot.x+size/2,y:slot.y+size/2+70};
+    KG.ring(c.x,c.y,'#22c55e');KG.sparkleBurst(c.x,c.y-40,5);
+    if(bubble.animate)try{bubble.animate([{scale:'1'},{scale:'1.22',offset:.4},{scale:'1'}],
+      {duration:420,easing:'ease-out'});}catch(e){}
+    if(counted>=n){
+      locked=true;KG.correctFx(bubble);KG.addScore();round++;
+      KG.prompt('Yes! '+n+' '+fruit[1]+'! Gin liya!');
+      KG.after(900,newRound);
+    }else{
+      KG.prompt(counted+'! Aur drag karo... kul kitne honge?');
+    }
   }
   var fruitEls=[];
-  slots.forEach(function(p,i){
-    var f=KG.el('div','fruit',null,crate);
+  pile.forEach(function(p,i){
+    var f=KG.el('div','fruit',null,KG.play);
     f.style.left=p.x+'px';f.style.top=p.y+'px';
     f.style.width=f.style.height=size+'px';
     KG.icon('fruits-food',fruit[0],'',f);
-    KG.el('div','badge',String(i+1),f);
-    fruitEls.push(f);
+    KG.el('div','badge','?',f);
+    roundEls.push(f);fruitEls.push(f);
     items.push({el:f,x:p.x,y:p.y,phase:KG.rand(0,6.28)});
+    KG.makeDraggable(f,{targets:[{el:crate,id:'crate'}],snap:330,
+      enabled:function(){return !locked&&!f.dataset.landed;},
+      onDrop:function(){landFruit(f);return true;},
+      onMiss:function(){KG.prompt('Phal ko crate ke andar chhodo!');},
+      onTap:function(){KG.wiggle(f);KG.prompt('Phal pakad ke crate tak drag karo!');}});
   });
-  fruitEls.forEach(function(f,i){
-    KG.after(450+i*240,function(){if(document.body.contains(f)){f.classList.add('counted');KG.sfx('click');}});
-  });
-  var opts=[n];
-  while(opts.length<4){var v=KG.int(Math.max(1,n-3),n+3);if(opts.indexOf(v)<0)opts.push(v);}
-  opts=KG.shuffle(opts);
-  var row=KG.el('div',null,null,KG.play);row.id='options';roundEls.push(row);
-  var correctEl=null;
-  opts.forEach(function(v){
-    var b=KG.el('div','sign',String(v),row);
-    if(v===n)correctEl=b;
-    b.onclick=function(){
-      if(locked)return;
-      if(v===n){locked=true;KG.correctFx(b);KG.addScore();round++;
-        KG.prompt('Yes! '+n+' '+fruit[1]+'!');KG.after(900,newRound);}
-      else KG.wrongFx(b);
-    };
-  });
-  if(KG.params.autoplay)KG.botClick(correctEl,3000);
+  if(KG.params.autoplay){
+    fruitEls.forEach(function(f,i){
+      KG.botDrag(f,crate,i===0?900:60,function(){landFruit(f);});
+    });
+  }
 }
 var fruitOrder=KG.sample(FRUITS,6);
 KG.onTick(function(dt,time){
   items.forEach(function(it){
     if(!document.body.contains(it.el))return;
+    if(it.el.dataset.landed||it.el.classList.contains('kg-dragging'))return;
     it.el.style.top=(it.y+Math.sin(time/700+it.phase)*6)+'px';
   });
 });

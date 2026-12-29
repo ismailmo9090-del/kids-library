@@ -17,6 +17,10 @@
  box-shadow:0 10px 0 rgba(0,0,0,.28),inset 0 0 0 3px #bbf7d0;
  transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
 .opt:hover{transform:translateY(-6px) scale(1.03)}
+.opt.kg-dragging{transition:none}
+.opt.kg-dragging:after{opacity:0}
+.hero.kg-correct{outline:none!important;background:transparent!important}
+.hero.kg-drop-hot{outline:none!important;scale:1.03}
 .opt:after{content:'';position:absolute;left:50%;bottom:-36px;width:16px;height:36px;margin-left:-8px;
  background:linear-gradient(90deg,#94a3b8,#64748b);border-radius:0 0 6px 6px}
 .opt img{width:116px;height:116px;object-fit:contain;pointer-events:none}
@@ -53,21 +57,21 @@ function buildRound(type){
   if(type==='name'){
     answer=KG.pick(ALL);
     return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ALL.filter(function(v){return v!==answer;}),3))),
-      prompt:'Name it!',heroCat:'vehicles',heroIcon:answer,heroCue:'? ? ?'};
+      prompt:'Name it! Drag the right sign up!',heroCat:'vehicles',heroIcon:answer,heroCue:'? ? ?'};
   }
   if(type==='flies'){
     answer=KG.pick(FLIES);
     return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD.concat(WATER),3))),
-      prompt:'Which one flies?',heroCat:'nature-weather',heroIcon:'cloud',heroCue:'Sky mein?'};
+      prompt:'Which one flies? Drag it to the sky!',heroCat:'nature-weather',heroIcon:'cloud',heroCue:'Sky mein?'};
   }
   if(type==='water'){
     answer=KG.pick(WATER);
     return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD.concat(FLIES),3))),
-      prompt:'Which one goes on water?',heroCat:'nature-weather',heroIcon:'wave',heroCue:'Paani mein?'};
+      prompt:'Which one goes on water? Drag it up!',heroCat:'nature-weather',heroIcon:'wave',heroCue:'Paani mein?'};
   }
   answer=KG.pick(SIREN);
   return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD,3))),
-    prompt:'Siren wala kaun?',heroCat:'shapes-symbols',heroIcon:'bell',heroCue:'Siren?'};
+    prompt:'Siren wala kaun? Drag it up!',heroCat:'shapes-symbols',heroIcon:'bell',heroCue:'Siren?'};
 }
 var rounds=[];for(var i=0;i<6;i++){round=i;rounds.push(buildRound(types[i]));}round=0;
 function showRound(){
@@ -82,22 +86,32 @@ function showRound(){
     KG.el('div','nm',VEHICLES[v][0],c);
     KG.el('div','hi',VEHICLES[v][1],c);
     if(v===answer)correctEl=c;
-    c.addEventListener('click',function(){choose(c,v,r);});
+    KG.makeDraggable(c,{targets:[{el:hero,id:'hero'}],snap:290,
+      enabled:function(){return !lock;},
+      onDrop:function(){
+        if(lock)return false;
+        if(v!==answer){KG.wrongFx(c);
+          KG.prompt('Try again! Socho socho, sahi board drag karo...');
+          return false;} /* galat board wapas khambe par */
+        choose(c,v,r);return true;
+      },
+      onTap:function(){KG.wiggle(c);KG.prompt('Board ko pakad ke upar drag karo!');}});
   });
   KG.sfx('whoosh');
-  if(KG.params.autoplay)KG.botClick(correctEl,2100);
+  if(KG.params.autoplay)KG.botDrag(correctEl,hero,1500,function(){choose(correctEl,answer,r);});
 }
 function choose(c,v,r){
   if(lock)return;
-  if(v!==answer){KG.wrongFx(c);KG.prompt('Try again! Socho socho...');return;}
-  lock=true;KG.correctFx(c);KG.addScore();
+  lock=true;KG.correctFx(hero);KG.addScore();
+  /* board upar pahunch ke number plate me badal jata hai */
+  c.style.transition='opacity .45s,scale .45s';c.style.opacity='0';c.style.scale='.55';
   heroIcon.src=KG.iconSrc('vehicles',answer);
   cue.textContent=VEHICLES[answer][0]+'!';
   KG.prompt('Yes! '+VEHICLES[answer][0]+' - '+VEHICLES[answer][1]+'!');
   KG.wiggle(hero);
   var ctr=KG.centerOf(hero);KG.burst(ctr.x,ctr.y,28);
   round++;
-  KG.after(1700,function(){
+  KG.after(1450,function(){
     if(round>=6)KG.finish('Vehicle expert! Vroom vroom!');else showRound();
   });
 }

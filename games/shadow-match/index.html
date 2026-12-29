@@ -20,8 +20,11 @@
 .opt img{width:104px;height:104px;object-fit:contain;pointer-events:none}
 .opt.kg-correct{outline:none!important;box-shadow:0 0 0 9px #22c55e,0 12px 0 rgba(124,45,18,.35)}
 .opt.kg-wrong{outline:none!important;box-shadow:0 0 0 9px #f87171,0 12px 0 rgba(124,45,18,.35)}
+.opt.kg-dragging{transition:none}
+.opt{cursor:grab}
+.hero.kg-correct{outline:none!important;background:none!important}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'Shadow Match',prompt:'Whose shadow is this?',bg:'bg-sunset.png',total:6,
+KG.init({title:'Shadow Match',prompt:'Drag the animal onto its shadow!',bg:'bg-sunset.png',total:6,
   hud:'minimal',scene:'shadow',mascot:'none',finishStyle:'stars'});
 var POOL=[
  ['animals','elephant','Elephant'],['animals','giraffe','Giraffe'],['animals','penguin','Penguin'],
@@ -32,41 +35,80 @@ var POOL=[
  ['vehicles','aeroplane','Aeroplane'],['vehicles','helicopter','Helicopter'],['vehicles','bicycle','Bicycle'],
  ['vehicles','tractor','Tractor'],['vehicles','rocket','Rocket'],['vehicles','ship','Ship'],
  ['vehicles','sailboat','Sailboat'],['vehicles','train','Train']];
-var rounds=KG.sample(POOL,6),round=0,lock=false,correctEl=null,answer=null;
+var rounds=KG.sample(POOL,6),round=0,lock=false,correctEl=null,answer=null,sinkAnim=null;
 KG.el('div','glow',null,KG.play);
 var hero=KG.el('div','hero',null,KG.play);
 var big=KG.icon('animals','elephant','shadow kg-bob',hero);
 KG.el('div','hero-shadow',null,hero);
 var nameEl=KG.el('div','name','?',hero);
 var opts=KG.el('div','opts',null,KG.play);
+/* Dragged disc ko flex se nikaal kar play par absolute rakho, taaki
+   shadow ke center tak sikud kar ghul sake. */
+function placeAt(el){
+  var c=KG.centerOf(el),w=el.offsetWidth,h=el.offsetHeight;
+  KG.play.appendChild(el);
+  el.style.position='absolute';el.style.width=w+'px';el.style.height=h+'px';
+  el.style.left=(c.x-w/2)+'px';el.style.top=(c.y-112-h/2)+'px';
+  el.style.transform='';el.style.zIndex=40;
+  return{x:c.x,y:c.y-112,w:w,h:h};
+}
 function showRound(){
-  lock=false;answer=rounds[round];
-  KG.prompt('Whose shadow is this?');
+  lock=false;sinkAnim=null;answer=rounds[round];
+  KG.prompt('Drag the right one onto the shadow!');
   big.src=KG.iconSrc(answer[0],answer[1]);big.alt='shadow';
   big.classList.add('shadow');nameEl.textContent='?';
   opts.innerHTML='';
+  /* pichle round ka ghula hua disc saaf karo */
+  var old=KG.play.querySelector('.opt.sunk');if(old)old.remove();
   var sameCat=POOL.filter(function(p){return p[0]===answer[0]&&p[1]!==answer[1];});
   var choices=KG.shuffle([answer].concat(KG.sample(sameCat,3)));
   choices.forEach(function(p){
     var c=KG.el('div','opt',null,opts);
     KG.icon(p[0],p[1],'',c);
     if(p[1]===answer[1])correctEl=c;
-    c.addEventListener('click',function(){choose(c,p);});
+    KG.makeDraggable(c,{targets:[{el:big,id:'shadow'}],snap:250,
+      enabled:function(){return!lock;},
+      onDrop:function(){
+        if(p[1]!==answer[1]){
+          KG.wrongFx(c);KG.prompt('No... shape phir dekho! Ye parchaai nahi hai!');
+          return false; /* galat janwar shadow se wapas spring karega */
+        }
+        commitMatch(c);return true;
+      },
+      onTap:function(){KG.wiggle(c);KG.prompt('Utha kar parchaai par drag karo!');},
+      onMiss:function(){KG.prompt('Parchaai ke upar chhodo!');}});
   });
   KG.sfx('whoosh');
-  if(KG.params.autoplay)KG.botClick(correctEl,2100);
+  if(KG.params.autoplay)KG.botDrag(correctEl,big,600,function(){commitMatch(correctEl);});
 }
-function choose(c,p){
-  if(lock)return;
-  if(p[1]!==answer[1]){KG.wrongFx(c);KG.prompt('No... shape phir dekho!');return;}
-  lock=true;KG.correctFx(c);KG.addScore();
+function commitMatch(c){
+  if(lock)return;lock=true;
+  var from=placeAt(c);c.classList.add('sunk');
+  var tc=KG.centerOf(big);
+  sinkAnim={el:c,t:0,fx:from.x,fy:from.y,tx:tc.x,ty:tc.y-112,w:from.w,h:from.h};
+  KG.sfx('whoosh');
+}
+function reveal(){
+  sinkAnim=null;
   big.classList.remove('shadow');nameEl.textContent=answer[2]+'!';
   KG.prompt('Yes! It is a '+answer[2]+'!');KG.sfx('magic');
+  KG.correctFx(hero);KG.addScore();
   var ctr=KG.centerOf(hero);KG.burst(ctr.x,ctr.y,30);
   round++;
-  KG.after(1700,function(){
+  KG.after(1200,function(){
     if(round>=6)KG.finish('Shadow detective! Bahut badhiya!');else showRound();
   });
 }
+KG.onTick(function(dt){
+  if(!sinkAnim)return;
+  sinkAnim.t+=dt;var k=Math.min(1,sinkAnim.t/560),e=1-Math.pow(1-k,3);
+  var x=sinkAnim.fx+(sinkAnim.tx-sinkAnim.fx)*e;
+  var y=sinkAnim.fy+(sinkAnim.ty-sinkAnim.fy)*e;
+  sinkAnim.el.style.left=(x-sinkAnim.w/2)+'px';
+  sinkAnim.el.style.top=(y-sinkAnim.h/2)+'px';
+  sinkAnim.el.style.transform='scale('+(1-k*0.72).toFixed(3)+')';
+  sinkAnim.el.style.opacity=String(1-k);
+  if(k>=1)reveal();
+});
 showRound();
 </script></body></html>

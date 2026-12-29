@@ -23,8 +23,12 @@
  radial-gradient(circle 7px at 62% 24%,rgba(69,26,3,.45) 62%,transparent 63%),
  radial-gradient(ellipse at 50% 22%,#b45309,#78350f 72%);
  box-shadow:inset 0 6px 0 rgba(255,255,255,.20)}
+.hole{cursor:default}
+.hammer{position:absolute;width:140px;height:140px;z-index:40;pointer-events:none;transform-origin:50% 92%;filter:drop-shadow(0 16px 14px rgba(69,26,3,.4))}
+.hammer img{width:140px;height:140px;object-fit:contain}
+#kg-play{cursor:none}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'Whack-a-Hamster',prompt:'Tap the hamster!',bg:'bg-sky-clouds.png',total:12,
+KG.init({title:'Whack-a-Hamster',prompt:'Hammer ghumao, hamster ko bonk karo!',bg:'bg-sky-clouds.png',total:12,
  hud:'wood',scene:'field',mascot:'none',finishStyle:'trophy'});
 var holes=[],CHEERS=['Wah!','Super!','Bahut badhiya!','Yes!','Shabash!'];
 KG.el('div','field',null,KG.play);
@@ -42,13 +46,21 @@ for(var r=0;r<3;r++)for(var c=0;c<3;c++){
     KG.el('div','pit',null,h);
     KG.el('div','lip',null,h);
     holes.push({el:h,cx:95+c*380+165,cy:10+r*196+72});
-    h.addEventListener('click',function(){hit(idx);});
   })(r*3+c);
 }
 var moleEl=KG.el('div','mole',null,holes[4].el);
 moleEl.style.width='196px';moleEl.style.height='196px';
 KG.icon('animals','hamster','',moleEl);
 moleEl.style.transform='translateY(205px)';
+/* Physical core: bada hammer pointer ke saath ghoomta hai, dabane par
+   swing hokar hamster ke sir par padta hai — timing hi khel hai. */
+var hammer=KG.el('div','hammer',null,KG.play);
+KG.icon('objects-tools','hammer','',hammer);
+var hammerX=640,hammerY=300,swingT=-1;
+function placeHammer(){
+  hammer.style.left=(hammerX-46)+'px';hammer.style.top=(hammerY-118)+'px';
+}
+placeHammer();
 var active=-1,spawnAt=-9999,hitDone=true,hitAt=0,lastHole=-1;
 function spawn(){
   if(KG.state.done||KG.state.score>=12)return;
@@ -60,21 +72,58 @@ function spawn(){
   holes[idx].el.appendChild(holes[idx].el.querySelector('.lip'));
   moleEl.style.opacity='1';
   KG.sfx('whoosh');
-  if(KG.params.autoplay)KG.botClick(moleEl,150);
+  if(KG.params.autoplay){
+    /* Bot hammer ko hamster tak le jaakar swing karta hai */
+    var hx=holes[idx].cx,hy=holes[idx].cy+112;
+    KG.botPath([{x:hammerX,y:hammerY+112},{x:hx,y:hy}],60,380,
+      function(x,y){hammerX=x;hammerY=y-112;placeHammer();},
+      function(){swingAt(hx,hy-112);});
+  }
   KG.after(2000,spawn);
 }
-function hit(idx){
-  if(idx!==active||hitDone||KG.state.done)return;
+function swingAt(x,y){
+  hammerX=x;hammerY=y;placeHammer();
+  swingT=0;KG.sfx('whoosh');
+  if(active<0||hitDone||KG.state.done)return;
   var age=KG.state.time-spawnAt;
-  if(age>1450)return;
-  hitDone=true;hitAt=KG.state.time;
-  KG.addScore();KG.sfx('ding');
-  KG.burst(holes[idx].cx,holes[idx].cy+112,24);
-  KG.prompt(KG.pick(CHEERS)+' '+KG.state.score+' / 12');
-  if(KG.state.score>=12)KG.after(850,function(){KG.finish('Hamster tap champion!');});
+  var dist=Math.hypot(holes[active].cx-x,holes[active].cy-y);
+  if(age<=1500&&dist<185){
+    hitDone=true;hitAt=KG.state.time;
+    KG.addScore();KG.sfx('ding');
+    KG.burst(holes[active].cx,holes[active].cy+112,26);
+    KG.ring(holes[active].cx,holes[active].cy+112,'#f59e0b');
+    KG.sparkleBurst(holes[active].cx,holes[active].cy+60,8);
+    KG.prompt('BONK! '+KG.pick(CHEERS)+' '+KG.state.score+' / 12');
+    if(KG.state.score>=12)KG.after(850,function(){KG.finish('Hamster bonk champion!');});
+  }else{
+    KG.sfx('boing');
+    KG.prompt('Miss! Hamster nikalte hi bonk karo!');
+  }
 }
-moleEl.addEventListener('click',function(){hit(active);});
+KG.play.addEventListener('pointermove',function(e){
+  if(KG.params.autoplay)return;
+  var r=KG.play.getBoundingClientRect(),k=1280/r.width;
+  hammerX=(e.clientX-r.left)*k;hammerY=(e.clientY-r.top)*k;
+  placeHammer();
+});
+KG.play.addEventListener('pointerdown',function(e){
+  if(KG.params.autoplay)return;
+  var r=KG.play.getBoundingClientRect(),k=1280/r.width;
+  swingAt((e.clientX-r.left)*k,(e.clientY-r.top)*k);
+});
 KG.onTick(function(dt,time){
+  /* hammer swing: peeche uthna, zor se girna, wapas aana */
+  if(swingT>=0){
+    swingT+=dt;var k=Math.min(1,swingT/420);
+    var ang;
+    if(k<0.32)ang=24-(k/0.32)*62;              /* wind-up peeche */
+    else if(k<0.52)ang=-38+((k-0.32)/0.20)*74; /* zor se neeche */
+    else ang=36-(k-0.52)/0.48*12;              /* wapas idle */
+    hammer.style.transform='rotate('+ang.toFixed(1)+'deg)';
+    if(k>=1){swingT=-1;hammer.style.transform='rotate(24deg)';}
+  }else{
+    hammer.style.transform='rotate('+(24+Math.sin(time/640)*4).toFixed(1)+'deg)';
+  }
   if(active<0)return;
   var age=time-spawnAt,y;
   if(hitDone&&KG.state.score>0&&hitAt>=spawnAt){
@@ -83,7 +132,7 @@ KG.onTick(function(dt,time){
     moleEl.style.opacity=String(1-hk*0.5);
     return;
   }
-  if(age<210){var k=age/210;y=205-(205-4)*(1-Math.pow(1-k,3));}
+  if(age<210){var kk=age/210;y=205-(205-4)*(1-Math.pow(1-kk,3));}
   else if(age<1300){y=4+Math.sin(time/130)*5;}
   else if(age<1520){var k2=(age-1300)/220;y=4+(205-4)*k2*k2;}
   else y=205;

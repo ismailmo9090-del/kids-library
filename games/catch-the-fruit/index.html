@@ -37,8 +37,9 @@
  border-radius:50%;background:rgba(20,83,45,.35)}
 .fruit{position:absolute;width:132px;height:132px;z-index:6}
 .fruit img{width:130px;height:130px}
+.basket{cursor:grab;transform-origin:50% 88%}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'Catch the Fruit',prompt:'Move the basket!',bg:'bg-sky-clouds.png',total:10,
+KG.init({title:'Catch the Fruit',prompt:'Basket drag karo, phal pakdo!',bg:'bg-sky-clouds.png',total:10,
  hud:'minimal',scene:'orchard',mascot:'none',finishStyle:'garden'});
 var FRUITS=['apple','banana','mango','orange','grapes','strawberry','pineapple','pear','peach','lemon','cherries','kiwi'];
 KG.el('div','canopy',null,KG.play);
@@ -53,7 +54,7 @@ KG.props([
 var basketEl=KG.el('div','basket',null,KG.play);
 basketEl.innerHTML='<div class="shadow"></div><div class="handle"></div><div class="pile"></div><div class="body"></div><div class="rim"></div>';
 var pileEl=basketEl.querySelector('.pile');
-var basketX=640,targetX=640,lastFruit='';
+var basketX=640,targetX=640,lastFruit='',basketSquash=0,tilt=0;
 var fruit=null;
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function spawn(){
@@ -64,31 +65,66 @@ function spawn(){
   var el=KG.el('div','fruit',null,KG.play);
   el.style.width='132px';el.style.height='132px';
   KG.icon('fruits-food',name,'',el);
-  fruit={el:el,name:name,baseX:KG.rand(190,1090),x:0,y:30,vy:KG.rand(248,274),mode:'fall',t:0,phase:KG.rand(0,6.28)};
+  fruit={el:el,name:name,baseX:KG.rand(200,1080),x:0,y:16,vy:KG.rand(196,222),mode:'fall',t:0,phase:KG.rand(0,6.28)};
   fruit.x=fruit.baseX;
-  KG.prompt('Catch the '+cap(name)+'!');
-  if(KG.params.autoplay)KG.botClick(basketEl,850);
+  KG.prompt('Catch the '+cap(name)+'! Basket uske neeche le jao!');
+  KG.sfx('whoosh');
+  if(KG.params.autoplay){
+    /* Bot cursor basket ko pakad kar girte phal ke neeche steer karta hai */
+    var f=fruit;
+    KG.botPath([{x:basketX,y:478+112},{x:f.baseX,y:478+112}],40,980,
+      function(x){if(fruit===f&&f.mode==='fall')targetX=f.x;},
+      function(){if(fruit===f&&f.mode==='fall')targetX=f.x;});
+  }
 }
 function placeBasket(){
   basketEl.style.left=(basketX-142)+'px';
   basketEl.style.top='340px';
 }
 placeBasket();
-KG.play.addEventListener('pointermove',function(e){
-  if(KG.params.autoplay)return;
+/* Physical core: basket drag karo ya arrow keys dabao — basket sach me
+   left-right daudti hai, jhukti hai, phal usi me girta hai. */
+var dragging=false,keys={};
+function pointerToX(e){
   var r=KG.play.getBoundingClientRect();
-  targetX=(e.clientX-r.left)*1280/r.width;
-});
+  return (e.clientX-r.left)*1280/r.width;
+}
 KG.play.addEventListener('pointerdown',function(e){
   if(KG.params.autoplay)return;
-  var r=KG.play.getBoundingClientRect();
-  targetX=(e.clientX-r.left)*1280/r.width;
+  dragging=true;targetX=pointerToX(e);KG.sfx('click');
+});
+KG.play.addEventListener('pointermove',function(e){
+  if(KG.params.autoplay||!dragging)return;
+  targetX=pointerToX(e);
+});
+addEventListener('pointerup',function(){dragging=false;});
+addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=true;
+});
+addEventListener('keyup',function(e){
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;
 });
 KG.onTick(function(dt,time){
-  if(KG.params.autoplay&&fruit&&fruit.mode==='fall')targetX=fruit.x;
-  var dx=targetX-basketX,maxStep=1050*dt/1000;
-  basketX+=Math.max(-maxStep,Math.min(maxStep,dx));
+  if(!KG.params.autoplay){
+    if(keys.left)targetX-=980*dt/1000;
+    if(keys.right)targetX+=980*dt/1000;
+    targetX=Math.max(152,Math.min(1128,targetX));
+  }
+  var dx=targetX-basketX,maxStep=1280*dt/1000;
+  var step=Math.max(-maxStep,Math.min(maxStep,dx));
+  basketX+=step;
   basketX=Math.max(152,Math.min(1128,basketX));
+  /* daudte hue basket jhukti hai, phal girne par dabti-uchhalti hai */
+  tilt+=((Math.max(-9,Math.min(9,step*0.55)))-tilt)*Math.min(1,dt/90);
+  var sq=1;
+  if(basketSquash>0){
+    basketSquash=Math.max(0,basketSquash-dt/520);
+    sq=1-Math.sin((1-basketSquash)*Math.PI)*0.10;
+  }
+  basketEl.style.transform='rotate('+tilt.toFixed(2)+'deg) scale('
+    +(2-sq).toFixed(3)+','+sq.toFixed(3)+')';
   placeBasket();
   if(!fruit)return;
   var f=fruit;
@@ -97,21 +133,23 @@ KG.onTick(function(dt,time){
     f.x=f.baseX+Math.sin(time/340+f.phase)*16;
     f.el.style.left=(f.x-66)+'px';f.el.style.top=f.y+'px';
     f.el.style.transform='rotate('+(Math.sin(time/300+f.phase)*10).toFixed(1)+'deg)';
-    if(f.y>=294&&f.y<=384&&Math.abs(f.x-basketX)<118){
+    if(f.y>=292&&f.y<=392&&Math.abs(f.x-basketX)<126){
       f.mode='caught';f.t=0;f.fromX=f.x;f.fromY=f.y;
+      basketSquash=1;
       KG.addScore();KG.sfx('pop');
       KG.burst(basketX,476,20);
-      KG.prompt('Yummy! '+KG.state.score+' / 10');
-      if(KG.state.score>=10)KG.after(750,function(){KG.finish('Basket full of fruits!');});
-      else KG.after(430,spawn);
+      KG.sparkleBurst(basketX,440,6);
+      KG.prompt('Yummy! Basket me gaya! '+KG.state.score+' / 10');
+      if(KG.state.score>=10)KG.after(800,function(){KG.finish('Basket full of fruits!');});
+      else KG.after(460,spawn);
     }else if(f.y>=452){
       f.mode='splat';f.t=0;f.y=452;KG.sfx('boing');
-      KG.prompt('Oops! Ek aur aayega!');
-      KG.after(620,spawn);
+      KG.prompt('Oops! Basket phal ke neeche le jao!');
+      KG.after(650,spawn);
     }
   }else if(f.mode==='caught'){
     f.t+=dt;var k=Math.min(1,f.t/300);
-    var cx=f.fromX+(basketX-f.fromX)*k,cy=f.fromY+(364-f.fromY)*k;
+    var cx=f.fromX+(basketX-f.fromX)*k,cy=f.fromY+(366-f.fromY)*k;
     f.el.style.left=(cx-66)+'px';f.el.style.top=cy+'px';
     f.el.style.transform='scale('+(1-k*0.66).toFixed(3)+')';
     f.el.style.opacity=String(1-k*0.35);

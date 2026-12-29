@@ -2,7 +2,7 @@
 <title>Akshar Tracing</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 /* Identity: classroom board par bada safed paper, dotted akshar,
    sitara ungli ki tarah path par chalta hai, rang bhar jata hai. Chalk HUD. */
-#paper{position:absolute;left:66px;top:20px;width:716px;height:556px;z-index:3;border-radius:34px;
+#paper{position:absolute;touch-action:none;left:66px;top:20px;width:716px;height:556px;z-index:3;border-radius:34px;
  background:linear-gradient(180deg,#ffffff,#fff7e0);
  border:10px solid var(--kg-accent,#0f766e);
  box-shadow:0 22px 40px rgba(0,0,0,.4),inset 0 0 0 4px #fff;
@@ -12,7 +12,7 @@
 #guide{fill:none;stroke:#c3d2e4;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;
  stroke-dasharray:1 17}
 #fill{fill:none;stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
-.dot{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;z-index:5;
+.dot{position:absolute;pointer-events:none;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;z-index:5;
  background:#fff;border:4px solid #64748b;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,.22)}
 .dot.next{background:#22c55e;border-color:#fff;box-shadow:0 0 0 6px rgba(34,197,94,.4),0 6px 12px rgba(0,0,0,.3)}
 .dot.done{border-color:#fff}
@@ -68,7 +68,7 @@ KG.init({title:T('Trace the Letter','अक्षर बनाओ','Akshar Traci
  prompt:T('Follow the dots with your finger!','उँगली से बिंदुओं पर चलो!','Ungli se dots par chalo!'),
  bg:'bg-classroom-board.png',total:ROUNDS,hud:'chalk',scene:'paint',mascot:'none',finishStyle:'garden'});
 var paper=KG.el('div',null,null,KG.play);paper.id='paper';
-paper.innerHTML='<svg viewBox="0 0 200 250"><path id="guide"></path><path id="fill"></path></svg><div id="dots"></div>';
+paper.innerHTML='<svg viewBox="0 0 200 250"><path id="guide"></path><path id="fill"></path><polyline id="ink" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" opacity=".55"/></svg><div id="dots"></div>';
 var queue=KG.el('div',null,null,paper);queue.id='queue';
 var star=KG.el('img',null,null,paper);star.id='star';star.alt='';
 star.src=KG.iconSrc('nature-weather','star');
@@ -88,7 +88,7 @@ pool=pool.slice(rot).concat(pool.slice(0,rot));
 var rounds=pool.slice(0,ROUNDS),round=0;
 var guide=paper.querySelector('#guide'),fill=paper.querySelector('#fill'),
     dotsG=paper.querySelector('#dots');
-var cur=null,pts=[],dotEls=[],next=0,pathLen=0,lock=true,starPos={x:0,y:0};
+var cur=null,pts=[],dotEls=[],next=0,pathLen=0,lock=true,starPos={x:0,y:0},inkPts=[],finger=null;
 var chips=rounds.map(function(r){return KG.el('div','qchip',r.ch,queue);});
 function toPaper(p){return{x:158+p.x*2,y:24+p.y*2};}
 function moveStar(p,big){
@@ -118,7 +118,6 @@ function showRound(){
     var c=KG.el('div','dot'+(i===0?' next':''),null,dotsG);
     var pp=toPaper(p);c.style.left=pp.x+'px';c.style.top=pp.y+'px';
     if(TIER===3){c.style.width='30px';c.style.height='30px';c.style.margin='-15px 0 0 -15px';}
-    c.addEventListener('click',function(){collect(i);});
     return c;});
   document.getElementById('obj-q').style.display='block';
   document.getElementById('obj-img').style.display='none';
@@ -126,8 +125,19 @@ function showRound(){
   document.getElementById('obj-hi').textContent='';
   KG.prompt(T('Trace letter ','अक्षर बनाओ ','Akshar banao: ')+cur.ch+' ('+(round+1)+' / '+ROUNDS+')');
   moveStar(toPaper(pts[0]),true);
+  inkPts=[];paper.querySelector('#ink').setAttribute('points','');
+  paper.querySelector('#ink').style.stroke=cur.color;
   lock=false;
-  if(KG.params.autoplay)dotEls.forEach(function(d,i){KG.botClick(d,i===0?600:0);});
+  if(KG.params.autoplay){
+    /* Bot ungli ki tarah akshar ke path par chalta hai — wahi traceAt() */
+    var samples=[];
+    for(var si=0;si<=30;si++){
+      var sp=fill.getPointAtLength(pathLen*si/30),pp2=toPaper(sp);
+      samples.push({x:66+pp2.x,y:132+pp2.y});}
+    KG.botPath(samples,500,2700,function(x,y){
+      finger={x:x-66,y:y-132};traceAt(finger);
+    },function(){finger=null;});
+  }
 }
 function collect(i){
   if(lock||KG.state.done||i!==next)return;
@@ -160,21 +170,34 @@ function complete(){
     else showRound();});
 }
 /* manual: ungli/mouse drag karke dots collect karo */
-var dragging=false;
+var dragging=false,lastTrace=null;
 function pointerPos(e){var r=paper.getBoundingClientRect();
   return{x:(e.clientX-r.left)*(716/r.width),y:(e.clientY-r.top)*(556/r.height)};}
-function tryDrag(e){
+function traceAt(p){
   if(lock||KG.state.done||next>=pts.length)return;
-  var p=pointerPos(e),guard=0;
-  while(next<pts.length&&guard++<4){
-    var t=toPaper(pts[next]);
-    if(Math.hypot(p.x-t.x,p.y-t.y)<72)collect(next);else break;
+  /* tez swipe bhi beech ke dots na chhode: segment par sample karo */
+  var from=lastTrace||p,steps=Math.max(1,Math.ceil(Math.hypot(p.x-from.x,p.y-from.y)/22));
+  for(var si=1;si<=steps;si++){
+    var q={x:from.x+(p.x-from.x)*si/steps,y:from.y+(p.y-from.y)*si/steps};
+    inkPts.push(((q.x-158)/2).toFixed(1)+','+((q.y-24)/2).toFixed(1));
+    var guard=0;
+    while(next<pts.length&&guard++<4){
+      var t=toPaper(pts[next]);
+      if(Math.hypot(q.x-t.x,q.y-t.y)<74)collect(next);else break;
+    }
+    if(lock)break;
   }
+  if(inkPts.length>220)inkPts=inkPts.slice(-220);
+  paper.querySelector('#ink').setAttribute('points',inkPts.join(' '));
+  lastTrace=p;
 }
-paper.addEventListener('pointerdown',function(e){dragging=true;tryDrag(e);});
-paper.addEventListener('pointermove',function(e){if(dragging)tryDrag(e);});
-addEventListener('pointerup',function(){dragging=false;});
+paper.addEventListener('pointerdown',function(e){
+  dragging=true;lastTrace=null;finger=pointerPos(e);traceAt(finger);});
+paper.addEventListener('pointermove',function(e){
+  if(dragging){finger=pointerPos(e);traceAt(finger);}});
+addEventListener('pointerup',function(){dragging=false;finger=null;lastTrace=null;});
 KG.onTick(function(){if(!lock&&next<pts.length){
+  if(finger){moveStar(finger,true);return;}
   var t=toPaper(pts[next]);
   star.style.transform='scale('+(1.12+Math.sin(KG.state.time/180)*.16)+') rotate('+(KG.state.time/16%360)+'deg)';
   star.style.left=t.x+'px';star.style.top=(t.y-6+Math.sin(KG.state.time/240)*7)+'px';

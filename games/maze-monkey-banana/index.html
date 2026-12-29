@@ -31,6 +31,7 @@
 .pad-btn:active{transform:translateY(5px);box-shadow:0 4px 0 rgba(154,52,18,.85)}
 .pad-btn .tri{width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;
  border-bottom:34px solid #fff;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.paw{position:absolute;width:26px;height:26px;border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(circle at 40% 35%,#fbbf24,#b45309);opacity:.55;box-shadow:inset 0 -3px 5px rgba(0,0,0,.3)}
 .pad-label{position:absolute;width:300px;text-align:center;font-size:36px;font-weight:800;color:#14532d;
  text-shadow:0 2px 0 rgba(255,255,255,.75)}
 </style></head><body><script src="../_shared/kids.js"></script><script>
@@ -74,7 +75,7 @@ do{
   while(k!=='0,0'){path.unshift(res.prev[k].dir);k=res.prev[k].from;}
 }while((path.length<18||path.length>42)&&tries<300);
 var distToGoal=bfs(cells,COLS-1,ROWS-1).dist;
-KG.init({title:'Monkey Maze',prompt:'Bandar ko kela tak le jao!',bg:'bg-sky-clouds.png',total:path.length,
+KG.init({title:'Monkey Maze',prompt:'Swipe to walk the monkey to the banana!',bg:'bg-sky-clouds.png',total:path.length,
  hud:'minimal',scene:'maze',mascot:'animals/monkey',finishStyle:'garden'});
 KG.el('div','grass',null,KG.play);
 KG.props([{cat:'nature',icon:'purple-flower',x:896,y:492,w:126},{cat:'nature',icon:'yellow-flower',x:1122,y:492,w:126}]);
@@ -110,12 +111,12 @@ KG.icon('fruits-food','banana','',bananaEl);
 var monkeyEl=KG.el('div','monkey',null,KG.play);
 monkeyEl.style.width='150px';monkeyEl.style.height='150px';
 KG.icon('animals','monkey','',monkeyEl);
-var mx=0,my=0,hop=null,shake=0,stepIdx=0;
+var mx=0,my=0,hop=null,shake=0,stepIdx=0,walkQueue=[],face=1,botBusy=false;
 function monkeyPos(cx,cy){return{x:PX+cx*CELL-39,y:PY+cy*CELL-40};}
 function placeMonkey(px,py){monkeyEl.style.left=px+'px';monkeyEl.style.top=py+'px';}
 var p0=monkeyPos(0,0);placeMonkey(p0.x,p0.y);
-var label=KG.el('div','pad-label','Move!',KG.play);
-label.style.left='908px';label.style.top='26px';
+var label=KG.el('div','pad-label','Swipe to walk!',KG.play);
+label.style.left='908px';label.style.width='320px';label.style.top='26px';
 var btns={};
 [['up',0,1006,86],['left',270,892,200],['right',90,1120,200],['down',180,1006,314]]
 .forEach(function(b){
@@ -125,13 +126,19 @@ var btns={};
   btn.addEventListener('click',function(){move(b[0]);});
   btns[b[0]]=btn;
 });
-var stepMs=Math.max(780,Math.min(1250,Math.round(26000/path.length)));
 function botNext(){
-  if(KG.state.done||stepIdx>=path.length)return;
-  KG.botClick(btns[path[stepIdx]],Math.max(60,stepMs-700));
+  if(KG.state.done||stepIdx>=path.length||botBusy)return;
+  botBusy=true;
+  var dir=path[stepIdx],d=DIRS[dir];
+  var cx=PX+mx*CELL+36,cy=PY+my*CELL+36+112,stepped=false;
+  KG.botPath([{x:cx-d.dx*46,y:cy-d.dy*46},{x:cx+d.dx*58,y:cy+d.dy*58},
+              {x:cx+d.dx*118,y:cy+d.dy*118}],0,175,function(x,y,k){
+    if(!stepped&&k>0.42){stepped=true;stepIdx++;move(dir);}
+  },function(){botBusy=false;botNext();});
 }
 function move(dir){
   if(KG.state.done)return;
+  if(hop){if(walkQueue.length<3)walkQueue.push(dir);return;}
   var d=DIRS[dir];
   if(cells[my][mx][d.wall]){
     shake=380;KG.sfx('boing');
@@ -139,8 +146,12 @@ function move(dir){
     return;
   }
   var from=monkeyPos(mx,my);
+  var paw=KG.el('div','paw',null,KG.play);
+  paw.style.left=(PX+mx*CELL+23)+'px';paw.style.top=(PY+my*CELL+30)+'px';
+  KG.after(2600,function(){paw.remove();});
+  if(d.dx)face=d.dx;
   mx+=d.dx;my+=d.dy;
-  hop={t:0,from:from,to:monkeyPos(mx,my)};
+  hop={t:0,from:from,to:monkeyPos(mx,my),dir:dir};
   KG.sfx('pop');
   KG.setScore(path.length-distToGoal[mx+','+my]);
   if(mx===COLS-1&&my===ROWS-1){
@@ -150,19 +161,29 @@ function move(dir){
     KG.after(850,function(){KG.finish('Monkey got the banana!');});
     return;
   }
-  if(KG.params.autoplay){stepIdx++;botNext();}
 }
+var swipeStart=null;
+KG.play.style.touchAction='none';
+KG.play.addEventListener('pointerdown',function(e){swipeStart={x:e.clientX,y:e.clientY};});
+KG.play.addEventListener('pointerup',function(e){
+  if(!swipeStart)return;
+  var dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;
+  if(Math.hypot(dx,dy)<36)return;
+  move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
+});
 document.addEventListener('keydown',function(e){
   var map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
   if(map[e.key])move(map[e.key]);
 });
 KG.onTick(function(dt){
   if(hop){
-    hop.t+=dt;var k=Math.min(1,hop.t/320);
+    hop.t+=dt;var k=Math.min(1,hop.t/300);
     var px=hop.from.x+(hop.to.x-hop.from.x)*k;
-    var py=hop.from.y+(hop.to.y-hop.from.y)*k-Math.sin(k*Math.PI)*18;
+    var py=hop.from.y+(hop.to.y-hop.from.y)*k-Math.abs(Math.sin(k*Math.PI*2))*9;
     placeMonkey(px,py);
-    if(k>=1)hop=null;
+    monkeyEl.style.transform='scaleX('+face+') rotate('+(Math.sin(k*Math.PI*2)*7)+'deg)';
+    if(k>=1){hop=null;monkeyEl.style.transform='scaleX('+face+')';
+      if(walkQueue.length)move(walkQueue.shift());}
   }else if(shake>0){
     shake-=dt;var p=monkeyPos(mx,my);
     placeMonkey(p.x+Math.sin(shake/26)*8,p.y);

@@ -35,6 +35,8 @@
  box-shadow:0 8px 16px rgba(0,0,0,.3)}
 .inst.lit .disc{outline:11px solid #fff;filter:brightness(1.35);
  box-shadow:0 0 70px 20px rgba(255,255,255,.85)}
+#fly-note{position:absolute;width:92px;height:92px;z-index:9;pointer-events:none;margin:-46px 0 0 -46px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45));display:none}
+#beat-ring{position:absolute;border:9px solid #fff;border-radius:50%;z-index:8;pointer-events:none;box-shadow:0 0 0 6px rgba(250,204,21,.85),0 0 34px rgba(250,204,21,.8);display:none}
 .note{position:absolute;width:56px;height:56px;z-index:7;pointer-events:none;margin:-28px 0 0 -28px;
  filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
 #seq-dots{position:absolute;left:0;right:0;top:66px;z-index:6;display:flex;justify-content:center;gap:16px}
@@ -70,7 +72,7 @@ var POOL=[
 var COUNT=[3,4,5][TIER-1],LENS=[[3,4],[3,4,5],[4,5,6]][TIER-1];
 var TOTAL=LENS.reduce(function(a,b){return a+b;},0);
 KG.init({title:T('Play the Band','बाजा बजाओ','Baja Bajao'),
- prompt:T('Listen to the tune, then play it!','धुन सुनो, फिर वही बजाओ!','Dhun suno, phir wahi bajao!'),
+ prompt:T('Listen, then hit each instrument when the note lands!','धुन सुनो, फिर वही बजाओ!','Dhun suno, phir wahi bajao!'),
  bg:'bg-balloons.png',total:TOTAL,hud:'ribbon',scene:'stage',mascot:'none',finishStyle:'fireworks'});
 KG.el('div','spot l',null,KG.play);KG.el('div','spot r',null,KG.play);
 KG.el('div',null,null,KG.play).id='floor';
@@ -117,6 +119,10 @@ var els=insts.map(function(inst,i){
   return e;
 });
 var seq=[],round=0,idx=0,lock=true,dotEls=[];
+var flyNote=KG.el('img',null,null,KG.play);flyNote.id='fly-note';flyNote.alt='';
+flyNote.src=KG.iconSrc('shapes-symbols','musical-note');
+var beatRing=KG.el('div',null,null,KG.play);beatRing.id='beat-ring';
+var BEAT=[880,800,720][TIER-1],landAt=0,noteLive=false,flyId=0;
 function notesFly(e){
   var c=KG.centerOf(e);c.y-=40; /* stage coords -> play coords */
   for(var i=0;i<3;i++)(function(i){
@@ -152,10 +158,39 @@ function playback(){
     });});
   KG.after(620+seq.length*660+320,function(){
     lock=false;idx=0;showDots('play');
-    KG.prompt(T('Your turn! Play the same tune!','अब तुम्हारी बारी! वही धुन बजाओ!','Ab tumhari baari! Wahi dhun bajao!'));
-    if(KG.params.autoplay)seq.forEach(function(p){KG.botClick(els[p],140);});
+    KG.prompt(T('Hit the instrument when the note lands!','नोट उतरे तभी बाजा बजाओ!','Note utre tabhi baja bajao!'));
+    flyNext();
   });
 }
+function flyNext(){
+  if(KG.state.done||idx>=seq.length)return;
+  flyId++;var myFly=flyId;
+  landAt=KG.state.time+BEAT;noteLive=true;
+  flyNote.style.display='block';beatRing.style.display='block';
+  if(KG.params.autoplay){
+    /* bot beat par hit karta hai: click landAt par pahunche */
+    KG.botClick(els[seq[idx]],Math.max(0,BEAT-480));
+  }
+  KG.after(BEAT+560,function(){
+    if(noteLive&&myFly===flyId&&!lock&&!KG.state.done){
+      KG.prompt(T('Again! Hit it when the note lands!','फिर से! नोट उतरे तभी बजाओ!','Phir se! Note utre tabhi bajao!'));
+      flyNext();
+    }});
+}
+KG.onTick(function(){
+  if(!noteLive)return;
+  var target=KG.centerOf(els[seq[idx]]);target.y-=112;
+  var k=Math.max(0,Math.min(1,1-(landAt-KG.state.time)/BEAT));
+  var sx=640,sy=86;
+  var x=sx+(target.x-sx)*k,y=sy+(target.y-sy)*k-Math.sin(k*Math.PI)*70;
+  flyNote.style.left=x+'px';flyNote.style.top=y+'px';
+  var pulse=k>0.82?1+Math.sin((k-0.82)/0.18*Math.PI)*0.35:0.8+k*0.25;
+  flyNote.style.transform='rotate('+Math.sin(k*9)*16+'deg) scale('+pulse+')';
+  var rs=330-150*k;
+  beatRing.style.width=rs+'px';beatRing.style.height=rs+'px';
+  beatRing.style.left=(target.x-rs/2)+'px';beatRing.style.top=(target.y-rs/2)+'px';
+  beatRing.style.opacity=String(0.35+0.65*k);
+});
 function startRound(r){
   round=r;seq=[];
   for(var i=0;i<LENS[r];i++)seq.push(KG.int(0,COUNT-1));
@@ -163,9 +198,18 @@ function startRound(r){
 }
 function press(i){
   if(lock||KG.state.done)return;
+  if(i===seq[idx]&&noteLive&&KG.state.time<landAt-380){
+    playInst(i,300);KG.wiggle(els[i]);
+    KG.prompt(T('Wait... hit when the note lands!','रुको... नोट उतरने पर बजाओ!','Ruko... note utarne par bajao!'));
+    return;
+  }
   playInst(i,380);
   if(i===seq[idx]){
+    var perfect=Math.abs(KG.state.time-landAt)<190;
+    noteLive=false;flyId++;flyNote.style.display='none';beatRing.style.display='none';
+    if(perfect)KG.prompt(T('Perfect beat!','एकदम सही ताल!','Ekdum sahi taal!'));
     idx++;KG.addScore();KG.sfx('pop');showDots('play');
+    if(idx<seq.length)KG.after(240,flyNext);
     if(idx>=seq.length){
       lock=true;KG.sfx('cheer');
       els.forEach(function(e,j){KG.after(j*130,function(){playInst(j,420);});});
@@ -176,7 +220,9 @@ function press(i){
         else startRound(round+1);});
     }
   }else{
-    lock=true;KG.wrongFx(els[i]);
+    lock=true;noteLive=false;flyId++;
+    flyNote.style.display='none';beatRing.style.display='none';
+    KG.wrongFx(els[i]);
     KG.setScore(KG.state.score-idx);idx=0;
     KG.prompt(T('Oops! Listen once more!','अरे! एक बार फिर सुनो!','Arre! Ek baar phir suno!'));
     KG.after(1250,playback);

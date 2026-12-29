@@ -23,6 +23,8 @@
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
   box-shadow:0 12px 22px rgba(0,0,0,.20);transition:transform .18s}
 .ticket:hover{transform:translateY(4px) scale(1.04)}
+.ticket.kg-dragging{transform:none}
+.car.kg-correct{outline:none!important;background:transparent!important}
 .ticket::before{content:'';position:absolute;left:50%;top:-48px;width:5px;height:48px;
   background:repeating-linear-gradient(rgba(71,85,105,.8) 0 6px,transparent 6px 11px)}
 .ticket .stub{font-size:21px;font-weight:800;color:#c2410c;letter-spacing:3px;line-height:1}
@@ -63,7 +65,7 @@ function clearRound(){roundEls.forEach(function(e){e.remove();});roundEls=[];puf
 function newRound(entering){
   locked=false;clearRound();
   if(round>=6){KG.finish('Choo choo! Alphabet complete!');return;}
-  KG.prompt('Which letter is missing?');
+  KG.prompt('Drag the missing letter ticket to the train!');
   var beam=KG.el('div',null,null,KG.play);beam.id='beam';roundEls.push(beam);
   var sign=KG.el('div',null,'ABC Station',KG.play);sign.id='station-sign';roundEls.push(sign);
   var clock=KG.el('div',null,null,KG.play);clock.id='clock';roundEls.push(clock);
@@ -93,22 +95,31 @@ function newRound(entering){
   opts=KG.shuffle(opts);
   var row=KG.el('div',null,null,KG.play);row.id='options';roundEls.push(row);
   var correctEl=null;
+  function attachTicket(b){
+    /* ticket coach par chipak gaya: coach bharta hai, train chal padti hai */
+    locked=true;KG.correctFx(blankCar);KG.addScore();round++;
+    b.style.visibility='hidden';
+    blankCar.classList.remove('blank');
+    blankCar.querySelector('.body').style.background='#22c55e';
+    blankCar.querySelector('.letter').textContent=answer;
+    KG.prompt('Yes! '+answer+'! Choo choo!');KG.sfx('whoosh');
+    KG.after(420,function(){moveTrain(0,1220,750,function(){newRound(true);});});
+  }
   opts.forEach(function(v){
     var b=KG.el('div','ticket','<div class="stub">TICKET</div><div class="letter">'+v+'</div>',row);
     if(v===answer)correctEl=b;
-    b.onclick=function(){
-      if(locked)return;
-      if(v===answer){
-        locked=true;KG.correctFx(b);KG.addScore();round++;
-        blankCar.classList.remove('blank');
-        blankCar.querySelector('.body').style.background='#22c55e';
-        blankCar.querySelector('.letter').textContent=answer;
-        KG.prompt('Yes! '+answer+'! Choo choo!');KG.sfx('whoosh');
-        KG.after(260,function(){moveTrain(0,1220,700,function(){newRound(true);});});
-      }else KG.wrongFx(b);
-    };
+    KG.makeDraggable(b,{targets:[{el:blankCar,id:'coach'}],snap:230,
+      enabled:function(){return !locked;},
+      onDrop:function(){
+        if(locked)return false;
+        if(v===answer){attachTicket(b);return true;}
+        KG.wrongFx(b);KG.wiggle(blankCar);
+        KG.prompt('Woh '+v+' hai! Sahi ticket coach par lagao!');
+        return false; /* galat ticket wapas latak jata hai */
+      },
+      onTap:function(){KG.wiggle(b);KG.prompt('Ticket ko pakad ke train tak drag karo!');}});
   });
-  if(KG.params.autoplay)KG.botClick(correctEl,entering?2100:1650);
+  if(KG.params.autoplay)KG.botDrag(correctEl,blankCar,entering?1500:1400,function(){attachTicket(correctEl);});
 }
 KG.onTick(function(dt,time){
   puffs.forEach(function(p){

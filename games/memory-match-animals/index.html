@@ -27,6 +27,13 @@
 .matched{outline:none;box-shadow:0 0 0 8px #facc15,0 10px 0 rgba(0,0,0,.26);background:#dcfce7!important}
 .flip{animation:flipx .32s ease}
 @keyframes flipx{0%{transform:scaleX(1)}50%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+.grid{perspective:900px}
+.mcard{transform-style:preserve-3d}
+.shelf{position:absolute;left:1058px;top:14px;width:196px;height:580px;z-index:2;border-radius:26px;background:linear-gradient(180deg,#92400e,#78350f);border:8px solid #451a03;box-shadow:0 18px 32px rgba(20,40,20,.4),inset 0 0 0 4px #fbbf24;padding:12px 14px;box-sizing:border-box}
+.shelf-title{text-align:center;font-size:27px;font-weight:800;color:#fef3c7;line-height:1.15;margin-bottom:8px}
+.slot{height:80px;margin-bottom:9px;border-radius:16px;background:rgba(254,243,199,.14);border:4px dashed rgba(254,243,199,.55);box-shadow:inset 0 -8px 0 rgba(0,0,0,.22)}
+#kg-stage[data-hud="wood"] #kg-mascot{right:212px;left:auto;width:96px;height:96px}
+.shelf-title{font-size:23px}
 </style></head><body><script src="../_shared/kids.js"></script><script>
 KG.init({title:'Animal Memory',prompt:'Matching jodi dhoondo!',bg:'bg-jungle.png',total:6,
   hud:'wood',scene:'memory',mascot:'animals/monkey',finishStyle:'jar'});
@@ -39,50 +46,130 @@ var chosen=KG.sample(ANIMALS,6);
 var deck=KG.shuffle(chosen.concat(chosen));
 KG.el('div','table',null,KG.play);
 var grid=KG.el('div','grid',null,KG.play);
-var first=null,lock=false,matched=0,pairCards={};
-deck.forEach(function(a){
+/* Collection shelf: mili hui jodi ud kar yahan sajti hai */
+var shelf=KG.el('div','shelf','<div class="shelf-title">My Pairs</div>',KG.play);
+var slotEls=[];
+for(var si=0;si<6;si++){var sl=KG.el('div','slot',null,shelf);slotEls.push(sl);}
+var first=null,lock=true,matched=0,pairCards={},anims=[],dealT=0,dealt=false;
+deck.forEach(function(a,i){
   var card=KG.el('div','mcard back',PAW,grid);
   card.dataset.animal=a[0];card.dataset.name=a[1];card.dataset.state='down';
+  var col=i%4,row=Math.floor(i/4);
+  card.dataset.cx=94+col*236+108;card.dataset.cy=40+row*180+80;
+  /* deal-in: saare card beech ke gaddi se ud kar apni jagah aate hain */
+  card.style.transform='translate('+(500-card.dataset.cx)+'px,'+(300-card.dataset.cy)+'px) rotate('
+    +((i%5-2)*7)+'deg) scale(.82)';
+  card.style.zIndex=20-i;
   (pairCards[a[0]]=pairCards[a[0]]||[]).push(card);
   card.addEventListener('click',function(){flip(card);});
 });
-function faceUp(card){
-  card.dataset.state='up';card.className='mcard face flip';card.innerHTML='';
+function dealStep(dt){
+  if(dealt)return;
+  dealT+=dt;var allDone=true;
+  Array.prototype.forEach.call(grid.children,function(card,i){
+    var k=Math.min(1,Math.max(0,(dealT-i*75)/560));
+    if(k<1)allDone=false;
+    var e=1-Math.pow(1-k,3),back=1+Math.sin(k*Math.PI)*0.06;
+    var dx=(500-card.dataset.cx)*(1-e),dy=(300-card.dataset.cy)*(1-e)-Math.sin(k*Math.PI)*46;
+    card.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) rotate('
+      +((i%5-2)*7*(1-e)).toFixed(1)+'deg) scale('+((0.82+0.18*e)*back).toFixed(3)+')';
+    if(k>=1){card.style.transform='';card.style.zIndex='';}
+  });
+  if(allDone){dealt=true;lock=false;KG.sfx('whoosh');
+    KG.prompt('Card palto! Matching jodi dhoondo!');
+    if(KG.params.autoplay)botNextPair();}
+}
+/* Physical flip: card uth kar rotateY palat-ta hai, beech me chehra badalta hai */
+function flipAnim(card,toFace,done){
+  anims.push({kind:'flip',card:card,t:0,swapped:false,toFace:toFace,done:done});
+}
+function setFace(card){
+  card.dataset.state='up';card.className='mcard face';card.innerHTML='';
   KG.icon('animals',card.dataset.animal,'',card);
   KG.el('div','nm',card.dataset.name,card);
-  KG.sfx('pop');
 }
-function faceDown(card){
-  card.dataset.state='down';card.className='mcard back flip';
-  card.innerHTML=PAW;
+function setBack(card){
+  card.dataset.state='down';card.className='mcard back';card.innerHTML=PAW;
 }
 function flip(card){
-  if(lock||card.dataset.state!=='down')return;
-  faceUp(card);
+  if(lock||!dealt||card.dataset.state!=='down')return;
+  KG.sfx('pop');
+  flipAnim(card,true);
   if(!first){first=card;KG.prompt('Ab doosra '+card.dataset.name+' dhoondo!');return;}
-  var a=first,b=card;first=null;
-  if(a.dataset.animal===b.dataset.animal){
-    lock=true;a.dataset.state='matched';b.dataset.state='matched';
-    a.classList.add('matched');b.classList.add('matched');
-    KG.correctFx(b);KG.addScore();matched++;
-    KG.prompt('Match! Do '+b.dataset.name+'!');
-    KG.after(650,function(){
-      lock=false;
-      if(matched>=6)KG.finish('Super memory! Sab jodiyan mil gayin!');
-      else if(KG.params.autoplay)botNextPair();
-    });
-  }else{
-    lock=true;KG.wrongFx(b);KG.prompt('Jodi nahi... yaad rakho!');
-    KG.after(800,function(){faceDown(a);faceDown(b);lock=false;
-      KG.prompt('Matching jodi dhoondo!');});
-  }
+  var a=first,b=card;first=null;lock=true;
+  KG.after(400,function(){
+    if(a.dataset.animal===b.dataset.animal){
+      a.dataset.state='matched';b.dataset.state='matched';
+      a.classList.add('matched');b.classList.add('matched');
+      KG.correctFx(b);KG.addScore();matched++;
+      KG.prompt('Match! Do '+b.dataset.name+'! Shelf par sajao!');
+      KG.after(520,function(){flyPairToShelf(a,b);});
+    }else{
+      KG.wrongFx(b);KG.prompt('Jodi nahi... yaad rakho!');
+      KG.after(780,function(){
+        flipAnim(a,false);flipAnim(b,false);
+        KG.after(380,function(){lock=false;KG.prompt('Matching jodi dhoondo!');
+          if(KG.params.autoplay)botRetryPair();});
+      });
+    }
+  });
 }
-var botPairIdx=0;
+/* Mili jodi shelf ke khaali slot tak udti hai aur wahi saj jaati hai */
+function flyPairToShelf(a,b){
+  var slot=slotEls[matched-1],sc=KG.centerOf(slot);
+  [a,b].forEach(function(card,i){
+    var c=KG.centerOf(card);
+    KG.play.appendChild(card);
+    card.style.position='absolute';card.style.width='216px';card.style.height='160px';
+    card.style.left=(c.x-108)+'px';card.style.top=(c.y-112-80)+'px';
+    card.style.transform='';card.style.zIndex=45+i;
+    anims.push({kind:'fly',card:card,t:-i*140,fx:c.x,fy:c.y-112,
+      tx:sc.x+(i===0?-42:42),ty:sc.y-112,rot:i===0?-6:6});
+  });
+  KG.sfx('whoosh');
+  KG.after(1150,function(){
+    lock=false;
+    if(matched>=6)KG.finish('Super memory! Sab jodiyan mil gayin!');
+    else if(KG.params.autoplay)botNextPair();
+  });
+}
+KG.onTick(function(dt){
+  dealStep(dt);
+  anims=anims.filter(function(an){
+    an.t+=dt;if(an.t<0)return true;
+    if(an.kind==='flip'){
+      var k=Math.min(1,an.t/380);
+      if(k>=0.5&&!an.swapped){an.swapped=true;
+        if(an.toFace)setFace(an.card);else setBack(an.card);}
+      var deg=k<0.5?k*2*88:(1-k)*2*88;
+      var lift=Math.sin(k*Math.PI);
+      an.card.style.transform='perspective(700px) rotateY('+deg.toFixed(1)+'deg) translateY('
+        +(-lift*16).toFixed(1)+'px) scale('+(1+lift*0.07).toFixed(3)+')';
+      if(k>=1){an.card.style.transform='';if(an.done)an.done();return false;}
+      return true;
+    }
+    /* fly to shelf */
+    var fk=Math.min(1,an.t/820),e=fk*fk*(3-2*fk);
+    var x=an.fx+(an.tx-an.fx)*e;
+    var y=an.fy+(an.ty-an.fy)*e-Math.sin(fk*Math.PI)*90;
+    an.card.style.left=(x-108)+'px';an.card.style.top=(y-80)+'px';
+    an.card.style.transform='rotate('+(an.rot*e+Math.sin(fk*Math.PI)*10).toFixed(1)
+      +'deg) scale('+(1-e*0.64).toFixed(3)+')';
+    if(fk>=1){
+      var sc2=KG.centerOf(slotEls[matched-1]);
+      KG.sparkleBurst(sc2.x,sc2.y,5);return false;
+    }
+    return true;
+  });
+});
+var botPairIdx=0,botCurrent=null;
 function botNextPair(){
   if(botPairIdx>=chosen.length)return;
-  var pair=pairCards[chosen[botPairIdx][0]];botPairIdx++;
-  KG.botClick(pair[0],1000);
-  KG.botClick(pair[1],800);
+  botCurrent=pairCards[chosen[botPairIdx][0]];botPairIdx++;
+  KG.botClick(botCurrent[0],650);
+  KG.botClick(botCurrent[1],550);
 }
-if(KG.params.autoplay)botNextPair();
+function botRetryPair(){
+  if(botCurrent){KG.botClick(botCurrent[0],700);KG.botClick(botCurrent[1],550);}
+}
 </script></body></html>

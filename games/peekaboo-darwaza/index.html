@@ -13,7 +13,10 @@
  border:9px solid #92400e;border-radius:14px;box-shadow:0 10px 18px rgba(69,26,3,.3);
  display:flex;align-items:center;justify-content:center}
 .frame-pic img{width:76px;height:76px;object-fit:contain}
-.door-wrap{position:absolute;top:16px;width:262px;height:398px;z-index:3;perspective:900px}
+.door-wrap{position:absolute;top:16px;width:262px;height:398px;z-index:3;perspective:900px;cursor:pointer;touch-action:none}
+#knock-bar{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:18px;padding:14px 34px;background:rgba(255,255,255,.96);border:6px solid var(--kg-accent,#db2777);border-radius:999px;box-shadow:0 14px 28px rgba(69,26,3,.35);font-size:38px;font-weight:800;color:#78350f;white-space:nowrap}
+.kdot{width:40px;height:40px;border-radius:50%;background:#e7e5e4;border:5px solid #b45309}
+.kdot.on{background:#f59e0b;transform:scale(1.18)}
 .door-frame{position:absolute;inset:0;border-radius:130px 130px 16px 16px;background:#78350f;
  box-shadow:0 18px 30px rgba(69,26,3,.4),inset 0 0 0 8px #92400e}
 .door-dark{position:absolute;left:16px;right:16px;top:16px;bottom:12px;border-radius:112px 112px 10px 10px;
@@ -78,9 +81,9 @@ var ANIMALS=[
  {icon:'rabbit',en:'Rabbit',hi:'खरगोश',hing:'Khargosh',sound:'Thump! Thump!',pitch:420},
  {icon:'penguin',en:'Penguin',hi:'पेंगुइन',hing:'Penguin',sound:'Honk! Honk!',pitch:480},
  {icon:'parrot',en:'Parrot',hi:'तोता',hing:'Tota',sound:'Squawk!',pitch:880}];
-var ROUNDS=[5,6,7][TIER-1],CHOICES=[2,3,3][TIER-1];
+var ROUNDS=[4,5,6][TIER-1],CHOICES=[2,3,3][TIER-1];
 KG.init({title:T('Peekaboo Doors','झाँको दरवाज़ा','Peekaboo Darwaza'),
- prompt:T('Knock knock! Who is behind the door?','खट खट! दरवाज़े के पीछे कौन है?','Tok tok! Darwaze ke peeche kaun hai?'),
+ prompt:T('Knock a door 3 times, then drag it open!','खट खट! दरवाज़े के पीछे कौन है?','Tok tok! Darwaze ke peeche kaun hai?'),
  bg:'bg-dots.png',total:ROUNDS,hud:'wood',scene:'room',mascot:'rabbit',finishStyle:'parade'});
 KG.el('div',null,null,KG.play).id='wall';
 KG.el('div',null,null,KG.play).id='rug';
@@ -102,7 +105,73 @@ var doors=[];
   KG.el('div','knob',null,panel);
   doors.push({wrap:w,panel:panel,animal:animal,peek:peek,x:x});
 });
-var guessRow=KG.el('div',null,null,KG.play);guessRow.id='guesses';
+var knockBar=KG.el('div',null,'<span id="knock-txt"></span><span class="kdot"></span><span class="kdot"></span><span class="kdot"></span>',KG.play);
+knockBar.id='knock-bar';
+doors.forEach(function(d,i){
+  d.wrap.addEventListener('click',function(){knock(i);});
+  d.wrap.addEventListener('pointerdown',function(e){
+    if(phase==='drag'&&i===curDoor&&!lock)dragging={x:e.clientX,deg:panelDeg};});
+});
+addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  var r=KG.play.getBoundingClientRect(),k=1280/r.width;
+  dragOpen(Math.max(-112,Math.min(0,dragging.deg+(e.clientX-dragging.x)*k*0.55)));
+});
+addEventListener('pointerup',function(){
+  if(!dragging)return;dragging=null;
+  if(panelDeg<=-62)reveal();
+  else{var sd=panelDeg;animate(420,function(k){panelDeg=sd*(1-k)+-26*k;setPanel(doors[curDoor],panelDeg);});
+    KG.prompt(T('Pull harder! Drag the door open!','ज़ोर से खींचो! दरवाज़ा खोलो!','Zor se kheecho! Darwaza kholo!'));}
+});
+var panelDeg=0;
+function dragOpen(deg){panelDeg=deg;setPanel(doors[curDoor],deg);
+  if(deg<-40)doors[curDoor].animal.style.opacity=String(Math.min(.85,(-deg-40)/70));}
+function knockDots(n){
+  knockBar.querySelectorAll('.kdot').forEach(function(d,i){
+    d.className='kdot'+(i<n?' on':'');});
+}
+function knock(i){
+  if(lock||KG.state.done||phase!=='knock')return;
+  var d=doors[i];knocks[i]++;
+  knockFx(d,i===curDoor);
+  tone(150,.1,'square',80);KG.sfx('click');
+  if(i!==curDoor){
+    if(knocks[i]>=3){
+      lock=true;
+      KG.prompt(T('Tok tok... nobody here!','खट खट... यहाँ कोई नहीं!','Tok tok... yahan koi nahi!'));
+      tone(320,.5,'sawtooth',140);
+      animate(600,function(k){setPanel(d,-46*Math.sin(k*Math.PI));},
+        function(){setPanel(d,0);knocks[i]=0;lock=false;});
+    }else{
+      KG.prompt(T('Tok tok... listen for the animal!','खट खट... जानवर की आवाज़ सुनो!','Tok tok... janwar ki awaaz suno!'));
+      KG.after(500,function(){playAnimal(cur);});
+    }
+    return;
+  }
+  knockDots(knocks[i]);
+  /* har knock par darwaza thoda aur creak karke khulta hai */
+  var target=-8*knocks[i];panelDeg=target;
+  tone(240+knocks[i]*90,.42,'sawtooth',120);
+  animate(460,function(k){
+    setPanel(d,target*k+Math.sin(k*Math.PI*7)*(1-k)*3);},
+    function(){setPanel(d,target);});
+  KG.after(360,function(){playAnimal(cur);});
+  if(knocks[i]>=3){
+    phase='drag';
+    document.getElementById('knock-txt').textContent=
+      T('Now drag the door open!','अब दरवाज़ा खींचकर खोलो!','Ab darwaza kheechkar kholo!');
+    KG.prompt(T('Creak... drag the door open!','चर्र... दरवाज़ा खींचकर खोलो!','Charr... darwaza kheechkar kholo!'));
+    if(KG.params.autoplay){
+      var cx=d.x+218,cy=258+112;
+      KG.botPath([{x:cx,y:cy},{x:cx-90,y:cy+8},{x:cx-190,y:cy+16},
+                  {x:cx-270,y:cy+22}],180,560,function(x,y,k){
+        dragOpen(-26-86*k);
+      },function(){if(phase==='drag')reveal();});
+    }
+  }else{
+    KG.prompt(T('Knock again! ','फिर खटखटाओ! ','Phir khatkhatao!')+knocks[i]+' / 3');
+  }
+}
 /* chhota animation helper: game-time par chalta hai, render me deterministic */
 var anims=[];
 function animate(dur,fn,done){anims.push({t0:KG.state.time,dur:dur,fn:fn,done:done});}
@@ -134,7 +203,7 @@ var pool=KG.shuffle(ANIMALS);
 var rot=((LV-1)%pool.length+pool.length)%pool.length;
 pool=pool.slice(rot).concat(pool.slice(0,rot));
 var rounds=pool.slice(0,ROUNDS);
-var round=0,lock=true,cur=null,curDoor=0;
+var round=0,lock=true,cur=null,curDoor=0,phase='knock',knocks=[0,0,0],dragging=null;
 function setPanel(d,deg){d.panel.style.transform='rotateY('+deg+'deg)';}
 function knockFx(d,big){
   var cx=d.x+131,cy=210;
@@ -158,63 +227,52 @@ function showRound(){
       d.peek.src=KG.iconSrc('animals',cur.icon);
       d.peek.style.opacity=TIER===1?'.38':'.22';}
   });
-  banner.style.opacity='0';guessRow.innerHTML='';
-  var decoys=KG.sample(ANIMALS.filter(function(a){return a!==cur;}),CHOICES-1);
-  var opts=KG.shuffle([cur].concat(decoys)),correctEl=null;
-  opts.forEach(function(a){
-    var c=KG.el('div','kg-card guess',null,guessRow);
-    if(CHOICES===2)c.style.width='300px';
-    KG.icon('animals',a.icon,'',c);
-    KG.el('div','gname',T(a.en,a.hi,a.hing),c);
-    if(a===cur)correctEl=c;
-    c.addEventListener('click',function(){guess(a,c);});
-  });
-  KG.prompt(T('Knock knock! Listen... who is it?','खट खट! सुनो... कौन है?','Tok tok! Suno... kaun hai?')
+  banner.style.opacity='0';knocks=[0,0,0];phase='knock';panelDeg=0;knockDots(0);
+  document.getElementById('knock-txt').textContent=
+    T('Knock! Knock! Knock!','खट! खट! खट!','Tok! Tok! Tok!');
+  KG.prompt(T('Knock a door 3 times! Listen...','दरवाज़ा 3 बार खटखटाओ! सुनो...','Darwaza 3 baar khatkhatao! Suno...')
     +' ('+(round+1)+' / '+ROUNDS+')');
   var d=doors[curDoor];
   hint.style.left=Math.max(16,Math.min(1030,d.x+26))+'px';hint.style.top='54px';
   hint.querySelector('.tok').textContent=T('Knock! Knock!','खट! खट!','Tok! Tok!');
   hint.querySelector('.sound').textContent=cur.sound;
-  KG.after(650,function(){knockFx(d,false);knockSound();});
-  KG.after(1350,function(){
+  KG.after(500,function(){knockFx(d,false);knockSound();});
+  KG.after(900,function(){
     animate(380,function(k){hint.style.opacity=String(k);
       hint.style.transform='translateY('+((1-k)*26)+'px) scale('+(0.7+0.3*k)+')';});
     playAnimal(cur);lock=false;
-    if(KG.params.autoplay)KG.botClick(correctEl,800);
+    if(KG.params.autoplay){
+      KG.botClick(doors[curDoor].wrap,120);
+      KG.botClick(doors[curDoor].wrap,60);
+      KG.botClick(doors[curDoor].wrap,60);
+    }
   });
 }
-function guess(a,c){
-  if(lock||KG.state.done)return;
-  if(a!==cur){c.classList.add('tried');KG.wrongFx(c);
-    KG.prompt(T('No no! Listen again: ','नहीं नहीं! फिर सुनो: ','Nahi nahi! Phir suno: ')+cur.sound);
-    playAnimal(cur);return;}
-  lock=true;c.classList.add('picked');KG.sfx('ding');
+function reveal(){
+  if(phase==='reveal'||KG.state.done)return;
+  phase='reveal';lock=true;
   var d=doors[curDoor];
   KG.prompt(T('Opening... who is it?','खुल रहा है... कौन है?','Khul raha hai... kaun hai?'));
-  /* anticipation: darwaza zor se hilta hai, phir khulta hai */
-  animate(950,function(k){var a=Math.sin(k*Math.PI*14)*k*3.4;
-    d.wrap.style.transform='rotate('+a+'deg)';
-    hint.style.transform='scale('+(1+Math.sin(k*Math.PI*10)*.05)+')';},
-   function(){
-    d.wrap.style.transform='';hint.style.opacity='0';
-    KG.sfx('whoosh');playAnimal(cur);
-    animate(720,function(k){var e=1-Math.pow(1-k,3);setPanel(d,-104*e);});
-    animate(900,function(k){var s=k<.6?.4+k*1.35:1.21-(k-.6)*.5;
-      d.animal.style.opacity=String(Math.min(1,k*2.2));
-      d.animal.style.transform='translateX(-50%) translateY('+(-Math.sin(Math.min(1,k)*Math.PI)*26)+'px) scale('+s+')';});
-    doors.forEach(function(o,i){if(i!==curDoor)o.wrap.style.opacity='.55';});
-    banner.textContent=T(cur.en+'!',cur.hi+'!',cur.hing+'!');
-    banner.style.left=(d.x+131)+'px';
-    animate(520,function(k){banner.style.opacity=String(k);
-      banner.style.transform='translateX(-50%) scale('+(0.5+0.5*k)+')';});
-    var c2=KG.centerOf(d.wrap);KG.burst(c2.x,c2.y,30);KG.sfx('cheer');
-    KG.addScore();round++;
-    KG.prompt(T('Peekaboo! It is the ','झाँको! ये है ','Peekaboo! Ye hai ')+T(cur.en,cur.hi,cur.hing)+'!');
-    KG.after(1750,function(){
-      if(round>=ROUNDS)KG.finish(T('You found all the animals!','तुमने सब जानवर ढूँढ लिए!','Tumne sab janwar dhoond liye!'));
-      else showRound();
-    });
-   });
+  hint.style.opacity='0';
+  KG.sfx('whoosh');playAnimal(cur);
+  var fromDeg=panelDeg;
+  animate(640,function(k){var e=1-Math.pow(1-k,3);
+    setPanel(d,fromDeg+(-104-fromDeg)*e);});
+  animate(900,function(k){var sc=k<.6?.4+k*1.35:1.21-(k-.6)*.5;
+    d.animal.style.opacity=String(Math.min(1,k*2.2));
+    d.animal.style.transform='translateX(-50%) translateY('+(-Math.sin(Math.min(1,k)*Math.PI)*26)+'px) scale('+sc+')';});
+  doors.forEach(function(o,i){if(i!==curDoor)o.wrap.style.opacity='.55';});
+  banner.textContent=T(cur.en+'!',cur.hi+'!',cur.hing+'!');
+  banner.style.left=(d.x+131)+'px';
+  animate(520,function(k){banner.style.opacity=String(k);
+    banner.style.transform='translateX(-50%) scale('+(0.5+0.5*k)+')';});
+  var c2=KG.centerOf(d.wrap);KG.burst(c2.x,c2.y,30);KG.sfx('cheer');
+  KG.addScore();round++;
+  KG.prompt(T('Peekaboo! It is the ','झाँको! ये है ','Peekaboo! Ye hai ')+T(cur.en,cur.hi,cur.hing)+'!');
+  KG.after(1250,function(){
+    if(round>=ROUNDS)KG.finish(T('You found all the animals!','तुमने सब जानवर ढूँढ लिए!','Tumne sab janwar dhoond liye!'));
+    else showRound();
+  });
 }
 KG.after(500,showRound);
 </script></body></html>

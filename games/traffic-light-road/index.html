@@ -49,6 +49,19 @@
  background:linear-gradient(180deg,#f87171,#dc2626);box-shadow:0 12px 0 rgba(0,0,0,.28),0 22px 34px rgba(0,0,0,.35)}
 #go.ready{background:linear-gradient(180deg,#4ade80,#16a34a)}
 #go:active{transform:translateY(6px)}
+#go{width:262px}
+#stop-btn{position:absolute;right:326px;bottom:34px;z-index:7;width:190px;height:118px;border-radius:60px;
+ border:8px solid #fff;cursor:pointer;font-family:inherit;font-size:40px;font-weight:800;color:#fff;
+ background:linear-gradient(180deg,#f87171,#b91c1c);box-shadow:0 12px 0 rgba(0,0,0,.28),0 22px 34px rgba(0,0,0,.35)}
+#stop-btn:active{transform:translateY(6px)}
+#player-car{position:absolute;width:104px;height:212px;object-fit:contain;z-index:6;pointer-events:none;
+ filter:drop-shadow(0 16px 14px rgba(0,0,0,.45))}
+#stop-line{position:absolute;left:492px;top:308px;width:20px;height:132px;z-index:3;background:#fff;
+ border-radius:6px;box-shadow:0 0 0 4px rgba(0,0,0,.25)}
+#finish-flag{position:absolute;left:1146px;top:286px;width:54px;height:154px;z-index:3;border-radius:8px;
+ background:repeating-conic-gradient(#111827 0 25%,#fff 0 50%) 0 0/27px 27px;
+ box-shadow:0 0 0 5px #facc15,0 14px 24px rgba(0,0,0,.35)}
+.puff{position:absolute;border-radius:50%;z-index:5;pointer-events:none;background:rgba(226,232,240,.85)}
 .prop{position:absolute;z-index:2;object-fit:contain;pointer-events:none;
  filter:drop-shadow(0 12px 12px rgba(0,0,0,.3))}
 </style></head><body><script src="../_shared/kids.js"></script><script>
@@ -58,7 +71,7 @@ function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
 var WORD={red:T('STOP','रुको','RUKO'),yellow:T('WAIT','तैयार','TAIYAAR'),green:T('GO','चलो','CHALO')};
 var ROUNDS=[3,4,5][TIER-1];
 KG.init({title:T('Traffic Light','ट्रैफ़िक लाइट','Traffic Light Road'),
- prompt:T('Red means stop, green means go!','लाल मतलब रुको, हरी मतलब चलो!','Laal matlab ruko, hari matlab chalo!'),
+ prompt:T('Hold GO to drive, stop at the red light!','लाल मतलब रुको, हरी मतलब चलो!','Laal matlab ruko, hari matlab chalo!'),
  bg:'bg-road-city.png',total:ROUNDS,hud:'road',scene:'park',mascot:'none',finishStyle:'medal'});
 [['nature','house-2',318,16,168],['nature','tree',852,-16,196],
  ['nature','oak-tree',56,446,128],['nature','red-flower',920,470,84]].forEach(function(p){
@@ -68,9 +81,11 @@ KG.el('div',null,null,KG.play).id='far-walk';
 KG.el('div',null,null,KG.play).id='road';
 KG.el('div',null,null,KG.play).id='zebra';
 KG.el('div',null,null,KG.play).id='near-walk';
+KG.el('div',null,null,KG.play).id='stop-line';
+KG.el('div',null,null,KG.play).id='finish-flag';
 var steps=KG.el('div',null,null,KG.play);steps.id='steps';
-var stepEls=[[T('Stop','रुको','Ruko'),'#ef4444'],[T('Look','देखो','Dekho'),'#eab308'],
- [T('Cross','पार करो','Paar Karo'),'#22c55e']].map(function(s,i){
+var stepEls=[[T('Drive','चलाओ','Chalao'),'#3b82f6'],[T('Stop','रुको','Ruko'),'#ef4444'],
+ [T('Go','चलो','Chalo'),'#22c55e']].map(function(s,i){
   var e=KG.el('div','step','<span class="n" style="background:'+s[1]+'">'+(i+1)+'</span>'+s[0],steps);
   return e;});
 var kid=KG.el('div',null,
@@ -95,36 +110,61 @@ KG.el('div',null,null,KG.play).id='light-pole';
 var box=KG.el('div',null,'<div class="lamp red"></div><div class="lamp yellow"></div>'+
  '<div class="lamp green"></div><div id="light-word"></div>',KG.play);
 box.id='light-box';
-var go=KG.el('button',null,WORD.red,KG.play);go.id='go';
+var go=KG.el('button',null,'HOLD GO',KG.play);go.id='go';
+var stopBtn=KG.el('button',null,WORD.red,KG.play);stopBtn.id='stop-btn';
 var anims=[];
 function animate(dur,fn,done){anims.push({t0:KG.state.time,dur:dur,fn:fn,done:done});}
 KG.onTick(function(){anims=anims.filter(function(a){
   var k=Math.min(1,(KG.state.time-a.t0)/a.dur);a.fn(k);
   if(k>=1){if(a.done)a.done();return false;}return true;});});
-var VEHICLES=['car-red-1','car-blue-2','car-yellow-1','car-green-3','car-red-3','car-blue-1','motorcycle-red','motorcycle-blue','car-yellow-3','car-green-1'];
+var VEHICLES=['car-blue-2','car-yellow-1','car-green-3','car-red-3','car-blue-1','motorcycle-red','motorcycle-blue','car-yellow-3','car-green-1'];
 var vpool=KG.shuffle(VEHICLES);
 var rot=((LV-1)%vpool.length+vpool.length)%vpool.length;
 vpool=vpool.slice(rot).concat(vpool.slice(0,rot));
-var vehicles=[],round=0,phase='red',crossing=false,kidY=402,vi=0;
+var vehicles=[],round=0,phase='red',kidY=402,vi=0;
 var NEAR_Y=402,FAR_Y=8;
+var car=KG.icon('vehicles','car-red-1','',KG.play);car.id='player-car';
+var carX=150,carV=0,holding=false,brakeLatch=false,roundState='drive',
+    stoppedAt=0,kidCrossed=false,puffAt=0;
 function placeKid(){
   kid.style.top=kidY+'px';
   dog.style.left='700px';dog.style.top=(kidY+58)+'px';
 }
-placeKid();
+function placeCar(){
+  car.style.left=(carX-52)+'px';car.style.top='254px';
+  car.style.transform='rotate(90deg) rotate('+(holding?-2:brakeLatch?2:0)+'deg)';
+}
+placeKid();placeCar();
 KG.onTick(function(dt){
   vehicles=vehicles.filter(function(v){
     v.x+=v.v*dt/1000;v.e.style.left=v.x+'px';
     if(v.x>1420||v.x<-360){v.e.remove();return false;}return true;});
-  if(!crossing)dog.style.transform='translateY('+Math.sin(KG.state.time/260)*5+'px)';
+  if(!kidCrossed)dog.style.transform='translateY('+Math.sin(KG.state.time/260)*5+'px)';
+  /* driving physics: hold GO = accelerate, release/STOP = brake */
+  if(roundState==='drive'||roundState==='go'){
+    if(holding&&!brakeLatch)carV=Math.min(440,carV+540*dt/1000);
+    else carV=Math.max(0,carV-(brakeLatch?980:760)*dt/1000);
+    carX+=carV*dt/1000;
+    if(carV>60&&KG.state.time-puffAt>130){
+      puffAt=KG.state.time;
+      var pf=KG.el('div','puff',null,KG.play),sz=16+KG.rng()*18;
+      pf.style.width=sz+'px';pf.style.height=sz+'px';
+      pf.style.left=(carX-150)+'px';pf.style.top=(392+KG.rng()*16)+'px';
+      animate(560,function(k){pf.style.opacity=String(0.8*(1-k));
+        pf.style.transform='translate('+(-46*k)+'px,'+(-20*k)+'px) scale('+(1+k)+')';},
+        function(){pf.remove();});
+    }
+    placeCar();
+    checkCar();
+  }
 });
-function spawnVehicle(lane){
+function spawnVehicle(){
   var name=vpool[vi++%vpool.length];
   var e=KG.icon('vehicles',name,'vehicle',KG.play);
   var speed=[620,720,840][TIER-1];
-  var v=lane===0?{e:e,x:-260,v:speed}:{e:e,x:1300,v:-speed};
-  e.style.top=(lane===0?120:252)+'px';
-  e.style.transform=lane===0?'rotate(90deg)':'rotate(-90deg)';
+  var v={e:e,x:1300,v:-speed};
+  e.style.top='96px';
+  e.style.transform='rotate(-90deg)';
   e.style.left=v.x+'px';vehicles.push(v);
   KG.sfx('whoosh');
 }
@@ -133,63 +173,98 @@ function setLight(p){
   box.querySelectorAll('.lamp').forEach(function(l){
     l.classList.toggle('on',l.classList.contains(p));});
   document.getElementById('light-word').textContent=WORD[p];
-  go.textContent=p==='green'?WORD.green:p==='yellow'?WORD.yellow:WORD.red;
-  go.classList.toggle('ready',p==='green');
+  go.classList.toggle('ready',p==='green'||roundState==='drive');
   stepEls.forEach(function(s,i){s.classList.toggle('on',
-    (p==='red'&&i===0)||(p==='yellow'&&i===1)||(p==='green'&&i===2));});
+    (roundState==='drive'&&i===0)||(roundState==='wait'&&i===1)||(roundState==='go'&&i===2));});
 }
-function cycle(){
+function startRound(){
   if(KG.state.done)return;
-  setLight('red');
-  KG.prompt(T('Red light! Stop and look.','लाल बत्ती! रुको और देखो।','Laal batti! Ruko aur dekho.')
+  carX=150;carV=0;holding=false;brakeLatch=false;
+  roundState='drive';kidCrossed=false;stoppedAt=0;kidY=NEAR_Y;
+  placeKid();placeCar();setLight('red');
+  go.textContent=T('HOLD GO','दबाए रखो','HOLD GO');
+  KG.prompt(T('Hold GO and drive to the stop line!','GO दबाए रखकर लाइन तक चलाओ!','GO dabaye rakhkar line tak chalao!')
     +' ('+(round+1)+' / '+ROUNDS+')');
-  spawnVehicle(0);
-  KG.after(950,function(){spawnVehicle(1);});
-  if(TIER>1)KG.after(1750,function(){spawnVehicle(0);});
-  KG.after([3400,3200,2900][TIER-1],function(){
-    setLight('yellow');KG.sfx('pop');
-    KG.prompt(T('Yellow... get ready!','पीली बत्ती... तैयार हो जाओ!','Peeli batti... taiyaar ho jao!'));
-    KG.after(950,function(){
-      setLight('green');KG.sfx('ding');
-      KG.prompt(T('Green light! Tap CHALO to cross!','हरी बत्ती! पार करने के लिए चलो दबाओ!','Hari batti! Paar karne ke liye CHALO dabao!'));
-      if(KG.params.autoplay)KG.botClick(go,750);
-    });
-  });
+  spawnVehicle();
+  KG.after(1500,function(){if(roundState==='drive')spawnVehicle();});
+  if(KG.params.autoplay)botDrive(700);
 }
-function tryCross(){
-  if(KG.state.done||crossing)return;
-  if(phase!=='green'){
-    KG.wrongFx(go);KG.sfx('wrong');
-    animate(560,function(k){kid.style.transform='translateX('+(Math.sin(k*Math.PI*8)*(1-k)*9)+'px)';},
-      function(){kid.style.transform='';});
-    KG.prompt(phase==='red'
-      ?T('No! Red light means stop!','नहीं! लाल बत्ती मतलब रुको!','Nahi! Laal batti matlab ruko!')
-      :T('Wait for the green light!','हरी बत्ती का इंतज़ार करो!','Hari batti ka intezaar karo!'));
-    return;
+function botDrive(holdMs){
+  /* bot GO button dabaye rakhta hai — cursor button par ruka rehta hai */
+  var c=KG.centerOf(go);
+  KG.botPath([{x:c.x,y:c.y},{x:c.x+4,y:c.y+3},{x:c.x,y:c.y}],250,holdMs,
+    function(){holding=true;brakeLatch=false;go.textContent=T('GOING...','चल रही है...','Chal rahi hai...');},
+    function(){holding=false;go.textContent=T('HOLD GO','दबाए रखो','HOLD GO');});
+}
+function checkCar(){
+  if(roundState==='drive'){
+    if(carX>462&&phase!=='green'){ /* zebra par laal batti me ghus gaya */
+      roundState='penalty';holding=false;brakeLatch=true;
+      KG.wrongFx(car);KG.sfx('wrong');
+      KG.prompt(T('Stop! Red light — never cross!','रुको! लाल बत्ती पर पार नहीं!','Ruko! Laal batti par paar nahi!'));
+      var from=carX;
+      animate(1100,function(k){carX=from+(300-from)*k;carV=0;placeCar();},
+        function(){roundState='drive';brakeLatch=false;
+          KG.prompt(T('Try again — stop at the line!','फिर कोशिश — लाइन पर रुको!','Phir koshish — line par ruko!'));
+          if(KG.params.autoplay)botDrive(430);});
+      return;
+    }
+    if(carX>=330&&carX<=462&&carV<26){
+      if(!stoppedAt)stoppedAt=KG.state.time;
+      if(KG.state.time-stoppedAt>420&&!kidCrossed){
+        roundState='wait';setLight('red');kidCrossed=true;
+        KG.sfx('ding');
+        KG.prompt(T('Good stop! Let the kid cross...','अच्छा रुके! बच्चे को पार करने दो...','Achha ruke! Bacche ko paar karne do...'));
+        var legL=kid.querySelector('#leg-l'),legR=kid.querySelector('#leg-r');
+        animate(2300,function(k){
+          kidY=NEAR_Y+(FAR_Y-NEAR_Y)*k;
+          var bob=Math.abs(Math.sin(k*Math.PI*9))*10;
+          kid.style.top=(kidY-bob)+'px';
+          dog.style.top=(kidY+58-Math.abs(Math.sin(k*Math.PI*9+1))*8)+'px';
+          var swing=Math.sin(k*Math.PI*18)*17;
+          legL.setAttribute('transform','rotate('+swing+' 56 122)');
+          legR.setAttribute('transform','rotate('+(-swing)+' 76 122)');
+        },function(){
+          kidY=FAR_Y;placeKid();
+          legL.removeAttribute('transform');legR.removeAttribute('transform');
+          setLight('yellow');KG.sfx('pop');
+          KG.prompt(T('Yellow... get ready!','पीली बत्ती... तैयार हो जाओ!','Peeli batti... taiyaar ho jao!'));
+          KG.after(800,function(){
+            roundState='go';setLight('green');KG.sfx('cheer');
+            KG.prompt(T('Green! Hold GO and drive through!','हरी बत्ती! GO दबाए रखकर निकलो!','Hari batti! GO dabaye rakhkar niklo!'));
+            if(KG.params.autoplay)botDrive(2150);
+          });
+        });
+      }
+    }else stoppedAt=0;
   }
-  crossing=true;KG.sfx('cheer');
-  var from=kidY,to=(kidY===NEAR_Y?FAR_Y:NEAR_Y);
-  var legL=kid.querySelector('#leg-l'),legR=kid.querySelector('#leg-r');
-  animate(2400,function(k){
-    kidY=from+(to-from)*k;
-    var bob=Math.abs(Math.sin(k*Math.PI*9))*10;
-    kid.style.top=(kidY-bob)+'px';
-    dog.style.top=(kidY+58-Math.abs(Math.sin(k*Math.PI*9+1))*8)+'px';
-    var swing=Math.sin(k*Math.PI*18)*17;
-    legL.setAttribute('transform','rotate('+swing+' 56 122)');
-    legR.setAttribute('transform','rotate('+(-swing)+' 76 122)');
-  },function(){
-    crossing=false;kidY=to;placeKid();
-    legL.removeAttribute('transform');legR.removeAttribute('transform');
-    KG.addScore();round++;
-    var c=KG.centerOf(kid);KG.burst(c.x,c.y,30);
-    KG.prompt(T('Safe! You crossed the road!','सुरक्षित! तुमने सड़क पार कर ली!','Safe! Tumne sadak paar kar li!'));
-    KG.after(1300,function(){
+  if(roundState==='go'&&carX>=1120){
+    roundState='done';holding=false;carV=0;round++;
+    KG.addScore();
+    var c=KG.centerOf(car);KG.burst(c.x,c.y,34);
+    KG.prompt(T('Safe driving! You crossed!','सुरक्षित चलाया! पार हो गए!','Surakshit chalaya! Paar ho gaye!'));
+    KG.after(1400,function(){
       if(round>=ROUNDS)KG.finish(T('Road safety star!','सड़क सुरक्षा स्टार!','Sadak suraksha star!'));
-      else cycle();});
-  });
+      else startRound();});
+  }
 }
-go.addEventListener('click',tryCross);
-kid.addEventListener('click',tryCross);
-KG.after(600,cycle);
+/* Manual: GO dabaye rakho = gaadi chalegi, chhodo ya STOP = brake */
+function pressGo(e){if(e)e.preventDefault();
+  if(roundState==='drive'||roundState==='go'){
+    holding=true;brakeLatch=false;
+    go.textContent=T('GOING...','चल रही है...','Chal rahi hai...');
+    KG.sfx('whoosh');}}
+function releaseGo(){holding=false;
+  go.textContent=T('HOLD GO','दबाए रखो','HOLD GO');}
+go.addEventListener('pointerdown',pressGo);
+addEventListener('pointerup',releaseGo);
+go.addEventListener('pointerleave',releaseGo);
+stopBtn.addEventListener('pointerdown',function(e){e.preventDefault();
+  brakeLatch=true;holding=false;KG.sfx('click');
+  KG.prompt(T('Brake! Stopping...','ब्रेक! रुक रही है...','Brake! Ruk rahi hai...'));});
+document.addEventListener('keydown',function(e){
+  if(e.code==='Space'&&!e.repeat)pressGo(e);});
+document.addEventListener('keyup',function(e){
+  if(e.code==='Space')releaseGo();});
+KG.after(600,startRound);
 </script></body></html>

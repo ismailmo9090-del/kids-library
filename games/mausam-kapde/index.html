@@ -26,7 +26,7 @@
  box-shadow:0 2px 6px rgba(100,116,139,.4)}
 .cloud{position:absolute;z-index:2;pointer-events:none;opacity:.95}
 #choices{position:absolute;left:0;right:0;bottom:36px;z-index:6;display:flex;justify-content:center;gap:30px}
-.choice{width:262px;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.choice{width:262px;height:168px;cursor:grab;position:relative;transition:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
 .choice svg{width:112px;height:112px;pointer-events:none}
 .choice .cname{font-size:32px;font-weight:800;color:#312e81;line-height:1}
 .choice.worn{opacity:.4;filter:grayscale(.6)}
@@ -125,7 +125,7 @@ var WEATHERS=[
   bad:T('Brrr! So cold!','उफ़! बहुत ठंड है!','Uff! Bahut thand hai!')}];
 var ROUNDS=[4,5,5][TIER-1],PER=[1,2,3][TIER-1];
 KG.init({title:T('Weather Clothes','मौसम के कपड़े','Mausam Kapde'),
- prompt:T('Look at the weather, pick the right clothes!','मौसम देखो, सही कपड़े चुनो!','Mausam dekho, sahi kapde chuno!'),
+ prompt:T('Drag the right clothes onto the kid!','मौसम देखो, सही कपड़े चुनो!','Mausam dekho, sahi kapde chuno!'),
  bg:'bg-sky-clouds.png',total:ROUNDS*PER,hud:'cloud',scene:'sky',mascot:'penguin',finishStyle:'stars'});
 var tint=KG.el('div',null,null,KG.play);tint.id='tint';
 var ground=KG.el('div',null,null,KG.play);ground.id='ground';
@@ -226,20 +226,24 @@ function showStep(){
     c.innerHTML='<svg viewBox="0 0 200 200">'+it.art+'</svg>'+
       '<div class="cname">'+T(it.en,it.hi,it.hing)+'</div>';
     if(id===want)correctEl=c;
-    c.addEventListener('click',function(){choose(id,c);});
+    KG.makeDraggable(c,{targets:[{el:kid,id:'kid'}],snap:370,
+      onDrop:function(){return choose(id,c);},
+      onMiss:function(){KG.prompt(T('Drag it onto the kid!','बच्चे पर खींचकर लाओ!','Bacche par kheechkar lao!'));}});
   });
   KG.prompt(cur.q+' ('+(round+1)+' / '+ROUNDS+')');
-  if(KG.params.autoplay)KG.botClick(correctEl,1250);
+  if(KG.params.autoplay)KG.botDrag(correctEl,kid,420,function(){
+    choose(want,correctEl);});
 }
 function choose(id,c){
-  if(lock||KG.state.done)return;
+  if(lock||KG.state.done)return false;
   if(id!==cur.needs[step]){
     KG.wrongFx(c);say(cur.bad,false);
     animate(560,function(k){kid.style.transform='translateX('+(Math.sin(k*Math.PI*8)*(1-k)*10)+'px)';},
       function(){kid.style.transform='';});
-    KG.prompt(T('Try again! ','फिर सोचो! ','Phir socho! ')+cur.q);return;
+    KG.prompt(T('Try again! ','फिर सोचो! ','Phir socho! ')+cur.q);return false;
   }
   lock=true;KG.correctFx(c);worn.push(id);
+  c.style.visibility='hidden';
   var wear=kid.querySelector('#wear');
   var g=document.createElementNS('http://www.w3.org/2000/svg','g');
   g.innerHTML=ITEMS[id].wear;wear.appendChild(g);
@@ -260,6 +264,7 @@ function choose(id,c){
         if(round>=ROUNDS)KG.finish(T('You dressed right every time!','हर मौसम के सही कपड़े!','Har mausam ke sahi kapde!'));
         else showRound();});
     }});
+  return true;
 }
 KG.after(500,showRound);
 </script></body></html>

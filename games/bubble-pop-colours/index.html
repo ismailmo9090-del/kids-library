@@ -22,6 +22,9 @@
 #dots .dot{width:30px;height:30px;border-radius:50%;border:4px solid rgba(255,255,255,.9);
   background:transparent;box-shadow:inset -4px -5px 8px rgba(255,255,255,.35)}
 #dots .dot.on{background:var(--c);box-shadow:0 0 14px var(--c)}
+#kg-play>.splash{position:absolute;border-radius:50%;border:9px solid var(--c);
+  pointer-events:none;z-index:4;animation:splash .5s ease-out forwards}
+@keyframes splash{from{transform:scale(.4);opacity:.95}to{transform:scale(1.6);opacity:0}}
 #kg-play>.swim-fish{position:absolute;z-index:2;pointer-events:none;
   filter:drop-shadow(0 10px 10px rgba(3,60,100,.35))}
 #kg-mascot{width:172px;height:172px;left:8px;bottom:40px}
@@ -59,7 +62,7 @@ var fishes=[];
 });
 function showPrompt(){
   var t=targets[round];
-  KG.prompt('Pop 5 '+t.name+' bubbles! ('+t.hindi+')');
+  KG.prompt('Catch and pop 5 '+t.name+' bubbles! ('+t.hindi+')');
   dots.style.setProperty('--c',t.css);
   Array.prototype.forEach.call(dots.children,function(d,i){
     d.classList.toggle('on',i<popped);
@@ -74,12 +77,17 @@ function makeBubble(forceTarget,y,x){
   el.style.width=el.style.height=size+'px';
   el.style.setProperty('--c',col.css);
   var b={el:el,col:col,size:size,x:(x==null?KG.rand(36,1280-36-size):x),y:(y==null?KG.rand(470,600):y),
-         vy:KG.rand(26,42),phase:KG.rand(0,6.28),dead:false};
+         vy:KG.rand(26,42),vx:KG.rand(-22,22),phase:KG.rand(0,6.28),dead:false};
   el.style.left=b.x+'px';el.style.top=b.y+'px';
   el.onclick=function(){
     if(b.dead)return;
     if(b.col===targets[round]){
       b.dead=true;KG.sfx('pop');KG.burst(b.x+b.size/2,b.y+b.size/2+70,24);
+      var sp=KG.el('div','splash',null,KG.play);
+      sp.style.left=b.x+'px';sp.style.top=b.y+'px';
+      sp.style.width=sp.style.height=b.size+'px';
+      sp.style.setProperty('--c',b.col.css);
+      KG.after(520,function(){sp.remove();});
       el.remove();bubbles=bubbles.filter(function(o){return o!==b;});
       KG.addScore();popped++;
       if(popped>=5){
@@ -91,7 +99,10 @@ function makeBubble(forceTarget,y,x){
         KG.sfx('magic');
       }
       showPrompt();
-    }else{KG.wrongFx(el);}
+    }else{KG.wrongFx(el);
+      /* galat bubble fisal ke bhaagta hai */
+      b.vx+=(b.x<560?-1:1)*KG.rand(150,230);b.vy+=34;
+      KG.prompt('Oops! '+targets[round].name+' wala pakdo!');}
   };
   bubbles.push(b);return b;
 }
@@ -106,7 +117,13 @@ showPrompt();
 KG.onTick(function(dt,time){
   bubbles.slice().forEach(function(b){
     b.y-=b.vy*dt/1000;
-    if(b.y<-b.size-10){b.y=600;b.x=KG.rand(36,1280-36-b.size);}
+    b.x+=b.vx*dt/1000;
+    b.vx*=Math.pow(0.55,dt/1000); /* dart ki speed dheere dheere normal drift */
+    if(Math.abs(b.vx)<15)b.vx=(b.vx<0?-15:15);
+    if(b.vy>46)b.vy=Math.max(46,b.vy-26*dt/1000);
+    if(b.x<14){b.x=14;b.vx=Math.abs(b.vx)+16;}
+    if(b.x>1280-b.size-14){b.x=1280-b.size-14;b.vx=-Math.abs(b.vx)-16;}
+    if(b.y<-b.size-10){b.y=600;b.x=KG.rand(36,1280-36-b.size);b.vy=KG.rand(26,42);}
     b.el.style.top=b.y+'px';
     b.el.style.left=(b.x+Math.sin(time/650+b.phase)*15)+'px';
   });
@@ -122,7 +139,7 @@ KG.onTick(function(dt,time){
     if(cands.length){
       cands.sort(function(a,b){return b.y-a.y;});
       KG.botClick(cands[0].el,0);
-      nextBot=time+2600;
+      nextBot=time+2050;
     }else nextBot=time+400;
   }
 });

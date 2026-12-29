@@ -41,6 +41,8 @@
 .hub .round{font-size:27px;font-weight:800;color:#fff;line-height:1}
 .spark{position:absolute;width:14px;height:14px;border-radius:50%;z-index:1;background:#fde047;
  box-shadow:0 0 18px 5px rgba(253,224,71,.75)}
+.ripple{position:absolute;z-index:2;border-radius:50%;border:10px solid #fff;pointer-events:none;box-sizing:border-box}
+.pad{transition:filter .15s}
 </style></head><body><script src="../_shared/kids.js"></script><script>
 KG.init({title:'Simon Colours',prompt:'Watch the colours!',bg:'bg-stars-night.png',total:18,
  hud:'minimal',scene:'stage',mascot:'none',finishStyle:'fireworks'});
@@ -61,30 +63,42 @@ var padEls=PADS.map(function(p,i){
   el.style.left=p.x+'px';el.style.top=p.y+'px';
   el.style.width='224px';el.style.height='224px';
   el.style.background='radial-gradient(circle at 33% 25%,rgba(255,255,255,.85),rgba(255,255,255,0) 42%),linear-gradient(180deg,'+p.light+','+p.color+' 55%,'+p.dark+')';
-  el.addEventListener('click',function(){press(i);});
+  el.addEventListener('pointerdown',function(){press(i);});
   return el;
 });
 var hub=KG.el('div','hub','<div class="star">★</div><div class="round">Simon</div>',KG.play);
 KG.el('div','curtain l',null,KG.play);
 KG.el('div','curtain r',null,KG.play);
 KG.el('div','valance',null,KG.play);
-var seq=[],round=0,idx=0,lock=true,shakes=[0,0,0,0];
+var seq=[],round=0,idx=0,lock=true,shakes=[0,0,0,0],ripples=[],squash=[0,0,0,0];
+/* Physical hit: pad dabta hai (squash), rang ki lehar (ripple) phailti hai */
+function ripple(i,big){
+  var p=PADS[i];
+  for(var r=0;r<(big?3:2);r++){
+    var el=KG.el('div','ripple',null,KG.play);
+    el.style.borderColor=p.color;
+    el.style.left=(p.x+112)+'px';el.style.top=(p.y+112)+'px';
+    ripples.push({el:el,t:-r*130,big:big});
+  }
+}
 function flash(i,ms){
   padEls[i].classList.add('lit');KG.sfx(PADS[i].sfx);
+  squash[i]=1;ripple(i,false);
   KG.after(ms||400,function(){padEls[i].classList.remove('lit');});
 }
 function playback(){
   lock=true;idx=0;
   hub.querySelector('.round').textContent='Round '+round;
-  KG.prompt('Round '+round+' — Watch!');
+  KG.prompt('Round '+round+' — Watch! Dhyaan se dekho!');
   seq.forEach(function(p,i){
-    KG.after(500+i*600,function(){flash(p,400);});
+    KG.after(500+i*540,function(){flash(p,400);});
   });
-  KG.after(500+seq.length*600+250,function(){
+  KG.after(500+seq.length*540+250,function(){
     lock=false;
-    KG.prompt('Your turn!');
+    KG.prompt('Your turn! Same rhythm me pads bajao!');
     if(KG.params.autoplay){
-      seq.forEach(function(p){KG.botClick(padEls[p],150);});
+      /* Bot ek-ek pad par jaakar taal me hit karta hai */
+      seq.forEach(function(p){KG.botClick(padEls[p],90);});
     }
   });
 }
@@ -95,7 +109,8 @@ function startRound(r){
 }
 function press(i){
   if(lock||KG.state.done)return;
-  flash(i,320);
+  flash(i,320);ripple(i,true);
+  var c=KG.centerOf(padEls[i]);KG.sparkleBurst(c.x,c.y,5);
   if(i===seq[idx]){
     idx++;KG.addScore();
     if(idx>=seq.length){
@@ -124,9 +139,31 @@ KG.onTick(function(dt){
   shakes=shakes.map(function(s,i){
     if(s<=0)return 0;
     s-=dt;
+    if(s<=0){padEls[i].style.transform='';return 0;}
     padEls[i].style.transform='translateX('+(Math.sin(s/26)*11).toFixed(1)+'px)';
+    return s;
+  });
+  /* pad squash-bounce: dabna phir uchhalna */
+  squash=squash.map(function(s,i){
+    if(s<=0||shakes[i]>0)return s;
+    s=Math.max(0,s-dt/460);
+    var k=1-s;
+    var sc=1-Math.sin(k*Math.PI)*0.13+Math.sin(k*Math.PI*2)*0.04*(1-k);
+    if(!padEls[i].classList.contains('lit')||s>0)
+      padEls[i].style.transform='scale('+sc.toFixed(3)+','+(2-sc).toFixed(3)+')';
     if(s<=0)padEls[i].style.transform='';
     return s;
+  });
+  ripples=ripples.filter(function(r){
+    r.t+=dt;if(r.t<0)return true;
+    var k=Math.min(1,r.t/680);
+    var size=120+k*(r.big?330:250);
+    r.el.style.width=size+'px';r.el.style.height=size+'px';
+    r.el.style.marginLeft=(-size/2)+'px';r.el.style.marginTop=(-size/2)+'px';
+    r.el.style.opacity=String(0.85*(1-k));
+    r.el.style.borderWidth=(10-k*6)+'px';
+    if(k>=1){r.el.remove();return false;}
+    return true;
   });
 });
 KG.after(900,function(){startRound(1);});
