@@ -68,3 +68,27 @@ Dhundo: `python3 tools/find.py "hindi ka"`, `"varnamala"`, `"matra"`,
 
 Slideshow video ke liye: `tools/slideshow.py --folder assets/cards/abc/rainbow-bold ...`
 (detail `AGENT-GUIDE.md` / `AGENT-TOOLS.md` me).
+
+## Split cards — symbol / object / word alag (2026-12-29)
+
+`assets/cards-split/<set>/<kind>/<style>/` me **2,501 split cards**:
+symbol card alag (letter/digit/varna/swatch), object card alag (example
+picture, bina text), word card alag. Sets: abc 546 (26 letters x 6 symbol
+styles, 78 examples = 3 per letter x 3 object styles, word x 2), numbers
+292 (0-20 symbol x6, exactly-N counting objects, word, tens 10-100),
+hindi-varna 726 (49 varna x4, 106 examples x3, word x2), hindi-ginti 160
+(१-२०), topics 777 (colours/shapes/animals/fruits/vegetables/vehicles/
+body/family/days-months/opposites picture vs word alag).
+`assets/cards-split/pairs.json` symbol -> examples -> cards mapping hai.
+
+Permutation maths: ek combined frame = symbol+object+word ka ek
+style-combination — ABC 26x3x6x3x2=2,808; numbers counting 1,008; tens 40;
+hindi-varna 2,544; hindi-ginti 320; topics 1,008. **Kul 7,728 distinct
+combined frames**, sequence order/length variants iske alawa.
+Combine tool: `python3 tools/combine_cards.py --set abc --symbol A
+--example apple --out frame.png` ya fresh permutation ke liye
+`python3 tools/combine_cards.py --random --seed 42 --out frame.png`
+(1280x720 aur 1080x1920 Shorts dono, side-by-side ya sequence frames).
+Video ideas: A symbol -> Apple object -> word reveal sequence; ek letter
+ke 3 examples ek video; counting objects ke saath number reveal; Hindi
+varna + example + word; random permutation daily Shorts.

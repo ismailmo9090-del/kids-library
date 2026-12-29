@@ -1,4 +1,4 @@
-# GAMES — 54 renderable kids games (agent autoplay se video banaye)
+# GAMES — 59 renderable kids games (agent autoplay se video banaye)
 
 Har game original code hai, repo ke CC0/CC BY/OFL assets use karta hai,
 offline chalta hai (koi CDN/internet nahi), 1280x720 stage, mouse/touch se
@@ -40,7 +40,7 @@ Saath me `?palette=` (rainbow/ocean/candy/forest/royal/sunny),
 **Variation maths (sach):** 16 theme x 6 palette x 3 lang x 3 level
 = 864 combos, seed aur 60 BGM alag se. Har combo barabar achha nahi hota,
 isliye ready-made **50 presets per game** diye hain —
-`games/presets.json` (54 x 50 = 2,700 configs), har preset me theme,
+`games/presets.json` (59 x 50 = 2,950 configs, levels 1..100 spread), har preset me theme,
 palette, lang, level, seed, BGM file, Hinglish+English video title aur
 thumbnail text. Presets sirf seed se alag nahi hain — theme/lang/level/
 BGM sab rotate hote hain. Naye games judne par presets dobara banao:
@@ -355,3 +355,29 @@ game ki pehchan bani rehti hai — isiliye 50 presets/game asli hain.
 Game code original hai, lekin andar Twemoji icons (CC BY 4.0) aur BGM
 (Kevin MacLeod, CC BY 4.0) use hote hain — video description me credit
 lazmi hai, ready lines `ATTRIBUTIONS.md` me hain.
+
+## Deep polish + 5 naye games + 100 levels (2026-12-29)
+
+Attraction polish sab games me: opening hook (mascot jump-in + title bounce
++ sparkle, ~1.5s), idle life (theme particles, mascot bob/blink), juice
+(correct burst + star counter tak + mascot cheer, galat par funny wobble,
+combo x3+ popup, ghost-hand coaching pulse), progress candy tube, bada
+finish celebration. 3D renders trim hue (frame fill 30% -> 86%) taaki
+cheezein badi dikhein. Research: docs/GAME-DESIGN-RULES.md section 8.
+
+Naye games (kul 59): peekaboo-darwaza (knock + awaaz hint + reveal),
+akshar-tracing (dotted path + sparkle trail), mausam-kapde (mausam ke
+hisaab se kapde), baja-bajao (dhun copy karo), traffic-light-road
+(RUKO/TAIYAAR/CHALO crossing). Ye proven kids formats hain — peekaboo
+anticipation, tracing, dress-up, musical instruments, traffic safety.
+
+### 100 levels per game
+`?level=1..100` — level CONTENT badalta hai (seeded item set/order/count),
+tier 1-34 easy, 35-67 medium, 68-100 hard. `games/levels.json` me
+59 x 100 = 5,900 entries (Hindi+English title, content summary, theme,
+lang, seed). Dal-chawal: 16 anaaj ke 120 pairs easy->similar order me,
+level 1 Rajma-Matar, 50 Makka-Moongphali, 100 Moong Dal-Gehun, daane
+18->24. Maths: 100 levels x 16 themes x 3 lang = 4,800 combos per game
+(seed/palette alag se). Sach: ye parametric content variation hai, 4,800
+haath se design kiye levels nahi. Render: `python3 tools/render_game.py
+<game> --level 50` ya preset `python3 tools/render_game.py --preset <game>:7`.
