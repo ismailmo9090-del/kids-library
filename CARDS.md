@@ -1,9 +1,8 @@
 # Learning Cards — ABC, ginti, Hindi varnamala aur sab topic, kai styles me
 
 **1,332 naye cards** (1280×720 WebP) `assets/cards/<set>/<style>/` me,
-purane 46 cards (`alphabet/`, `numbers/`) ke alawa. Har card original
-code-generated hai (CC0); jahan picture hai wo repo ka Twemoji icon hai
-(CC BY 4.0 — credit `ATTRIBUTIONS.md` me ready hai). Hindi text Hind Bold
+purane 46 cards (`alphabet/`, `numbers/`) ke alawa. Har card original code-generated hai (CC0); picture pehle realistic 3D render,
+phir sprite, Twemoji icon sirf last resort hai (credits `ATTRIBUTIONS.md` me ready hain). Hindi text Hind Bold
 (OFL) + Baloo 2 se bana hai, matra/conjunct sahi shaping ke saath.
 
 ## Sets × styles

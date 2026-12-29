@@ -9,8 +9,12 @@ aur kaun-sa-symbol kis example se juda hai ye assets/cards-split/pairs.json me h
 Structure: assets/cards-split/<set>/<kind>/<style>/split-<set>-<kind>-<style>-<slug>.webp
 Kinds: symbol | object | word.  Sab cards 1280x720 WebP.
 Styles wahi hain jo tools/make_cards.py ke hain (backgrounds/fonts wahi se reuse).
-Pictures: repo ke 3D renders (CC0) pehle, phir Twemoji icons (CC BY 4.0),
-phir sprites (CC0); jahan koi asset nahi wahan simple flat drawn picture (CC0).
+Pictures: repo ke 3D renders (CC0) pehle, phir sprites (CC0), Twemoji icons
+(CC BY 4.0) sirf last resort; jahan koi asset nahi wahan simple flat drawn
+picture (CC0). Naam alag ho to ALIASES stem ko render/sprite stem se jodta hai
+(aeroplane -> airplane render, train -> train-engine render, ...).
+Staging: KIDS_REPO_ROOT / KIDS_SPLIT_OUT env se repo read-only padhkar output
+kahin aur likh sakte ho; bina env ke repo ke andar wala purana behaviour hai.
 Fonts: Baloo 2 (English + Devanagari ank), Hind Bold (Devanagari) — dono OFL.
 
 Examples:
@@ -22,15 +26,21 @@ Examples:
 Needs: Pillow + CairoSVG (pip install pillow cairosvg).
 """
 import argparse, hashlib, io, json, math, os, random, sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("KIDS_REPO_ROOT") or \
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# make_cards repo ke tools/ me hai (staging me script kahin aur ho sakta hai)
+for _p in (os.path.join(ROOT, "tools"),
+           os.path.dirname(os.path.abspath(__file__))):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 from make_cards import (bg, fit_font, text_center, PALETTE, DARK, draw_shape,
                         icon_image, is_hindi, COLOURS, SHAPES, DAYS, MONTHS,
                         NUM_WORDS, HINDI_NUM, deva_num, SETS as COMBINED_SETS)
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_ROOT = os.path.join(ROOT, "assets", "cards-split")
+OUT_ROOT = os.environ.get("KIDS_SPLIT_OUT") or \
+    os.path.join(ROOT, "assets", "cards-split")
 W, H = 1280, 720
 
 # ------------------------------------------------------------- style plan --
@@ -64,6 +74,35 @@ def asset_index():
                     _index.setdefault(stem, {})[kind] = os.path.join(dp, fn)
     return _index
 
+# stem -> render/sprite stem, jahan card ka naam asset ke naam se alag hai.
+# Sirf wahi alias jahan picture sach me wahi cheez hai (rocket -> spaceship
+# NAHI: render brown sci-fi ship hai; fire -> campfire NAHI: render me sirf
+# patthar ka ghera hai, aag nahi; sunflower -> yellow-flower NAHI: geometric
+# tulip hai; man/woman/boy/girl -> character sprites NAHI: gusse wale cartoon
+# chehre hain, Twemoji se bhi zyada hasne-layak).
+ALIASES = {
+    "aeroplane": "airplane",      # render (jet / vimaan / vehicles)
+    "train": "train-engine",      # render (rail / injan / vehicles)
+    "fire-engine": "fire-truck",  # render (damkal)
+    "evergreen-tree": "pine-tree",  # render (xmas tree / van)
+    "full-moon": "moon-full",     # sprite (chaand)
+    "honey": "honey-jar",         # sprite (shahad)
+    "blue-book": "red-book",      # sprite (kitaab; open-book sprite sirf outline hai)
+    "open-book": "books",         # render (gyaan)
+    "palette": "paint-palette",   # sprite (rang)
+    "dove": "pigeon",            # render (kabootar)
+    "ball": "soccer-ball",       # render (gend/football)
+}
+# (stem, kind) jo quality ki wajah se kabhi nahi chunna: sun sprite sirf ek
+# halka peela ghera hai (safed panel par gayab), bone sprite bina outline ke
+# cream hai (safed par gayab) — inke liye Twemoji icon hi saaf padhta hai.
+# key -> keys alias bhi nahi: 94px sprite me brown tag haavi hai, chaabi dhundli.
+REJECT = {("sun", "sprite"), ("bone", "sprite")}
+RESOLVER_ORDER = ["render", "sprite", "icon"]   # Twemoji sirf last resort
+
+def resolve_stem(stem):
+    return ALIASES.get(stem, stem)
+
 _pic_cache = {}
 def picture(asset, px=640):
     """asset spec -> RGBA Image (trimmed) ya None.
@@ -95,8 +134,15 @@ def picture(asset, px=640):
         kind, stem = (asset.split(":", 1) + [None])[:2] if ":" in asset else (None, asset)
         if kind is None:
             stem, kind = asset, None
+        stem = resolve_stem(stem)
         entry = asset_index().get(stem, {})
-        order = [kind] if kind else ["render", "icon", "sprite"]
+        # 'icon:' force ab nahi chalta — render/sprite mile to wahi hero hoga.
+        # Explicit render:/sprite: pehle, baaki resolver order me fallback.
+        if kind in ("render", "sprite"):
+            order = [kind] + [k for k in RESOLVER_ORDER if k != kind]
+        else:
+            order = RESOLVER_ORDER
+        order = [k for k in order if (stem, k) not in REJECT]
         for k in order:
             if k not in entry:
                 continue
@@ -305,6 +351,17 @@ def draw_special(name, px):
                    (320 * u, 490 * u), (190 * u, 445 * u)], fill=(225, 60, 85, 255))
         line([(85, 322), (320, 345), (555, 322)], (160, 30, 55, 255), 15)
         d.ellipse([205 * u, 255 * u, 320 * u, 305 * u], fill=(255, 150, 165, 200))
+    elif name == "pill":
+        # pill sprite sirf 40x40 ka dhaba hai; capsule saaf padhta hai
+        d.rounded_rectangle([110 * u, 235 * u, 530 * u, 405 * u], radius=int(85 * u),
+                            fill=(255, 107, 107, 255))
+        d.pieslice([110 * u, 235 * u, 280 * u, 405 * u], 90, 270, fill=(255, 255, 255, 255))
+        d.rectangle([195 * u, 235 * u, 320 * u, 405 * u], fill=(255, 255, 255, 255))
+        d.rounded_rectangle([110 * u, 235 * u, 530 * u, 405 * u], radius=int(85 * u),
+                            outline=(205, 205, 215, 255), width=max(3, int(8 * u)))
+        d.line([320 * u, 242 * u, 320 * u, 398 * u], fill=(205, 205, 215, 255),
+               width=max(3, int(8 * u)))
+        d.ellipse([150 * u, 262 * u, 300 * u, 300 * u], fill=(255, 255, 255, 110))
     elif name == "empty-plate":
         d.ellipse([90 * u, 190 * u, 550 * u, 470 * u], fill=(245, 248, 252, 255),
                   outline=(190, 200, 215, 255), width=max(3, int(10 * u)))
@@ -370,9 +427,32 @@ def render_object(style, seed, asset=None, count=None, count_asset=None):
         return img
     pic = picture(asset)
     if pic:
-        wide = pic.width > pic.height * 1.25
-        paste_fit(img, pic, (W // 2, H // 2), (1060, 570) if wide else (820, 570))
+        img = paste_hero(img, pic)
     return img
+
+def paste_hero(img, pic):
+    """Hero object BADA: aam taur par ~540px uncha (card ki chaudi ka ~42%,
+    unchai ka 75%), chaudi picture 1080px tak; neeche soft ground ellipse +
+    halki silhouette shadow taaki hero panel par tika lage, chipka nahi.
+    Panel (64,54)-(1216,666) ke andar rehta hai — overlap nahi."""
+    img = img.convert("RGBA")
+    wide = pic.width > pic.height * 1.25
+    p = fit_to(pic, (1080, 540) if wide else (860, 540))
+    cx, cy = W // 2, 340
+    x, y = cx - p.width // 2, cy - p.height // 2
+    # ground ellipse (hero ke pairon ke neeche, blurred)
+    gw, gh = int(p.width * 0.66), 52
+    ground = Image.new("RGBA", (gw + 60, gh + 60), (0, 0, 0, 0))
+    ImageDraw.Draw(ground).ellipse([30, 30, gw + 30, gh + 30], fill=(30, 35, 60, 52))
+    ground = ground.filter(ImageFilter.GaussianBlur(14))
+    img.alpha_composite(ground, (cx - ground.width // 2, y + p.height - 38))
+    # soft silhouette shadow
+    shadow = Image.new("RGBA", p.size, (25, 30, 55, 255))
+    shadow.putalpha(p.getchannel("A").point(lambda a: int(a * 0.30)))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(16))
+    img.alpha_composite(shadow, (x, y + 18))
+    img.alpha_composite(p, (x, y))
+    return img.convert("RGB")
 
 def render_word(style, seed, main, sub=None, colour=None):
     """Sirf word — main bada, sub (doosri bhasha/Hinglish) chhota neeche.
@@ -564,7 +644,7 @@ HINDI_VARNA = [
  ("ai", "ऐ", "swar", [("ainak", "ऐनक", "ainak", "glasses"), ("airavat", "ऐरावत", "airavat", "elephant")]),
  ("o", "ओ", "swar", [("os", "ओस", "os", "droplet"), ("ola", "ओला", "ola", "snowflake")]),
  ("au", "औ", "swar", [("aurat", "औरत", "aurat", "woman"), ("auzaar", "औजार", "auzaar", "toolbox"),
-                      ("aushadhi", "औषधि", "aushadhi", "pill")]),
+                      ("aushadhi", "औषधि", "aushadhi", "draw:pill")]),
  ("am", "अं", "swar", [("angoor", "अंगूर", "angoor", "grapes"), ("anda", "अंडा", "anda", "egg")]),
  ("ah", "अः", "swar", [("dukh", "दुःख", "dukh", "sad-face")]),
  ("ka", "क", "vyanjan", [("kabootar", "कबूतर", "kabootar", "dove"), ("kela", "केला", "kela", "banana"),
@@ -687,14 +767,23 @@ def asset_source(asset):
     if asset.startswith(("draw:", "shape:", "swatch:")):
         return "drawn"
     if asset.startswith("pair:"):
-        srcs = {asset_source(p.split(":", 1)[-1] if p.split(":")[0] in
-                             ("big", "small", "tall", "short") else p)
-                for p in asset[5:].split("+")}
-        return "icon" if "icon" in srcs else "drawn"
+        srcs = []
+        for p in asset[5:].split("+"):
+            if p.split(":")[0] in ("big", "small", "tall", "short"):
+                p = p.split(":", 1)[1]
+            srcs.append(asset_source(p))
+        uniq = sorted(set(srcs), key=lambda k: RESOLVER_ORDER.index(k)
+                      if k in RESOLVER_ORDER else 9)
+        return "+".join(uniq)
     kind, stem = (asset.split(":", 1) if ":" in asset else (None, asset))
+    stem = resolve_stem(stem)
     entry = asset_index().get(stem, {})
-    for k in ([kind] if kind else ["render", "icon", "sprite"]):
-        if k in entry:
+    if kind in ("render", "sprite"):
+        order = [kind] + [k for k in RESOLVER_ORDER if k != kind]
+    else:
+        order = RESOLVER_ORDER
+    for k in order:
+        if k in entry and (stem, k) not in REJECT:
             return k
     return "missing"
 
@@ -975,7 +1064,10 @@ def main():
         print("set nahi mila:", a.set); return 2
     entries, total_bytes, rendered = [], 0, 0
     for i, job in enumerate(jobs, 1):
-        path = os.path.join(ROOT, job["file"])
+        # pairs.json ke path hamesha assets/cards-split/... rehte hain;
+        # staging me asal file OUT_ROOT ke neeche usi relative naam se jati hai
+        rel = os.path.relpath(job["file"], "assets/cards-split")
+        path = os.path.join(OUT_ROOT, rel)
         if not (a.only_style and job["style"] != a.only_style and os.path.exists(path)):
             img = render_job(job)
             os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -983,12 +1075,12 @@ def main():
             rendered += 1
         size = os.path.getsize(path); total_bytes += size
         src = asset_source(job["asset"] or (job["spec"][3] if job["spec"][0] == "object" else None))
-        licence = "CC BY 4.0 (Twemoji picture) + CC0 (card)" if src == "icon" else "CC0"
+        licence = "CC BY 4.0 (Twemoji picture) + CC0 (card)" if "icon" in src.split("+") else "CC0"
         entries.append({
             "file": job["file"], "type": "card-split", "category": job["set"],
             "set": job["set"], "kind": job["kind"], "style": job["style"],
             "title": job["title"], "tags": job["tags"], "licence": licence,
-            "credit": "Twemoji (CC BY 4.0)" if src == "icon" else None,
+            "credit": "Twemoji (CC BY 4.0)" if "icon" in src.split("+") else None,
             "picture_source": src, "width": W, "height": H, "size_bytes": size,
         })
         if i % 250 == 0:
@@ -1007,6 +1099,7 @@ def main():
                        "tens": TENS_STYLES},
             "sets": plan.pairs,
         }
+        os.makedirs(OUT_ROOT, exist_ok=True)
         with open(os.path.join(OUT_ROOT, "pairs.json"), "w", encoding="utf-8") as f:
             json.dump(pairs_doc, f, ensure_ascii=False, indent=1)
         fragment = {

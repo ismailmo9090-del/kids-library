@@ -11,12 +11,17 @@ Examples:
 Needs: Pillow (pip install pillow). Pictures ke liye CairoSVG
 (pip install cairosvg) — bina uske card bina picture ke banega, text phir bhi sahi.
 Fonts repo ke andar hain: Baloo 2 + Fredoka (English), Hind Bold (Devanagari).
-Sab cards original code-generated hain (CC0); picture icons Twemoji (CC BY 4.0).
+Sab cards original code-generated hain (CC0). Hero picture priority:
+repo ke 3D renders (CC0) pehle, phir sprites (CC0), Twemoji SVG icon
+(CC BY 4.0) sirf last resort jab render/sprite dono na milein.
+Tracing cards par purana chhota SVG icon hi rehta hai (unchanged).
+Hero resolution ka hisaab: --hero-report report.json
 """
 import argparse, hashlib, io, json, math, os, random, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("KIDS_LIBRARY_ROOT") or \
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 try:
     import cairosvg
 except Exception:
@@ -289,6 +294,142 @@ def icon_image(stem, px):
     _icon_cache[key] = img
     return img
 
+# ------------------------------------------------------------- hero picture
+# Realistic hero resolver: (1) 3D render, (2) sprite, (3) Twemoji SVG.
+# Stem = file naam bina prefix/category ke, jaise
+# assets/3d-renders/vehicles/3d-render-vehicles-airplane.webp -> 'airplane',
+# assets/sprites/fruits-food/sprite-fruits-food-mango.png -> 'mango'.
+# Candidate stems: item ka icon stem, uske aliases, phir item slug (+aliases).
+# Slug fallback se icon=None wale giraffe/pumpkin ko bhi render mil jata hai;
+# swatch/shape/counting items hero nahi lete (unka drawn/counting look hi hai).
+HERO_ALIASES = {
+    "aeroplane": ["airplane"], "fire-engine": ["fire-truck"],
+    "train": ["train-engine", "bullet-train"], "boat": ["sailboat"],
+    "watermelon": ["watermelon-slice"], "ice-cream": ["ice-cream-cone"],
+    "fish": ["fish-orange"], "bus": ["school-bus"],
+    "motorcycle": ["motorcycle-red"], "car": ["car-red-1"],
+    "tree": ["oak-tree"], "dove": ["pigeon"], "ball": ["soccer-ball"],
+}
+# Jaan-boojh kar excluded assets (quality wajah, hero-report me bhi aati hai):
+HERO_EXCLUDE = {
+    ("sprite", "sun"): "sprite sirf halki peeli ring hai, suraj padha hi nahi jata",
+    ("render", "avocado"): "render kaala blob hai, avocado padha nahi jata; sprite saaf hai",
+    ("render", "mushroom"): "render ghar/chhat jaisa hai; sprite saaf mushroom hai",
+}
+_hero_index = None; _hero_cache = {}
+def hero_index():
+    global _hero_index
+    if _hero_index is None:
+        _hero_index = {}
+        for kind, sub, prefix in [("render", "assets/3d-renders", "3d-render-"),
+                                  ("sprite", "assets/sprites", "sprite-")]:
+            base = os.path.join(ROOT, sub)
+            for dp, _, files in os.walk(base):
+                cat = os.path.basename(dp)
+                for fn in sorted(files):
+                    stem = os.path.splitext(fn)[0]
+                    for p in (prefix + cat + "-", prefix):
+                        if stem.startswith(p):
+                            stem = stem[len(p):]; break
+                    _hero_index.setdefault(stem, {}).setdefault(
+                        kind, os.path.join(dp, fn))
+    return _hero_index
+
+def hero_candidates(item):
+    stems = []
+    for s in (item["icon"], item["slug"]):
+        if s:
+            for c in [s] + HERO_ALIASES.get(s, []):
+                if c not in stems: stems.append(c)
+    return stems
+
+def resolve_hero(item):
+    """-> (kind, stem, path); kind in render|sprite|svg|drawn|counting|none."""
+    if item["swatch"] or item["shape"]: return ("drawn", None, None)
+    if item["count"]: return ("counting", None, None)
+    idx = hero_index()
+    for kind in ("render", "sprite"):
+        for stem in hero_candidates(item):
+            path = idx.get(stem, {}).get(kind)
+            if path and (kind, stem) not in HERO_EXCLUDE:
+                return (kind, stem, path)
+    if item["icon"] and icon_path(item["icon"]):
+        return ("svg", item["icon"], icon_path(item["icon"]))
+    return ("none", None, None)
+
+def hero_image(item, px=900):
+    """Resolved hero picture, alpha-trimmed RGBA, ya None."""
+    kind, stem, path = resolve_hero(item)
+    if kind in ("drawn", "counting", "none"): return None
+    key = (kind, stem, px)
+    if key in _hero_cache: return _hero_cache[key]
+    img = None
+    try:
+        if kind == "svg":
+            img = icon_image(stem, px)
+        else:
+            img = Image.open(path).convert("RGBA")
+    except Exception:
+        img = None
+    if img is not None:
+        bbox = img.getbbox()
+        if bbox: img = img.crop(bbox)
+    _hero_cache[key] = img
+    return img
+
+def paste_hero(img, hero, centre, box, u=1.0):
+    """Hero ko box me fit karke bada paste karo — soft drop shadow
+    (silhouette blur) + neeche ground ellipse, taaki object card par
+    chipka hua na lage, zameen par khada lage."""
+    scale = min(box[0] / hero.width, box[1] / hero.height)
+    p = hero.resize((max(1, round(hero.width * scale)),
+                     max(1, round(hero.height * scale))), Image.LANCZOS)
+    if scale > 1.3:  # chhote render/sprite bade hue — halki sharpening
+        p = p.filter(ImageFilter.UnsharpMask(radius=2, percent=55, threshold=2))
+    x = int(centre[0] - p.width / 2); y = int(centre[1] - p.height / 2)
+    # shadow sirf hero ke aas-paas ke hisse me banao/blur karo (tez bhi hai)
+    m = int(34 * u)
+    rx0, ry0 = max(0, x - m), max(0, y - m)
+    rx1 = min(img.width, x + p.width + m)
+    ry1 = min(img.height, y + p.height + int(46 * u))
+    shadow = Image.new("RGBA", (rx1 - rx0, ry1 - ry0), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    gw, gh = p.width * 0.74, max(18 * u, p.height * 0.10)
+    gy = y + p.height - gh * 0.35 - ry0
+    sd.ellipse([centre[0] - gw / 2 - rx0, gy, centre[0] + gw / 2 - rx0, gy + gh],
+               fill=(20, 20, 40, 95))
+    sil = Image.new("RGBA", p.size, (20, 20, 40, 0))
+    sil.putalpha(p.getchannel("A").point(lambda a: int(a * 0.38)))
+    shadow.alpha_composite(sil, (x - rx0, y + int(16 * u) - ry0))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(max(2, int(9 * u))))
+    img.paste(shadow, (rx0, ry0), shadow)
+    img.paste(p, (x, y), p)
+    return p.size
+
+def hero_report():
+    """PACK ke hisaab se per-set hero resolution: pehle (sirf SVG/none)
+    vs ab (render/sprite/svg/...). Cards = items x styles."""
+    report = {}
+    for set_name, styles in PACK.items():
+        before, after, items = {}, {}, []
+        for item in SETS[set_name][1]:
+            if set_name.startswith("tracing-"):
+                kind = "svg" if item["icon"] and icon_path(item["icon"]) else "none"
+                b_kind = a_kind = kind; stem = item["icon"]
+            else:
+                if item["swatch"] or item["shape"]: b_kind = "drawn"
+                elif item["count"]: b_kind = "counting"
+                elif item["icon"] and icon_path(item["icon"]): b_kind = "svg"
+                else: b_kind = "none"
+                a_kind, stem, _ = resolve_hero(item)
+            for d, k in ((before, b_kind), (after, a_kind)):
+                d[k] = d.get(k, 0) + len(styles)
+            items.append(dict(slug=item["slug"], icon=item["icon"],
+                              before=b_kind, after=a_kind, stem=stem))
+        report[set_name] = dict(styles=styles, cards=len(items) * len(styles),
+                                before=before, after=after, items=items)
+    return report
+
 # ------------------------------------------------------------ backgrounds -
 def gradient(w,h,top,bottom):
     img = Image.new("RGB",(1,h))
@@ -440,9 +581,10 @@ def render(set_name, item, style, size=(1280,720)):
     hcx = w*0.28 if style=="photo-icon-big" and not portrait else w/2
     d.rounded_rectangle([hcx-tw/2-34*u,26*u,hcx+tw/2+34*u,26*u+72*u],radius=int(36*u),fill=pill)
     text_center(d,hcx,26*u+37*u,label,hf,(255,255,255) if pill!= (255,205,56) else DARK)
-    icon = icon_image(item["icon"], int(430*u)) if item["icon"] else None
     big, sub, word = item["big"], item["sub"], item["word"]
     if style=="tracing-outline":
+        # tracing unchanged: purana chhota SVG icon hi, hero resolver nahi
+        icon = icon_image(item["icon"], int(430*u)) if item["icon"] else None
         f = fit_font(d,big,w*0.5,int(300*u))
         text_center(d,w*0.30,h*0.33,big,f,accent)
         if icon:
@@ -453,6 +595,7 @@ def render(set_name, item, style, size=(1280,720)):
                             (255,255,255),stroke=max(2,int(3*u)),stroke_fill=(150,165,195))
         text_center(d,w/2,h*0.94,word,fit_font(d,word,w*0.8,int(52*u)),ink)
         return img
+    hero = hero_image(item)
     if style=="photo-icon-big" and not portrait:
         d.rectangle([w*0.56,0,w,h],fill=accent)
         for _ in range(40):
@@ -462,27 +605,34 @@ def render(set_name, item, style, size=(1280,720)):
             d.ellipse([w*.63,h*.18,w*.93,h*.78],fill=item["swatch"],outline=(255,255,255),width=10)
         elif item["shape"]:
             draw_shape(d,item["shape"],w*.78,h*.48,int(190*u),(255,255,255))
-        elif icon:
-            big_ic = icon.resize((int(460*u),int(460*u)))
-            img.paste(big_ic,(int(w*.78-230*u),int(h*.48-230*u)),big_ic); d=ImageDraw.Draw(img,"RGBA")
+        elif hero:
+            # hero BIG: accent panel ka ~90% chauda, card height ka ~62%
+            paste_hero(img,hero,(w*.78,h*.47),(w*.40,h*.62),u)
+            d=ImageDraw.Draw(img,"RGBA")
         text_center(d,w*.28,h*.40,big,fit_font(d,big,w*.5,int(250*u)),accent)
         text_center(d,w*.28,h*.66,sub,fit_font(d,sub,w*.5,int(96*u)),ink)
         text_center(d,w*.28,h*.86,word,fit_font(d,word,w*.52,int(58*u)),ink)
         return img
-    # generic layout
-    cx = w*0.34 if (icon or item["swatch"] or item["shape"]) and not portrait else w/2
+    # generic layout: text bayein, hero dayein bada (40% chauda x 60% uncha)
+    has_pic = bool(hero or item["swatch"] or item["shape"])
+    cx = w*0.32 if has_pic and not portrait else w/2
     cy = h*0.42 if not portrait else h*0.34
     if panel:
         d.rounded_rectangle([w*.07,h*.17,w*.93,h*.93],radius=int(44*u),fill=panel+(238,))
-    bf = fit_font(d,big,(w*0.52 if cx!=w/2 else w*0.84),int((300 if len(big)<=3 else 190)*u))
+    if hero and not portrait:
+        paste_hero(img,hero,(w*0.755,h*0.45),(w*0.40,h*0.60),u)
+        d=ImageDraw.Draw(img,"RGBA")
+    elif hero and portrait:
+        paste_hero(img,hero,(w/2,h*0.615),(w*0.76,h*0.32),u)
+        d=ImageDraw.Draw(img,"RGBA")
+    bf = fit_font(d,big,(w*0.46 if hero and not portrait else
+                         w*0.52 if cx!=w/2 else w*0.84),int((300 if len(big)<=3 else 190)*u))
     outline = (255,255,255) if style in ("chalkboard","space-stars","underwater") else None
     text_center(d,cx,cy,big,bf,accent if style!="chalkboard" else (255,240,170),
                 stroke=int(6*u) if outline else 0,stroke_fill=outline)
-    if icon and not portrait:
-        img.paste(icon,(int(w*0.66),int(h*0.20)),icon); d=ImageDraw.Draw(img,"RGBA")
-    elif icon and portrait:
-        ic=icon.resize((int(430*u),int(430*u))); img.paste(ic,(int(w/2-215*u),int(h*0.50)),ic)
-        d=ImageDraw.Draw(img,"RGBA")
+    if item["swatch"] or item["shape"]:
+        sx,sy=(w*0.78,h*0.46) if not portrait else (w/2,h*0.62)
+        d.ellipse([sx-150*u,sy+150*u,sx+150*u,sy+196*u],fill=(20,20,40,70))
     if item["swatch"]:
         sx,sy=(w*0.78,h*0.46) if not portrait else (w/2,h*0.62)
         r=int(175*u); d.ellipse([sx-r,sy-r,sx+r,sy+r],fill=item["swatch"],
@@ -500,8 +650,9 @@ def render(set_name, item, style, size=(1280,720)):
             if star: img.paste(star,(int(x),int(y)),star)
             else: d.ellipse([x,y,x+60*u,y+60*u],fill=accent)
         d=ImageDraw.Draw(img,"RGBA")
-    sy = h*0.74 if not portrait else (h*0.82 if icon else h*0.66)
-    text_center(d,cx if not portrait else w/2,sy,sub,fit_font(d,sub,w*0.56,int(92*u)),ink)
+    sy = h*0.74 if not portrait else (h*0.82 if has_pic else h*0.66)
+    text_center(d,cx if not portrait else w/2,sy,sub,
+                fit_font(d,sub,w*0.46 if hero and not portrait else w*0.56,int(92*u)),ink)
     text_center(d,w/2,h*0.885,word,fit_font(d,word,w*0.86,int(60*u)),ink)
     return img
 
@@ -522,6 +673,8 @@ def main():
     ap.add_argument("--set",choices=sorted(SETS)); ap.add_argument("--style",choices=STYLES,default="rainbow-bold")
     ap.add_argument("--size",default="1280x720"); ap.add_argument("--out",default="work/cards")
     ap.add_argument("--all",action="store_true",help="poora pre-rendered pack (PACK plan)")
+    ap.add_argument("--hero-report",metavar="PATH",
+                    help="hero resolution before/after JSON yahan likho")
     ap.add_argument("--list",action="store_true")
     a=ap.parse_args()
     if a.list:
@@ -539,7 +692,15 @@ def main():
         print(f"{total} cards -> {a.out}")
     else:
         ap.print_help(); return 2
-    print("TOTAL",total); return 0
+    print("TOTAL",total)
+    if a.hero_report:
+        report = hero_report()
+        with open(a.hero_report,"w",encoding="utf-8") as f:
+            json.dump(report,f,ensure_ascii=False,indent=1)
+        for s,r in report.items():
+            print(f"HERO {s}: before={r['before']} after={r['after']}")
+        print("hero report ->",a.hero_report)
+    return 0
 
 if __name__=="__main__":
     sys.exit(main())
