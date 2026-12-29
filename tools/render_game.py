@@ -12,6 +12,7 @@ Examples:
   python3 tools/render_game.py catch-the-fruit --seed 3 --seconds 30 \
       --bgm bgm/01-happy-playful/bgm-happy-001_carefree_kevin-macleod_cc-by.mp3
   python3 tools/render_game.py memory-match-animals --thumbnail thumb.png --at 8
+  python3 tools/render_game.py dal-chawal-alag-karo --level 50   # levels 1..100, see games/levels.json
   python3 tools/render_game.py --verify-all          # autoplay check + thumbnails
   python3 tools/render_game.py --all --seconds 12    # preview MP4 of every game
 """
@@ -200,7 +201,7 @@ class Browser:
                + (f"&theme={theme}" if theme else "")
                + (f"&palette={palette}" if palette else "")
                + (f"&lang={lang}" if lang else "")
-               + (f"&level={level}" if level and level!=1 else ""))
+               + f"&level={level}")
         self.console_errors = []
         self.call("Page.navigate", {"url": url}, session=True)
         for _ in range(100):
@@ -359,15 +360,23 @@ def main():
     ap.add_argument("--theme", default="", help="jungle|underwater|space-stars|farm|beach|snow|candy|rainbow|classroom|city-road|sunset|night|park|desert|mountain|festival")
     ap.add_argument("--palette", default="")
     ap.add_argument("--lang", default="", choices=["", "en", "hi", "hinglish"])
-    ap.add_argument("--level", type=int, default=1, choices=[1,2,3])
+    def level_type(v):
+        n = int(v)
+        if not 1 <= n <= 100:
+            raise argparse.ArgumentTypeError(f"level must be 1..100, got {n}")
+        return n
+    ap.add_argument("--level", type=level_type, default=None,
+                    help="1..100 (tier 1: 1-34, tier 2: 35-67, tier 3: 68-100); "
+                         "with --preset, overrides the preset's level")
     ap.add_argument("--preset", help="game:n from games/presets.json, e.g. abc-balloon-pop:7")
     ap.add_argument("--presets", help="batch game:a-b, e.g. abc-balloon-pop:1-5")
     ap.add_argument("--all", action="store_true", help="render preview of every game")
     ap.add_argument("--verify-all", action="store_true",
                     help="autoplay-check every game + write thumbnails")
     a = ap.parse_args()
+    level = a.level if a.level is not None else 1
     if a.verify_all:
-        res = verify_all(a.seed, a.at, theme=a.theme, lang=a.lang, level=a.level)
+        res = verify_all(a.seed, a.at, theme=a.theme, lang=a.lang, level=level)
         bad = [r for r in res if not r["ok"]]
         print(f"\n{len(res)-len(bad)}/{len(res)} games OK")
         return 1 if bad else 0
@@ -390,10 +399,14 @@ def main():
         try:
             for n in range(lo, hi+1):
                 pr = presets[f"{slug}:{n}"]
-                print("preset", pr["id"], pr["theme"], pr["lang"], "level", pr["level"], "|", pr["title_hinglish"])
+                pr_level = pr["level"]
+                if a.level is not None and a.level != pr_level:
+                    print(f"note: --level {a.level} overrides preset level {pr_level}")
+                    pr_level = a.level
+                print("preset", pr["id"], pr["theme"], pr["lang"], "level", pr_level, "|", pr["title_hinglish"])
                 render(slug, pr["seed"], a.seconds, a.fps, pr["bgm"],
                        a.out if lo==hi and a.out else os.path.join(ROOT,"examples","games",f"{slug}-preset{n}-{pr['theme']}.mp4"),
-                       a.speed, br, pr["theme"], pr["palette"], pr["lang"], pr["level"])
+                       a.speed, br, pr["theme"], pr["palette"], pr["lang"], pr_level)
         finally:
             br.close()
         return 0
@@ -402,9 +415,9 @@ def main():
         print("\nGames:", ", ".join(list_games()))
         return 2
     if a.thumbnail:
-        thumbnail(a.game, a.seed, a.at, a.out, theme=a.theme, palette=a.palette, lang=a.lang, level=a.level)
+        thumbnail(a.game, a.seed, a.at, a.out, theme=a.theme, palette=a.palette, lang=a.lang, level=level)
     else:
-        render(a.game, a.seed, a.seconds, a.fps, a.bgm, a.out, a.speed, theme=a.theme, palette=a.palette, lang=a.lang, level=a.level)
+        render(a.game, a.seed, a.seconds, a.fps, a.bgm, a.out, a.speed, theme=a.theme, palette=a.palette, lang=a.lang, level=level)
     return 0
 
 

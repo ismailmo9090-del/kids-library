@@ -1,0 +1,265 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mausam Kapde</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Identity: mausam badalta scene (baarish/dhoop/barf), beech me baccha,
+   sahi kapda chuno to bacche par chadh jata hai. Cloud HUD. */
+#tint{position:absolute;inset:0;z-index:1;pointer-events:none}
+#ground{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse 820px 190px at 50% 128%,#4ade80 56%,#22c55e 74%,transparent 75%)}
+#ground.rain{background:radial-gradient(ellipse 820px 190px at 50% 128%,#38bdf8 52%,#0284c7 72%,transparent 73%)}
+#ground.snow{background:radial-gradient(ellipse 820px 190px at 50% 128%,#ffffff 56%,#e0f2fe 74%,transparent 75%)}
+#kid{position:absolute;left:345px;top:2px;width:330px;height:412px;z-index:4;
+ filter:drop-shadow(0 18px 16px rgba(30,27,75,.35))}
+#kid svg{width:100%;height:100%;overflow:visible}
+#weather-box{position:absolute;right:64px;top:26px;width:300px;z-index:4;text-align:center;pointer-events:none}
+#weather-box img{width:196px;height:196px;object-fit:contain;
+ filter:drop-shadow(0 16px 16px rgba(30,27,75,.35))}
+#weather-name{display:inline-block;margin-top:-8px;padding:4px 30px;font-size:40px;font-weight:800;color:#fff;
+ background:linear-gradient(180deg,var(--kg-accent,#0284c7),var(--kg-title-bg,#075985));
+ border:5px solid #fff;border-radius:999px;box-shadow:0 10px 20px rgba(0,0,0,.28)}
+#rays{position:absolute;right:96px;top:-58px;width:360px;height:360px;z-index:2;border-radius:50%;
+ background:repeating-conic-gradient(rgba(253,224,71,.55) 0 13deg,transparent 13deg 30deg);
+ -webkit-mask:radial-gradient(circle,transparent 26%,#000 27%,#000 62%,transparent 63%);
+ mask:radial-gradient(circle,transparent 26%,#000 27%,#000 62%,transparent 63%);display:none}
+.drop{position:absolute;width:5px;height:34px;border-radius:4px;z-index:3;pointer-events:none;
+ background:linear-gradient(180deg,rgba(186,230,253,0),#38bdf8);transform:rotate(14deg)}
+.flake{position:absolute;border-radius:50%;z-index:3;pointer-events:none;background:#fff;
+ box-shadow:0 2px 6px rgba(100,116,139,.4)}
+.cloud{position:absolute;z-index:2;pointer-events:none;opacity:.95}
+#choices{position:absolute;left:0;right:0;bottom:36px;z-index:6;display:flex;justify-content:center;gap:30px}
+.choice{width:262px;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.choice svg{width:112px;height:112px;pointer-events:none}
+.choice .cname{font-size:32px;font-weight:800;color:#312e81;line-height:1}
+.choice.worn{opacity:.4;filter:grayscale(.6)}
+#reaction{position:absolute;left:600px;top:64px;z-index:7;padding:6px 26px;opacity:0;pointer-events:none;
+ background:#fff;border:5px solid #22c55e;border-radius:30px 30px 30px 8px;
+ font-size:36px;font-weight:800;color:#15803d;box-shadow:0 12px 24px rgba(0,0,0,.28)}
+#kg-mascot{width:104px;height:104px}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+var L=KG.params.lang,TIER=KG.params.level;
+var LV=KG.params.levelRaw||parseInt(new URLSearchParams(location.search).get('level')||'1',10)||1;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
+/* kapdon ki drawing (original SVG shapes, koi bahari asset nahi) */
+var ITEMS={
+ umbrella:{en:'Umbrella',hi:'छाता',hing:'Chhata',art:
+  '<path d="M18,108 Q100,2 182,108 Q162,88 141,108 Q120,88 100,108 Q80,88 59,108 Q38,88 18,108Z" fill="#ef4444" stroke="#991b1b" stroke-width="5"/>'+
+  '<path d="M100,22 L100,160" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>'+
+  '<path d="M100,160 Q100,186 76,182" fill="none" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>'+
+  '<circle cx="100" cy="18" r="9" fill="#f59e0b"/>',
+  wear:'<g><path d="M2,66 Q150,-58 298,66 Q272,42 246,66 Q220,42 194,66 Q168,42 142,66 Q116,42 90,66 Q64,42 38,66 Q20,46 2,66Z" fill="#ef4444" stroke="#991b1b" stroke-width="6"/>'+
+  '<path d="M150,-22 L248,252" stroke="#78350f" stroke-width="9" stroke-linecap="round"/>'+
+  '<circle cx="150" cy="-28" r="10" fill="#f59e0b"/></g>'},
+ raincoat:{en:'Raincoat',hi:'रेनकोट',hing:'Raincoat',art:
+  '<circle cx="100" cy="52" r="36" fill="#facc15" stroke="#a16207" stroke-width="5"/>'+
+  '<path d="M58,78 Q100,58 142,78 L156,178 L44,178Z" fill="#fde047" stroke="#a16207" stroke-width="5"/>'+
+  '<path d="M100,72 L100,178" stroke="#a16207" stroke-width="5"/>'+
+  '<circle cx="100" cy="104" r="6" fill="#fff"/><circle cx="100" cy="134" r="6" fill="#fff"/><circle cx="100" cy="162" r="6" fill="#fff"/>',
+  wear:'<g><circle cx="150" cy="104" r="86" fill="none" stroke="#facc15" stroke-width="24"/>'+
+  '<path d="M84,196 Q150,172 216,196 L232,352 L68,352Z" fill="#fde047" stroke="#a16207" stroke-width="6"/>'+
+  '<path d="M150,188 L150,352" stroke="#a16207" stroke-width="6"/>'+
+  '<circle cx="150" cy="238" r="8" fill="#fff"/><circle cx="150" cy="286" r="8" fill="#fff"/><circle cx="150" cy="330" r="8" fill="#fff"/></g>'},
+ boots:{en:'Boots',hi:'जूते',hing:'Boot',art:
+  '<path d="M42,40 L92,40 L92,128 Q92,146 116,152 L116,176 L42,176Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="5"/>'+
+  '<path d="M118,40 L168,40 L168,128 Q168,146 192,152 L192,176 L118,176Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="5" transform="translate(-14,0)"/>',
+  wear:'<g fill="#2563eb" stroke="#1e3a8a" stroke-width="5">'+
+  '<path d="M104,348 L140,348 L140,398 Q140,410 158,414 L158,430 L100,430Z"/>'+
+  '<path d="M160,348 L196,348 L196,398 Q196,410 214,414 L214,430 L156,430Z"/></g>'},
+ cap:{en:'Cap',hi:'टोपी',hing:'Topi',art:
+  '<path d="M30,118 Q36,44 100,44 Q164,44 170,118Z" fill="#22c55e" stroke="#14532d" stroke-width="5"/>'+
+  '<path d="M100,44 L100,118 M58,58 Q76,88 74,118 M142,58 Q124,88 126,118" stroke="#14532d" stroke-width="4" fill="none"/>'+
+  '<ellipse cx="100" cy="126" rx="92" ry="17" fill="#15803d"/>'+
+  '<circle cx="100" cy="42" r="11" fill="#f59e0b"/>',
+  wear:'<g><path d="M76,84 Q84,18 150,18 Q216,18 224,84Z" fill="#22c55e" stroke="#14532d" stroke-width="6"/>'+
+  '<ellipse cx="150" cy="90" rx="96" ry="17" fill="#15803d"/><circle cx="150" cy="16" r="12" fill="#f59e0b"/></g>'},
+ sunglasses:{en:'Sunglasses',hi:'चश्मा',hing:'Chashma',art:
+  '<path d="M14,72 L52,84 M186,72 L148,84" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>'+
+  '<rect x="42" y="76" width="48" height="46" rx="15" fill="#1e293b"/>'+
+  '<rect x="110" y="76" width="48" height="46" rx="15" fill="#1e293b"/>'+
+  '<path d="M90,88 Q100,78 110,88" stroke="#1e293b" stroke-width="8" fill="none"/>'+
+  '<path d="M52,86 L72,112 M120,86 L140,112" stroke="#7dd3fc" stroke-width="7" stroke-linecap="round"/>',
+  wear:'<g><rect x="92" y="96" width="50" height="42" rx="14" fill="#1e293b"/>'+
+  '<rect x="158" y="96" width="50" height="42" rx="14" fill="#1e293b"/>'+
+  '<path d="M142,106 Q150,98 158,106" stroke="#1e293b" stroke-width="8" fill="none"/>'+
+  '<path d="M100,104 L120,128 M166,104 L186,128" stroke="#7dd3fc" stroke-width="7" stroke-linecap="round"/></g>'},
+ sunscreen:{en:'Sunscreen',hi:'सनस्क्रीन',hing:'Sunscreen',art:
+  '<rect x="72" y="26" width="56" height="30" rx="9" fill="#f97316"/>'+
+  '<rect x="56" y="56" width="88" height="124" rx="22" fill="#fff7ed" stroke="#f97316" stroke-width="6"/>'+
+  '<circle cx="100" cy="112" r="25" fill="#fde047" stroke="#f59e0b" stroke-width="5"/>'+
+  '<path d="M100,72 L100,80 M100,144 L100,152 M60,112 L68,112 M132,112 L140,112" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>',
+  wear:'<g transform="translate(196,238) scale(.52)"><rect x="72" y="26" width="56" height="30" rx="9" fill="#f97316"/>'+
+  '<rect x="56" y="56" width="88" height="124" rx="22" fill="#fff7ed" stroke="#f97316" stroke-width="7"/>'+
+  '<circle cx="100" cy="112" r="25" fill="#fde047" stroke="#f59e0b" stroke-width="6"/></g>'},
+ jacket:{en:'Jacket',hi:'जैकेट',hing:'Jacket',art:
+  '<path d="M56,52 Q100,32 144,52 L172,84 L146,106 L146,178 L54,178 L54,106 L28,84Z" fill="#8b5cf6" stroke="#4c1d95" stroke-width="5"/>'+
+  '<path d="M54,96 L146,96 M54,132 L146,132" stroke="#6d28d9" stroke-width="7"/>'+
+  '<path d="M100,44 L100,178" stroke="#fde047" stroke-width="7"/>',
+  wear:'<g><path d="M82,192 Q150,168 218,192 L240,238 L214,256 L214,348 L86,348 L86,256 L60,238Z" fill="#8b5cf6" stroke="#4c1d95" stroke-width="6"/>'+
+  '<path d="M86,252 L214,252 M86,300 L214,300" stroke="#6d28d9" stroke-width="8"/>'+
+  '<path d="M150,180 L150,348" stroke="#fde047" stroke-width="8"/></g>'},
+ scarf:{en:'Scarf',hi:'मफ़लर',hing:'Muffler',art:
+  '<rect x="30" y="38" width="140" height="46" rx="23" fill="#f87171"/>'+
+  '<rect x="30" y="76" width="140" height="42" rx="21" fill="#ef4444"/>'+
+  '<path d="M122,112 L156,112 L148,186 L110,186Z" fill="#ef4444"/>'+
+  '<path d="M117,146 L152,146 M113,170 L149,170" stroke="#fde047" stroke-width="10"/>',
+  wear:'<g><ellipse cx="150" cy="186" rx="62" ry="27" fill="#ef4444"/>'+
+  '<ellipse cx="150" cy="176" rx="62" ry="25" fill="#f87171"/>'+
+  '<path d="M176,196 L208,196 L200,292 L164,292Z" fill="#ef4444"/>'+
+  '<path d="M170,238 L204,238 M167,268 L201,268" stroke="#fde047" stroke-width="10"/></g>'},
+ gloves:{en:'Gloves',hi:'दस्ताने',hing:'Dastane',art:
+  '<path d="M38,176 L38,96 Q38,58 66,58 Q94,58 94,96 L94,176Z" fill="#ec4899" stroke="#9d174d" stroke-width="5"/>'+
+  '<circle cx="98" cy="118" r="17" fill="#ec4899" stroke="#9d174d" stroke-width="5"/>'+
+  '<path d="M112,176 L112,96 Q112,58 140,58 Q168,58 168,96 L168,176Z" fill="#f472b6" stroke="#9d174d" stroke-width="5"/>'+
+  '<circle cx="108" cy="118" r="17" fill="#f472b6" stroke="#9d174d" stroke-width="5"/>',
+  wear:'<g fill="#ec4899" stroke="#9d174d" stroke-width="5"><circle cx="52" cy="262" r="27"/><circle cx="248" cy="262" r="27"/></g>'}};
+var WEATHERS=[
+ {id:'rain',icon:'rain-cloud',en:'Rain!',hi:'बारिश!',hing:'Baarish!',
+  q:T('It is raining! What should I wear?','बारिश हो रही है! क्या पहनूँ?','Baarish ho rahi hai! Kya pehnu?'),
+  needs:['umbrella','raincoat','boots'],tint:'rgba(51,65,85,.46)',
+  bad:T('Oh no, I am getting wet!','अरे, मैं भीग रहा हूँ!','Arre, main bheeg raha hoon!')},
+ {id:'sun',icon:'sun',en:'Sunny!',hi:'धूप!',hing:'Dhoop!',
+  q:T('Hot sunshine! What should I wear?','तेज़ धूप है! क्या पहनूँ?','Tez dhoop hai! Kya pehnu?'),
+  needs:['cap','sunglasses','sunscreen'],tint:'rgba(253,224,71,.14)',
+  bad:T('Too hot! My eyes hurt!','बहुत गर्मी! आँखें चुभ रही हैं!','Bahut garmi! Aankhen chubh rahi hain!')},
+ {id:'snow',icon:'snowman',en:'Snow!',hi:'बर्फ़!',hing:'Barf!',
+  q:T('Brrr, snow! What should I wear?','बर्फ़ पड़ रही है! क्या पहनूँ?','Barf pad rahi hai! Kya pehnu?'),
+  needs:['jacket','scarf','gloves'],tint:'rgba(224,242,254,.42)',
+  bad:T('Brrr! So cold!','उफ़! बहुत ठंड है!','Uff! Bahut thand hai!')}];
+var ROUNDS=[4,5,5][TIER-1],PER=[1,2,3][TIER-1];
+KG.init({title:T('Weather Clothes','मौसम के कपड़े','Mausam Kapde'),
+ prompt:T('Look at the weather, pick the right clothes!','मौसम देखो, सही कपड़े चुनो!','Mausam dekho, sahi kapde chuno!'),
+ bg:'bg-sky-clouds.png',total:ROUNDS*PER,hud:'cloud',scene:'sky',mascot:'penguin',finishStyle:'stars'});
+var tint=KG.el('div',null,null,KG.play);tint.id='tint';
+var ground=KG.el('div',null,null,KG.play);ground.id='ground';
+var rays=KG.el('div',null,null,KG.play);rays.id='rays';
+[[40,26,150],[790,10,124],[1046,140,140]].forEach(function(p){
+  var c=KG.icon('nature','cloud-2','cloud',KG.play);
+  c.style.left=p[0]+'px';c.style.top=p[1]+'px';c.style.width=p[2]+'px';c.style.height=(p[2]*.62)+'px';
+  c.dataset.x=p[0];});
+var kid=KG.el('div',null,
+ '<svg viewBox="0 0 300 440">'+
+ '<g id="arm-l"><rect x="38" y="206" width="34" height="96" rx="17" fill="#c68642" transform="rotate(16 55 212)"/>'+
+ '<rect x="36" y="196" width="42" height="44" rx="15" fill="#0ea5e9" transform="rotate(16 57 218)"/></g>'+
+ '<g id="arm-r"><rect x="228" y="206" width="34" height="96" rx="17" fill="#c68642" transform="rotate(-16 245 212)"/>'+
+ '<rect x="222" y="196" width="42" height="44" rx="15" fill="#0ea5e9" transform="rotate(-16 243 218)"/></g>'+
+ '<rect x="104" y="318" width="38" height="86" rx="14" fill="#334155"/>'+
+ '<rect x="158" y="318" width="38" height="86" rx="14" fill="#334155"/>'+
+ '<ellipse cx="118" cy="416" rx="34" ry="15" fill="#ef4444"/><ellipse cx="182" cy="416" rx="34" ry="15" fill="#ef4444"/>'+
+ '<path d="M84,196 Q150,176 216,196 L224,330 L76,330Z" fill="#0ea5e9"/>'+
+ '<circle cx="150" cy="262" r="27" fill="#fde047"/><path d="M150,224 L150,232 M150,292 L150,300 M112,262 L120,262 M180,262 L188,262" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>'+
+ '<circle cx="150" cy="108" r="74" fill="#c68642"/>'+
+ '<path d="M76,104 Q70,26 150,24 Q230,26 224,104 Q206,58 168,66 Q150,44 128,62 Q92,54 76,104Z" fill="#292524"/>'+
+ '<ellipse class="eye" cx="122" cy="112" rx="10" ry="12" fill="#1c1917"/>'+
+ '<ellipse class="eye" cx="178" cy="112" rx="10" ry="12" fill="#1c1917"/>'+
+ '<circle cx="125" cy="107" r="3.6" fill="#fff"/><circle cx="181" cy="107" r="3.6" fill="#fff"/>'+
+ '<path d="M108,90 Q122,82 136,90 M164,90 Q178,82 192,90" stroke="#292524" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+ '<ellipse cx="104" cy="140" rx="14" ry="9" fill="#f59e0b" opacity=".55"/>'+
+ '<ellipse cx="196" cy="140" rx="14" ry="9" fill="#f59e0b" opacity=".55"/>'+
+ '<path id="mouth" d="M126,146 Q150,168 174,146" stroke="#7c2d12" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+ '<g id="wear"></g></svg>',KG.play);
+kid.id='kid';
+var wbox=KG.el('div',null,'<img id="weather-img" alt=""><br><span id="weather-name"></span>',KG.play);
+wbox.id='weather-box';
+var reaction=KG.el('div',null,'',KG.play);reaction.id='reaction';
+var choiceRow=KG.el('div',null,null,KG.play);choiceRow.id='choices';
+var anims=[];
+function animate(dur,fn,done){anims.push({t0:KG.state.time,dur:dur,fn:fn,done:done});}
+KG.onTick(function(){anims=anims.filter(function(a){
+  var k=Math.min(1,(KG.state.time-a.t0)/a.dur);a.fn(k);
+  if(k>=1){if(a.done)a.done();return false;}return true;});});
+/* mausam ke particles */
+var parts=[];
+for(var i=0;i<42;i++){
+  var e=KG.el('div','drop',null,KG.play);
+  parts.push({e:e,x:KG.rng()*1260,y:KG.rng()*600,v:520+KG.rng()*260,ph:KG.rng()*6.28});
+}
+KG.onTick(function(dt){
+  var blink=(KG.state.time%3400)>3220;
+  kid.querySelectorAll('.eye').forEach(function(e){e.setAttribute('ry',blink?1.6:12);});
+  var sway=Math.sin(KG.state.time/420)*5;
+  kid.querySelector('#arm-l').setAttribute('transform','rotate('+sway+' 72 210)');
+  kid.querySelector('#arm-r').setAttribute('transform','rotate('+(-sway)+' 228 210)');
+  document.querySelectorAll('.cloud').forEach(function(c,i){
+    var x=(parseFloat(c.dataset.x)+KG.state.time*(0.008+i*0.004))%1420-120;
+    c.style.left=x+'px';});
+  if(cur&&cur.id==='sun')rays.style.transform='rotate('+(KG.state.time/90)+'deg)';
+  parts.forEach(function(p){
+    if(!cur||cur.id==='sun'){p.e.style.display='none';return;}
+    p.e.style.display='block';
+    p.y+=p.v*dt/1000*(cur.id==='snow'?.32:1);
+    p.x+=Math.sin(KG.state.time/300+p.ph)*(cur.id==='snow'?1.4:.3);
+    if(p.y>620){p.y=-40;p.x=KG.rng()*1260;}
+    p.e.className=cur.id==='snow'?'flake':'drop';
+    if(cur.id==='snow'){var s=9+(p.ph*3%9);p.e.style.width=s+'px';p.e.style.height=s+'px';}
+    p.e.style.left=p.x+'px';p.e.style.top=p.y+'px';
+  });
+});
+/* seed + level: mausam ka order har level par badalta hai */
+var order=KG.shuffle(WEATHERS);
+var rot=((LV-1)%order.length+order.length)%order.length;
+order=order.slice(rot).concat(order.slice(0,rot));
+var rounds=[];for(var r=0;r<ROUNDS;r++)rounds.push(order[r%order.length]);
+var round=0,step=0,cur=null,lock=true,worn=[];
+function say(txt,good){
+  reaction.textContent=txt;reaction.style.borderColor=good?'#22c55e':'#f87171';
+  reaction.style.color=good?'#15803d':'#b91c1c';
+  animate(420,function(k){reaction.style.opacity=String(k);
+    reaction.style.transform='scale('+(0.7+0.3*k)+')';});
+}
+function showRound(){
+  cur=rounds[round];step=0;worn=[];
+  kid.querySelector('#wear').innerHTML='';
+  tint.style.background=cur.tint;ground.className=cur.id==='sun'?'':cur.id;
+  rays.style.display=cur.id==='sun'?'block':'none';
+  var img=document.getElementById('weather-img');
+  img.src=KG.iconSrc('nature-weather',cur.icon);
+  document.getElementById('weather-name').textContent=T(cur.en,cur.hi,cur.hing);
+  animate(700,function(k){img.style.transform='scale('+(0.5+0.5*k)+') rotate('+Math.sin(k*8)*5*(1-k)+'deg)';});
+  KG.sfx(cur.id==='rain'?'whoosh':cur.id==='sun'?'magic':'pop');
+  showStep();
+}
+function showStep(){
+  lock=false;choiceRow.innerHTML='';
+  var want=cur.needs[step];
+  var others=Object.keys(ITEMS).filter(function(k){return cur.needs.indexOf(k)<0;});
+  var opts=KG.shuffle([want].concat(KG.sample(others,2))),correctEl=null;
+  opts.forEach(function(id){
+    var it=ITEMS[id],c=KG.el('div','kg-card choice',null,choiceRow);
+    c.innerHTML='<svg viewBox="0 0 200 200">'+it.art+'</svg>'+
+      '<div class="cname">'+T(it.en,it.hi,it.hing)+'</div>';
+    if(id===want)correctEl=c;
+    c.addEventListener('click',function(){choose(id,c);});
+  });
+  KG.prompt(cur.q+' ('+(round+1)+' / '+ROUNDS+')');
+  if(KG.params.autoplay)KG.botClick(correctEl,1250);
+}
+function choose(id,c){
+  if(lock||KG.state.done)return;
+  if(id!==cur.needs[step]){
+    KG.wrongFx(c);say(cur.bad,false);
+    animate(560,function(k){kid.style.transform='translateX('+(Math.sin(k*Math.PI*8)*(1-k)*10)+'px)';},
+      function(){kid.style.transform='';});
+    KG.prompt(T('Try again! ','फिर सोचो! ','Phir socho! ')+cur.q);return;
+  }
+  lock=true;KG.correctFx(c);worn.push(id);
+  var wear=kid.querySelector('#wear');
+  var g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.innerHTML=ITEMS[id].wear;wear.appendChild(g);
+  animate(600,function(k){var s=0.6+0.4*k;
+    g.setAttribute('transform','translate(150 220) scale('+s+') translate(-150 -220)');});
+  animate(620,function(k){kid.style.transform='translateY('+(-Math.sin(k*Math.PI)*34)+'px)';},
+    function(){kid.style.transform='';});
+  say(T('Perfect!','बहुत बढ़िया!','Perfect!'),true);
+  KG.addScore();step++;
+  KG.after(1050,function(){
+    if(step<PER)showStep();
+    else{
+      var cc=KG.centerOf(kid);KG.burst(cc.x,cc.y-80,30);KG.sfx('cheer');
+      KG.prompt(T('Ready for the weather!','मौसम के लिए तैयार!','Mausam ke liye taiyaar!'));
+      round++;
+      KG.after(1500,function(){
+        reaction.style.opacity='0';
+        if(round>=ROUNDS)KG.finish(T('You dressed right every time!','हर मौसम के सही कपड़े!','Har mausam ke sahi kapde!'));
+        else showRound();});
+    }});
+}
+KG.after(500,showRound);
+</script></body></html>

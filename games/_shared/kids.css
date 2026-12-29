@@ -325,3 +325,188 @@ img.kg-icon, .kg-option img, #kg-play img{filter:drop-shadow(0 14px 14px rgba(30
 
 .kg-round-fx.kg-correct,.kg-round-fx.kg-wrong{outline:none!important}
 #kg-mascot{width:132px;height:132px}
+
+/* ============================================================
+   DEEP POLISH v3 — hook, idle life, juice, progress jar, finish.
+   Sab animation game-time synced (kids.js step), deterministic.
+   ============================================================ */
+/* HUD entrance (independent props: variant transforms se takraav nahi) */
+@keyframes kg-hud-in{0%{scale:.4;translate:0 -46px;opacity:0}60%{scale:1.08;translate:0 4px;opacity:1}100%{scale:1;translate:0 0;opacity:1}}
+#kg-title{animation:kg-hud-in .55s cubic-bezier(.34,1.56,.64,1) .05s backwards}
+#kg-score{animation:kg-hud-in .55s cubic-bezier(.34,1.56,.64,1) .22s backwards}
+#kg-level{font-size:19px;font-weight:800;color:#fff;background:rgba(15,23,42,.62);
+ padding:5px 14px;border-radius:999px;border:3px solid rgba(255,255,255,.85);white-space:nowrap;
+ animation:kg-hud-in .55s cubic-bezier(.34,1.56,.64,1) .34s backwards}
+@keyframes kg-prompt-in{0%{opacity:0;translate:0 -34px}100%{opacity:1;translate:0 0}}
+#kg-prompt{animation:kg-prompt-in .5s ease-out .14s backwards}
+#kg-stage[data-hud="minimal"] #kg-level{font-size:17px;background:rgba(15,23,42,.55);border:none}
+
+/* Ambient idle particles + decor drift: screen kabhi static nahi */
+#kg-ambient{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.kg-amb{position:absolute;left:0;top:0;border-radius:50%;will-change:transform,opacity}
+.kg-amb-twinkle,.kg-amb-rise{clip-path:none}
+#kg-stage[data-decor="stars"] .kg-amb,#kg-stage[data-decor="moon"] .kg-amb,
+#kg-stage[data-decor="dots"] .kg-amb{border-radius:0;
+ clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
+@keyframes kg-decor-drift{from{background-position:0 0,0 0,0 0}to{background-position:64px 30px,-52px 44px,40px -36px}}
+#kg-decor{animation:kg-decor-drift 26s ease-in-out infinite alternate}
+
+/* Mascot idle: bob + sway + squash (blink-jaisa dip) */
+@keyframes kg-mascot-idle{
+ 0%,100%{translate:0 0;rotate:-2deg;scale:1.04 .94}
+ 30%{translate:0 -17px;rotate:2.5deg;scale:.96 1.06}
+ 55%{translate:0 -4px;rotate:-1deg;scale:1 1}
+ 78%{translate:0 -15px;rotate:2deg;scale:.97 1.05}
+ 92%{translate:0 0;rotate:0deg;scale:1.1 .86}}
+#kg-mascot{animation:kg-mascot-idle 2.9s ease-in-out infinite;transform-origin:50% 92%}
+
+/* Opening hook */
+#kg-hook{position:absolute;inset:0;z-index:86;pointer-events:none;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ animation:kg-hook-life 1.55s ease-out forwards}
+@keyframes kg-hook-life{
+ 0%{opacity:0}10%{opacity:1}76%{opacity:1;translate:0 0;scale:1}
+ 100%{opacity:0;translate:0 -72px;scale:.93}}
+.kg-hook-title{position:relative;overflow:hidden;font-family:'Fredoka',sans-serif;font-weight:700;
+ color:#fff;text-align:center;line-height:1.04;padding:16px 52px;border-radius:999px;
+ background:linear-gradient(180deg,var(--kg-accent,#a855f7),var(--kg-title-bg,#7c3aed));
+ border:7px solid #fff;box-shadow:0 14px 0 rgba(0,0,0,.22),0 30px 54px rgba(30,10,70,.4);
+ text-shadow:0 4px 0 rgba(0,0,0,.22);max-width:1120px;
+ animation:kg-hook-title-in .62s cubic-bezier(.34,1.8,.64,1) backwards}
+@keyframes kg-hook-title-in{
+ 0%{scale:.3 1.5;translate:0 130px;rotate:-5deg}
+ 55%{scale:1.12 .84;translate:0 -12px;rotate:2deg}
+ 78%{scale:.96 1.06;translate:0 3px;rotate:-1deg}
+ 100%{scale:1;translate:0 0;rotate:0deg}}
+.kg-hook-title::after{content:'';position:absolute;top:-30%;bottom:-30%;width:130px;left:-180px;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+ transform:skewX(-18deg);animation:kg-hook-sweep .8s ease-in-out .34s backwards}
+@keyframes kg-hook-sweep{from{left:-180px}to{left:calc(100% + 60px)}}
+.kg-hook-mascot{width:216px;height:216px;object-fit:contain;margin-bottom:-38px;z-index:2;
+ filter:drop-shadow(0 18px 16px rgba(30,10,70,.4));
+ animation:kg-hook-mascot-in .7s cubic-bezier(.34,1.7,.64,1) .08s backwards}
+@keyframes kg-hook-mascot-in{
+ 0%{translate:0 260px;scale:1.25 .7;rotate:8deg}
+ 55%{translate:0 -34px;scale:.9 1.14;rotate:-4deg}
+ 78%{translate:0 8px;scale:1.12 .86;rotate:2deg}
+ 100%{translate:0 0;scale:1;rotate:0deg}}
+.kg-hook-sub{font-size:38px;font-weight:800;color:#713f12;background:linear-gradient(180deg,#fef08a,#facc15);
+ border:5px solid #fff;border-radius:999px;padding:5px 36px;box-shadow:0 9px 0 rgba(0,0,0,.2);
+ animation:kg-hook-sub-in .55s cubic-bezier(.34,1.8,.64,1) .3s backwards}
+@keyframes kg-hook-sub-in{0%{scale:0;rotate:-9deg}70%{scale:1.16;rotate:3deg}100%{scale:1;rotate:0deg}}
+
+/* Juice bits */
+.kg-p-star{border-radius:0!important;
+ clip-path:polygon(50% 0,62% 36%,98% 36%,68% 58%,79% 94%,50% 71%,21% 94%,32% 58%,2% 36%,38% 36%)}
+.kg-ring{position:absolute;width:110px;height:110px;border-radius:50%;z-index:72;pointer-events:none;
+ border:9px solid #22c55e;box-shadow:0 0 26px rgba(255,255,255,.65),inset 0 0 22px rgba(255,255,255,.5);
+ animation:kg-ring-out .6s ease-out forwards}
+@keyframes kg-ring-out{0%{scale:.25;opacity:.95}70%{opacity:.75}100%{scale:2.3;opacity:0}}
+.kg-float{position:absolute;z-index:74;pointer-events:none;font-size:46px;font-weight:800;
+ color:#16a34a;text-shadow:0 3px 0 #fff,0 6px 12px rgba(0,0,0,.25);
+ animation:kg-float-up .95s ease-out forwards}
+@keyframes kg-float-up{0%{translate:0 12px;scale:.5;opacity:0}
+ 30%{scale:1.25;opacity:1}100%{translate:0 -78px;scale:1;opacity:0}}
+.kg-flystar{position:absolute;z-index:76;pointer-events:none;font-size:52px;line-height:1;
+ color:#f59e0b;text-shadow:0 3px 0 #fff,0 8px 16px rgba(0,0,0,.3)}
+#kg-combo{position:absolute;left:50%;top:138px;z-index:78;pointer-events:none;
+ transform:translateX(-50%);font-family:'Fredoka',sans-serif;font-size:52px;font-weight:700;color:#fff;
+ padding:8px 44px;border-radius:999px;border:6px solid #fff;
+ box-shadow:0 12px 0 rgba(0,0,0,.22),0 26px 44px rgba(30,10,70,.38);
+ text-shadow:0 4px 0 rgba(0,0,0,.22);animation:kg-combo-pop .98s ease-out forwards}
+@keyframes kg-combo-pop{0%{scale:0;rotate:-10deg;opacity:0}
+ 26%{scale:1.22;rotate:3deg;opacity:1}44%{scale:1;rotate:0}
+ 78%{scale:1.05;opacity:1}100%{scale:1.14;translate:0 -34px;opacity:0}}
+@keyframes kg-wiggle{0%,100%{transform:translateX(0) rotate(0) scale(1)}
+ 18%{transform:translateX(-15px) rotate(-3.5deg) scale(1.05,.93)}
+ 42%{transform:translateX(14px) rotate(3.5deg) scale(.94,1.06)}
+ 66%{transform:translateX(-9px) rotate(-2deg) scale(1.03,.96)}
+ 85%{transform:translateX(6px) rotate(1.4deg) scale(1)}}
+.kg-wiggle{animation:kg-wiggle .55s ease 1}
+
+/* Ghost-hand coaching: bot ka target pehle pulse karta hai */
+@keyframes kg-hint-pulse{0%,100%{scale:1;box-shadow:0 0 0 0 rgba(236,72,153,.85)}
+ 50%{scale:1.055;box-shadow:0 0 0 14px rgba(236,72,153,0)}}
+.kg-hint{animation:kg-hint-pulse .52s ease-in-out infinite!important;z-index:30}
+#kg-cursor::after{content:'';position:absolute;inset:-13px;border-radius:50%;
+ border:5px solid rgba(236,72,153,.75);animation:kg-cursor-halo .9s ease-out infinite}
+@keyframes kg-cursor-halo{0%{scale:.62;opacity:.95}100%{scale:1.35;opacity:0}}
+
+/* Progress: chunky candy tube + star knob + count/% + end star */
+#kg-progress{left:50%;right:auto;transform:translateX(-50%);bottom:5px;top:auto;
+ width:446px;height:29px;border-radius:999px;overflow:visible;z-index:38;
+ background:rgba(30,27,75,.5);border:4px solid #fff;
+ box-shadow:0 6px 0 rgba(0,0,0,.22),inset 0 3px 7px rgba(0,0,0,.4)}
+#kg-progress-fill{border-radius:999px;position:relative;overflow:hidden;
+ background:repeating-linear-gradient(55deg,#22c55e 0 22px,#4ade80 22px 44px);
+ transition:width .55s cubic-bezier(.34,1.56,.64,1)}
+#kg-progress-fill::after{content:'';position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 55%)}
+#kg-progress-knob{position:absolute;top:50%;translate:0 -50%;width:34px;height:34px;
+ display:flex;align-items:center;justify-content:center;font-size:27px;color:#f59e0b;
+ text-shadow:0 2px 0 #fff,0 4px 8px rgba(0,0,0,.35);transition:left .55s cubic-bezier(.34,1.56,.64,1);
+ animation:kg-knob-spin 2.6s ease-in-out infinite}
+@keyframes kg-knob-spin{0%,100%{rotate:-14deg}50%{rotate:14deg}}
+#kg-progress-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-size:19px;font-weight:800;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.55);pointer-events:none}
+#kg-progress-end{position:absolute;right:-52px;top:50%;translate:0 -50%;width:46px;height:46px;
+ display:flex;align-items:center;justify-content:center;font-size:38px;color:rgba(255,255,255,.55);
+ text-shadow:0 2px 0 rgba(0,0,0,.3);transition:color .3s}
+#kg-progress-end.lit{color:#facc15;animation:kg-end-pop .7s cubic-bezier(.34,1.8,.64,1)}
+@keyframes kg-end-pop{0%{scale:.4;rotate:-40deg}60%{scale:1.5;rotate:16deg}100%{scale:1.15;rotate:0}}
+
+/* Busy backgrounds: calm panel play area ke peeche, theme identity bachi rehti hai */
+#kg-stage[data-theme="festival"] #kg-play::before,
+#kg-stage[data-theme="candy"] #kg-play::before,
+#kg-stage[data-theme="rainbow"] #kg-play::before,
+#kg-stage[data-theme="jungle"] #kg-play::before,
+#kg-stage[data-theme="city-road"] #kg-play::before{
+ content:'';position:absolute;left:44px;right:44px;top:4px;bottom:8px;z-index:0;
+ border-radius:42px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.20));
+ border:3px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.6);
+ backdrop-filter:blur(2px) saturate(.88);pointer-events:none}
+
+/* Finish: rays, panel pop, stars ek-ek karke, bada mascot */
+#kg-finish{overflow:hidden}
+.kg-rays{position:absolute;left:50%;top:50%;width:1500px;height:1500px;translate:-50% -50%;
+ background:repeating-conic-gradient(from 0deg,rgba(253,224,71,.34) 0 9deg,transparent 9deg 24deg);
+ border-radius:50%;animation:kg-rays-spin 26s linear infinite;pointer-events:none}
+@keyframes kg-rays-spin{from{rotate:0deg}to{rotate:360deg}}
+#kg-finish .panel{animation:kg-finish-pop .72s cubic-bezier(.34,1.65,.64,1) backwards;z-index:2}
+@keyframes kg-finish-pop{0%{scale:.3 1.35;translate:0 190px;rotate:-4deg}
+ 55%{scale:1.1 .88;translate:0 -16px;rotate:1.6deg}
+ 78%{scale:.97 1.05;translate:0 5px}100%{scale:1;translate:0 0;rotate:0}}
+#kg-finish .finish-mascot{width:238px;height:238px;margin-top:-158px}
+#kg-finish .stars span{display:inline-block;animation:kg-star-pop .62s cubic-bezier(.34,2,.64,1) backwards}
+#kg-finish .stars span:nth-child(2){animation-delay:.34s;font-size:92px}
+#kg-finish .stars span:nth-child(3){animation-delay:.62s}
+#kg-finish .stars span:nth-child(1){animation-delay:.12s}
+@keyframes kg-star-pop{0%{scale:0;rotate:-70deg;opacity:0}
+ 65%{scale:1.45;rotate:14deg;opacity:1}100%{scale:1;rotate:0;opacity:1}}
+#kg-finish h1{animation:kg-finish-h1 .6s cubic-bezier(.34,1.8,.64,1) .3s backwards}
+@keyframes kg-finish-h1{0%{scale:.4;opacity:0}70%{scale:1.14;opacity:1}100%{scale:1;opacity:1}}
+
+/* Mini templates: entrance pop har round + anticipation sway */
+@keyframes kg-pop{0%{transform:scale(.3) translateY(56px);opacity:0}
+ 60%{transform:scale(1.1,.9) translateY(-8px);opacity:1}
+ 100%{transform:scale(1) translateY(0);opacity:1}}
+.mini-item{animation:kg-pop .5s cubic-bezier(.34,1.56,.64,1) backwards,kg-bob 1.7s ease-in-out .55s infinite}
+.mini-hero{animation:kg-pop .5s cubic-bezier(.34,1.56,.64,1) backwards}
+.mini-opt{animation:kg-pop .48s cubic-bezier(.34,1.56,.64,1) backwards}
+.mini-opt:nth-child(2){animation-delay:.09s}
+.mini-opt:nth-child(3){animation-delay:.18s}
+.mini-bin{animation:kg-pop .5s cubic-bezier(.34,1.56,.64,1) backwards}
+.mini-bin:nth-child(2){animation-delay:.07s}
+.mini-bin:nth-child(3){animation-delay:.14s}
+.mini-bin:nth-child(4){animation-delay:.21s}
+.mini-bin:nth-child(5){animation-delay:.28s}
+.mini-bin:nth-child(6){animation-delay:.35s}
+@keyframes kg-sway{0%,100%{rotate:-2.2deg;scale:1}50%{rotate:2.2deg;scale:1.035}}
+.mini-reveal{animation:kg-pop .48s cubic-bezier(.34,1.56,.64,1) backwards,kg-sway 1.9s ease-in-out infinite}
+.mini-reveal:nth-child(2n){animation-delay:.08s,.5s}
+.mini-reveal:nth-child(3n){animation-delay:.16s,1s}
+.mini-slot{animation:kg-pop .45s cubic-bezier(.34,1.56,.64,1) backwards}
+.mini-target{animation:kg-pop .48s cubic-bezier(.34,1.56,.64,1) backwards,kg-bob 1.6s ease-in-out .5s infinite}
+.mini-placed{animation:kg-pop .45s cubic-bezier(.34,1.8,.64,1) backwards}
+/* fly/pop-out transitions ko entrance/idle animation se bachao */
+.mini-item.mini-fly,.mini-pop-out{animation:none!important}

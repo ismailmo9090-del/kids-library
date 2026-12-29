@@ -4,11 +4,13 @@
 Har preset: game, seed, theme, palette, lang, level, bgm, titles.
 Theme/palette/lang/level/BGM rotate hote hain (sirf seed nahi badalta),
 isliye ek game se 50 sach me alag videos banti hain.
-  python3 tools/video_presets.py
+  python3 tools/video_presets.py                 # writes games/presets.json
+  python3 tools/video_presets.py --out /tmp/presets-59.json --include-planned
+      # proposal incl. games still being built (no index.html yet)
   python3 tools/render_game.py --preset abc-balloon-pop:7
   python3 tools/render_game.py --presets abc-balloon-pop:1-5
 """
-import glob, json, os
+import argparse, glob, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THEMES = ["jungle","underwater","space-stars","farm","beach","snow","candy",
  "rainbow","classroom","city-road","sunset","night","park","desert",
@@ -78,10 +80,24 @@ NAMES = {
  "machli-pakdo":("Machli Pakdo","Fishing Letters","Letters"),
  "jcb-khudai-khazana":("JCB Khudai Khazana","Excavator Treasure Dig","Discovery"),
  "rocket-grah":("Rocket aur Grah","Rocket and Planets","Space"),
+ "peekaboo-darwaza":("Peekaboo Darwaza","Peekaboo Doors","Animals"),
+ "akshar-tracing":("Akshar Tracing","Letter Tracing","Hindi Letters"),
+ "mausam-kapde":("Mausam ke Kapde","Weather Clothes","Weather"),
+ "baja-bajao":("Baja Bajao","Play the Instruments","Music"),
+ "traffic-light-road":("Traffic Light Road","Traffic Light Road","Road Safety"),
 }
+PLANNED = ["peekaboo-darwaza","akshar-tracing","mausam-kapde","baja-bajao",
+           "traffic-light-road"]
 def main():
+    ap = argparse.ArgumentParser(description="Generate video presets (50/game).")
+    ap.add_argument("--out", default=os.path.join(ROOT,"games","presets.json"))
+    ap.add_argument("--include-planned", action="store_true",
+                    help="include planned games without index.html yet")
+    a = ap.parse_args()
     games = sorted(d for d in os.listdir(os.path.join(ROOT,"games"))
                    if os.path.isfile(os.path.join(ROOT,"games",d,"index.html")))
+    if a.include_planned:
+        games = sorted(set(games) | set(PLANNED))
     bgms = sorted(os.path.relpath(p,ROOT) for p in glob.glob(os.path.join(ROOT,"bgm","*","*.mp3")))
     presets = []
     for gi,slug in enumerate(games):
@@ -89,18 +105,18 @@ def main():
         for i in range(50):
             theme = THEMES[(i+gi) % len(THEMES)]
             lang = LANGS[(i//2+gi) % len(LANGS)]
-            level = (i//3) % 3 + 1
+            level = (i*2 + gi) % 100 + 1  # 1..100 spread, distinct per preset
             presets.append({
               "id": f"{slug}:{i+1}", "game": slug, "n": i+1,
               "seed": 1000 + gi*137 + i*17,
               "theme": theme, "palette": PALETTES[(i+gi) % len(PALETTES)],
               "lang": lang, "level": level,
               "bgm": bgms[(i*7+gi*3) % len(bgms)],
-              "title_hinglish": f"{hi} {THEME_HI[theme]} Style | {topic} Game Bacchon ke Liye #{i+1}",
-              "title_english": f"{en} {theme.replace('-',' ').title()} Theme | {topic} Game for Kids #{i+1}",
+              "title_hinglish": f"{hi} Level {level} {THEME_HI[theme]} Style | {topic} Game Bacchon ke Liye #{i+1}",
+              "title_english": f"{en} Level {level} {theme.replace('-',' ').title()} Theme | {topic} Game for Kids #{i+1}",
               "thumbnail_text": f"{hi}!" if lang!="en" else f"{en}!",
             })
-    out = os.path.join(ROOT,"games","presets.json")
+    out = a.out
     with open(out,"w") as f: json.dump(presets,f,ensure_ascii=False,indent=1)
     print(f"{len(presets)} presets ({len(games)} games x 50) -> {out}")
     # validate
@@ -108,7 +124,10 @@ def main():
     c = Counter(p["game"] for p in presets)
     assert all(v>=50 for v in c.values()), c
     assert all(os.path.isfile(os.path.join(ROOT,p["bgm"])) for p in presets)
-    assert all(p["theme"] in THEMES and p["lang"] in LANGS and p["level"] in (1,2,3) for p in presets)
+    assert all(p["theme"] in THEMES and p["lang"] in LANGS and 1 <= p["level"] <= 100 for p in presets)
+    for slug in games:  # every game's 50 presets cover 50 distinct levels
+        lv = [p["level"] for p in presets if p["game"] == slug]
+        assert len(set(lv)) == 50 and min(lv) >= 1 and max(lv) <= 100, (slug, lv)
     print("validation OK")
 if __name__=="__main__":
     main()

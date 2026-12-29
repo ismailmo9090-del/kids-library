@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baja Bajao</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Identity: band stage — baingani parde, jhalar, spotlight, saaz pedestal par,
+   suno phir wahi dhun bajao. Ribbon HUD. */
+.curtain{position:absolute;top:-84px;width:118px;height:720px;z-index:2;pointer-events:none;
+ background:repeating-linear-gradient(90deg,#3b0764 0 18px,#6d28d9 18px 40px,#4c1d95 40px 60px);
+ box-shadow:inset -16px 0 24px rgba(0,0,0,.4)}
+.curtain.l{left:0;border-right:9px solid #f59e0b;border-bottom-right-radius:64px}
+.curtain.r{right:0;border-left:9px solid #f59e0b;border-bottom-left-radius:64px;
+ box-shadow:inset 16px 0 24px rgba(0,0,0,.4)}
+#bunting{position:absolute;left:90px;right:90px;top:-6px;height:64px;z-index:3;pointer-events:none;
+ background:
+  linear-gradient(135deg,#ef4444 50%,transparent 50%) 0 0/76px 58px repeat-x,
+  linear-gradient(225deg,#f59e0b 50%,transparent 50%) 38px 0/76px 58px repeat-x,
+  linear-gradient(135deg,#22c55e 50%,transparent 50%) 76px 0/76px 58px repeat-x,
+  linear-gradient(225deg,#3b82f6 50%,transparent 50%) 114px 0/76px 58px repeat-x;
+ -webkit-mask:linear-gradient(180deg,#000 0 58px,transparent 59px);
+ mask:linear-gradient(180deg,#000 0 58px,transparent 59px);opacity:.95}
+.spot{position:absolute;top:-30px;width:420px;height:560px;z-index:1;pointer-events:none;opacity:.30;
+ background:linear-gradient(180deg,rgba(254,249,195,.95),rgba(254,249,195,0) 80%);
+ clip-path:polygon(45% 0,55% 0,100% 100%,0 100%)}
+.spot.l{left:170px;transform:rotate(12deg)}.spot.r{right:170px;transform:rotate(-12deg)}
+#floor{position:absolute;left:150px;right:150px;top:408px;height:196px;z-index:1;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 40%,#b45309,#78350f 66%,#451a03);
+ box-shadow:inset 0 12px 0 rgba(253,224,71,.4),0 20px 34px rgba(0,0,0,.4)}
+.inst{position:absolute;top:128px;width:236px;z-index:4;cursor:pointer;text-align:center}
+.inst .disc{width:216px;height:216px;margin:0 auto;border-radius:50%;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.9),rgba(255,255,255,0) 44%),var(--c);
+ border:8px solid #fff;box-shadow:0 16px 0 rgba(0,0,0,.30),0 26px 36px rgba(0,0,0,.35)}
+.inst img{width:180px;height:180px;object-fit:contain;pointer-events:none;
+ filter:drop-shadow(0 12px 12px rgba(0,0,0,.35))}
+.inst .plate{display:inline-block;margin-top:16px;padding:3px 28px;font-size:34px;font-weight:800;color:#451a03;
+ background:linear-gradient(180deg,#fef08a,#facc15);border:4px solid #fff;border-radius:999px;
+ box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.inst.lit .disc{outline:11px solid #fff;filter:brightness(1.35);
+ box-shadow:0 0 70px 20px rgba(255,255,255,.85)}
+.note{position:absolute;width:56px;height:56px;z-index:7;pointer-events:none;margin:-28px 0 0 -28px;
+ filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+#seq-dots{position:absolute;left:0;right:0;top:66px;z-index:6;display:flex;justify-content:center;gap:16px}
+.sdot{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.4);
+ border:4px solid #fff;box-shadow:0 5px 10px rgba(0,0,0,.25)}
+.sdot.on{background:#fde047;transform:scale(1.22)}
+.sdot.done{background:#22c55e}
+#conductor{position:absolute;left:112px;bottom:20px;width:148px;height:148px;z-index:5;object-fit:contain;
+ filter:drop-shadow(0 14px 14px rgba(0,0,0,.4));pointer-events:none}
+#crowd{position:absolute;left:0;right:0;bottom:-34px;height:96px;z-index:5;pointer-events:none;
+ background:
+  radial-gradient(circle 44px at 6% 88%,#4c1d95 62%,transparent 63%),
+  radial-gradient(circle 52px at 17% 96%,#312e81 62%,transparent 63%),
+  radial-gradient(circle 44px at 29% 86%,#1e1b4b 62%,transparent 63%),
+  radial-gradient(circle 54px at 42% 98%,#312e81 62%,transparent 63%),
+  radial-gradient(circle 44px at 55% 87%,#1e1b4b 62%,transparent 63%),
+  radial-gradient(circle 52px at 67% 97%,#312e81 62%,transparent 63%),
+  radial-gradient(circle 44px at 79% 86%,#1e1b4b 62%,transparent 63%),
+  radial-gradient(circle 52px at 91% 96%,#312e81 62%,transparent 63%)}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+var L=KG.params.lang,TIER=KG.params.level;
+var LV=KG.params.levelRaw||parseInt(new URLSearchParams(location.search).get('level')||'1',10)||1;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
+var POOL=[
+ {icon:'drum',en:'Drum',hi:'ड्रम',hing:'Drum',freq:130,type:'sine',color:'#ef4444'},
+ {icon:'guitar',en:'Guitar',hi:'गिटार',hing:'Guitar',freq:330,type:'triangle',color:'#f97316'},
+ {icon:'piano',en:'Piano',hi:'पियानो',hing:'Piano',freq:523,type:'sine',color:'#3b82f6'},
+ {icon:'trumpet',en:'Trumpet',hi:'तुरही',hing:'Turhi',freq:392,type:'sawtooth',color:'#eab308'},
+ {icon:'violin',en:'Violin',hi:'वायलिन',hing:'Violin',freq:440,type:'triangle',color:'#a855f7'},
+ {icon:'saxophone',en:'Saxophone',hi:'सैक्सोफ़ोन',hing:'Saxophone',freq:294,type:'sawtooth',color:'#ec4899'},
+ {icon:'accordion',en:'Accordion',hi:'अकॉर्डियन',hing:'Accordion',freq:262,type:'square',color:'#22c55e'},
+ {icon:'banjo',en:'Banjo',hi:'बैंजो',hing:'Banjo',freq:370,type:'triangle',color:'#06b6d4'}];
+var COUNT=[3,4,5][TIER-1],LENS=[[3,4],[3,4,5],[4,5,6]][TIER-1];
+var TOTAL=LENS.reduce(function(a,b){return a+b;},0);
+KG.init({title:T('Play the Band','बाजा बजाओ','Baja Bajao'),
+ prompt:T('Listen to the tune, then play it!','धुन सुनो, फिर वही बजाओ!','Dhun suno, phir wahi bajao!'),
+ bg:'bg-balloons.png',total:TOTAL,hud:'ribbon',scene:'stage',mascot:'none',finishStyle:'fireworks'});
+KG.el('div','spot l',null,KG.play);KG.el('div','spot r',null,KG.play);
+KG.el('div',null,null,KG.play).id='floor';
+var dotsRow=KG.el('div',null,null,KG.play);dotsRow.id='seq-dots';
+var conductor=KG.icon('animals','monkey','',KG.play);conductor.id='conductor';
+KG.el('div',null,null,KG.play).id='crowd';
+KG.el('div',null,null,KG.play).id='bunting';
+KG.el('div','curtain l',null,KG.play);KG.el('div','curtain r',null,KG.play);
+var anims=[];
+function animate(dur,fn,done){anims.push({t0:KG.state.time,dur:dur,fn:fn,done:done});}
+KG.onTick(function(){anims=anims.filter(function(a){
+  var k=Math.min(1,(KG.state.time-a.t0)/a.dur);a.fn(k);
+  if(k>=1){if(a.done)a.done();return false;}return true;});});
+KG.onTick(function(){
+  conductor.style.transform='translateY('+Math.sin(KG.state.time/300)*9+'px) rotate('+
+    Math.sin(KG.state.time/300)*5+'deg)';});
+var AC=null;
+function tone(inst){
+  if(KG.params.render)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+    o.type=inst.type;o.frequency.setValueAtTime(inst.freq,t);
+    if(inst.icon==='drum')o.frequency.exponentialRampToValueAtTime(58,t+.32);
+    g.gain.setValueAtTime(inst.type==='sawtooth'||inst.type==='square'?.10:.22,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+.55);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.6);
+  }catch(e){}
+}
+/* seed + level: saaz ka set har level par badalta hai */
+var pool=KG.shuffle(POOL);
+var rot=((LV-1)%pool.length+pool.length)%pool.length;
+pool=pool.slice(rot).concat(pool.slice(0,rot));
+var insts=pool.slice(0,COUNT);
+var els=insts.map(function(inst,i){
+  var gap=COUNT===5?246:COUNT===4?292:352;
+  var x=640-(COUNT-1)*gap/2-118+i*gap;
+  var e=KG.el('div','inst',null,KG.play);e.style.left=x+'px';
+  e.style.setProperty('--c',inst.color);
+  var disc=KG.el('div','disc',null,e);
+  KG.icon('music-sports',inst.icon,'',disc);
+  KG.el('div','plate',T(inst.en,inst.hi,inst.hing),e);
+  e.addEventListener('click',function(){press(i);});
+  return e;
+});
+var seq=[],round=0,idx=0,lock=true,dotEls=[];
+function notesFly(e){
+  var c=KG.centerOf(e);c.y-=40; /* stage coords -> play coords */
+  for(var i=0;i<3;i++)(function(i){
+    var n=KG.el('img','note',null,KG.play);
+    n.src=KG.iconSrc('shapes-symbols',i%2?'musical-notes':'musical-note');n.alt='';
+    var dx=(i-1)*66+KG.rng()*30-15;
+    animate(1150,function(k){
+      n.style.left=(c.x+dx*k+Math.sin(k*7+i)*22)+'px';
+      n.style.top=(c.y-190*k)+'px';
+      n.style.opacity=String(1-k*k);
+      n.style.transform='rotate('+Math.sin(k*9+i)*18+'deg) scale('+(0.8+k*0.55)+')';
+    },function(){n.remove();});
+  })(i);
+}
+function playInst(i,ms){
+  var e=els[i];e.classList.add('lit');tone(insts[i]);notesFly(e);
+  animate(460,function(k){e.style.transform='translateY('+(-Math.sin(k*Math.PI)*30)+'px) scale('+
+    (1+Math.sin(k*Math.PI)*.09)+')';},function(){e.style.transform='';});
+  KG.after(ms||430,function(){e.classList.remove('lit');});
+}
+function showDots(mode){
+  dotsRow.innerHTML='';dotEls=seq.map(function(_,i){
+    var d=KG.el('div','sdot'+(mode==='play'&&i===idx?' on':i<idx?' done':''),null,dotsRow);
+    return d;});
+}
+function playback(){
+  lock=true;idx=0;showDots('listen');
+  KG.prompt(T('Listen... ','सुनो... ','Suno... ')+'('+(round+1)+' / '+LENS.length+')');
+  seq.forEach(function(p,i){
+    KG.after(620+i*660,function(){
+      playInst(p,460);
+      dotEls.forEach(function(d,j){d.className='sdot'+(j===i?' on':j<i?' done':'');});
+    });});
+  KG.after(620+seq.length*660+320,function(){
+    lock=false;idx=0;showDots('play');
+    KG.prompt(T('Your turn! Play the same tune!','अब तुम्हारी बारी! वही धुन बजाओ!','Ab tumhari baari! Wahi dhun bajao!'));
+    if(KG.params.autoplay)seq.forEach(function(p){KG.botClick(els[p],140);});
+  });
+}
+function startRound(r){
+  round=r;seq=[];
+  for(var i=0;i<LENS[r];i++)seq.push(KG.int(0,COUNT-1));
+  playback();
+}
+function press(i){
+  if(lock||KG.state.done)return;
+  playInst(i,380);
+  if(i===seq[idx]){
+    idx++;KG.addScore();KG.sfx('pop');showDots('play');
+    if(idx>=seq.length){
+      lock=true;KG.sfx('cheer');
+      els.forEach(function(e,j){KG.after(j*130,function(){playInst(j,420);});});
+      var c=KG.centerOf(els[Math.floor(COUNT/2)]);KG.burst(c.x,c.y-120,34);
+      KG.prompt(T('Super band!','क्या बात है!','Kya baat hai!'));
+      KG.after(1500,function(){
+        if(round+1>=LENS.length)KG.finish(T('You played every tune!','तुमने सारी धुनें बजाईं!','Tumne saari dhunein bajayi!'));
+        else startRound(round+1);});
+    }
+  }else{
+    lock=true;KG.wrongFx(els[i]);
+    KG.setScore(KG.state.score-idx);idx=0;
+    KG.prompt(T('Oops! Listen once more!','अरे! एक बार फिर सुनो!','Arre! Ek baar phir suno!'));
+    KG.after(1250,playback);
+  }
+}
+KG.after(700,function(){startRound(0);});
+</script></body></html>

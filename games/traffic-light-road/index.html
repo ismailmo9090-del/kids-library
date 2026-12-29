@@ -1,0 +1,195 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic Light Road</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Identity: sheher ki sadak, zebra crossing, badi traffic light,
+   laal par ruko, hari par paar karo. Road HUD. */
+#far-walk{position:absolute;left:0;right:0;top:104px;height:74px;z-index:1;
+ background:linear-gradient(180deg,#e7e5e4,#d6d3d1);border-top:6px solid #a8a29e}
+#road{position:absolute;left:0;right:0;top:178px;height:262px;z-index:1;
+ background:linear-gradient(180deg,#57534e,#44403c 50%,#57534e);
+ border-top:8px solid #facc15;border-bottom:8px solid #facc15}
+#road::after{content:'';position:absolute;left:0;right:0;top:122px;height:14px;
+ background:repeating-linear-gradient(90deg,#fde047 0 74px,transparent 74px 140px)}
+#zebra{position:absolute;left:538px;top:178px;width:204px;height:262px;z-index:2;
+ background:repeating-linear-gradient(0deg,rgba(255,255,255,.92) 0 34px,transparent 34px 58px);
+ border-left:6px solid rgba(255,255,255,.7);border-right:6px solid rgba(255,255,255,.7)}
+#near-walk{position:absolute;left:0;right:0;top:440px;bottom:0;z-index:1;
+ background:linear-gradient(180deg,#d6d3d1 0 54px,#86efac 54px)}
+.vehicle{position:absolute;width:118px;height:248px;object-fit:contain;z-index:3;pointer-events:none;
+ filter:drop-shadow(0 14px 12px rgba(0,0,0,.4))}
+#kid{position:absolute;left:575px;width:130px;height:176px;z-index:6;cursor:pointer;
+ filter:drop-shadow(0 14px 12px rgba(0,0,0,.4))}
+#kid svg{width:100%;height:100%;overflow:visible}
+#dog{position:absolute;width:118px;height:118px;object-fit:contain;z-index:6;pointer-events:none;
+ filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))}
+#light-pole{position:absolute;right:118px;top:26px;width:26px;height:470px;z-index:4;border-radius:12px;
+ background:linear-gradient(90deg,#78716c,#44403c);box-shadow:0 10px 18px rgba(0,0,0,.35)}
+#light-box{position:absolute;right:66px;top:14px;width:130px;padding:18px 0 14px;z-index:5;
+ background:linear-gradient(180deg,#292524,#1c1917);border:7px solid #facc15;border-radius:34px;
+ display:flex;flex-direction:column;align-items:center;gap:14px;
+ box-shadow:0 20px 34px rgba(0,0,0,.45)}
+.lamp{width:78px;height:78px;border-radius:50%;background:#44403c;
+ box-shadow:inset 0 6px 12px rgba(0,0,0,.65);opacity:.55}
+.lamp.red.on{background:radial-gradient(circle at 36% 30%,#fecaca,#ef4444 62%,#991b1b);opacity:1;
+ box-shadow:0 0 44px 12px rgba(239,68,68,.75)}
+.lamp.yellow.on{background:radial-gradient(circle at 36% 30%,#fef9c3,#facc15 62%,#a16207);opacity:1;
+ box-shadow:0 0 44px 12px rgba(250,204,21,.75)}
+.lamp.green.on{background:radial-gradient(circle at 36% 30%,#bbf7d0,#22c55e 62%,#14532d);opacity:1;
+ box-shadow:0 0 44px 12px rgba(34,197,94,.8)}
+#light-word{margin-top:2px;padding:2px 20px;font-size:30px;font-weight:800;color:#1c1917;
+ background:#fde047;border-radius:999px;line-height:1.15}
+#steps{position:absolute;left:34px;top:22px;z-index:6;display:flex;flex-direction:column;gap:12px}
+.step{display:flex;align-items:center;gap:12px;padding:5px 22px 5px 8px;border-radius:999px;
+ background:rgba(255,255,255,.88);border:4px solid #fff;font-size:30px;font-weight:800;color:#57534e;
+ box-shadow:0 8px 16px rgba(0,0,0,.22);opacity:.75}
+.step .n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ color:#fff;font-size:27px}
+.step.on{opacity:1;transform:scale(1.09);color:#1c1917}
+#go{position:absolute;right:44px;bottom:34px;z-index:7;width:238px;height:118px;border-radius:60px;
+ border:8px solid #fff;cursor:pointer;font-family:inherit;font-size:44px;font-weight:800;color:#fff;
+ background:linear-gradient(180deg,#f87171,#dc2626);box-shadow:0 12px 0 rgba(0,0,0,.28),0 22px 34px rgba(0,0,0,.35)}
+#go.ready{background:linear-gradient(180deg,#4ade80,#16a34a)}
+#go:active{transform:translateY(6px)}
+.prop{position:absolute;z-index:2;object-fit:contain;pointer-events:none;
+ filter:drop-shadow(0 12px 12px rgba(0,0,0,.3))}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+var L=KG.params.lang,TIER=KG.params.level;
+var LV=KG.params.levelRaw||parseInt(new URLSearchParams(location.search).get('level')||'1',10)||1;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
+var WORD={red:T('STOP','रुको','RUKO'),yellow:T('WAIT','तैयार','TAIYAAR'),green:T('GO','चलो','CHALO')};
+var ROUNDS=[3,4,5][TIER-1];
+KG.init({title:T('Traffic Light','ट्रैफ़िक लाइट','Traffic Light Road'),
+ prompt:T('Red means stop, green means go!','लाल मतलब रुको, हरी मतलब चलो!','Laal matlab ruko, hari matlab chalo!'),
+ bg:'bg-road-city.png',total:ROUNDS,hud:'road',scene:'park',mascot:'none',finishStyle:'medal'});
+[['nature','house-2',318,16,168],['nature','tree',852,-16,196],
+ ['nature','oak-tree',56,446,128],['nature','red-flower',920,470,84]].forEach(function(p){
+  var i=KG.icon(p[0],p[1],'prop',KG.play);
+  i.style.left=p[2]+'px';i.style.top=p[3]+'px';i.style.width=p[4]+'px';i.style.height=p[4]+'px';});
+KG.el('div',null,null,KG.play).id='far-walk';
+KG.el('div',null,null,KG.play).id='road';
+KG.el('div',null,null,KG.play).id='zebra';
+KG.el('div',null,null,KG.play).id='near-walk';
+var steps=KG.el('div',null,null,KG.play);steps.id='steps';
+var stepEls=[[T('Stop','रुको','Ruko'),'#ef4444'],[T('Look','देखो','Dekho'),'#eab308'],
+ [T('Cross','पार करो','Paar Karo'),'#22c55e']].map(function(s,i){
+  var e=KG.el('div','step','<span class="n" style="background:'+s[1]+'">'+(i+1)+'</span>'+s[0],steps);
+  return e;});
+var kid=KG.el('div',null,
+ '<svg viewBox="0 0 130 176">'+
+ '<rect x="18" y="76" width="34" height="58" rx="13" fill="#f59e0b"/>'+
+ '<g id="leg-l"><rect x="48" y="118" width="17" height="46" rx="8" fill="#334155"/>'+
+ '<ellipse cx="54" cy="168" rx="15" ry="8" fill="#ef4444"/></g>'+
+ '<g id="leg-r"><rect x="68" y="118" width="17" height="46" rx="8" fill="#334155"/>'+
+ '<ellipse cx="74" cy="168" rx="15" ry="8" fill="#ef4444"/></g>'+
+ '<path d="M38,72 Q65,60 92,72 L96,126 L34,126Z" fill="#ec4899"/>'+
+ '<rect x="24" y="76" width="16" height="48" rx="8" fill="#8d5524" transform="rotate(12 32 82)"/>'+
+ '<rect x="90" y="76" width="16" height="48" rx="8" fill="#8d5524" transform="rotate(-12 98 82)"/>'+
+ '<circle cx="65" cy="42" r="34" fill="#8d5524"/>'+
+ '<circle cx="32" cy="30" r="15" fill="#1c1917"/><circle cx="98" cy="30" r="15" fill="#1c1917"/>'+
+ '<path d="M31,44 Q30,8 65,8 Q100,8 99,44 Q84,22 65,26 Q46,22 31,44Z" fill="#1c1917"/>'+
+ '<circle cx="53" cy="44" r="4.6" fill="#1c1917"/><circle cx="77" cy="44" r="4.6" fill="#1c1917"/>'+
+ '<path d="M54,58 Q65,68 76,58" stroke="#5b2c14" stroke-width="4.4" fill="none" stroke-linecap="round"/>'+
+ '</svg>',KG.play);
+kid.id='kid';
+var dog=KG.icon('animals','dog','',KG.play);dog.id='dog';
+KG.el('div',null,null,KG.play).id='light-pole';
+var box=KG.el('div',null,'<div class="lamp red"></div><div class="lamp yellow"></div>'+
+ '<div class="lamp green"></div><div id="light-word"></div>',KG.play);
+box.id='light-box';
+var go=KG.el('button',null,WORD.red,KG.play);go.id='go';
+var anims=[];
+function animate(dur,fn,done){anims.push({t0:KG.state.time,dur:dur,fn:fn,done:done});}
+KG.onTick(function(){anims=anims.filter(function(a){
+  var k=Math.min(1,(KG.state.time-a.t0)/a.dur);a.fn(k);
+  if(k>=1){if(a.done)a.done();return false;}return true;});});
+var VEHICLES=['car-red-1','car-blue-2','car-yellow-1','car-green-3','car-red-3','car-blue-1','motorcycle-red','motorcycle-blue','car-yellow-3','car-green-1'];
+var vpool=KG.shuffle(VEHICLES);
+var rot=((LV-1)%vpool.length+vpool.length)%vpool.length;
+vpool=vpool.slice(rot).concat(vpool.slice(0,rot));
+var vehicles=[],round=0,phase='red',crossing=false,kidY=402,vi=0;
+var NEAR_Y=402,FAR_Y=8;
+function placeKid(){
+  kid.style.top=kidY+'px';
+  dog.style.left='700px';dog.style.top=(kidY+58)+'px';
+}
+placeKid();
+KG.onTick(function(dt){
+  vehicles=vehicles.filter(function(v){
+    v.x+=v.v*dt/1000;v.e.style.left=v.x+'px';
+    if(v.x>1420||v.x<-360){v.e.remove();return false;}return true;});
+  if(!crossing)dog.style.transform='translateY('+Math.sin(KG.state.time/260)*5+'px)';
+});
+function spawnVehicle(lane){
+  var name=vpool[vi++%vpool.length];
+  var e=KG.icon('vehicles',name,'vehicle',KG.play);
+  var speed=[620,720,840][TIER-1];
+  var v=lane===0?{e:e,x:-260,v:speed}:{e:e,x:1300,v:-speed};
+  e.style.top=(lane===0?120:252)+'px';
+  e.style.transform=lane===0?'rotate(90deg)':'rotate(-90deg)';
+  e.style.left=v.x+'px';vehicles.push(v);
+  KG.sfx('whoosh');
+}
+function setLight(p){
+  phase=p;
+  box.querySelectorAll('.lamp').forEach(function(l){
+    l.classList.toggle('on',l.classList.contains(p));});
+  document.getElementById('light-word').textContent=WORD[p];
+  go.textContent=p==='green'?WORD.green:p==='yellow'?WORD.yellow:WORD.red;
+  go.classList.toggle('ready',p==='green');
+  stepEls.forEach(function(s,i){s.classList.toggle('on',
+    (p==='red'&&i===0)||(p==='yellow'&&i===1)||(p==='green'&&i===2));});
+}
+function cycle(){
+  if(KG.state.done)return;
+  setLight('red');
+  KG.prompt(T('Red light! Stop and look.','लाल बत्ती! रुको और देखो।','Laal batti! Ruko aur dekho.')
+    +' ('+(round+1)+' / '+ROUNDS+')');
+  spawnVehicle(0);
+  KG.after(950,function(){spawnVehicle(1);});
+  if(TIER>1)KG.after(1750,function(){spawnVehicle(0);});
+  KG.after([3400,3200,2900][TIER-1],function(){
+    setLight('yellow');KG.sfx('pop');
+    KG.prompt(T('Yellow... get ready!','पीली बत्ती... तैयार हो जाओ!','Peeli batti... taiyaar ho jao!'));
+    KG.after(950,function(){
+      setLight('green');KG.sfx('ding');
+      KG.prompt(T('Green light! Tap CHALO to cross!','हरी बत्ती! पार करने के लिए चलो दबाओ!','Hari batti! Paar karne ke liye CHALO dabao!'));
+      if(KG.params.autoplay)KG.botClick(go,750);
+    });
+  });
+}
+function tryCross(){
+  if(KG.state.done||crossing)return;
+  if(phase!=='green'){
+    KG.wrongFx(go);KG.sfx('wrong');
+    animate(560,function(k){kid.style.transform='translateX('+(Math.sin(k*Math.PI*8)*(1-k)*9)+'px)';},
+      function(){kid.style.transform='';});
+    KG.prompt(phase==='red'
+      ?T('No! Red light means stop!','नहीं! लाल बत्ती मतलब रुको!','Nahi! Laal batti matlab ruko!')
+      :T('Wait for the green light!','हरी बत्ती का इंतज़ार करो!','Hari batti ka intezaar karo!'));
+    return;
+  }
+  crossing=true;KG.sfx('cheer');
+  var from=kidY,to=(kidY===NEAR_Y?FAR_Y:NEAR_Y);
+  var legL=kid.querySelector('#leg-l'),legR=kid.querySelector('#leg-r');
+  animate(2400,function(k){
+    kidY=from+(to-from)*k;
+    var bob=Math.abs(Math.sin(k*Math.PI*9))*10;
+    kid.style.top=(kidY-bob)+'px';
+    dog.style.top=(kidY+58-Math.abs(Math.sin(k*Math.PI*9+1))*8)+'px';
+    var swing=Math.sin(k*Math.PI*18)*17;
+    legL.setAttribute('transform','rotate('+swing+' 56 122)');
+    legR.setAttribute('transform','rotate('+(-swing)+' 76 122)');
+  },function(){
+    crossing=false;kidY=to;placeKid();
+    legL.removeAttribute('transform');legR.removeAttribute('transform');
+    KG.addScore();round++;
+    var c=KG.centerOf(kid);KG.burst(c.x,c.y,30);
+    KG.prompt(T('Safe! You crossed the road!','सुरक्षित! तुमने सड़क पार कर ली!','Safe! Tumne sadak paar kar li!'));
+    KG.after(1300,function(){
+      if(round>=ROUNDS)KG.finish(T('Road safety star!','सड़क सुरक्षा स्टार!','Sadak suraksha star!'));
+      else cycle();});
+  });
+}
+go.addEventListener('click',tryCross);
+kid.addEventListener('click',tryCross);
+KG.after(600,cycle);
+</script></body></html>

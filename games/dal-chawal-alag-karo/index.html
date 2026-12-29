@@ -19,7 +19,7 @@
       linear-gradient(180deg,transparent,var(--kg-border,#facc15) 18%,var(--kg-border,#facc15) 82%,transparent);
     border-top:5px dashed rgba(255,255,255,.55);border-bottom:5px dashed rgba(255,255,255,.55)}
   /* ===== Steel tray ===== */
-  #kg-play .dc-tray{position:absolute;left:356px;top:70px;width:568px;height:408px;border-radius:50%;
+  #kg-play .dc-tray{position:absolute;left:332px;top:54px;width:616px;height:440px;border-radius:50%;
     background:radial-gradient(ellipse at 50% 42%,#f4f6f8 0%,#d7dde3 46%,#aeb8c2 74%,#8d99a6 92%,#79858f 100%);
     box-shadow:0 26px 40px rgba(35,18,4,.45),inset 0 0 0 10px #c3ccd5,inset 0 0 0 16px #939faa,
       inset 0 22px 44px rgba(255,255,255,.75),inset 0 -34px 54px rgba(70,82,96,.5)}
@@ -46,6 +46,9 @@
   #kg-play .dc-label .count{display:inline-block;margin-top:3px;font-size:24px;font-weight:800;color:#fff;
     background:var(--kg-accent,#ea580c);border-radius:999px;padding:0 18px;line-height:1.25;
     box-shadow:inset 0 2px 0 rgba(255,255,255,.55)}
+  #kg-play .dc-fill{position:absolute;width:214px;height:82px;border-radius:50%;z-index:21;
+    pointer-events:none;transform-origin:50% 88%;opacity:.3;
+    box-shadow:inset 0 10px 18px rgba(255,255,255,.45),inset 0 -14px 20px rgba(40,20,4,.35)}
   /* ===== Grains ===== */
   #kg-play .dc-grain{position:absolute;left:0;top:0;cursor:pointer;will-change:transform}
   #kg-play .dc-grain svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
@@ -81,20 +84,51 @@ var GRAINS={
  'moongphali': {en:'Peanut',         hi:'मूंगफली',     hg:'Moongphali', w:56},
  'lobia':      {en:'Black-eyed Pea', hi:'लोबिया',      hg:'Lobia',      w:46}
 };
-/* Pairs per level: L1 very different, L2 medium, L3 look-alikes */
-var PAIRS={
- 1:[['chana','chawal'],['rajma','matar'],['moongphali','sarso'],['makka','urad-dal'],
-    ['rajma','chawal'],['matar','kala-chana'],['moongphali','til'],['chana','matar']],
- 2:[['arhar-dal','matar'],['gehun','rajma'],['lobia','masoor-dal'],['kala-chana','makka'],
-    ['moong-dal','chana'],['bajra','rajma'],['til','kala-chana'],['gehun','sarso']],
- 3:[['moong-dal','masoor-dal'],['sarso','bajra'],['til','chawal'],['arhar-dal','masoor-dal'],
-    ['urad-dal','kala-chana'],['gehun','bajra'],['moong-dal','arhar-dal'],['chana','lobia']]
-};
-var COUNTS={1:16,2:22,3:28};           /* total grains in the tray */
-var lang=KG.params.lang, level=KG.params.level;
-var pair=KG.pick(PAIRS[level]).slice();
+/* 120 pairs easy/distinct -> similar (games/levels.json dal_pairs_ordered ki copy).
+   Level N ka pair = ORDERED_PAIRS[N-1], taaki screen pair level title se match kare. */
+var ORDERED_PAIRS=[
+ ['rajma','matar'],['masoor-dal','matar'],['rajma','makka'],['sarso','makka'],
+ ['matar','makka'],['rajma','til'],['matar','sarso'],['moong-dal','sarso'],
+ ['matar','moongphali'],['arhar-dal','rajma'],['moong-dal','rajma'],['masoor-dal','sarso'],
+ ['rajma','sarso'],['chawal','rajma'],['moong-dal','matar'],['sarso','lobia'],
+ ['urad-dal','sarso'],['sarso','moongphali'],['chawal','sarso'],['kala-chana','til'],
+ ['matar','til'],['matar','gehun'],['arhar-dal','sarso'],['urad-dal','rajma'],
+ ['kala-chana','matar'],['rajma','gehun'],['chawal','kala-chana'],['kala-chana','makka'],
+ ['arhar-dal','matar'],['rajma','bajra'],['makka','bajra'],['sarso','til'],
+ ['sarso','gehun'],['chawal','matar'],['masoor-dal','bajra'],['chana','rajma'],
+ ['rajma','moongphali'],['matar','lobia'],['masoor-dal','til'],['moong-dal','bajra'],
+ ['moong-dal','kala-chana'],['kala-chana','lobia'],['bajra','moongphali'],['urad-dal','kala-chana'],
+ ['urad-dal','matar'],['masoor-dal','rajma'],['kala-chana','moongphali'],['chana','matar'],
+ ['makka','til'],['makka','moongphali'],['chawal','moongphali'],['chawal','masoor-dal'],
+ ['rajma','lobia'],['arhar-dal','til'],['chana','sarso'],['kala-chana','rajma'],
+ ['gehun','til'],['chana','til'],['chawal','arhar-dal'],['chawal','makka'],
+ ['masoor-dal','kala-chana'],['chana','makka'],['masoor-dal','makka'],['arhar-dal','moongphali'],
+ ['arhar-dal','bajra'],['makka','lobia'],['masoor-dal','moongphali'],['arhar-dal','kala-chana'],
+ ['urad-dal','makka'],['masoor-dal','lobia'],['chawal','moong-dal'],['kala-chana','gehun'],
+ ['til','moongphali'],['chawal','chana'],['masoor-dal','urad-dal'],['moong-dal','masoor-dal'],
+ ['gehun','bajra'],['masoor-dal','gehun'],['masoor-dal','chana'],['matar','bajra'],
+ ['arhar-dal','masoor-dal'],['arhar-dal','lobia'],['moong-dal','chana'],['urad-dal','gehun'],
+ ['arhar-dal','urad-dal'],['gehun','lobia'],['moongphali','lobia'],['bajra','lobia'],
+ ['makka','gehun'],['moong-dal','lobia'],['urad-dal','bajra'],['sarso','bajra'],
+ ['gehun','moongphali'],['kala-chana','bajra'],['moong-dal','til'],['bajra','til'],
+ ['chawal','bajra'],['arhar-dal','gehun'],['chana','kala-chana'],['moong-dal','gehun'],
+ ['til','lobia'],['urad-dal','chana'],['moong-dal','moongphali'],['chana','bajra'],
+ ['kala-chana','sarso'],['chawal','gehun'],['chana','gehun'],['chawal','lobia'],
+ ['chana','lobia'],['urad-dal','moongphali'],['arhar-dal','chana'],['chana','moongphali'],
+ ['chawal','urad-dal'],['chawal','til'],['moong-dal','urad-dal'],['moong-dal','makka'],
+ ['arhar-dal','makka'],['arhar-dal','moong-dal'],['urad-dal','lobia'],['urad-dal','til'],
+];
+var lang=KG.params.lang, level=KG.params.level, levelRaw=KG.params.levelRaw;
+var pair=ORDERED_PAIRS[levelRaw-1].slice();
 if(KG.rng()<0.5)pair.reverse();          /* seed also decides left/right */
-var total=COUNTS[level], perType=total/2;
+/* daane level ke saath badhte hain (18 -> 24), video length sane rehti hai */
+var total=18+2*Math.floor((levelRaw-1)/25), perType=total/2;
+/* shuru ke levels me daane bade (thaali bhari lage), aage thode chhote */
+var grainScale=1.34-(levelRaw-1)/99*0.24;
+var FILL_COL={'chawal':'#f3e5c0','arhar-dal':'#f6a51c','moong-dal':'#f7d038',
+ 'masoor-dal':'#f06a1d','urad-dal':'#4a423b','chana':'#e3b877','kala-chana':'#6e3f16',
+ 'rajma':'#b91c1c','matar':'#35b84b','sarso':'#5b3a14','makka':'#f7c117',
+ 'gehun':'#d9a03c','bajra':'#9aa578','til':'#f7ead0','moongphali':'#dfa95e','lobia':'#e8d5a8'};
 
 var TXT={
  start:{en:'Pick a grain with the sticks!',
@@ -209,7 +243,7 @@ function grainSVG(id){
 }
 
 /* ================= Scene ================= */
-var TRAY={x:640,y:274,rx:192,ry:124};
+var TRAY={x:640,y:272,rx:212,ry:138};
 var BOWL_X=[186,1094], BOWL_Y=366;      /* interior centre */
 var table=KG.el('div','dc-table',null,play);
 KG.el('div','dc-runner',null,table);
@@ -244,6 +278,10 @@ pair.forEach(function(id,i){
   var bx=BOWL_X[i];
   var back=KG.el('div','dc-bowl',bowlBackSVG(),play);
   back.style.left=(bx-136)+'px';back.style.top=(BOWL_Y-62)+'px';back.style.zIndex=20;
+  var fill=KG.el('div','dc-fill',null,play);
+  fill.style.left=(bx-107)+'px';fill.style.top=(BOWL_Y-40)+'px';
+  fill.style.background='radial-gradient(ellipse at 50% 32%,'+FILL_COL[id]+' 0%,'+FILL_COL[id]+' 62%,rgba(40,20,4,.55) 100%)';
+  fill.style.transform='scale(.55,.3)';
   var front=KG.el('div','dc-bowl dc-bowl-front',bowlFrontSVG(),play);
   front.style.left=(bx-136)+'px';front.style.top=(BOWL_Y-62)+'px';
   var hit=KG.el('div','dc-bowl-hit',null,play);
@@ -253,13 +291,13 @@ pair.forEach(function(id,i){
     +'<span><span class="big">'+nameOf(id)+'</span><br><span class="small">'+subOf(id)+'</span></span></div>'
     +'<span class="count">0 / '+perType+'</span>',play);
   label.style.left=(bx-131)+'px';label.style.top=(BOWL_Y+130)+'px';
-  var b={id:id,x:bx,y:BOWL_Y,back:back,front:front,hit:hit,label:label,
+  var b={id:id,x:bx,y:BOWL_Y,back:back,front:front,fill:fill,hit:hit,label:label,
          countEl:label.querySelector('.count'),count:0,shake:0,slots:[]};
   /* deterministic fill slots inside the bowl mouth */
   for(var k=0;k<perType;k++){
     var row=Math.floor(k/5),col=k%5;
-    b.slots.push({x:bx+(col-2)*40+(row%2?16:-6)+KG.rand(-5,5),
-                  y:BOWL_Y-24+row*25+KG.rand(-3,3),
+    b.slots.push({x:bx+(col-2)*42+(row%2?17:-6)+KG.rand(-5,5),
+                  y:BOWL_Y-30+row*24+KG.rand(-3,3),
                   rot:KG.rand(-50,50)});
   }
   hit.addEventListener('click',function(){onBowlTap(i);});
@@ -269,13 +307,13 @@ pair.forEach(function(id,i){
 /* ================= Grains in one mixed pile ================= */
 var grains=[],placed=[];
 function pileSpot(w){
-  for(var a=0;a<90;a++){
+  for(var a=0;a<150;a++){
     var ang=KG.rand(0,Math.PI*2),r=Math.sqrt(KG.rng())*0.94;
     var x=TRAY.x+Math.cos(ang)*TRAY.rx*r, y=TRAY.y+Math.sin(ang)*TRAY.ry*r;
     var ok=true;
     for(var j=0;j<placed.length;j++){
       var dx=placed[j].x-x,dy=(placed[j].y-y)*1.35;
-      if(dx*dx+dy*dy<Math.pow((placed[j].w+w)*0.37,2)){ok=false;break;}
+      if(dx*dx+dy*dy<Math.pow((placed[j].w+w)*0.335,2)){ok=false;break;}
     }
     if(ok)return{x:x,y:y};
   }
@@ -284,7 +322,7 @@ function pileSpot(w){
 var order=KG.shuffle([].concat(
   Array(perType).fill(0),Array(perType).fill(1)));
 order.forEach(function(typeIdx){
-  var id=pair[typeIdx],w=GRAINS[id].w*KG.rand(0.92,1.1);
+  var id=pair[typeIdx],w=GRAINS[id].w*grainScale*KG.rand(0.94,1.12);
   var spot=pileSpot(w);placed.push({x:spot.x,y:spot.y,w:w});
   var hitW=Math.max(48,w+14);
   var e=KG.el('div','dc-grain',grainSVG(id),play);
@@ -340,7 +378,7 @@ function drawSticks(){
 drawSticks();
 
 /* ================= Animation (game-time, tick driven) ================= */
-var anim=null,fall=null,held=null,busy=false,sorted=0,lastType=1;
+var anim=null,fall=null,held=null,busy=false,sorted=0,lastType=1,lastSpark=0;
 function ease(k){return k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;}
 function moveTip(x,y,gap,dur,arc,cb){
   anim={t:0,dur:dur,arc:arc||0,cb:cb,
@@ -357,6 +395,10 @@ KG.onTick(function(dt,time){
     tip.y=held.hoverY+Math.sin(time/420)*5;      /* gentle hover while waiting */
   }
   if(held){
+    if(held.popT!=null&&held.popT<300){held.popT+=dt;
+      held.scale=1+0.2*Math.sin(Math.PI*Math.min(1,held.popT/300));}
+    if(time-lastSpark>95){lastSpark=time;
+      KG.sparkle(held.x+Math.sin(time/140)*20,held.y+118);}
     held.x=tip.x+Math.sin(time/380)*3;
     held.y=tip.y+8;
     held.rot=-16+Math.sin(time/380)*7;           /* slight dangle */
@@ -385,11 +427,11 @@ KG.onTick(function(dt,time){
 
 function holdGap(g){return Math.max(9,Math.min(19,g.w*0.34));}
 function pinchGrain(g,cb){          /* move over grain, close sticks, lift */
-  moveTip(g.x,g.y-52,32,380,26,function(){
-    moveTip(g.x,g.y-6,holdGap(g),230,0,function(){
+  moveTip(g.x,g.y-56,34,330,30,function(){
+    moveTip(g.x,g.y-6,Math.max(7,holdGap(g)-2.5),200,0,function(){
       held=g;g.state='held';g.e.classList.add('held');g.e.style.zIndex=65;
-      KG.sfx('pop');
-      moveTip(g.x,g.y-84,holdGap(g),210,0,function(){
+      g.popT=0;KG.sfx('pop');KG.sparkle(g.x,g.y+104);
+      moveTip(g.x,g.y-88,holdGap(g)+1,185,0,function(){
         g.hoverY=tip.y;cb&&cb();
       });
     });
@@ -397,26 +439,33 @@ function pinchGrain(g,cb){          /* move over grain, close sticks, lift */
 }
 function dropIntoBowl(b,cb){        /* carry held grain over bowl, open, drop */
   var g=held,slot=b.slots[b.count];
-  moveTip(b.x,b.y-96,holdGap(g),480,64,function(){
+  moveTip(b.x,b.y-100,holdGap(g),430,70,function(){
     tip.gap=34;held=null;g.e.classList.remove('held');
-    fall={g:g,t:0,dur:210,fx:g.x,fy:g.y,tx:slot.x,ty:slot.y,fr:g.rot,tr:slot.rot,
+    fall={g:g,t:0,dur:190,fx:g.x,fy:g.y,tx:slot.x,ty:slot.y,fr:g.rot,tr:slot.rot,
       cb:function(){
         g.state='done';g.e.classList.add('done');g.e.style.zIndex=40+Math.floor(b.count/5);
         b.count++;sorted++;
         b.countEl.textContent=b.count+' / '+perType;
-        KG.addScore(1);KG.sfx('ding');KG.burst(b.x,b.y+40,16);
-        moveTip(b.x,b.y-150,34,200,0,function(){cb&&cb();});
+        var fk=b.count/perType;
+        b.fill.style.transform='scale('+(0.55+0.45*fk)+','+(0.3+0.7*fk)+')';
+        b.fill.style.opacity=0.3+0.7*fk;
+        if(b.countEl.animate)try{b.countEl.animate(
+          [{scale:'1'},{scale:'1.35',offset:.45},{scale:'1'}],
+          {duration:420,easing:'ease-out'});}catch(e){}
+        KG.addScore(1);KG.sfx('ding');KG.burst(b.x,b.y+92,20);
+        KG.ring(b.x,b.y+96,'#f59e0b');
+        moveTip(b.x,b.y-154,34,175,0,function(){cb&&cb();});
       }};
   });
 }
 function returnToTray(cb){          /* wrong bowl: carry grain back home */
   var g=held;
-  moveTip(g.homeX,g.homeY-84,holdGap(g),460,58,function(){
-    moveTip(g.homeX,g.homeY-6,holdGap(g),210,0,function(){
+  moveTip(g.homeX,g.homeY-88,holdGap(g),420,62,function(){
+    moveTip(g.homeX,g.homeY-6,holdGap(g),190,0,function(){
       held=null;g.state='tray';g.e.classList.remove('held');
       g.x=g.homeX;g.y=g.homeY;g.rot=KG.rand(-160,160);g.scale=1;
       g.e.style.zIndex=30+Math.round(g.y/12);drawGrain(g);
-      moveTip(g.homeX,g.homeY-96,34,210,0,function(){cb&&cb();});
+      moveTip(g.homeX,g.homeY-100,34,185,0,function(){cb&&cb();});
     });
   });
 }
@@ -425,6 +474,7 @@ function maybeFinish(){
   bowls.forEach(function(b){b.hit.classList.remove('glow');});
   KG.prompt(TXT.good[lang]);
   moveTip(640,150,36,520,40,function(){});
+  KG.sparkleBurst(640,330,12);KG.ring(640,384,'#facc15');
   KG.after(650,function(){KG.finish(TXT.finish[lang]);});
   return true;
 }
@@ -468,13 +518,15 @@ function botNext(){
   var g=KG.pick(pool);lastType=g.type;
   busy=true;
   pinchGrain(g,function(){
+    bowls[g.type].hit.classList.add('glow');   /* ghost coaching: sahi katora chamke */
     dropIntoBowl(bowls[g.type],function(){
+      bowls[g.type].hit.classList.remove('glow');
       busy=false;
-      if(!maybeFinish())KG.after(90,botNext);
+      if(!maybeFinish())KG.after(70,botNext);
     });
   });
 }
-if(KG.params.autoplay)KG.after(800,botNext);
+if(KG.params.autoplay)KG.after(1350,botNext);
 })();
 </script>
 </body>

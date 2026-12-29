@@ -539,3 +539,36 @@ Asset licences (checked against source summaries, Dec 2026 — always re-verify 
 *Note: licence terms change. This file records what sources said when
 researched (2026-12-29); the asset's own page on download day is the final
 authority. This is practical guidance, not legal advice.*
+
+## 8. Attraction & retention — baccha ruke aur dekhta rahe (2026-12-29 deep polish)
+
+User verdict ke baad joda gaya: layout alag hona kaafi nahi, game ko pehle
+2 second me rokna aur har second kuch hota dikhna chahiye.
+
+- **First-2-seconds hook:** screen khulte hi title/character bounce-in
+  (squash-stretch), sparkle sweep, scene reveal. Static pehla frame = skip.
+  Browser games me pehle 10 second hi tay karte hain ki player rukega ya
+  band karega; ghost-hand/coaching se bina text padhe samajh aana chahiye
+  (PN Scripts, "Making a Browser Game Feel Good").
+- **Har action ka jawab (juice stack):** sahi tap par ek saath sound +
+  visual burst + number/star jo counter tak ude. Feedback action se lamba
+  nahi, kuch sau ms. Galat par saza nahi — funny wobble, character ka
+  surprised reaction, phir hint.
+- **Anticipation > result:** reveal se pehle chhota sa rukna (darwaza
+  khatkhat, anda hilna, light yellow) tension banata hai; result ekdum
+  de dene se moment mar jata hai. Delay chhota aur shaped rakho.
+- **Character reaction:** badi aankhein, khushi par jump/cheer, galti par
+  hairan tilt. Baccha chehre se judta hai, card se nahi.
+- **Idle life:** screen kabhi static nahi — bobbing, blink, floating
+  particles, halka parallax. Ruki hui screen video me "band" lagti hai.
+- **Progress dikhai de:** jar bharta, raasta jalta, tower badhta — sirf
+  number nahi. Ant ke paas "bas ek aur" wala near-complete feel.
+- **Collectible/streak:** lagatar sahi par combo popup, star collection;
+  chhoti jeet bhi celebrate karo, finish sabse bada moment.
+- **Rhythm:** autoplay bot ki timing ek lay me rakho — action, reaction,
+  chhota pause; na ghisatna, na bhaagna. Sound-visual sync rakho.
+
+Sources: PN Scripts — https://blog.pnscripts.com/making-a-browser-game-feel-good ;
+game-feel/juice stack — https://learning.nepa-ai.com/256-aesthetics-juice-game-feel ;
+anticipation/reveal pacing — https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-913281 ;
+kids format ideas (peekaboo, guess-the-sound, dress-up) — https://clipytoons.com/guides/kids-youtube-video-ideas

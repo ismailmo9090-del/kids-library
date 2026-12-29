@@ -57,7 +57,7 @@ function sort(cfg){
     var card=KG.el('div','kg-card mini-item kg-bob',null,pile);
     img(card,cur,'mini-item-img');label(card,cur);
     KG.prompt(cfg.prompt+' ('+(round+1)+' / '+rounds.length+')');
-    if(KG.params.autoplay)KG.botClick(binEls[cur.bin],1650);
+    if(KG.params.autoplay)KG.botClick(binEls[cur.bin],1250);
   }
   function choose(b,el){
     if(lock)return;
@@ -88,7 +88,7 @@ function build(cfg){
       if(p===want)correctEl=c;
       c.addEventListener('click',function(){choose(c,p);});
     });
-    if(KG.params.autoplay)KG.botClick(correctEl,1900);
+    if(KG.params.autoplay)KG.botClick(correctEl,1450);
   }
   function choose(c,p){
     if(lock)return;
@@ -121,7 +121,7 @@ function reveal(cfg){
       if(opened>=items.length)KG.after(1200,function(){KG.finish(cfg.finish||'Sab khul gaya!');});
     });
   });
-  if(KG.params.autoplay)els.forEach(function(e,i){KG.botClick(e,i===0?1200:0);});
+  if(KG.params.autoplay)els.forEach(function(e,i){KG.botClick(e,i===0?750:0);});
 }
 /* TAP TARGETS: screen par cheezein, sirf sahi wali tap karo (germs/dirt/toys).
    cfg: {title,prompt,bg,targets:[item],decoys:[item],rounds} har round ek target-set */
@@ -144,7 +144,7 @@ function tapTargets(cfg){
     });
   });
   KG.prompt(cfg.prompt);
-  if(KG.params.autoplay)els.forEach(function(e,i){KG.botClick(e,i===0?1300:0);});
+  if(KG.params.autoplay)els.forEach(function(e,i){KG.botClick(e,i===0?800:0);});
 }
 /* CHOICE: sawal + hero + options (science/quiz style).
    cfg: {title,prompt,bg,rounds:[{q,hero:item,options:[item],answer:index-of-name}]} */
@@ -172,7 +172,7 @@ function choice(cfg){
           else show();});
       });
     });
-    if(KG.params.autoplay)KG.botClick(correctEl,2000);
+    if(KG.params.autoplay)KG.botClick(correctEl,1550);
   }
   show();
 }
@@ -200,7 +200,7 @@ function order(cfg){
     });
   });
   KG.prompt(cfg.prompt);
-  if(KG.params.autoplay)cfg.items.forEach(function(it,i){KG.botClick(els[it.name],i===0?1400:0);});
+  if(KG.params.autoplay)cfg.items.forEach(function(it,i){KG.botClick(els[it.name],i===0?900:0);});
 }
 window.MINI={sort:sort,build:build,reveal:reveal,tapTargets:tapTargets,choice:choice,order:order,img:img};
 })();

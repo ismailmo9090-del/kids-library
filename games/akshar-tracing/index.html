@@ -1,0 +1,183 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akshar Tracing</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+/* Identity: classroom board par bada safed paper, dotted akshar,
+   sitara ungli ki tarah path par chalta hai, rang bhar jata hai. Chalk HUD. */
+#paper{position:absolute;left:66px;top:20px;width:716px;height:556px;z-index:3;border-radius:34px;
+ background:linear-gradient(180deg,#ffffff,#fff7e0);
+ border:10px solid var(--kg-accent,#0f766e);
+ box-shadow:0 22px 40px rgba(0,0,0,.4),inset 0 0 0 4px #fff;
+ background-image:repeating-linear-gradient(0deg,transparent 0 54px,rgba(59,130,246,.13) 55px 57px),
+  linear-gradient(180deg,#ffffff,#fff7e0)}
+#paper svg{position:absolute;left:158px;top:24px;width:400px;height:500px;overflow:visible}
+#guide{fill:none;stroke:#c3d2e4;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;
+ stroke-dasharray:1 17}
+#fill{fill:none;stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
+.dot{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;z-index:5;
+ background:#fff;border:4px solid #64748b;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,.22)}
+.dot.next{background:#22c55e;border-color:#fff;box-shadow:0 0 0 6px rgba(34,197,94,.4),0 6px 12px rgba(0,0,0,.3)}
+.dot.done{border-color:#fff}
+#star{position:absolute;width:64px;height:64px;z-index:6;pointer-events:none;margin:-32px 0 0 -32px;
+ filter:drop-shadow(0 0 14px rgba(250,204,21,.95)) drop-shadow(0 8px 8px rgba(0,0,0,.3))}
+.sparkle{position:absolute;width:15px;height:15px;border-radius:50%;z-index:5;pointer-events:none;
+ background:#fde047;box-shadow:0 0 12px 4px rgba(253,224,71,.8);margin:-7px 0 0 -7px}
+#queue{position:absolute;left:26px;top:22px;z-index:5;display:flex;flex-direction:column;gap:12px}
+.qchip{width:62px;height:62px;border-radius:50%;background:#e2e8f0;border:4px solid #fff;
+ display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#64748b;
+ box-shadow:0 6px 12px rgba(0,0,0,.22)}
+.qchip.now{background:#fde047;color:#713f12;transform:scale(1.14)}
+.qchip.done{background:#22c55e;color:#fff}
+#obj-card{position:absolute;right:56px;top:20px;width:392px;height:556px;z-index:3;border-radius:34px;
+ background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(254,249,195,.96));
+ border:8px dashed var(--kg-border,#fde68a);box-shadow:0 22px 40px rgba(0,0,0,.35);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#obj-q{font-size:210px;font-weight:800;color:#cbd5e1;line-height:1}
+#obj-img{width:272px;height:272px;object-fit:contain;display:none;
+ filter:drop-shadow(0 18px 18px rgba(30,27,75,.35))}
+#obj-name{font-size:46px;font-weight:800;color:#312e81;line-height:1.05;text-align:center;padding:0 14px}
+#obj-hi{font-size:34px;font-weight:800;color:#db2777;line-height:1}
+.pencil{position:absolute;z-index:2;width:120px;height:120px;object-fit:contain;
+ filter:drop-shadow(0 12px 12px rgba(0,0,0,.35))}
+#kg-mascot{width:118px;height:118px}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+var L=KG.params.lang,TIER=KG.params.level;
+var LV=KG.params.levelRaw||parseInt(new URLSearchParams(location.search).get('level')||'1',10)||1;
+function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
+/* letter, path (200x250 box), object, hindi naam, rang */
+var LETTERS=[
+ {ch:'A',d:'M35,225 L100,25 L165,225 M62,152 L138,152',cat:'fruits-food',icon:'apple',en:'Apple',hi:'सेब',hing:'Seb',color:'#ef4444'},
+ {ch:'C',d:'M162,62 Q102,4 56,58 Q14,124 56,190 Q102,246 162,188',cat:'animals',icon:'cat',en:'Cat',hi:'बिल्ली',hing:'Billi',color:'#f97316'},
+ {ch:'D',d:'M55,25 L55,225 M55,25 L96,25 Q172,58 166,125 Q160,196 96,225 L55,225',cat:'animals',icon:'dog',en:'Dog',hi:'कुत्ता',hing:'Kutta',color:'#a16207'},
+ {ch:'E',d:'M162,25 L55,25 L55,225 L162,225 M55,125 L136,125',cat:'animals',icon:'elephant',en:'Elephant',hi:'हाथी',hing:'Haathi',color:'#64748b'},
+ {ch:'F',d:'M162,25 L55,25 L55,225 M55,122 L132,122',cat:'animals',icon:'fish',en:'Fish',hi:'मछली',hing:'Machli',color:'#0284c7'},
+ {ch:'G',d:'M166,64 Q106,4 56,58 Q12,124 56,190 Q102,248 168,196 L168,138 L114,138',cat:'animals',icon:'giraffe',en:'Giraffe',hi:'जिराफ़',hing:'Giraffe',color:'#d97706'},
+ {ch:'H',d:'M45,25 L45,225 M155,25 L155,225 M45,125 L155,125',cat:'animals',icon:'horse',en:'Horse',hi:'घोड़ा',hing:'Ghoda',color:'#92400e'},
+ {ch:'I',d:'M58,25 L142,25 M100,25 L100,225 M58,225 L142,225',cat:'fruits-food',icon:'ice-cream',en:'Ice Cream',hi:'आइसक्रीम',hing:'Ice Cream',color:'#ec4899'},
+ {ch:'L',d:'M55,25 L55,225 L166,225',cat:'animals',icon:'lion',en:'Lion',hi:'शेर',hing:'Sher',color:'#ea580c'},
+ {ch:'M',d:'M30,225 L30,25 L100,122 L170,25 L170,225',cat:'animals',icon:'monkey',en:'Monkey',hi:'बंदर',hing:'Bandar',color:'#16a34a'},
+ {ch:'N',d:'M42,225 L42,25 L158,225 L158,25',cat:'emotions-body',icon:'nose',en:'Nose',hi:'नाक',hing:'Naak',color:'#db2777'},
+ {ch:'O',d:'M100,25 Q176,25 176,125 Q176,225 100,225 Q24,225 24,125 Q24,25 100,25',cat:'fruits-food',icon:'orange',en:'Orange',hi:'संतरा',hing:'Santra',color:'#f97316'},
+ {ch:'P',d:'M55,225 L55,25 L110,25 Q170,25 166,80 Q162,134 55,134',cat:'animals',icon:'parrot',en:'Parrot',hi:'तोता',hing:'Tota',color:'#22c55e'},
+ {ch:'R',d:'M55,225 L55,25 L110,25 Q170,25 166,80 Q162,134 55,134 M108,134 L170,225',cat:'animals',icon:'rabbit',en:'Rabbit',hi:'खरगोश',hing:'Khargosh',color:'#8b5cf6'},
+ {ch:'S',d:'M158,62 Q120,14 78,38 Q38,62 62,102 Q82,132 128,142 Q174,155 158,198 Q140,244 82,232 Q40,222 42,180',cat:'fruits-food',icon:'strawberry',en:'Strawberry',hi:'स्ट्रॉबेरी',hing:'Strawberry',color:'#e11d48'},
+ {ch:'T',d:'M25,25 L175,25 M100,25 L100,225',cat:'animals',icon:'tiger',en:'Tiger',hi:'बाघ',hing:'Baagh',color:'#f59e0b'},
+ {ch:'V',d:'M30,25 L100,225 L170,25',cat:'vehicles',icon:'van',en:'Van',hi:'वैन',hing:'Van',color:'#2563eb'},
+ {ch:'W',d:'M18,25 L52,225 L100,78 L148,225 L182,25',cat:'fruits-food',icon:'watermelon',en:'Watermelon',hi:'तरबूज़',hing:'Tarbooz',color:'#16a34a'},
+ {ch:'Z',d:'M35,25 L165,25 L35,225 L165,225',cat:'animals',icon:'zebra',en:'Zebra',hi:'ज़ेब्रा',hing:'Zebra',color:'#334155'}];
+var ROUNDS=[3,4,4][TIER-1];
+KG.init({title:T('Trace the Letter','अक्षर बनाओ','Akshar Tracing'),
+ prompt:T('Follow the dots with your finger!','उँगली से बिंदुओं पर चलो!','Ungli se dots par chalo!'),
+ bg:'bg-classroom-board.png',total:ROUNDS,hud:'chalk',scene:'paint',mascot:'none',finishStyle:'garden'});
+var paper=KG.el('div',null,null,KG.play);paper.id='paper';
+paper.innerHTML='<svg viewBox="0 0 200 250"><path id="guide"></path><path id="fill"></path></svg><div id="dots"></div>';
+var queue=KG.el('div',null,null,paper);queue.id='queue';
+var star=KG.el('img',null,null,paper);star.id='star';star.alt='';
+star.src=KG.iconSrc('nature-weather','star');
+var card=KG.el('div',null,'<div id="obj-q">?</div><img id="obj-img" alt="">'+
+ '<div id="obj-name"></div><div id="obj-hi"></div>',KG.play);card.id='obj-card';
+var pencil=KG.icon('objects-tools','pencil','pencil',KG.play);
+pencil.style.left='748px';pencil.style.top='286px';pencil.style.transform='rotate(24deg)';
+var anims=[];
+function animate(dur,fn,done){anims.push({t0:KG.state.time,dur:dur,fn:fn,done:done});}
+KG.onTick(function(){anims=anims.filter(function(a){
+  var k=Math.min(1,(KG.state.time-a.t0)/a.dur);a.fn(k);
+  if(k>=1){if(a.done)a.done();return false;}return true;});});
+/* seed + level: har level par alag akshar pehle aata hai */
+var pool=KG.shuffle(LETTERS);
+var rot=((LV-1)%pool.length+pool.length)%pool.length;
+pool=pool.slice(rot).concat(pool.slice(0,rot));
+var rounds=pool.slice(0,ROUNDS),round=0;
+var guide=paper.querySelector('#guide'),fill=paper.querySelector('#fill'),
+    dotsG=paper.querySelector('#dots');
+var cur=null,pts=[],dotEls=[],next=0,pathLen=0,lock=true,starPos={x:0,y:0};
+var chips=rounds.map(function(r){return KG.el('div','qchip',r.ch,queue);});
+function toPaper(p){return{x:158+p.x*2,y:24+p.y*2};}
+function moveStar(p,big){
+  starPos=p;star.style.left=p.x+'px';star.style.top=p.y+'px';
+  star.style.transform='scale('+(big?1.35:1)+') rotate('+(KG.state.time/14%360)+'deg)';
+}
+function sparkle(p,color){
+  for(var i=0;i<5;i++)(function(i){
+    var s=KG.el('div','sparkle',null,paper);s.style.background=color;
+    var a=KG.rng()*6.28,d=26+KG.rng()*40;
+    animate(520,function(k){s.style.left=(p.x+Math.cos(a)*d*k)+'px';
+      s.style.top=(p.y+Math.sin(a)*d*k-k*k*26)+'px';s.style.opacity=String(1-k);},
+      function(){s.remove();});
+  })(i);
+}
+function showRound(){
+  lock=true;cur=rounds[round];next=0;
+  chips.forEach(function(c,i){c.className='qchip'+(i<round?' done':i===round?' now':'');});
+  guide.setAttribute('d',cur.d);fill.setAttribute('d',cur.d);
+  fill.style.stroke=cur.color;
+  pathLen=fill.getTotalLength();
+  fill.style.strokeDasharray=pathLen;fill.style.strokeDashoffset=pathLen;
+  var want=[8,10,12][TIER-1];
+  pts=[];for(var i=0;i<want;i++){var p=fill.getPointAtLength(pathLen*i/(want-1));
+    pts.push({x:p.x,y:p.y,len:pathLen*i/(want-1)});}
+  dotsG.innerHTML='';dotEls=pts.map(function(p,i){
+    var c=KG.el('div','dot'+(i===0?' next':''),null,dotsG);
+    var pp=toPaper(p);c.style.left=pp.x+'px';c.style.top=pp.y+'px';
+    if(TIER===3){c.style.width='30px';c.style.height='30px';c.style.margin='-15px 0 0 -15px';}
+    c.addEventListener('click',function(){collect(i);});
+    return c;});
+  document.getElementById('obj-q').style.display='block';
+  document.getElementById('obj-img').style.display='none';
+  document.getElementById('obj-name').textContent=cur.ch+' for ...?';
+  document.getElementById('obj-hi').textContent='';
+  KG.prompt(T('Trace letter ','अक्षर बनाओ ','Akshar banao: ')+cur.ch+' ('+(round+1)+' / '+ROUNDS+')');
+  moveStar(toPaper(pts[0]),true);
+  lock=false;
+  if(KG.params.autoplay)dotEls.forEach(function(d,i){KG.botClick(d,i===0?600:0);});
+}
+function collect(i){
+  if(lock||KG.state.done||i!==next)return;
+  var p=toPaper(pts[i]);
+  dotEls[i].className='dot done';dotEls[i].style.background=cur.color;
+  next++;KG.sfx('pop');sparkle(p,cur.color);
+  var from={x:starPos.x,y:starPos.y};
+  animate(300,function(k){moveStar({x:from.x+(p.x-from.x)*k,
+    y:from.y+(p.y-from.y)*k-Math.sin(k*Math.PI)*16},k<1);});
+  var frac=pts[i].len/pathLen;
+  fill.style.strokeDashoffset=pathLen*(1-frac);
+  if(next<pts.length)dotEls[next].className='dot next';
+  else complete();
+}
+function complete(){
+  lock=true;fill.style.strokeDashoffset=0;KG.sfx('magic');
+  var img=document.getElementById('obj-img');
+  img.src=KG.iconSrc(cur.cat,cur.icon);img.style.display='block';
+  document.getElementById('obj-q').style.display='none';
+  document.getElementById('obj-name').textContent=cur.ch+' for '+cur.en+'!';
+  document.getElementById('obj-hi').textContent=T('',cur.hi,cur.hing);
+  animate(650,function(k){var s=k<.55?.3+k*1.5:1.12-(k-.55)*.27;
+    img.style.transform='scale('+s+') rotate('+Math.sin(k*9)*4*(1-k)+'deg)';});
+  var c=KG.centerOf(card);KG.burst(c.x,c.y-60,30);KG.correctFx(card);
+  KG.addScore();round++;
+  KG.prompt(cur.ch+' for '+cur.en+'! '+T('Well done!','शाबाश!','Shabash!'));
+  KG.after(1900,function(){
+    card.classList.remove('kg-correct');
+    if(round>=ROUNDS)KG.finish(T('You traced all the letters!','तुमने सारे अक्षर बनाए!','Tumne saare akshar banaye!'));
+    else showRound();});
+}
+/* manual: ungli/mouse drag karke dots collect karo */
+var dragging=false;
+function pointerPos(e){var r=paper.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*(716/r.width),y:(e.clientY-r.top)*(556/r.height)};}
+function tryDrag(e){
+  if(lock||KG.state.done||next>=pts.length)return;
+  var p=pointerPos(e),guard=0;
+  while(next<pts.length&&guard++<4){
+    var t=toPaper(pts[next]);
+    if(Math.hypot(p.x-t.x,p.y-t.y)<72)collect(next);else break;
+  }
+}
+paper.addEventListener('pointerdown',function(e){dragging=true;tryDrag(e);});
+paper.addEventListener('pointermove',function(e){if(dragging)tryDrag(e);});
+addEventListener('pointerup',function(){dragging=false;});
+KG.onTick(function(){if(!lock&&next<pts.length){
+  var t=toPaper(pts[next]);
+  star.style.transform='scale('+(1.12+Math.sin(KG.state.time/180)*.16)+') rotate('+(KG.state.time/16%360)+'deg)';
+  star.style.left=t.x+'px';star.style.top=(t.y-6+Math.sin(KG.state.time/240)*7)+'px';
+}});
+KG.after(500,showRound);
+</script></body></html>
