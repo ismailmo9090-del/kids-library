@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spot the Difference</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+.panel{position:absolute;top:18px;width:592px;height:566px;border:8px solid #fff;border-radius:40px;box-shadow:0 12px 0 rgba(0,0,0,.18);padding:16px 20px}
+#p1{left:30px;background:linear-gradient(180deg,rgba(125,211,252,.92),rgba(187,247,208,.94))}
+#p2{right:30px;background:linear-gradient(180deg,rgba(253,224,171,.94),rgba(254,215,226,.94))}
+.plabel{text-align:center;font-size:42px;font-weight:800;color:#312e81;line-height:1.1;margin-bottom:12px}
+.pgrid{display:grid;grid-template-columns:repeat(4,124px);grid-template-rows:repeat(3,138px);gap:14px;justify-content:center}
+.cell{background:rgba(255,255,255,.72);border:4px solid rgba(255,255,255,.9);border-radius:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.cell img{width:104px;height:104px}
+.found{outline:9px solid #dc2626!important;background:#fef9c3!important}
+.found:after{content:'⭕';position:absolute;right:-8px;top:-24px;font-size:44px}
+.vs{position:absolute;left:606px;top:262px;width:68px;height:68px;border-radius:50%;background:#7c3aed;color:#fff;border:5px solid #fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 7px 0 rgba(0,0,0,.2)}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🕵️ Spot the Difference',prompt:'Find the one different picture!',bg:'bg-beach.png',total:5});
+var POOL=[
+ ['nature-weather','sun'],['nature-weather','cloud'],['nature-weather','rainbow'],['nature-weather','tree'],
+ ['nature-weather','sunflower'],['nature-weather','palm-tree'],['nature-weather','star'],['nature-weather','snowflake'],
+ ['animals','butterfly'],['animals','bee'],['animals','bird'],['animals','fish'],['animals','frog'],
+ ['animals','rabbit'],['animals','cat'],['animals','dog'],['animals','duck'],['animals','owl'],['animals','penguin'],
+ ['fruits-food','apple'],['fruits-food','banana'],['fruits-food','grapes'],['fruits-food','strawberry'],
+ ['fruits-food','watermelon'],['fruits-food','pineapple'],
+ ['vehicles','sailboat'],['vehicles','ship'],['vehicles','aeroplane'],['vehicles','bicycle'],['vehicles','car'],['vehicles','rocket']];
+var round=0,lock=false,correctEls=[];
+function makeRound(){
+  var scene=KG.sample(POOL,12);
+  var diffPos=KG.int(0,11);
+  var rest=POOL.filter(function(p){
+    return !scene.some(function(s){return s[0]===p[0]&&s[1]===p[1];});
+  });
+  var replacement=KG.pick(rest);
+  return{scene:scene,diffPos:diffPos,replacement:replacement};
+}
+var rounds=[];for(var i=0;i<5;i++)rounds.push(makeRound());
+var panels=[];
+[1,2].forEach(function(n){
+  var p=KG.el('div','panel','<div class="plabel">Picture '+n+'</div>',KG.play);
+  p.id='p'+n;
+  var g=KG.el('div','pgrid',null,p);
+  panels.push(g);
+});
+KG.el('div','vs','VS',KG.play);
+function showRound(){
+  lock=false;correctEls=[];
+  var r=rounds[round];
+  KG.prompt('One picture is different! Tap it!  ('+(round+1)+' / 5)');
+  panels.forEach(function(grid,panelIdx){
+    grid.innerHTML='';
+    for(var i=0;i<12;i++){
+      (function(i){
+        var isDiff=i===r.diffPos;
+        var item=(panelIdx===1&&isDiff)?r.replacement:r.scene[i];
+        var cell=KG.el('div','cell',null,grid);
+        KG.icon(item[0],item[1],'',cell);
+        if(isDiff)correctEls.push(cell);
+        cell.addEventListener('click',function(){choose(cell,isDiff);});
+      })(i);
+    }
+  });
+  KG.sfx('whoosh');
+  if(KG.params.autoplay)KG.botClick(correctEls[round%2],3000);
+}
+function choose(cell,isDiff){
+  if(lock)return;
+  if(!isDiff){KG.wrongFx(cell);KG.prompt('Same hai! Dono pictures ko milaao 👀');return;}
+  lock=true;KG.addScore();
+  correctEls.forEach(function(c){c.classList.add('found');KG.wiggle(c);});
+  KG.correctFx(cell);
+  KG.prompt('Yes! That is the different one! 🎉');
+  round++;
+  KG.after(1800,function(){
+    if(round>=5)KG.finish('Detective eyes! Sab farq mil gaye! 🕵️🎉');else showRound();
+  });
+}
+showRound();
+</script></body></html>

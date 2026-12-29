@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Big or Small</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+.ref{position:absolute;left:525px;top:36px;width:230px;height:230px;border:8px dashed #64748b;border-radius:50%;background:rgba(255,255,255,.55)}
+.ref-label{position:absolute;left:525px;top:272px;width:230px;text-align:center;font-size:27px;font-weight:800;color:#334155}
+.item{position:absolute;z-index:6;pointer-events:none;filter:drop-shadow(0 12px 10px rgba(0,0,0,.25))}
+.bin{position:absolute;top:352px;width:440px;height:222px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;border:7px solid #fff;border-radius:40px;box-shadow:0 12px 0 rgba(0,0,0,.2);cursor:pointer}
+.bin .word{font-weight:800;line-height:1}
+.bin .hindi{font-weight:800;line-height:1.1;opacity:.95}
+#bin-big{left:70px;background:linear-gradient(180deg,#2563eb,#1d4ed8)}
+#bin-big .word{font-size:92px}#bin-big .hindi{font-size:42px}
+#bin-small{right:70px;background:linear-gradient(180deg,#f59e0b,#d97706)}
+#bin-small .word{font-size:64px}#bin-small .hindi{font-size:36px}
+.count{position:absolute;top:322px;width:440px;text-align:center;font-size:30px;font-weight:800;color:#312e81}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🐘 Big or Small?',prompt:'Big or Small?',bg:'bg-shapes-pattern.png',total:10});
+var ITEMS=[['animals','elephant'],['animals','butterfly'],['animals','lion'],['animals','frog'],
+ ['fruits-food','watermelon'],['fruits-food','strawberry'],['fruits-food','pineapple'],['fruits-food','grapes'],
+ ['vehicles','bus'],['vehicles','bicycle'],['vehicles','aeroplane'],['vehicles','car'],
+ ['nature-weather','sun'],['nature-weather','star'],['nature-weather','rainbow'],['nature-weather','cloud'],
+ ['animals','giraffe'],['animals','owl'],['fruits-food','banana'],['vehicles','rocket']];
+var sizes=KG.shuffle([1,1,1,1,1,0,0,0,0,0]);
+var items=KG.sample(ITEMS,10);
+var round=0,lock=false,isBig=false,correctBin=null;
+KG.el('div','ref',null,KG.play);
+KG.el('div','ref-label','normal size ⭕',KG.play);
+var itemEl=KG.icon('animals','elephant','item kg-bob',KG.play);
+var bigCount=KG.el('div','count','',KG.play);bigCount.style.left='70px';
+var smallCount=KG.el('div','count','',KG.play);smallCount.style.right='70px';
+var binBig=KG.el('div','bin','<div class="word">⭐ BIG</div><div class="hindi">Bada</div>',KG.play);binBig.id='bin-big';
+var binSmall=KG.el('div','bin','<div class="word">⭐ SMALL</div><div class="hindi">Chhota</div>',KG.play);binSmall.id='bin-small';
+var inBig=0,inSmall=0;
+function placeItem(size){
+  itemEl.style.width=size+'px';itemEl.style.height=size+'px';
+  itemEl.style.left=(640-size/2)+'px';itemEl.style.top=(151-size/2)+'px';
+  itemEl.style.transform='';itemEl.style.opacity='1';
+}
+function showRound(){
+  lock=false;isBig=sizes[round]===1;
+  var item=items[round];
+  KG.prompt('Big or Small?  Bada ya Chhota?  ('+(round+1)+' / 10)');
+  itemEl.src=KG.iconSrc(item[0],item[1]);itemEl.alt=item[1];
+  itemEl.classList.add('kg-bob');
+  placeItem(isBig?300:108);
+  correctBin=isBig?binBig:binSmall;
+  KG.sfx('pop');
+  if(KG.params.autoplay)KG.botClick(correctBin,1100);
+}
+function flyToBin(bin,done){
+  itemEl.classList.remove('kg-bob');
+  var size=isBig?300:108;
+  var sx=640-size/2,sy=151-size/2;
+  var tx=(bin===binBig?290:990)-45,ty=452-45,t=0;
+  KG.sfx('whoosh');
+  KG.onTick(function(dt){
+    if(t>900)return;t+=dt;
+    var p=Math.min(1,t/800),e=p*p*(3-2*p);
+    var cur=size+(90-size)*e;
+    itemEl.style.width=cur+'px';itemEl.style.height=cur+'px';
+    itemEl.style.left=(sx+(tx-sx)*e)+'px';
+    itemEl.style.top=(sy+(ty-sy)*e-Math.sin(p*Math.PI)*70)+'px';
+    itemEl.style.opacity=String(1-p*.25);
+    if(p>=1&&done){var d=done;done=null;d();}
+  });
+}
+function choose(bin){
+  if(lock)return;
+  if(bin!==correctBin){KG.wrongFx(bin);KG.prompt(isBig?'Look... it is bigger than the circle! 👀':'Look... it is smaller than the circle! 👀');return;}
+  lock=true;KG.correctFx(bin);KG.addScore();
+  if(isBig){inBig++;bigCount.textContent='⭐ x '+inBig;}
+  else{inSmall++;smallCount.textContent='⭐ x '+inSmall;}
+  KG.prompt(isBig?'Yes! BIG — Bada! 🎉':'Yes! SMALL — Chhota! 🎉');
+  flyToBin(bin,function(){KG.wiggle(bin);});
+  round++;
+  KG.after(1300,function(){
+    if(round>=10)KG.finish('Big and small, sab sahi! 🐘🎉');else showRound();
+  });
+}
+binBig.addEventListener('click',function(){choose(binBig);});
+binSmall.addEventListener('click',function(){choose(binSmall);});
+showRound();
+</script></body></html>

@@ -1,6 +1,6 @@
 # Catalog — har asset, category-wise
 
-**Kul 1137 assets:** bgm 60, sfx 91, icon 532, sprite 287, 3d 102, background 16, card 46, font 3.
+**Kul 1137 assets + 22 games:** bgm 60, sfx 91, icon 532, sprite 287, 3d 102, background 16, card 46, font 3, game 22.
 
 Dhundo: `python3 tools/find.py "kutta"` / `"seb"` / `"3d gaadi"` / `"abc"` / `"kahani"`.
 
@@ -1396,3 +1396,32 @@ Dhundo: `python3 tools/find.py "kutta"` / `"seb"` / `"3d gaadi"` / `"abc"` / `"k
 | `assets/fonts/Baloo2-Variable.ttf` | Baloo 2 Variable Font | The Baloo 2 Project Authors | SIL Open Font License 1.1 (OFL) | 667.2 | font, akshar, baloo, rounded, kid friendly, bachche, heading |
 | `assets/fonts/ComicNeue-Bold.ttf` | Comic Neue Bold Font | The Comic Neue Project Authors | SIL Open Font License 1.1 (OFL) | 54.4 | font, akshar, comic neue, bold, kid friendly, bachche, padhai |
 | `assets/fonts/Fredoka-Variable.ttf` | Fredoka Variable Font | The Fredoka Project Authors | SIL Open Font License 1.1 (OFL) | 155.5 | font, akshar, fredoka, rounded, kid friendly, bachche, heading |
+
+## Games (22)
+
+Poori detail, title ideas aur render commands: `GAMES.md`.
+
+| Game | Seekh | Age | File |
+|---|---|---|---|
+| ABC Balloon Pop (ABC Gubbara Phodo) | English alphabet letters | 3-6 | `games/abc-balloon-pop/index.html` |
+| Number Balloon Pop (Number Gubbara Phodo) | Number sequence 1-20 | 3-6 | `games/number-balloon-pop/index.html` |
+| Counting Fruits (Phal Gino) | Counting objects 2-10 | 3-6 | `games/counting-fruits/index.html` |
+| Alphabet Train (ABC Train) | Alphabet order A-Z | 4-7 | `games/alphabet-train/index.html` |
+| Bubble Pop Colours (Rang-Birange Bulbule) | Colours | 3-6 | `games/bubble-pop-colours/index.html` |
+| Colour Match (Rang Milao) | Colour names English+Hindi | 3-6 | `games/colour-match/index.html` |
+| Shape Sorter (Aakar Milao) | Shapes: circle square triangle star heart | 3-6 | `games/shape-sorter/index.html` |
+| Pattern Complete (Pattern Poora Karo) | Patterns and logic | 5-8 | `games/pattern-complete/index.html` |
+| Animal Quiz (Janwar Pehchano) | Animal names English+Hindi | 3-7 | `games/animal-quiz/index.html` |
+| Shadow Match (Parchhai Milao) | Visual matching | 4-7 | `games/shadow-match/index.html` |
+| Memory Match Animals (Janwar Yaad Game) | Memory and matching | 4-8 | `games/memory-match-animals/index.html` |
+| Feed the Animal (Janwar ko Khilao) | Animals and their food | 3-6 | `games/feed-the-animal/index.html` |
+| Odd One Out (Alag Wala Dhundho) | Observation and categories | 4-7 | `games/odd-one-out/index.html` |
+| Big or Small (Bada ya Chhota) | Size comparison | 3-6 | `games/big-small-sort/index.html` |
+| Vehicle Quiz (Gaadi Pehchano) | Vehicles and where they go | 3-7 | `games/vehicle-quiz/index.html` |
+| Spot the Difference (Farak Dhundho) | Observation | 5-8 | `games/spot-the-difference/index.html` |
+| Memory Match Fruits (Phal Yaad Game) | Memory and fruit names | 4-8 | `games/memory-match-fruits/index.html` |
+| Catch the Fruit (Phal Pakdo) | Hand-eye coordination, fruit names | 3-7 | `games/catch-the-fruit/index.html` |
+| Whack-a-Mole (Mole ko Pakdo) | Reaction and counting hits | 4-8 | `games/whack-a-mole/index.html` |
+| Monkey Maze (Bandar ka Rasta) | Problem solving, directions | 5-8 | `games/maze-monkey-banana/index.html` |
+| Simon Colours (Rang Yaad Rakho) | Memory sequence, colours | 5-8 | `games/simon-colours/index.html` |
+| Fruit Splash (Phal Phodo) | Reaction, fruit names | 4-8 | `games/fruit-slice-tap/index.html` |

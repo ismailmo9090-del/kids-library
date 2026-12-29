@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🧺 Catch the Fruit</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+#kg-play{touch-action:none}
+.ground{position:absolute;left:-60px;right:-60px;bottom:-46px;height:110px;background:radial-gradient(ellipse at 50% 0%,#4ade80,#16a34a);border-radius:50%}
+.basket{position:absolute;width:210px;height:160px;z-index:5}
+.basket img{width:210px;height:160px}
+.fruit{position:absolute;width:120px;height:120px;z-index:6}
+.fruit img{width:118px;height:118px}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🧺 Catch the Fruit',prompt:'Basket ghumao! 🧺 Move the basket!',bg:'bg-sky-clouds.png',total:10});
+var FRUITS=['apple','banana','mango','orange','grapes','strawberry','pineapple','pear','peach','lemon','cherries','kiwi'];
+KG.el('div','ground',null,KG.play);
+var basketEl=KG.el('div','basket',null,KG.play);
+basketEl.style.width='210px';basketEl.style.height='160px';
+KG.icon('school-objects-tools','basket','',basketEl);
+var basketX=640,targetX=640,lastFruit='';
+var fruit=null,anims=[];
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function spawn(){
+  if(KG.state.done||KG.state.score>=10)return;
+  var name=KG.pick(FRUITS);
+  if(name===lastFruit)name=KG.pick(FRUITS);
+  lastFruit=name;
+  var el=KG.el('div','fruit',null,KG.play);
+  el.style.width='120px';el.style.height='120px';
+  KG.icon('fruits-food',name,'',el);
+  fruit={el:el,name:name,baseX:KG.rand(150,1130),x:0,y:-95,vy:KG.rand(228,252),mode:'fall',t:0,phase:KG.rand(0,6.28)};
+  fruit.x=fruit.baseX;
+  KG.prompt('Catch the '+cap(name)+'! 🧺');
+  if(KG.params.autoplay)KG.botClick(basketEl,850);
+}
+function placeBasket(){
+  basketEl.style.left=(basketX-105)+'px';
+  basketEl.style.top='448px';
+}
+placeBasket();
+KG.play.addEventListener('pointermove',function(e){
+  if(KG.params.autoplay)return;
+  var r=KG.play.getBoundingClientRect();
+  targetX=(e.clientX-r.left)*1280/r.width;
+});
+KG.play.addEventListener('pointerdown',function(e){
+  if(KG.params.autoplay)return;
+  var r=KG.play.getBoundingClientRect();
+  targetX=(e.clientX-r.left)*1280/r.width;
+});
+KG.onTick(function(dt,time){
+  /* Basket glides toward its target (finger/mouse, or the bot tracking fruit). */
+  if(KG.params.autoplay&&fruit&&fruit.mode==='fall')targetX=fruit.x;
+  var dx=targetX-basketX,maxStep=1050*dt/1000;
+  basketX+=Math.max(-maxStep,Math.min(maxStep,dx));
+  basketX=Math.max(105,Math.min(1175,basketX));
+  placeBasket();
+  if(!fruit)return;
+  var f=fruit;
+  if(f.mode==='fall'){
+    f.y+=f.vy*dt/1000;
+    f.x=f.baseX+Math.sin(time/340+f.phase)*16;
+    f.el.style.left=(f.x-60)+'px';f.el.style.top=f.y+'px';
+    f.el.style.transform='rotate('+(Math.sin(time/300+f.phase)*10).toFixed(1)+'deg)';
+    if(f.y>=398&&f.y<=492&&Math.abs(f.x-basketX)<102){
+      f.mode='caught';f.t=0;f.fromX=f.x;f.fromY=f.y;
+      KG.addScore();KG.sfx('pop');
+      KG.burst(basketX,470+112,20);
+      KG.prompt('Yummy! 😋 '+KG.state.score+' / 10');
+      if(KG.state.score>=10)KG.after(750,function(){KG.finish('Basket full of fruits! 🧺🎉');});
+      else KG.after(400,spawn);
+    }else if(f.y>=492){
+      f.mode='splat';f.t=0;f.y=492;KG.sfx('boing');
+      KG.prompt('Oops! 💪 Ek aur aayega — one more is coming!');
+      KG.after(620,spawn);
+    }
+  }else if(f.mode==='caught'){
+    f.t+=dt;var k=Math.min(1,f.t/300);
+    var cx=f.fromX+(basketX-f.fromX)*k,cy=f.fromY+(478-f.fromY)*k;
+    f.el.style.left=(cx-60)+'px';f.el.style.top=cy+'px';
+    f.el.style.transform='scale('+(1-k*0.72).toFixed(3)+')';
+    f.el.style.opacity=String(1-k*0.6);
+    if(k>=1){f.el.remove();if(fruit===f)fruit=null;}
+  }else if(f.mode==='splat'){
+    f.t+=dt;var k2=Math.min(1,f.t/520);
+    f.el.style.top=(492+k2*26)+'px';
+    f.el.style.transform='scale(1.25,'+(1-k2*0.68).toFixed(3)+')';
+    f.el.style.opacity=String(1-k2);
+    if(k2>=1){f.el.remove();if(fruit===f)fruit=null;}
+  }
+});
+KG.after(650,spawn);
+</script></body></html>

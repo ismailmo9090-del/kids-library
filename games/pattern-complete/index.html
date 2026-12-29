@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🧩 Pattern Complete</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+#rowCard{position:absolute;left:60px;top:44px;width:1160px;height:252px;display:flex;align-items:center;justify-content:center;gap:22px;cursor:default}
+.slot{width:138px;height:178px;border-radius:28px;background:rgba(241,245,249,.95);border:5px solid #e2e8f0;display:flex;align-items:center;justify-content:center}
+.slot img{width:112px;height:112px}
+.slot .shape{width:104px;height:104px}
+.slot.mystery{background:#fef9c3;border:6px dashed #f59e0b;font-size:96px;font-weight:800;color:#b45309}
+.slot.filled{background:#dcfce7;border:6px solid #22c55e}
+#options{position:absolute;left:0;right:0;top:372px;display:flex;justify-content:center;gap:52px}
+.opt{width:210px;height:196px;display:flex;align-items:center;justify-content:center}
+.opt img{width:150px;height:150px}
+.opt .shape{width:138px;height:138px}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🧩 Pattern Complete',prompt:'What comes next?',bg:'bg-classroom-board.png',total:6});
+KG.setScore(0);
+var FRUITS=['apple','banana','grapes','strawberry','orange','mango'];
+var SHAPE_HTML={
+ circle:'<svg class="shape" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#ef4444" stroke="#fff" stroke-width="6"/></svg>',
+ square:'<svg class="shape" viewBox="0 0 120 120"><rect x="12" y="12" width="96" height="96" rx="10" fill="#3b82f6" stroke="#fff" stroke-width="6"/></svg>',
+ star:'<svg class="shape" viewBox="0 0 120 120"><polygon points="60,4 75,44 117,45 84,71 95,113 60,88 25,113 36,71 3,45 45,44" fill="#f59e0b" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg>',
+ heart:'<svg class="shape" viewBox="0 0 120 120"><path d="M60 108 C20 78 8 54 8 34 C8 16 22 6 37 6 C49 6 57 13 60 22 C63 13 71 6 83 6 C98 6 112 16 112 34 C112 54 100 78 60 108 Z" fill="#ec4899" stroke="#fff" stroke-width="6"/></svg>'};
+var UNITS=[[0,1],[0,0,1,1],[0,1,2],[0,1,1],[0,0,1],[0,1,2,1]];
+var round=0,locked=false,items=[];
+var unitOrder=KG.shuffle(UNITS);
+function renderItem(parent,kind,name){
+  if(kind==='fruit')KG.icon('fruits-food',name,'',parent);
+  else parent.innerHTML+=SHAPE_HTML[name];
+}
+function newRound(){
+  locked=false;items=[];KG.play.innerHTML='';
+  if(round>=6){KG.finish('Pattern master! 🧩✨');return;}
+  KG.prompt('What comes next?  ('+(round+1)+' / 6)');
+  var unit=unitOrder[round],phase=KG.int(0,unit.length-1);
+  var kind=(round%2===0)?'fruit':'shape';
+  var pool=(kind==='fruit')?KG.sample(FRUITS,3):KG.sample(Object.keys(SHAPE_HTML),3);
+  var seqIdx=[];for(var i=0;i<7;i++)seqIdx.push(unit[(i+phase)%unit.length]);
+  var answer=pool[seqIdx[6]];
+  var card=KG.el('div','kg-card',null,KG.play);card.id='rowCard';
+  var mystery=null;
+  seqIdx.forEach(function(idx,i){
+    var s=KG.el('div','slot'+(i===6?' mystery':''),i===6?'?':null,card);
+    if(i<6)renderItem(s,kind,pool[idx]);
+    else mystery=s;
+    items.push({el:s,phase:i*0.55});
+  });
+  var row=KG.el('div',null,null,KG.play);row.id='options';
+  var correctEl=null;
+  KG.shuffle(pool).forEach(function(name){
+    var b=KG.el('div','kg-card opt',null,row);
+    renderItem(b,kind,name);
+    if(name===answer)correctEl=b;
+    b.onclick=function(){
+      if(locked)return;
+      if(name===answer){
+        locked=true;KG.correctFx(b);KG.addScore();round++;
+        mystery.classList.remove('mystery');mystery.classList.add('filled');mystery.innerHTML='';
+        renderItem(mystery,kind,answer);
+        KG.prompt('Yes! Pattern complete! 🎉');KG.sfx('magic');
+        KG.after(900,newRound);
+      }else KG.wrongFx(b);
+    };
+  });
+  if(KG.params.autoplay)KG.botClick(correctEl,3000);
+}
+KG.onTick(function(dt,time){
+  items.forEach(function(it){
+    if(!document.body.contains(it.el))return;
+    it.el.style.transform='translateY('+(Math.sin(time/600+it.phase)*6)+'px)';
+  });
+});
+newRound();
+</script></body></html>

@@ -1,0 +1,138 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🐵 Monkey Maze</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+.panel{position:absolute;left:46px;top:24px;width:880px;height:560px;background:#fef9c3;border:8px solid #166534;border-radius:26px;box-shadow:0 14px 0 rgba(0,0,0,.18)}
+.cell{position:absolute;width:80px;height:80px}
+.banana{position:absolute;width:64px;height:64px;z-index:3}
+.banana img{width:62px;height:62px}
+.monkey{position:absolute;width:74px;height:74px;z-index:5}
+.monkey img{width:72px;height:72px}
+.flag{position:absolute;font-size:34px;z-index:2}
+.pad-btn{position:absolute;width:94px;height:94px;border-radius:30px;border:6px solid #fff;background:#f97316;color:#fff;font-size:52px;font-weight:800;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-family:inherit}
+.pad-btn:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pad-label{position:absolute;width:300px;text-align:center;font-size:34px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+var COLS=11,ROWS=7,CELL=80,PX=46,PY=24;
+var DIRS={up:{dx:0,dy:-1,wall:'n',opp:'s'},down:{dx:0,dy:1,wall:'s',opp:'n'},
+          left:{dx:-1,dy:0,wall:'w',opp:'e'},right:{dx:1,dy:0,wall:'e',opp:'w'}};
+function genMaze(){
+  var cells=[];
+  for(var y=0;y<ROWS;y++){cells.push([]);
+    for(var x=0;x<COLS;x++)cells[y].push({x:x,y:y,n:true,e:true,s:true,w:true,seen:false});}
+  var stack=[cells[0][0]];cells[0][0].seen=true;
+  while(stack.length){
+    var cur=stack[stack.length-1],opts=[];
+    for(var name in DIRS){var d=DIRS[name],nx=cur.x+d.dx,ny=cur.y+d.dy;
+      if(nx>=0&&ny>=0&&nx<COLS&&ny<ROWS&&!cells[ny][nx].seen)opts.push(name);}
+    if(!opts.length){stack.pop();continue;}
+    var dir=KG.pick(opts),dd=DIRS[dir],next=cells[cur.y+dd.dy][cur.x+dd.dx];
+    cur[dd.wall]=false;next[dd.opp]=false;next.seen=true;stack.push(next);
+  }
+  return cells;
+}
+function bfs(cells,sx,sy){
+  var dist={},prev={},queue=[[sx,sy]];
+  dist[sx+','+sy]=0;
+  while(queue.length){
+    var cur=queue.shift(),cx=cur[0],cy=cur[1];
+    for(var name in DIRS){var d=DIRS[name];
+      if(cells[cy][cx][d.wall])continue;
+      var nx=cx+d.dx,ny=cy+d.dy,key=nx+','+ny;
+      if(dist[key]===undefined){dist[key]=dist[cx+','+cy]+1;
+        prev[key]={from:cx+','+cy,dir:name};queue.push([nx,ny]);}}
+  }
+  return{dist:dist,prev:prev};
+}
+/* Regenerate (seeded) until the shortest path is a good kid length. */
+var cells,path=[],tries=0;
+do{
+  cells=genMaze();tries++;
+  var res=bfs(cells,0,0),goalKey=(COLS-1)+','+(ROWS-1),L=res.dist[goalKey];
+  path=[];var k=goalKey;
+  while(k!=='0,0'){path.unshift(res.prev[k].dir);k=res.prev[k].from;}
+}while((path.length<18||path.length>42)&&tries<300);
+var distToGoal=bfs(cells,COLS-1,ROWS-1).dist;
+KG.init({title:'🐵 Monkey Maze',prompt:'Bandar ko kela tak le jao! 🍌 Help Monkey reach the banana!',bg:'bg-jungle.png',total:path.length});
+KG.el('div','panel',null,KG.play);
+for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){
+  var cell=cells[y][x],d=KG.el('div','cell',null,KG.play);
+  d.style.left=(PX+x*CELL)+'px';d.style.top=(PY+y*CELL)+'px';
+  d.style.width='80px';d.style.height='80px';
+  d.style.background=((x+y)%2)?'rgba(254,249,195,.92)':'rgba(255,255,255,.92)';
+  var W='7px solid #166534',T='1px solid rgba(22,101,52,.14)';
+  d.style.borderTop=cell.n?W:T;d.style.borderBottom=cell.s?W:T;
+  d.style.borderLeft=cell.w?W:T;d.style.borderRight=cell.e?W:T;
+  if(x===0)d.style.borderTopLeftRadius='18px';
+  if(x===COLS-1&&y===0)d.style.borderTopRightRadius='18px';
+  if(x===0&&y===ROWS-1)d.style.borderBottomLeftRadius='18px';
+  if(x===COLS-1&&y===ROWS-1)d.style.borderBottomRightRadius='18px';
+}
+var flag=KG.el('div','flag','🏁',KG.play);
+flag.style.left=(PX+8)+'px';flag.style.top=(PY+2)+'px';
+var bananaEl=KG.el('div','banana kg-bob',null,KG.play);
+bananaEl.style.left=(PX+(COLS-1)*CELL+8)+'px';
+bananaEl.style.top=(PY+(ROWS-1)*CELL+9)+'px';
+bananaEl.style.width='64px';bananaEl.style.height='64px';
+KG.icon('fruits-food','banana','',bananaEl);
+var monkeyEl=KG.el('div','monkey',null,KG.play);
+monkeyEl.style.width='74px';monkeyEl.style.height='74px';
+KG.icon('animals','monkey','',monkeyEl);
+var mx=0,my=0,hop=null,shake=0,stepIdx=0;
+function monkeyPos(cx,cy){return{x:PX+cx*CELL+3,y:PY+cy*CELL+3};}
+function placeMonkey(px,py){monkeyEl.style.left=px+'px';monkeyEl.style.top=py+'px';}
+var p0=monkeyPos(0,0);placeMonkey(p0.x,p0.y);
+var label=KG.el('div','pad-label','Move! 👆',KG.play);
+label.style.left='938px';label.style.top='52px';
+var btns={};
+[['up','⬆',1041,116],['left','⬅',941,222],['right','➡',1141,222],['down','⬇',1041,328]]
+.forEach(function(b){
+  var btn=KG.el('button','pad-btn',b[1],KG.play);
+  btn.style.left=b[2]+'px';btn.style.top=b[3]+'px';
+  btn.style.width='94px';btn.style.height='94px';
+  btn.addEventListener('click',function(){move(b[0]);});
+  btns[b[0]]=btn;
+});
+var stepMs=Math.max(780,Math.min(1250,Math.round(26000/path.length)));
+function botNext(){
+  if(KG.state.done||stepIdx>=path.length)return;
+  KG.botClick(btns[path[stepIdx]],Math.max(60,stepMs-700));
+}
+function move(dir){
+  if(KG.state.done)return;
+  var d=DIRS[dir];
+  if(cells[my][mx][d.wall]){
+    shake=380;KG.sfx('boing');
+    KG.prompt('Deewar hai! 🧱 That way is blocked!');
+    return;
+  }
+  var from=monkeyPos(mx,my);
+  mx+=d.dx;my+=d.dy;
+  hop={t:0,from:from,to:monkeyPos(mx,my)};
+  KG.sfx('pop');
+  KG.setScore(path.length-distToGoal[mx+','+my]);
+  if(mx===COLS-1&&my===ROWS-1){
+    KG.burst(PX+(COLS-1)*CELL+40,PY+(ROWS-1)*CELL+40+112,36);
+    KG.correctFx(bananaEl);
+    KG.prompt('Kela mil gaya! 🍌🎉');
+    KG.after(850,function(){KG.finish('Monkey got the banana! 🐵🍌');});
+    return;
+  }
+  if(KG.params.autoplay){stepIdx++;botNext();}
+}
+document.addEventListener('keydown',function(e){
+  var map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+  if(map[e.key])move(map[e.key]);
+});
+KG.onTick(function(dt){
+  if(hop){
+    hop.t+=dt;var k=Math.min(1,hop.t/320);
+    var px=hop.from.x+(hop.to.x-hop.from.x)*k;
+    var py=hop.from.y+(hop.to.y-hop.from.y)*k-Math.sin(k*Math.PI)*20;
+    placeMonkey(px,py);
+    if(k>=1)hop=null;
+  }else if(shake>0){
+    shake-=dt;var p=monkeyPos(mx,my);
+    placeMonkey(p.x+Math.sin(shake/26)*8,p.y);
+    if(shake<=0)placeMonkey(p.x,p.y);
+  }
+});
+if(KG.params.autoplay)KG.after(800,botNext);
+</script></body></html>

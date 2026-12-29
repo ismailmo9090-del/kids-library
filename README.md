@@ -1,4 +1,4 @@
-# Kids Library — public BGM, SFX aur kids-video assets library
+# Kids Library — public BGM, SFX, games aur kids-video assets library
 
 Ye **public** library hai, apne agent aur kids videos banane ke liye — taaki
 video banate time BGM, sound effects, icons, sprites, 3D models, backgrounds,
@@ -7,7 +7,7 @@ A public library of kids-video assets for an agent on a lightweight system:
 music, sound effects, icons, sprites, 3D models, backgrounds, learning
 cards and fonts, organised so the right asset is found in seconds.
 
-**Kul 1,137 assets:**
+**Kul 1,137 assets + 22 games:**
 - **60 BGM** (6 category, har me 10)
 - **91 sound effects** (8 category)
 - **532 SVG icons** (Twemoji, CC BY 4.0)
@@ -15,6 +15,8 @@ cards and fonts, organised so the right asset is found in seconds.
 - **102 3D models** (GLB, low-poly)
 - **16 backgrounds + 46 cards** (A–Z alphabet, 1–20 numbers, 1280×720)
 - **3 kid fonts** (Baloo 2, Fredoka, Comic Neue — OFL)
+- **22 kids games** (`games/` — ABC, ginti, janwar, phal, rang, aakar,
+  gaadi, memory, maze…; autoplay bot khud khelta hai, seed badlo = nayi video)
 
 Har file ka naam alag aur khud samjhane wala hai, jaise
 `bgm-happy-001_carefree_kevin-macleod_cc-by.mp3`,
@@ -45,6 +47,24 @@ python3 tools/slideshow.py --folder assets/cards/alphabet --seconds 3 \
   --out work/abc-video.mp4
 ```
 
+## Games — bot khelega, video ban jayegi
+
+22 original games `games/` me hain (poori list + title ideas: `GAMES.md`).
+Mouse/touch se khelo, ya autoplay me bot sahi khelta hai aur wahi render
+ho jata hai. Har seed = alag sawal/order = nayi video.
+
+```bash
+python3 tools/find.py "ginti game"
+python3 tools/render_game.py abc-balloon-pop --seed 7 --out work/abc.mp4
+python3 tools/render_game.py catch-the-fruit --seed 3 \
+  --bgm bgm/01-happy-playful/bgm-happy-001_carefree_kevin-macleod_cc-by.mp3 \
+  --out work/catch.mp4
+python3 tools/render_all_games.py   # sabke 12s preview, compilation ke liye
+```
+
+Sirf Chromium + FFmpeg chahiye, koi pip install / npm / internet nahi
+(detail `AGENT-TOOLS.md` me).
+
 ## Folder map
 
 - `bgm/` — 01-happy-playful, 02-learning-abc-numbers, 03-funny-cartoon,
@@ -63,8 +83,10 @@ python3 tools/slideshow.py --folder assets/cards/alphabet --seconds 3 \
   underwater, farm, road-city, beach, jungle, snow, sunset…)
 - `assets/cards/` — alphabet A–Z (26), numbers 1–20 (20)
 - `assets/fonts/` — Baloo 2, Fredoka, Comic Neue
-- `tools/` — find.py, make_title_card.py, slideshow.py
-- `examples/` — ek title card + ek chhota example MP4
+- `games/` — 22 games + `_shared/` engine + har game ka `thumbnail.png`
+- `tools/` — find.py, make_title_card.py, slideshow.py, render_game.py,
+  render_all_games.py
+- `examples/` — title card, slideshow MP4, `examples/games/` me 3 game videos
 - `licenses/` — har pack ki licence file
 
 ## Licence rules — sach, bina badha-chadha kar

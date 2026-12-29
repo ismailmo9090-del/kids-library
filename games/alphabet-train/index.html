@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🚂 Alphabet Train</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+#track{position:absolute;left:0;right:0;top:330px;height:26px;background:repeating-linear-gradient(90deg,#92400e 0 34px,transparent 34px 68px);border-top:8px solid #64748b;border-bottom:8px solid #64748b}
+#train{position:absolute;left:36px;top:96px;display:flex;align-items:flex-end;gap:14px}
+#engine{width:196px;height:196px}
+.car{position:relative;width:158px;height:178px;border-radius:26px;border:6px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.car .letter{font-size:96px;font-weight:800;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.28);line-height:1}
+.car.blank{background:rgba(255,255,255,.92)!important;border-style:dashed;border-color:#7c3aed}
+.car.blank .letter{color:#7c3aed}
+.car .wheel{position:absolute;bottom:-30px;width:44px;height:44px;border-radius:50%;background:#1e293b;border:7px solid #94a3b8}
+.car .wheel.l{left:16px}.car .wheel.r{right:16px}
+#options{position:absolute;left:0;right:0;top:428px;display:flex;justify-content:center;gap:40px}
+.opt{width:170px;height:148px;font-size:84px;font-weight:800;color:#312e81;display:flex;align-items:center;justify-content:center}
+#smoke{position:absolute;left:150px;top:52px;font-size:52px}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🚂 Alphabet Train',prompt:'Which letter is missing?',bg:'bg-sunset.png',total:6});
+KG.setScore(0);
+var COLS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#ec4899','#a855f7'];
+var LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+var round=0,locked=false,anim=null,trainEl=null,trainX=0,smokeEl=null;
+function moveTrain(from,to,dur,done){anim={from:from,to:to,t0:KG.state.time,dur:dur,done:done};}
+function newRound(entering){
+  locked=false;KG.play.innerHTML='';
+  if(round>=6){KG.finish('Choo choo! Alphabet complete! 🚂');return;}
+  KG.prompt('Which letter is missing?  ('+(round+1)+' / 6)');
+  KG.el('div',null,null,KG.play).id='track';
+  smokeEl=KG.el('div',null,'💨',KG.play);smokeEl.id='smoke';
+  trainEl=KG.el('div',null,null,KG.play);trainEl.id='train';
+  KG.icon('vehicles','locomotive','',trainEl).id='engine';
+  var start=KG.int(0,21),blank=KG.int(0,4),answer=LETTERS[start+blank];
+  var cols=KG.shuffle(COLS),blankCar=null;
+  for(var i=0;i<5;i++){
+    var isBlank=(i===blank);
+    var car=KG.el('div','car'+(isBlank?' blank':''),'<span class="letter">'+(isBlank?'?':LETTERS[start+i])+'</span><div class="wheel l"></div><div class="wheel r"></div>',trainEl);
+    if(!isBlank)car.style.background=cols[i];
+    else blankCar=car;
+  }
+  trainX=entering?-980:0;
+  trainEl.style.transform='translateX('+trainX+'px)';
+  if(entering)moveTrain(-980,0,900,null);
+  var opts=[answer];
+  while(opts.length<4){var v=LETTERS[KG.int(0,25)];if(opts.indexOf(v)<0)opts.push(v);}
+  opts=KG.shuffle(opts);
+  var row=KG.el('div',null,null,KG.play);row.id='options';
+  var correctEl=null;
+  opts.forEach(function(v){
+    var b=KG.el('div','kg-card opt',v,row);
+    if(v===answer)correctEl=b;
+    b.onclick=function(){
+      if(locked)return;
+      if(v===answer){
+        locked=true;KG.correctFx(b);KG.addScore();round++;
+        blankCar.classList.remove('blank');blankCar.style.background='#22c55e';
+        blankCar.querySelector('.letter').textContent=answer;
+        KG.prompt('Yes! '+answer+'! Choo choo! 🚂');KG.sfx('whoosh');
+        KG.after(350,function(){
+          moveTrain(0,1050,1150,function(){newRound(true);});
+        });
+      }else KG.wrongFx(b);
+    };
+  });
+  if(KG.params.autoplay)KG.botClick(correctEl,entering?2700:2200);
+}
+KG.onTick(function(dt,time){
+  if(anim&&trainEl){
+    var k=Math.min(1,(time-anim.t0)/anim.dur),e=k*k*(3-2*k);
+    trainX=anim.from+(anim.to-anim.from)*e;
+    var bob=(anim.to!==0||anim.from!==0)?Math.abs(Math.sin(time/90))*5:0;
+    trainEl.style.transform='translateX('+trainX+'px) translateY('+(-bob)+'px)';
+    if(smokeEl){smokeEl.style.left=(150+trainX+Math.sin(time/300)*10)+'px';smokeEl.style.opacity=0.55+0.45*Math.sin(time/240);}
+    if(k>=1){var d=anim.done;anim=null;trainEl.style.transform='translateX('+trainX+'px)';if(d)d();}
+  }
+});
+newRound(false);
+</script></body></html>

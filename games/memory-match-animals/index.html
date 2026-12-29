@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memory Match Animals</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+.grid{position:absolute;left:115px;top:22px;display:grid;grid-template-columns:repeat(4,240px);grid-template-rows:repeat(3,172px);gap:24px}
+.mcard{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.back{background:radial-gradient(circle at 25% 30%,rgba(255,255,255,.35) 0 12px,transparent 13px),radial-gradient(circle at 75% 70%,rgba(255,255,255,.3) 0 10px,transparent 11px),linear-gradient(145deg,#7c3aed,#db2777);border:5px solid #fff;border-radius:28px;box-shadow:0 9px 0 rgba(0,0,0,.2);cursor:pointer}
+.back .star{font-size:84px;line-height:1;filter:drop-shadow(0 5px 0 rgba(0,0,0,.2))}
+.back .q{font-size:30px;font-weight:800;color:#fff}
+.face{background:rgba(255,255,255,.97);border:5px solid #fff;border-radius:28px;box-shadow:0 9px 0 rgba(0,0,0,.16);cursor:pointer}
+.face img{width:112px;height:112px}
+.face .nm{font-size:32px;font-weight:800;color:#312e81;line-height:1}
+.matched{outline:7px solid #22c55e;background:#dcfce7!important}
+.flip{animation:flipx .32s ease}
+@keyframes flipx{0%{transform:scaleX(1)}50%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🧠 Memory Match',prompt:'Find the matching animal pairs!',bg:'bg-stars-night.png',total:6});
+var ANIMALS=[['dog','Dog'],['cat','Cat'],['cow','Cow'],['duck','Duck'],['elephant','Elephant'],
+ ['lion','Lion'],['monkey','Monkey'],['frog','Frog'],['rabbit','Rabbit'],['bear','Bear'],
+ ['owl','Owl'],['penguin','Penguin'],['panda','Panda'],['zebra','Zebra'],['giraffe','Giraffe'],
+ ['butterfly','Butterfly'],['tiger','Tiger'],['horse','Horse']];
+var chosen=KG.sample(ANIMALS,6);
+var deck=KG.shuffle(chosen.concat(chosen));
+var grid=KG.el('div','grid',null,KG.play);
+var first=null,lock=false,matched=0,pairCards={};
+deck.forEach(function(a){
+  var card=KG.el('div','mcard back','<div class="star">⭐</div><div class="q">Tap me!</div>',grid);
+  card.dataset.animal=a[0];card.dataset.name=a[1];card.dataset.state='down';
+  (pairCards[a[0]]=pairCards[a[0]]||[]).push(card);
+  card.addEventListener('click',function(){flip(card);});
+});
+function faceUp(card){
+  card.dataset.state='up';card.className='mcard face flip';card.innerHTML='';
+  KG.icon('animals',card.dataset.animal,'',card);
+  KG.el('div','nm',card.dataset.name,card);
+  KG.sfx('pop');
+}
+function faceDown(card){
+  card.dataset.state='down';card.className='mcard back flip';
+  card.innerHTML='<div class="star">⭐</div><div class="q">Tap me!</div>';
+}
+function flip(card){
+  if(lock||card.dataset.state!=='down')return;
+  faceUp(card);
+  if(!first){first=card;KG.prompt('Now find the other '+card.dataset.name+'!');return;}
+  var a=first,b=card;first=null;
+  if(a.dataset.animal===b.dataset.animal){
+    lock=true;a.dataset.state='matched';b.dataset.state='matched';
+    a.classList.add('matched');b.classList.add('matched');
+    KG.correctFx(b);KG.addScore();matched++;
+    KG.prompt('Match! Two '+b.dataset.name+'s! 🎉 ('+matched+' / 6)');
+    KG.after(650,function(){
+      lock=false;
+      if(matched>=6)KG.finish('Super memory! Sab jodiyan mil gayin! 🧠🎉');
+      else if(KG.params.autoplay)botNextPair();
+    });
+  }else{
+    lock=true;KG.wrongFx(b);KG.prompt('Not a pair... yaad rakho! 🧠');
+    KG.after(800,function(){faceDown(a);faceDown(b);lock=false;
+      KG.prompt('Find the matching animal pairs!');});
+  }
+}
+var botPairIdx=0;
+function botNextPair(){
+  if(botPairIdx>=chosen.length)return;
+  var pair=pairCards[chosen[botPairIdx][0]];botPairIdx++;
+  KG.botClick(pair[0],1000);
+  KG.botClick(pair[1],800);
+}
+if(KG.params.autoplay)botNextPair();
+</script></body></html>

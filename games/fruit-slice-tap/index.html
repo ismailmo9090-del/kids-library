@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🍓 Fruit Splash</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+#kg-play{touch-action:none}
+.fly{position:absolute;width:138px;height:138px;z-index:6;cursor:pointer}
+.fly img{width:134px;height:134px}
+.half{position:absolute;width:138px;height:138px;z-index:6;pointer-events:none}
+.half img{width:134px;height:134px}
+.juice{position:absolute;border-radius:50%;z-index:5;pointer-events:none}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🍓 Fruit Splash',prompt:'Fruits ko tap karo! 💦 Tap the flying fruits!',bg:'bg-beach.png',total:15});
+var FRUITS=KG.shuffle(['apple','banana','mango','orange','grapes','strawberry','watermelon','pineapple','pear','peach','lemon','cherries']);
+var JUICE={apple:'#ef4444',banana:'#facc15',mango:'#f59e0b',orange:'#fb923c',grapes:'#a855f7',
+ strawberry:'#ec4899',watermelon:'#f43f5e',pineapple:'#eab308',pear:'#84cc16',peach:'#fdba74',
+ lemon:'#fde047',cherries:'#dc2626'};
+var GRAV=720,fruits=[],fx=[],spawned=0;
+function spawn(){
+  if(KG.state.done)return;
+  var name=FRUITS[spawned%FRUITS.length];spawned++;
+  var el=KG.el('div','fly',null,KG.play);
+  el.style.width='138px';el.style.height='138px';
+  KG.icon('fruits-food',name,'',el);
+  var x=KG.rand(220,1060);
+  var f={el:el,name:name,x:x,y:650,
+    vx:(x<640?1:-1)*KG.rand(30,110),
+    vy:-KG.rand(850,925),
+    rot:0,spin:KG.rand(-140,140),hit:false};
+  el.style.left=(x-69)+'px';el.style.top='650px';
+  el.addEventListener('pointerdown',function(){splash(f);});
+  fruits.push(f);
+  if(KG.params.autoplay){
+    var peakMs=(-f.vy/GRAV)*1000;
+    KG.botClick(el,Math.max(80,Math.round(peakMs-580)));
+  }
+}
+function splash(f){
+  if(f.hit||KG.state.done)return;
+  f.hit=true;
+  KG.addScore();KG.sfx(KG.state.score%2?'pop':'magic');
+  KG.burst(f.x,f.y+69+112,26);
+  KG.prompt('Splash! 💦 '+KG.state.score+' / 15');
+  /* Two juicy halves tumble away. */
+  [-1,1].forEach(function(side){
+    var h=KG.el('div','half',null,KG.play);
+    h.style.width='138px';h.style.height='138px';
+    KG.icon('fruits-food',f.name,'',h);
+    h.style.clipPath=side<0?'inset(0 50% 0 0)':'inset(0 0 0 50%)';
+    fx.push({el:h,x:f.x,y:f.y,vx:side*190+f.vx,vy:-160,rot:0,spin:side*260,t:0,kind:'half'});
+  });
+  var j=KG.el('div','juice',null,KG.play);
+  j.style.background=JUICE[f.name]||'#f59e0b';
+  fx.push({el:j,x:f.x,y:f.y+69,t:0,kind:'juice'});
+  f.el.remove();
+  if(KG.state.score>=15)KG.after(850,function(){KG.finish('Fruit Splash Champion! 🍓💦');});
+}
+function checkSpawn(){
+  if(KG.state.done)return;
+  var active=fruits.filter(function(f){return !f.hit;}).length;
+  if(KG.state.score+active<15)spawn();
+  KG.after(1700,checkSpawn);
+}
+KG.onTick(function(dt){
+  var s=dt/1000;
+  fruits=fruits.filter(function(f){
+    if(f.hit)return false;
+    f.vy+=GRAV*s;f.x+=f.vx*s;f.y+=f.vy*s;f.rot+=f.spin*s;
+    f.el.style.left=(f.x-69)+'px';f.el.style.top=f.y+'px';
+    f.el.style.transform='rotate('+f.rot.toFixed(1)+'deg)';
+    if(f.y>720){f.el.remove();return false;}
+    return true;
+  });
+  fx=fx.filter(function(p){
+    p.t+=dt;
+    if(p.kind==='half'){
+      p.vy+=900*s;p.x+=p.vx*s;p.y+=p.vy*s;p.rot+=p.spin*s;
+      p.el.style.left=(p.x-69)+'px';p.el.style.top=p.y+'px';
+      p.el.style.transform='rotate('+p.rot.toFixed(1)+'deg)';
+      p.el.style.opacity=String(Math.max(0,1-p.t/750));
+      if(p.t>750){p.el.remove();return false;}
+    }else{
+      var k=p.t/480,sz=40+k*190;
+      p.el.style.width=sz+'px';p.el.style.height=sz+'px';
+      p.el.style.left=(p.x-sz/2)+'px';p.el.style.top=(p.y-sz/2)+'px';
+      p.el.style.opacity=String(Math.max(0,0.55*(1-k)));
+      if(k>=1){p.el.remove();return false;}
+    }
+    return true;
+  });
+});
+KG.after(700,checkSpawn);
+</script></body></html>

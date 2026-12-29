@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odd One Out</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+.ring{position:absolute;left:330px;top:2px;width:620px;height:604px;border:10px dashed #db2777;border-radius:52px;background:#ffffff}
+.grid{position:absolute;left:365px;top:27px;display:grid;grid-template-columns:repeat(3,170px);grid-template-rows:repeat(3,170px);gap:20px}
+.cell{background:#fff;border-radius:24px;display:flex;align-items:center;justify-content:center}
+.cell img{width:128px;height:128px}
+.faded{opacity:.35}
+.side{position:absolute;top:210px;width:250px;text-align:center;font-size:44px;font-weight:800;color:#831843;line-height:1.15}
+.side .big{font-size:96px}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🔍 Odd One Out',prompt:'Tap the different one!',bg:'bg-dots.png',total:6});
+var CATS={
+ fruits:[['fruits-food','apple'],['fruits-food','banana'],['fruits-food','grapes'],['fruits-food','orange'],['fruits-food','strawberry'],['fruits-food','mango'],['fruits-food','watermelon'],['fruits-food','pineapple']],
+ animals:[['animals','cat'],['animals','dog'],['animals','frog'],['animals','owl'],['animals','pig'],['animals','rabbit'],['animals','duck'],['animals','monkey'],['animals','panda']],
+ vehicles:[['vehicles','car'],['vehicles','bus'],['vehicles','bicycle'],['vehicles','train'],['vehicles','aeroplane'],['vehicles','ship'],['vehicles','taxi'],['vehicles','tractor'],['vehicles','rocket']],
+ nature:[['nature-weather','sun'],['nature-weather','cloud'],['nature-weather','star'],['nature-weather','rainbow'],['nature-weather','tree'],['nature-weather','sunflower'],['nature-weather','hibiscus'],['nature-weather','moon']]};
+var catNames=Object.keys(CATS);
+var round=0,lock=false,correctEl=null;
+KG.el('div','ring',null,KG.play);
+var left=KG.el('div','side','<div class="big">👀</div>8 are<br>the same!',KG.play);left.style.left='36px';
+var right=KG.el('div','side','<div class="big">☝️</div>1 is<br>different!',KG.play);right.style.right='36px';
+var grid=KG.el('div','grid',null,KG.play);
+function makeRound(){
+  var mainCat=KG.pick(catNames);
+  var main=KG.pick(CATS[mainCat]);
+  var odd;
+  if(round<3){
+    var otherCats=catNames.filter(function(c){return c!==mainCat;});
+    odd=KG.pick(CATS[KG.pick(otherCats)]);
+  }else{
+    odd=KG.pick(CATS[mainCat].filter(function(x){return x[1]!==main[1];}));
+  }
+  return{main:main,odd:odd,oddPos:KG.int(0,8)};
+}
+var rounds=[];for(var i=0;i<6;i++)rounds.push(makeRound());
+function showRound(){
+  lock=false;var r=rounds[round];
+  KG.prompt('Tap the different one!  ('+(round+1)+' / 6)'+(round>=3?'  Hard round! 🔥':''));
+  grid.innerHTML='';
+  for(var i=0;i<9;i++){
+    (function(i){
+      var isOdd=i===r.oddPos, item=isOdd?r.odd:r.main;
+      var cell=KG.el('div','kg-card cell',null,grid);
+      KG.icon(item[0],item[1],'',cell);
+      if(isOdd)correctEl=cell;
+      cell.addEventListener('click',function(){choose(cell,isOdd);});
+    })(i);
+  }
+  KG.sfx('whoosh');
+  if(KG.params.autoplay)KG.botClick(correctEl,2300);
+}
+function choose(cell,isOdd){
+  if(lock)return;
+  if(!isOdd){KG.wrongFx(cell);KG.prompt('That one is the same... dhyaan se! 👀');return;}
+  lock=true;KG.correctFx(cell);KG.addScore();
+  Array.prototype.forEach.call(grid.children,function(c){if(c!==cell)c.classList.add('faded');});
+  KG.wiggle(cell);
+  KG.prompt('Yes! You found the different one! 🎉');
+  round++;
+  KG.after(1500,function(){
+    if(round>=6)KG.finish('Eagle eyes! Sab alag wale mil gaye! 🔍🎉');else showRound();
+  });
+}
+showRound();
+</script></body></html>

@@ -8,7 +8,7 @@ Examples:
   python3 tools/find.py "3d gaadi"
   python3 tools/find.py abc
   python3 tools/find.py kahani
-Types you can name in the query: bgm, sfx, icon, sprite, 3d, background, card, font
+Types you can name in the query: bgm, sfx, icon, sprite, 3d, background, card, font, game
 """
 import json, os, sys, unicodedata
 
@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYN = {
     "sahi": "correct ding confirmation jeet", "jawab": "correct ding question quiz",
     "galat": "wrong error buzzer", "khushi": "happy cheerful celebration",
-    "khel": "playful happy game", "padhai": "learning school abc class",
+    "padhai": "learning school abc class",
     "ginti": "numbers counting learning", "hasi": "funny cartoon comedy laughter",
     "kahani": "story adventure mystery", "neend": "lullaby calm sleep bedtime",
     "jeet": "celebration win applause jingle", "jaadu": "magic sparkle",
@@ -53,9 +53,12 @@ SYN = {
     "rang": "colour color shapes", "aakar": "shape shapes circle square triangle",
     "dil": "heart love", "chehra": "face emotion", "khush": "happy smile face",
     "tasveer": "icon sprite background card", "photo": "icon sprite background",
+    "game": "game khel", "khel": "game khel playful", "gubbara": "balloon game pop",
+    "balloon": "balloon game pop", "yaadash": "memory game", "pakdo": "catch game",
+    "phodo": "pop game balloon bubble", "milao": "match game", "dhundho": "find game spot odd",
 }
 
-TYPE_WORDS = {"bgm", "sfx", "icon", "sprite", "3d", "background", "card", "font",
+TYPE_WORDS = {"bgm", "sfx", "icon", "sprite", "3d", "background", "card", "font", "game",
               "music", "sound", "model"}
 
 

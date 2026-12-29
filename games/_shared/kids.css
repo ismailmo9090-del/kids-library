@@ -1,0 +1,38 @@
+@font-face{font-family:'Baloo2';src:url('../../assets/fonts/Baloo2-Variable.ttf') format('truetype');font-weight:400 800}
+@font-face{font-family:'Fredoka';src:url('../../assets/fonts/Fredoka-Variable.ttf') format('truetype');font-weight:400 700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1b2a4a;font-family:'Baloo2','Fredoka',system-ui,sans-serif}
+#kg-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#kg-stage{position:relative;width:1280px;height:720px;flex:0 0 auto;overflow:hidden;border-radius:0;background-size:cover;background-position:center;transform-origin:center center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#kg-hud{position:absolute;left:0;right:0;top:0;height:112px;display:flex;align-items:center;gap:18px;padding:14px 26px;z-index:40;pointer-events:none}
+#kg-title{font-family:'Fredoka',sans-serif;font-size:34px;font-weight:700;color:#fff;background:rgba(88,28,135,.82);padding:8px 22px;border-radius:999px;border:4px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.18);white-space:nowrap}
+#kg-prompt{flex:1;text-align:center;font-size:40px;font-weight:800;color:#3b0764;background:rgba(255,255,255,.94);padding:10px 20px;border-radius:26px;border:4px solid #facc15;box-shadow:0 6px 0 rgba(0,0,0,.15);line-height:1.05}
+#kg-score{font-size:32px;font-weight:800;color:#713f12;background:#fde047;padding:8px 20px;border-radius:999px;border:4px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.18);white-space:nowrap}
+#kg-play{position:absolute;left:0;right:0;top:112px;bottom:0;z-index:10}
+.kg-card{background:rgba(255,255,255,.96);border:5px solid #fff;border-radius:30px;box-shadow:0 10px 0 rgba(0,0,0,.16),0 18px 34px rgba(0,0,0,.18);cursor:pointer;transition:transform .15s}
+.kg-card:hover{transform:translateY(-4px) scale(1.03)}
+.kg-btn{font-family:inherit;font-size:34px;font-weight:800;color:#fff;background:#7c3aed;border:5px solid #fff;border-radius:999px;padding:14px 34px;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.22)}
+.kg-btn:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.kg-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;font-size:36px;font-weight:800;color:#312e81}
+.kg-option img{width:120px;height:120px;object-fit:contain;pointer-events:none}
+.kg-big{font-size:120px;font-weight:800;color:#312e81;line-height:1}
+.kg-correct{outline:8px solid #22c55e!important;background:#dcfce7!important;color:#14532d!important}
+.kg-wrong{outline:8px solid #f87171!important;background:#fee2e2!important;color:#7f1d1d!important}
+@keyframes kg-wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px) rotate(-2deg)}75%{transform:translateX(12px) rotate(2deg)}}
+.kg-wiggle{animation:kg-wiggle .4s ease 2}
+@keyframes kg-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.kg-bob{animation:kg-bob 1.6s ease-in-out infinite}
+@keyframes kg-spin-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.kg-spin{animation:kg-spin-slow 9s linear infinite}
+#kg-cursor{position:absolute;width:54px;height:54px;z-index:90;pointer-events:none;display:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+#kg-cursor .ring{position:absolute;inset:6px;border:6px solid #fff;border-radius:50%;background:rgba(236,72,153,.85)}
+#kg-cursor .dot{position:absolute;left:22px;top:22px;width:10px;height:10px;border-radius:50%;background:#fff}
+#kg-cursor.click .ring{transform:scale(.72)}
+#kg-finish{position:absolute;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(49,10,101,.38)}
+#kg-finish .panel{background:#fff;border:8px solid #facc15;border-radius:44px;padding:38px 70px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#kg-finish h1{margin:0;font-family:'Fredoka',sans-serif;font-size:76px;color:#7c3aed;line-height:1}
+#kg-finish p{margin:10px 0 0;font-size:38px;font-weight:800;color:#334155}
+#kg-finish .stars{font-size:74px;letter-spacing:12px;color:#f59e0b;line-height:1.1}
+.kg-particle{position:absolute;border-radius:50%;pointer-events:none;z-index:70}
+.kg-label{font-size:30px;font-weight:800;color:#312e81;text-align:center}
+img.kg-icon{object-fit:contain;pointer-events:none}

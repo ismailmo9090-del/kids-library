@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🎈 ABC Balloon Pop</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+.balloon{position:absolute;width:158px;height:196px;cursor:pointer}
+.balloon .body{position:absolute;left:4px;top:0;width:150px;height:178px;border-radius:50% 50% 50% 50%/56% 56% 44% 44%;border:5px solid rgba(255,255,255,.9);box-shadow:inset -22px -18px 0 rgba(0,0,0,.14),0 12px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
+.balloon .body::before{content:'';position:absolute;left:26px;top:22px;width:34px;height:52px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-18deg)}
+.balloon .letter{font-size:92px;font-weight:800;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25);line-height:1}
+.balloon .knot{position:absolute;left:69px;top:174px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:16px solid rgba(0,0,0,.35)}
+.balloon .string{position:absolute;left:77px;top:188px;width:4px;height:64px;background:repeating-linear-gradient(rgba(60,40,90,.65) 0 7px,transparent 7px 13px);border-radius:4px}
+.balloon.popped{opacity:0;transform:scale(1.5);transition:opacity .18s,transform .18s;pointer-events:none}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🎈 ABC Balloon Pop',prompt:'Pop the letter!',bg:'bg-balloons.png',total:8});
+KG.setScore(0);
+var COLS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#ec4899','#a855f7','#06b6d4','#f97316'];
+var LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+var round=0,locked=false,items=[];
+var targets=KG.sample(LETTERS,8);
+function layout(){var pts=[];for(var r=0;r<2;r++)for(var c=0;c<3;c++)pts.push({x:110+c*400+KG.int(-35,35),y:18+r*285+KG.int(-12,12)});return KG.shuffle(pts);}
+function newRound(){
+  locked=false;KG.play.innerHTML='';items=[];
+  if(round>=8){KG.finish('You popped all the letters! 🎈');return;}
+  var target=targets[round];
+  KG.prompt('Pop the letter '+target+'!  ('+(round+1)+' / 8)');
+  var others=KG.sample(LETTERS.filter(function(l){return l!==target;}),5);
+  var letters=KG.shuffle([target].concat(others));
+  var cols=KG.shuffle(COLS),pts=layout(),correctEl=null;
+  letters.forEach(function(letter,i){
+    var b=KG.el('div','balloon',null,KG.play);
+    b.style.left=pts[i].x+'px';b.style.top=pts[i].y+'px';
+    b.innerHTML='<div class="body" style="background:'+cols[i]+'"><span class="letter">'+letter+'</span></div><div class="knot"></div><div class="string"></div>';
+    items.push({el:b,x:pts[i].x,y:pts[i].y,phase:KG.rand(0,6.28),speed:KG.rand(1.1,1.7)});
+    if(letter===target)correctEl=b;
+    b.onclick=function(){
+      if(locked)return;
+      if(letter===target){
+        locked=true;KG.sfx('pop');KG.correctFx(b);b.classList.add('popped');KG.addScore();round++;
+        KG.after(750,newRound);
+      }else{KG.wrongFx(b);}
+    };
+  });
+  if(KG.params.autoplay)KG.botClick(correctEl,1900);
+}
+KG.onTick(function(dt,time){
+  items.forEach(function(it){
+    if(!document.body.contains(it.el))return;
+    it.el.style.top=(it.y+Math.sin(time/1000*it.speed+it.phase)*13)+'px';
+    it.el.style.left=(it.x+Math.cos(time/1000*it.speed*0.7+it.phase)*7)+'px';
+  });
+});
+newRound();
+</script></body></html>

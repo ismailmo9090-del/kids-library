@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feed the Animal</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+.animal-card{position:absolute;left:56px;top:128px;width:430px;height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.92)}
+.animal-card img{width:300px;height:300px}
+.animal-name{font-size:48px;font-weight:800;color:#166534;line-height:1}
+.bubble{position:absolute;left:428px;top:8px;width:252px;height:196px;background:#fff;border:6px solid #f59e0b;border-radius:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 0 rgba(0,0,0,.15);z-index:5}
+.bubble:after{content:'';position:absolute;left:38px;bottom:-30px;border:16px solid transparent;border-top:22px solid #f59e0b}
+.bubble img{width:104px;height:104px}
+.bubble .want{font-size:32px;font-weight:800;color:#9a3412;line-height:1}
+.opts{position:absolute;left:716px;top:56px;display:grid;grid-template-columns:248px 248px;grid-template-rows:228px 228px;gap:30px}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.opt img{width:142px;height:142px}
+.opt .nm{font-size:36px;font-weight:800;color:#312e81;line-height:1}
+.flyer{position:absolute;width:130px;height:130px;z-index:30;pointer-events:none}
+.heart{position:absolute;font-size:46px;z-index:31;pointer-events:none}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🍌 Feed the Animal',prompt:'Feed the hungry animal!',bg:'bg-farm.png',total:6});
+var PAIRS=[
+ ['monkey','Monkey','banana','Banana'],['rabbit','Rabbit','carrot','Carrot'],
+ ['panda','Panda','grapes','Grapes'],['elephant','Elephant','watermelon','Watermelon'],
+ ['bear','Bear','honey','Honey'],['pig','Pig','apple','Apple'],
+ ['giraffe','Giraffe','mango','Mango'],['duck','Duck','strawberry','Strawberry'],
+ ['horse','Horse','orange','Orange']];
+var FOODS=[['banana','Banana'],['carrot','Carrot'],['apple','Apple'],['grapes','Grapes'],
+ ['strawberry','Strawberry'],['watermelon','Watermelon'],['mango','Mango'],['orange','Orange'],['honey','Honey']];
+var rounds=KG.sample(PAIRS,6),round=0,lock=false,correctEl=null,answer=null;
+var animalCard=KG.el('div','kg-card animal-card',null,KG.play);
+var animalIcon=KG.icon('animals','monkey','kg-bob',animalCard);
+var animalName=KG.el('div','animal-name','Monkey',animalCard);
+var bubble=KG.el('div','bubble',null,KG.play);
+KG.el('div','want','I want...',bubble);
+var wantIcon=KG.icon('fruits-food','banana','kg-bob',bubble);
+var opts=KG.el('div','opts',null,KG.play);
+function showRound(){
+  lock=false;answer=rounds[round];
+  KG.prompt(answer[1]+' is hungry! Feed the '+answer[1]+'! ('+(round+1)+' / 6)');
+  animalIcon.src=KG.iconSrc('animals',answer[0]);animalIcon.alt=answer[1];
+  animalCard.style.transform='';
+  animalName.textContent=answer[1];
+  wantIcon.src=KG.iconSrc('fruits-food',answer[2]);wantIcon.alt=answer[3];
+  opts.innerHTML='';
+  var others=KG.sample(FOODS.filter(function(f){return f[0]!==answer[2];}),3);
+  KG.shuffle([[answer[2],answer[3]]].concat(others)).forEach(function(f){
+    var c=KG.el('div','kg-card opt',null,opts);
+    KG.icon('fruits-food',f[0],'',c);
+    KG.el('div','nm',f[1],c);
+    if(f[0]===answer[2])correctEl=c;
+    c.addEventListener('click',function(){choose(c,f);});
+  });
+  KG.sfx('whoosh');
+  if(KG.params.autoplay)KG.botClick(correctEl,2000);
+}
+function flyFood(fromEl,done){
+  var fly=KG.icon('fruits-food',answer[2],'flyer',KG.play);
+  var r=fromEl.getBoundingClientRect(),pr=KG.play.getBoundingClientRect();
+  var k=1280/pr.width;
+  var sx=(r.left+r.width/2-pr.left)*k-65, sy=(r.top+r.height/2-pr.top)*k-65;
+  var tx=271-55, ty=300-55, t=0;
+  fly.style.left=sx+'px';fly.style.top=sy+'px';
+  KG.sfx('whoosh');
+  var tick=function(dt){
+    t+=dt;var p=Math.min(1,t/900),e=p*p*(3-2*p);
+    var x=sx+(tx-sx)*e, y=sy+(ty-sy)*e-Math.sin(p*Math.PI)*130;
+    var size=130-55*p;
+    fly.style.left=x+'px';fly.style.top=y+'px';
+    fly.style.width=size+'px';fly.style.height=size+'px';
+    fly.style.transform='rotate('+(p*360)+'deg)';
+    if(p>=1){fly.remove();done();}
+  };
+  KG.onTick(function(dt){if(fly.isConnected)tick(dt);});
+}
+function heartsAndHop(){
+  KG.sfx('magic');
+  for(var i=0;i<7;i++){
+    (function(i){
+      var h=KG.el('div','heart','❤️',KG.play);
+      var x=130+i*46,y=210,t=-i*110;
+      h.style.left=x+'px';h.style.top=y+'px';h.style.opacity='0';
+      KG.onTick(function(dt){
+        if(!h.isConnected)return;t+=dt;
+        if(t<0)return;
+        var p=t/1100;
+        if(p>=1){h.remove();return;}
+        h.style.top=(y-p*170)+'px';
+        h.style.left=(x+Math.sin(p*9+i)*18)+'px';
+        h.style.opacity=String(p<.15?p/.15:1-(p-.6)/.4>1?1:Math.max(0,1-(p-.6)/.4));
+      });
+    })(i);
+  }
+  var t=0;
+  KG.onTick(function(dt){
+    t+=dt;var p=Math.min(1,t/750);
+    animalCard.style.transform='translateY('+(-Math.abs(Math.sin(p*Math.PI*2))*44)+'px)';
+    if(p>=1)animalCard.style.transform='';
+  });
+  var c=KG.centerOf(animalCard);KG.burst(c.x,c.y-60,26);
+}
+function choose(c,f){
+  if(lock)return;
+  if(f[0]!==answer[2]){KG.wrongFx(c);KG.prompt('No, '+answer[1]+' wants '+answer[3]+'! 👀');return;}
+  lock=true;KG.correctFx(c);KG.addScore();
+  KG.prompt('Yum yum! '+answer[1]+' loves '+answer[3]+'! 😋');
+  flyFood(c,function(){heartsAndHop();});
+  round++;
+  KG.after(1900,function(){
+    if(round>=6)KG.finish('All animals are full and happy! 🍌🎉');else showRound();
+  });
+}
+showRound();
+</script></body></html>

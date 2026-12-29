@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🫧 Bubble Pop Colours</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+.bubble{position:absolute;border-radius:50%;cursor:pointer;border:4px solid rgba(255,255,255,.85);box-shadow:inset -16px -20px 34px rgba(255,255,255,.35),inset 12px 14px 24px rgba(255,255,255,.5),0 8px 18px rgba(0,0,0,.18)}
+.bubble::before{content:'';position:absolute;left:20%;top:14%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-24deg)}
+#counter{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;background:rgba(255,255,255,.95);border:5px solid #fff;border-radius:999px;padding:8px 34px;font-size:38px;font-weight:800;color:#0c4a6e;box-shadow:0 8px 0 rgba(0,0,0,.16);white-space:nowrap;z-index:20}
+</style></head><body><script src="../_shared/kids.js"></script><script>
+KG.init({title:'🫧 Bubble Pop Colours',prompt:'Pop the bubbles!',bg:'bg-underwater.png',total:10});
+KG.setScore(0);
+var COLOURS=[
+ {name:'RED',hindi:'Laal',css:'rgba(239,68,68,.62)'},
+ {name:'BLUE',hindi:'Neela',css:'rgba(59,130,246,.62)'},
+ {name:'GREEN',hindi:'Hara',css:'rgba(34,197,94,.62)'},
+ {name:'YELLOW',hindi:'Peela',css:'rgba(250,204,21,.66)'},
+ {name:'PURPLE',hindi:'Baingani',css:'rgba(168,85,247,.62)'},
+ {name:'PINK',hindi:'Gulabi',css:'rgba(236,72,153,.62)'}];
+var targets=KG.sample(COLOURS,2),round=0,popped=0,bubbles=[],nextBot=1800;
+var counter=KG.el('div',null,'',KG.play);counter.id='counter';
+function showPrompt(){
+  var t=targets[round];
+  KG.prompt('Pop 5 '+t.name+' bubbles! ('+t.hindi+')');
+  counter.textContent='🫧 '+t.name+': '+'●'.repeat(popped)+'○'.repeat(5-popped)+'  '+popped+' / 5';
+}
+function makeBubble(forceTarget,y){
+  if(round>=2)return null;
+  var t=targets[round];
+  var col=forceTarget?t:(KG.rng()<0.42?t:KG.pick(COLOURS));
+  var size=KG.int(92,142);
+  var el=KG.el('div','bubble',null,KG.play);
+  el.style.width=el.style.height=size+'px';el.style.background=col.css;
+  var b={el:el,col:col,size:size,x:KG.rand(30,1280-30-size),y:(y==null?KG.rand(430,640):y),
+         vy:KG.rand(34,56),phase:KG.rand(0,6.28),dead:false};
+  el.style.left=b.x+'px';el.style.top=b.y+'px';
+  el.onclick=function(){
+    if(b.dead)return;
+    if(b.col===targets[round]){
+      b.dead=true;KG.sfx('pop');KG.burst(b.x+b.size/2,b.y+b.size/2+112,24);
+      el.remove();bubbles=bubbles.filter(function(o){return o!==b;});
+      KG.addScore();popped++;
+      if(popped>=5){
+        round++;popped=0;
+        if(round>=2){KG.prompt('All bubbles popped! 🎉');counter.textContent='🫧 10 / 10 ⭐';KG.after(650,function(){KG.finish('Bubble champion! 🫧🌈');});return;}
+        // make sure plenty of the new target colour is floating
+        var need=7;
+        bubbles.forEach(function(o){if(need>0&&o.col!==targets[round]){o.col=targets[round];o.el.style.background=o.col.css;need--;}});
+        KG.sfx('magic');
+      }
+      showPrompt();
+    }else{KG.wrongFx(el);}
+  };
+  bubbles.push(b);return b;
+}
+for(var i=0;i<15;i++)makeBubble(i<7,KG.rand(30,560));
+showPrompt();
+// keep the tank topped up
+(function topUp(){
+  KG.after(1100,function(){
+    if(!KG.state.done&&bubbles.length<16)makeBubble(false);
+    if(!KG.state.done)topUp();
+  });
+})();
+KG.onTick(function(dt,time){
+  bubbles.slice().forEach(function(b){
+    b.y-=b.vy*dt/1000;
+    if(b.y<-b.size-10){b.y=620;b.x=KG.rand(30,1280-30-b.size);}
+    b.el.style.top=b.y+'px';
+    b.el.style.left=(b.x+Math.sin(time/650+b.phase)*16)+'px';
+  });
+  if(KG.params.autoplay&&!KG.state.done&&time>=nextBot){
+    var cands=bubbles.filter(function(b){return !b.dead&&b.col===targets[round]&&b.y>40&&b.y<500;});
+    if(cands.length){
+      cands.sort(function(a,b){return b.y-a.y;});
+      KG.botClick(cands[0].el,0);
+      nextBot=time+2600;
+    }else nextBot=time+400;
+  }
+});
+</script></body></html>

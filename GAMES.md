@@ -1,0 +1,261 @@
+# GAMES — 22 renderable kids games (agent autoplay se video banaye)
+
+Har game original code hai, repo ke CC0/CC BY/OFL assets use karta hai,
+offline chalta hai (koi CDN/internet nahi), 1280x720 stage, mouse/touch se
+khel sakte ho, aur **autoplay mode** me bot khud sahi khelta hai — wahi
+video ban jata hai. Har `seed` se naya version (alag sawal/order/rang),
+matlab ek game se dher saari alag videos.
+
+## Chalana / render karna
+
+```bash
+# Browser me khelo (file kholo ya local server):
+#   games/abc-balloon-pop/index.html
+# Bot ko khelte dekho:
+#   games/abc-balloon-pop/index.html?autoplay=1&seed=7
+# Video render karo (Chromium + FFmpeg, koi pip install nahi):
+python3 tools/render_game.py abc-balloon-pop --seed 7 --out work/abc.mp4
+python3 tools/render_game.py catch-the-fruit --seed 3 \
+  --bgm bgm/01-happy-playful/bgm-happy-001_carefree_kevin-macleod_cc-by.mp3 \
+  --out work/catch.mp4
+# Saare games ke 12s preview (compilation ke liye):
+python3 tools/render_all_games.py
+# Saare games autoplay-check + thumbnail:
+python3 tools/render_game.py --verify-all
+```
+
+Options: `--seed N` naya version, `--seconds 30` fixed lambai (warna
+celebration tak + 2.5s), `--speed 1.5` tez, `--fps 30`, `--bgm <file>`
+halki BGM mix. Thumbnail har game ke folder me `thumbnail.png` hai.
+
+## Saare games
+
+| Game | Seekh / Learning | Age | Kaise khelein | Suggested BGM |
+|---|---|---|---|---|
+| **ABC Balloon Pop** (ABC Gubbara Phodo)<br>`games/abc-balloon-pop/` | English alphabet letters | 3-6 | Pop the balloon with the letter shown in the prompt. | `bgm/02-learning-abc-numbers` |
+| **Number Balloon Pop** (Number Gubbara Phodo)<br>`games/number-balloon-pop/` | Number sequence 1-20 | 3-6 | Pop balloons in number order. | `bgm/02-learning-abc-numbers` |
+| **Counting Fruits** (Phal Gino)<br>`games/counting-fruits/` | Counting objects 2-10 | 3-6 | Count the fruits and tap the right number. | `bgm/02-learning-abc-numbers` |
+| **Alphabet Train** (ABC Train)<br>`games/alphabet-train/` | Alphabet order A-Z | 4-7 | Choose the missing letter to complete the train. | `bgm/02-learning-abc-numbers` |
+| **Bubble Pop Colours** (Rang-Birange Bulbule)<br>`games/bubble-pop-colours/` | Colours | 3-6 | Pop only the bubbles of the colour named. | `bgm/01-happy-playful` |
+| **Colour Match** (Rang Milao)<br>`games/colour-match/` | Colour names English+Hindi | 3-6 | Tap the ball whose colour matches the prompt. | `bgm/01-happy-playful` |
+| **Shape Sorter** (Aakar Milao)<br>`games/shape-sorter/` | Shapes: circle square triangle star heart | 3-6 | Tap the hole that matches the shape shown. | `bgm/02-learning-abc-numbers` |
+| **Pattern Complete** (Pattern Poora Karo)<br>`games/pattern-complete/` | Patterns and logic | 5-8 | Choose what comes next in the pattern. | `bgm/02-learning-abc-numbers` |
+| **Animal Quiz** (Janwar Pehchano)<br>`games/animal-quiz/` | Animal names English+Hindi | 3-7 | Look at the animal and tap its name. | `bgm/03-funny-cartoon` |
+| **Shadow Match** (Parchhai Milao)<br>`games/shadow-match/` | Visual matching | 4-7 | Whose shadow is this? Tap the matching picture. | `bgm/04-adventure-story` |
+| **Memory Match Animals** (Janwar Yaad Game)<br>`games/memory-match-animals/` | Memory and matching | 4-8 | Flip cards and find animal pairs. | `bgm/04-adventure-story` |
+| **Feed the Animal** (Janwar ko Khilao)<br>`games/feed-the-animal/` | Animals and their food | 3-6 | Give the animal the food it is asking for. | `bgm/03-funny-cartoon` |
+| **Odd One Out** (Alag Wala Dhundho)<br>`games/odd-one-out/` | Observation and categories | 4-7 | Tap the one picture that is different. | `bgm/02-learning-abc-numbers` |
+| **Big or Small** (Bada ya Chhota)<br>`games/big-small-sort/` | Size comparison | 3-6 | Is it big or small? Tap the right basket. | `bgm/02-learning-abc-numbers` |
+| **Vehicle Quiz** (Gaadi Pehchano)<br>`games/vehicle-quiz/` | Vehicles and where they go | 3-7 | Answer vehicle questions: name, flies, water, siren. | `bgm/01-happy-playful` |
+| **Spot the Difference** (Farak Dhundho)<br>`games/spot-the-difference/` | Observation | 5-8 | Two pictures, one difference. Tap it! | `bgm/04-adventure-story` |
+| **Memory Match Fruits** (Phal Yaad Game)<br>`games/memory-match-fruits/` | Memory and fruit names | 4-8 | Flip cards and find fruit pairs. | `bgm/01-happy-playful` |
+| **Catch the Fruit** (Phal Pakdo)<br>`games/catch-the-fruit/` | Hand-eye coordination, fruit names | 3-7 | Move the basket and catch falling fruits. | `bgm/01-happy-playful` |
+| **Whack-a-Mole** (Mole ko Pakdo)<br>`games/whack-a-mole/` | Reaction and counting hits | 4-8 | Tap the mole when it pops up! | `bgm/03-funny-cartoon` |
+| **Monkey Maze** (Bandar ka Rasta)<br>`games/maze-monkey-banana/` | Problem solving, directions | 5-8 | Help the monkey reach the banana through the maze. | `bgm/04-adventure-story` |
+| **Simon Colours** (Rang Yaad Rakho)<br>`games/simon-colours/` | Memory sequence, colours | 5-8 | Watch the colours flash, then repeat the order. | `bgm/06-intro-outro-celebration` |
+| **Fruit Splash** (Phal Phodo)<br>`games/fruit-slice-tap/` | Reaction, fruit names | 4-8 | Tap fruits in the air to splash them! | `bgm/03-funny-cartoon` |
+
+## Har game ke video title ideas + render command
+
+### ABC Balloon Pop — ABC Gubbara Phodo (`abc-balloon-pop`)
+- Seekh: English alphabet letters | Age: 3-6 | Pop the balloon with the letter shown in the prompt.
+- Render: `python3 tools/render_game.py abc-balloon-pop --seed 7 --bgm bgm/02-learning-abc-numbers/<koi-bgm>.mp3 --out work/abc-balloon-pop.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/abc-balloon-pop/thumbnail.png`
+- Title ideas:
+  - ABC Balloon Pop Game | Bacchon ke liye Alphabet Game
+  - Pop the Letter! A B C D Learning Game for Kids
+  - Gubbara Phodo ABC Seekho | Kids Learning Video
+
+### Number Balloon Pop — Number Gubbara Phodo (`number-balloon-pop`)
+- Seekh: Number sequence 1-20 | Age: 3-6 | Pop balloons in number order.
+- Render: `python3 tools/render_game.py number-balloon-pop --seed 7 --bgm bgm/02-learning-abc-numbers/<koi-bgm>.mp3 --out work/number-balloon-pop.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/number-balloon-pop/thumbnail.png`
+- Title ideas:
+  - Number Balloon Pop 1 to 20 | Counting Game for Kids
+  - Ginti Seekho Gubbare Phod Kar | 1-20 Numbers Game
+  - Pop Numbers in Order | Kids Maths Game
+
+### Counting Fruits — Phal Gino (`counting-fruits`)
+- Seekh: Counting objects 2-10 | Age: 3-6 | Count the fruits and tap the right number.
+- Render: `python3 tools/render_game.py counting-fruits --seed 7 --bgm bgm/02-learning-abc-numbers/<koi-bgm>.mp3 --out work/counting-fruits.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/counting-fruits/thumbnail.png`
+- Title ideas:
+  - Count the Fruits | Ginti Game for Kids
+  - Kitne Phal Hain? Counting 1-10 for Children
+  - Fruit Counting Game | Bacchon ki Ginti
+
+### Alphabet Train — ABC Train (`alphabet-train`)
+- Seekh: Alphabet order A-Z | Age: 4-7 | Choose the missing letter to complete the train.
+- Render: `python3 tools/render_game.py alphabet-train --seed 7 --bgm bgm/02-learning-abc-numbers/<koi-bgm>.mp3 --out work/alphabet-train.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/alphabet-train/thumbnail.png`
+- Title ideas:
+  - Alphabet Train Game | Missing Letter A-Z
+  - ABC Train Chali | Bacchon ke liye Alphabet Game
+  - Find the Missing Letter | Kids Train Game
+
+### Bubble Pop Colours — Rang-Birange Bulbule (`bubble-pop-colours`)
+- Seekh: Colours | Age: 3-6 | Pop only the bubbles of the colour named.
+- Render: `python3 tools/render_game.py bubble-pop-colours --seed 7 --bgm bgm/01-happy-playful/<koi-bgm>.mp3 --out work/bubble-pop-colours.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/bubble-pop-colours/thumbnail.png`
+- Title ideas:
+  - Bubble Pop Colours Game | Rang Seekho Bacchon
+  - Pop Red Bubbles Only! Colour Game for Kids
+  - Rang Birange Bulbule Phodo | Kids Colour Video
+
+### Colour Match — Rang Milao (`colour-match`)
+- Seekh: Colour names English+Hindi | Age: 3-6 | Tap the ball whose colour matches the prompt.
+- Render: `python3 tools/render_game.py colour-match --seed 7 --bgm bgm/01-happy-playful/<koi-bgm>.mp3 --out work/colour-match.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/colour-match/thumbnail.png`
+- Title ideas:
+  - Colour Match Game | Laal Neela Hara Peela
+  - Rang Milao Game Bacchon ke liye
+  - Learn Colours with Fun Game | Kids Video
+
+### Shape Sorter — Aakar Milao (`shape-sorter`)
+- Seekh: Shapes: circle square triangle star heart | Age: 3-6 | Tap the hole that matches the shape shown.
+- Render: `python3 tools/render_game.py shape-sorter --seed 7 --bgm bgm/02-learning-abc-numbers/<koi-bgm>.mp3 --out work/shape-sorter.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/shape-sorter/thumbnail.png`
+- Title ideas:
+  - Shape Sorter Game | Circle Square Triangle Star
+  - Aakar Milao | Shapes Game for Kids
+  - Learn Shapes Playing Game | Bacchon ka Video
+
+### Pattern Complete — Pattern Poora Karo (`pattern-complete`)
+- Seekh: Patterns and logic | Age: 5-8 | Choose what comes next in the pattern.
+- Render: `python3 tools/render_game.py pattern-complete --seed 7 --bgm bgm/02-learning-abc-numbers/<koi-bgm>.mp3 --out work/pattern-complete.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/pattern-complete/thumbnail.png`
+- Title ideas:
+  - Pattern Complete Game | What Comes Next?
+  - Pattern Poora Karo | Smart Kids Logic Game
+  - ABAB Pattern Game for Children
+
+### Animal Quiz — Janwar Pehchano (`animal-quiz`)
+- Seekh: Animal names English+Hindi | Age: 3-7 | Look at the animal and tap its name.
+- Render: `python3 tools/render_game.py animal-quiz --seed 7 --bgm bgm/03-funny-cartoon/<koi-bgm>.mp3 --out work/animal-quiz.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/animal-quiz/thumbnail.png`
+- Title ideas:
+  - Animal Quiz | Janwar Pehchano Bacchon
+  - Guess the Animal Game | Dog Cat Cow Duck
+  - Janwaron ke Naam Seekho | Kids Quiz Video
+
+### Shadow Match — Parchhai Milao (`shadow-match`)
+- Seekh: Visual matching | Age: 4-7 | Whose shadow is this? Tap the matching picture.
+- Render: `python3 tools/render_game.py shadow-match --seed 7 --bgm bgm/04-adventure-story/<koi-bgm>.mp3 --out work/shadow-match.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/shadow-match/thumbnail.png`
+- Title ideas:
+  - Shadow Match Game | Parchhai Kiski Hai?
+  - Guess the Shadow | Kids Matching Game
+  - Parchhai Milao Game Bacchon ke liye
+
+### Memory Match Animals — Janwar Yaad Game (`memory-match-animals`)
+- Seekh: Memory and matching | Age: 4-8 | Flip cards and find animal pairs.
+- Render: `python3 tools/render_game.py memory-match-animals --seed 7 --bgm bgm/04-adventure-story/<koi-bgm>.mp3 --out work/memory-match-animals.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/memory-match-animals/thumbnail.png`
+- Title ideas:
+  - Memory Match Animals | Yaadash Game Bacchon
+  - Find Animal Pairs | Memory Game for Kids
+  - Janwar Jodi Milao | Kids Memory Video
+
+### Feed the Animal — Janwar ko Khilao (`feed-the-animal`)
+- Seekh: Animals and their food | Age: 3-6 | Give the animal the food it is asking for.
+- Render: `python3 tools/render_game.py feed-the-animal --seed 7 --bgm bgm/03-funny-cartoon/<koi-bgm>.mp3 --out work/feed-the-animal.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/feed-the-animal/thumbnail.png`
+- Title ideas:
+  - Feed the Animal Game | Bandar ko Kela Do
+  - Janwar ko Khilao | Cute Kids Game
+  - Monkey Banana Rabbit Carrot | Animal Food Game
+
+### Odd One Out — Alag Wala Dhundho (`odd-one-out`)
+- Seekh: Observation and categories | Age: 4-7 | Tap the one picture that is different.
+- Render: `python3 tools/render_game.py odd-one-out --seed 7 --bgm bgm/02-learning-abc-numbers/<koi-bgm>.mp3 --out work/odd-one-out.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/odd-one-out/thumbnail.png`
+- Title ideas:
+  - Odd One Out Game | Alag Wala Kaun Sa Hai?
+  - Spot the Different One | Kids Brain Game
+  - Dhundho Alag Tasveer | Bacchon ka Game
+
+### Big or Small — Bada ya Chhota (`big-small-sort`)
+- Seekh: Size comparison | Age: 3-6 | Is it big or small? Tap the right basket.
+- Render: `python3 tools/render_game.py big-small-sort --seed 7 --bgm bgm/02-learning-abc-numbers/<koi-bgm>.mp3 --out work/big-small-sort.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/big-small-sort/thumbnail.png`
+- Title ideas:
+  - Big or Small Game | Bada ya Chhota
+  - Size Seekho Bacchon | Big Small Sorting Game
+  - Bada Chhota Pehchano | Kids Learning Video
+
+### Vehicle Quiz — Gaadi Pehchano (`vehicle-quiz`)
+- Seekh: Vehicles and where they go | Age: 3-7 | Answer vehicle questions: name, flies, water, siren.
+- Render: `python3 tools/render_game.py vehicle-quiz --seed 7 --bgm bgm/01-happy-playful/<koi-bgm>.mp3 --out work/vehicle-quiz.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/vehicle-quiz/thumbnail.png`
+- Title ideas:
+  - Vehicle Quiz | Gaadi Pehchano Bacchon
+  - Car Bus Cycle Jahaz | Vehicles Game for Kids
+  - Kaun Si Gaadi Udti Hai? Kids Quiz
+
+### Spot the Difference — Farak Dhundho (`spot-the-difference`)
+- Seekh: Observation | Age: 5-8 | Two pictures, one difference. Tap it!
+- Render: `python3 tools/render_game.py spot-the-difference --seed 7 --bgm bgm/04-adventure-story/<koi-bgm>.mp3 --out work/spot-the-difference.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/spot-the-difference/thumbnail.png`
+- Title ideas:
+  - Spot the Difference | Farak Dhundho Bacchon
+  - Picture me Kya Alag Hai? Kids Brain Game
+  - Find the Difference Game for Children
+
+### Memory Match Fruits — Phal Yaad Game (`memory-match-fruits`)
+- Seekh: Memory and fruit names | Age: 4-8 | Flip cards and find fruit pairs.
+- Render: `python3 tools/render_game.py memory-match-fruits --seed 7 --bgm bgm/01-happy-playful/<koi-bgm>.mp3 --out work/memory-match-fruits.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/memory-match-fruits/thumbnail.png`
+- Title ideas:
+  - Memory Match Fruits | Phal Jodi Milao
+  - Find Fruit Pairs | Memory Game for Kids
+  - Seb Kela Aam Yaad Game | Bacchon ka Video
+
+### Catch the Fruit — Phal Pakdo (`catch-the-fruit`)
+- Seekh: Hand-eye coordination, fruit names | Age: 3-7 | Move the basket and catch falling fruits.
+- Render: `python3 tools/render_game.py catch-the-fruit --seed 7 --bgm bgm/01-happy-playful/<koi-bgm>.mp3 --out work/catch-the-fruit.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/catch-the-fruit/thumbnail.png`
+- Title ideas:
+  - Catch the Fruit Game | Phal Pakdo Bacchon
+  - Tokri me Phal Girao | Kids Catching Game
+  - Falling Fruits Catch Game for Children
+
+### Whack-a-Mole — Mole ko Pakdo (`whack-a-mole`)
+- Seekh: Reaction and counting hits | Age: 4-8 | Tap the mole when it pops up!
+- Render: `python3 tools/render_game.py whack-a-mole --seed 7 --bgm bgm/03-funny-cartoon/<koi-bgm>.mp3 --out work/whack-a-mole.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/whack-a-mole/thumbnail.png`
+- Title ideas:
+  - Whack-a-Mole Game | Mole Pakdo Bacchon
+  - Funny Mole Game for Kids | Tap Tap Tap
+  - Mole Bahar Aaya Pakdo | Kids Funny Video
+
+### Monkey Maze — Bandar ka Rasta (`maze-monkey-banana`)
+- Seekh: Problem solving, directions | Age: 5-8 | Help the monkey reach the banana through the maze.
+- Render: `python3 tools/render_game.py maze-monkey-banana --seed 7 --bgm bgm/04-adventure-story/<koi-bgm>.mp3 --out work/maze-monkey-banana.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/maze-monkey-banana/thumbnail.png`
+- Title ideas:
+  - Monkey Maze Game | Bandar ko Kela Dilao
+  - Bhulbhulaiya me Rasta Dhundho | Kids Maze
+  - Help Monkey Find Banana | Maze Game
+
+### Simon Colours — Rang Yaad Rakho (`simon-colours`)
+- Seekh: Memory sequence, colours | Age: 5-8 | Watch the colours flash, then repeat the order.
+- Render: `python3 tools/render_game.py simon-colours --seed 7 --bgm bgm/06-intro-outro-celebration/<koi-bgm>.mp3 --out work/simon-colours.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/simon-colours/thumbnail.png`
+- Title ideas:
+  - Simon Colours Game | Rang Yaad Rakho
+  - Repeat the Colour Pattern | Memory Game Kids
+  - Dimaag wala Rang Game Bacchon ke liye
+
+### Fruit Splash — Phal Phodo (`fruit-slice-tap`)
+- Seekh: Reaction, fruit names | Age: 4-8 | Tap fruits in the air to splash them!
+- Render: `python3 tools/render_game.py fruit-slice-tap --seed 7 --bgm bgm/03-funny-cartoon/<koi-bgm>.mp3 --out work/fruit-slice-tap.mp4`
+- Seed badlo = nayi video (alag sawal/order). Thumbnail: `games/fruit-slice-tap/thumbnail.png`
+- Title ideas:
+  - Fruit Splash Game | Phal Phodo Bacchon
+  - Tap the Flying Fruits | Kids Reaction Game
+  - Hawa me Phal Phodo | Funny Fruit Game
+
+## Credit yaad rakho
+Game code original hai, lekin andar Twemoji icons (CC BY 4.0) aur BGM
+(Kevin MacLeod, CC BY 4.0) use hote hain — video description me credit
+lazmi hai, ready lines `ATTRIBUTIONS.md` me hain.
