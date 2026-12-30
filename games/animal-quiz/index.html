@@ -74,7 +74,7 @@ function choose(card,a){
   /* naam patthar janwar ke paas pahunch ke plate me ghul jata hai */
   card.style.transition='opacity .45s,scale .45s';card.style.opacity='0';card.style.scale='.55';
   reveal.textContent=answer[1]+' - '+answer[2];reveal.style.color='#166534';
-  KG.prompt('Yes! It is a '+answer[1]+'!');KG.wiggle(hero);
+  KG.prompt('Yes! It is '+(/^[AEIOU]/.test(answer[1])?'an ':'a ')+answer[1]+'!');KG.wiggle(hero);
   var c=KG.centerOf(hero);KG.burst(c.x,c.y,30);
   round++;
   KG.after(1450,function(){

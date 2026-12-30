@@ -450,3 +450,17 @@ level 1 Rajma-Matar, 50 Makka-Moongphali, 100 Moong Dal-Gehun, daane
 (seed/palette alag se). Sach: ye parametric content variation hai, 4,800
 haath se design kiye levels nahi. Render: `python3 tools/render_game.py
 <game> --level 50` ya preset `python3 tools/render_game.py --preset <game>:7`.
+
+## Bug-audit regression check (2026-12-30) — push se pehle lazmi
+
+Har game change ke baad ye chalao; fail ho to push mat karo:
+
+```bash
+python3 tools/check_games.py --static   # hand/body icon + emoji scan
+python3 tools/check_games.py            # saare 59 autoplay + SVG hero + broken image + console error
+python3 tools/check_games.py shape-sorter --level 100 --seed 42
+```
+
+Ye pakadta hai: cartoon SVG hero (3D render/sprite hona chahiye),
+hand/finger/body icon, emoji, tooti asset path, console error, autoplay
+full score par finish na hona. Poora audit: `docs/GAME-BUG-AUDIT.md`.

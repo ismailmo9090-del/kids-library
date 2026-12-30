@@ -245,10 +245,6 @@ var scene=KG.el('div',null,
  +'<circle cx="60" cy="-128" r="18" fill="#f2c094"/>'
  +'<path d="M40 -134 Q42 -154 60 -154 Q78 -154 80 -134Z" fill="#f97316" stroke="#c2410c" stroke-width="3"/>'
  +'<rect x="36" y="-137" width="48" height="8" rx="4" fill="#ea580c"/>'
- +'<circle cx="67" cy="-126" r="3" fill="#1f2937"/>'
- +'<path d="M62 -116 Q69 -111 75 -117" stroke="#92400e" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
- +'<circle cx="74" cy="-119" r="4.4" fill="#f9a8a8" opacity=".8"/>'
- +'<path d="M72 -96 Q86 -88 88 -76" stroke="#f2c094" stroke-width="10" fill="none" stroke-linecap="round"/>'
  +'</g>'
  +'<path d="M32 -84 L88 -84 L88 -46 L32 -46Z" fill="url(#jcbG)"/>'
  +'<rect x="32" y="-84" width="56" height="8" fill="#a16207"/>'
@@ -401,7 +397,7 @@ function render(time){
     spins[i].setAttribute('transform','rotate('+pose.wheel.toFixed(1)+')');
   /* upper body (swing flip) */
   var bobY=pose.bob+Math.sin(time/640)*1.6;
-  elUpper.setAttribute('transform','translate('+pose.jx+','+(SLEW_Y+bobY)+') scale('+pose.flip+',1)');
+  var fx=pose.flip;if(Math.abs(fx)<0.28)fx=(fx<0?-0.28:0.28);elUpper.setAttribute('transform','translate('+pose.jx+','+(SLEW_Y+bobY)+') scale('+fx+',1)');
   elDriver.setAttribute('transform','translate(0,'+(Math.sin(time/520)*1.8).toFixed(1)+')');
   elBeacon.setAttribute('opacity',(Math.sin(time/190)>0?1:.35).toFixed(2));
   elJcbText.setAttribute('transform','translate(-32,0) scale('+(pose.flip<0?-1:1)+',1) translate(32,0)');

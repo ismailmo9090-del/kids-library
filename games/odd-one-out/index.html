@@ -12,7 +12,7 @@
  border:5px solid #fff;box-shadow:0 9px 0 rgba(120,40,40,.22),inset 0 0 0 5px rgba(254,205,211,.8);
  transition:transform .16s cubic-bezier(.34,1.56,.64,1),opacity .3s}
 .cell:hover{transform:scale(1.06)}
-.cell img{width:134px;height:134px;filter:drop-shadow(0 10px 10px rgba(120,40,40,.3))}object-fit:contain;pointer-events:none}
+.cell img{width:134px;height:134px;filter:drop-shadow(0 10px 10px rgba(120,40,40,.3));object-fit:contain;pointer-events:none}
 .faded{opacity:.32}
 .cell.kg-correct{outline:none!important;box-shadow:0 0 0 10px #22c55e,0 9px 0 rgba(120,40,40,.22)}
 .cell.kg-dragging{transition:none}
@@ -40,7 +40,7 @@ var CATS={
  fruits:[['fruits-food','apple'],['fruits-food','banana'],['fruits-food','grapes'],['fruits-food','orange'],['fruits-food','strawberry'],['fruits-food','mango'],['fruits-food','watermelon'],['fruits-food','pineapple']],
  animals:[['animals','cat'],['animals','dog'],['animals','frog'],['animals','owl'],['animals','pig'],['animals','rabbit'],['animals','duck'],['animals','monkey'],['animals','panda']],
  vehicles:[['vehicles','car'],['vehicles','bus'],['vehicles','bicycle'],['vehicles','train'],['vehicles','aeroplane'],['vehicles','ship'],['vehicles','taxi'],['vehicles','tractor'],['vehicles','rocket']],
- nature:[['nature-weather','sun'],['nature-weather','cloud'],['nature-weather','star'],['nature-weather','rainbow'],['nature-weather','tree'],['nature-weather','sunflower'],['nature-weather','hibiscus'],['nature-weather','moon']]};
+ nature:[['nature-weather','sun'],['nature-weather','cloud'],['nature','sunflower'],['nature','moon'],['nature-weather','tree'],['nature-weather','sunflower'],['nature','red-flower'],['nature-weather','moon']]};
 var catNames=Object.keys(CATS);
 var round=0,lock=false,correctEl=null;
 KG.el('div','blanket',null,KG.play);

@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Whack-a-Hamster</title><link rel="stylesheet" href="../_shared/kids.css"><style>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Whack-a-Mouse</title><link rel="stylesheet" href="../_shared/kids.css"><style>
 /* Field identity: ghaas ka maidan, mitti ke bil, hamster pop */
 .field{position:absolute;left:-90px;right:-90px;top:118px;bottom:-70px;z-index:0;
  border-radius:50% 50% 0 0/190px 190px 0 0;
@@ -28,7 +28,7 @@
 .hammer img{width:170px;height:170px;object-fit:contain}
 #kg-play{cursor:none}
 </style></head><body><script src="../_shared/kids.js"></script><script>
-KG.init({title:'Whack-a-Hamster',prompt:'Hammer ghumao, hamster ko bonk karo!',bg:'bg-sky-clouds.png',total:12,
+KG.init({title:'Whack-a-Mouse',prompt:'Hammer ghumao, chuhe ko bonk karo!',bg:'bg-sky-clouds.png',total:12,
  hud:'wood',scene:'field',mascot:'none',finishStyle:'trophy'});
 var holes=[],CHEERS=['Wah!','Super!','Bahut badhiya!','Yes!','Shabash!'];
 KG.el('div','field',null,KG.play);
@@ -53,7 +53,7 @@ for(var r=0;r<3;r++)for(var c=0;c<3;c++){
 }
 var moleEl=KG.el('div','mole',null,holes[4].el);
 moleEl.style.width='232px';moleEl.style.height='232px';
-KG.icon('animals','hamster','',moleEl);
+KG.icon('animals','mouse','',moleEl);
 moleEl.style.transform='translateY(205px)';
 /* Physical core: bada hammer pointer ke saath ghoomta hai, dabane par
    swing hokar hamster ke sir par padta hai — timing hi khel hai. */

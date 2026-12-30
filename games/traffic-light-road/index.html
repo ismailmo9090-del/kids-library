@@ -88,22 +88,7 @@ var stepEls=[[T('Drive','चलाओ','Chalao'),'#3b82f6'],[T('Stop','रुक
  [T('Go','चलो','Chalo'),'#22c55e']].map(function(s,i){
   var e=KG.el('div','step','<span class="n" style="background:'+s[1]+'">'+(i+1)+'</span>'+s[0],steps);
   return e;});
-var kid=KG.el('div',null,
- '<svg viewBox="0 0 130 176">'+
- '<rect x="18" y="76" width="34" height="58" rx="13" fill="#f59e0b"/>'+
- '<g id="leg-l"><rect x="48" y="118" width="17" height="46" rx="8" fill="#334155"/>'+
- '<ellipse cx="54" cy="168" rx="15" ry="8" fill="#ef4444"/></g>'+
- '<g id="leg-r"><rect x="68" y="118" width="17" height="46" rx="8" fill="#334155"/>'+
- '<ellipse cx="74" cy="168" rx="15" ry="8" fill="#ef4444"/></g>'+
- '<path d="M38,72 Q65,60 92,72 L96,126 L34,126Z" fill="#ec4899"/>'+
- '<rect x="24" y="76" width="16" height="48" rx="8" fill="#8d5524" transform="rotate(12 32 82)"/>'+
- '<rect x="90" y="76" width="16" height="48" rx="8" fill="#8d5524" transform="rotate(-12 98 82)"/>'+
- '<circle cx="65" cy="42" r="34" fill="#8d5524"/>'+
- '<circle cx="32" cy="30" r="15" fill="#1c1917"/><circle cx="98" cy="30" r="15" fill="#1c1917"/>'+
- '<path d="M31,44 Q30,8 65,8 Q100,8 99,44 Q84,22 65,26 Q46,22 31,44Z" fill="#1c1917"/>'+
- '<circle cx="53" cy="44" r="4.6" fill="#1c1917"/><circle cx="77" cy="44" r="4.6" fill="#1c1917"/>'+
- '<path d="M54,58 Q65,68 76,58" stroke="#5b2c14" stroke-width="4.4" fill="none" stroke-linecap="round"/>'+
- '</svg>',KG.play);
+var kid=KG.el('div',null,'<img alt="" style="width:100%;height:100%;object-fit:contain" src="'+KG.iconSrc('characters-shapes','boy-man-walk')+'">',KG.play);
 kid.id='kid';
 var dog=KG.icon('animals','dog','',KG.play);dog.id='dog';
 KG.el('div',null,null,KG.play).id='light-pole';
@@ -215,18 +200,15 @@ function checkCar(){
         roundState='wait';setLight('red');kidCrossed=true;
         KG.sfx('ding');
         KG.prompt(T('Good stop! Let the kid cross...','अच्छा रुके! बच्चे को पार करने दो...','Achha ruke! Bacche ko paar karne do...'));
-        var legL=kid.querySelector('#leg-l'),legR=kid.querySelector('#leg-r');
         animate(2300,function(k){
           kidY=NEAR_Y+(FAR_Y-NEAR_Y)*k;
           var bob=Math.abs(Math.sin(k*Math.PI*9))*10;
           kid.style.top=(kidY-bob)+'px';
           dog.style.top=(kidY+58-Math.abs(Math.sin(k*Math.PI*9+1))*8)+'px';
-          var swing=Math.sin(k*Math.PI*18)*17;
-          legL.setAttribute('transform','rotate('+swing+' 56 122)');
-          legR.setAttribute('transform','rotate('+(-swing)+' 76 122)');
+          kid.style.transform='rotate('+Math.sin(k*Math.PI*18)*3+'deg)';
         },function(){
           kidY=FAR_Y;placeKid();
-          legL.removeAttribute('transform');legR.removeAttribute('transform');
+          kid.style.transform='';
           setLight('yellow');KG.sfx('pop');
           KG.prompt(T('Yellow... get ready!','पीली बत्ती... तैयार हो जाओ!','Peeli batti... taiyaar ho jao!'));
           KG.after(800,function(){

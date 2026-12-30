@@ -61,14 +61,10 @@ var L=KG.params.lang,TIER=KG.params.level;
 var LV=KG.params.levelRaw||parseInt(new URLSearchParams(location.search).get('level')||'1',10)||1;
 function T(en,hi,hing){return L==='en'?en:(L==='hi'?hi:hing);}
 var POOL=[
- {icon:'drum',en:'Drum',hi:'ड्रम',hing:'Drum',freq:130,type:'sine',color:'#ef4444'},
- {icon:'guitar',en:'Guitar',hi:'गिटार',hing:'Guitar',freq:330,type:'triangle',color:'#f97316'},
- {icon:'piano',en:'Piano',hi:'पियानो',hing:'Piano',freq:523,type:'sine',color:'#3b82f6'},
- {icon:'trumpet',en:'Trumpet',hi:'तुरही',hing:'Turhi',freq:392,type:'sawtooth',color:'#eab308'},
- {icon:'violin',en:'Violin',hi:'वायलिन',hing:'Violin',freq:440,type:'triangle',color:'#a855f7'},
- {icon:'saxophone',en:'Saxophone',hi:'सैक्सोफ़ोन',hing:'Saxophone',freq:294,type:'sawtooth',color:'#ec4899'},
- {icon:'accordion',en:'Accordion',hi:'अकॉर्डियन',hing:'Accordion',freq:262,type:'square',color:'#22c55e'},
- {icon:'banjo',en:'Banjo',hi:'बैंजो',hing:'Banjo',freq:370,type:'triangle',color:'#06b6d4'}];
+ {icon:'drum',cat:'objects-tools',en:'Drum',hi:'ड्रम',hing:'Drum',freq:130,type:'sine',color:'#ef4444'},
+ {icon:'radio',cat:'objects-tools',en:'Radio',hi:'रेडियो',hing:'Radio',freq:330,type:'triangle',color:'#f97316'},
+ {icon:'music-player',cat:'objects-tools',en:'Music Player',hi:'म्यूज़िक प्लेयर',hing:'Music Player',freq:523,type:'sine',color:'#3b82f6'},
+ {icon:'violin',cat:'objects-tools',en:'Violin',hi:'वायलिन',hing:'Violin',freq:440,type:'triangle',color:'#a855f7'}];
 var COUNT=[3,4,5][TIER-1],LENS=[[3,4],[3,4,5],[4,5,6]][TIER-1];
 var TOTAL=LENS.reduce(function(a,b){return a+b;},0);
 KG.init({title:T('Play the Band','बाजा बजाओ','Baja Bajao'),
@@ -113,21 +109,21 @@ var els=insts.map(function(inst,i){
   var e=KG.el('div','inst',null,KG.play);e.style.left=x+'px';
   e.style.setProperty('--c',inst.color);
   var disc=KG.el('div','disc',null,e);
-  KG.icon('music-sports',inst.icon,'',disc);
+  KG.icon(inst.cat,inst.icon,'',disc);
   KG.el('div','plate',T(inst.en,inst.hi,inst.hing),e);
   e.addEventListener('click',function(){press(i);});
   return e;
 });
 var seq=[],round=0,idx=0,lock=true,dotEls=[];
 var flyNote=KG.el('img',null,null,KG.play);flyNote.id='fly-note';flyNote.alt='';
-flyNote.src=KG.iconSrc('shapes-symbols','musical-note');
+flyNote.src=KG.iconSrc('nature','yellow-flower');
 var beatRing=KG.el('div',null,null,KG.play);beatRing.id='beat-ring';
 var BEAT=[880,800,720][TIER-1],landAt=0,noteLive=false,flyId=0;
 function notesFly(e){
   var c=KG.centerOf(e);c.y-=40; /* stage coords -> play coords */
   for(var i=0;i<3;i++)(function(i){
     var n=KG.el('img','note',null,KG.play);
-    n.src=KG.iconSrc('shapes-symbols',i%2?'musical-notes':'musical-note');n.alt='';
+    n.src=KG.iconSrc('nature',i%2?'red-flower':'yellow-flower');n.alt='';
     var dx=(i-1)*66+KG.rng()*30-15;
     animate(1150,function(k){
       n.style.left=(c.x+dx*k+Math.sin(k*7+i)*22)+'px';

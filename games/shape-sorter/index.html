@@ -2,7 +2,7 @@
 /* IDENTITY: classroom shape board. Chalk HUD, table scene, panda mascot,
    medal finish. One wooden-framed board with six recessed chalk holes;
    the hero piece waits big on a tray on the table below. */
-#kg-stage[data-hud="chalk"] #kg-mascot{width:200px;height:200px;right:0;left:auto;bottom:0}
+#kg-stage[data-hud="chalk"] #kg-mascot{width:168px;height:168px;right:16px;left:auto;bottom:14px}
 #kg-play>#board{position:absolute;left:56px;top:22px;width:1168px;height:262px;z-index:3;
   border-radius:30px;border:14px solid #92400e;
   background:linear-gradient(180deg,#1d5c43,#14402f);
@@ -31,11 +31,9 @@
 KG.init({title:'Shape Sorter',prompt:'Drag the shape into its hole!',bg:'bg-classroom-board.png',total:8,
   hud:'chalk',scene:'table',mascot:'animals/panda',finishStyle:'medal'});
 KG.props([
-  {cat:'objects-tools',icon:'books',x:8,y:400,w:210,opacity:.95},
-  {cat:'characters-shapes',icon:'red-circle-character',x:210,y:420,w:150},
-  {cat:'characters-shapes',icon:'blue-square-character',x:920,y:420,w:150},
-  {cat:'objects-tools',icon:'lamp',x:1100,y:360,w:170},
-  {cat:'objects-tools',icon:'potted-plant',x:1096,y:292,w:152,opacity:.95}
+  {cat:'objects-tools',icon:'books',x:26,y:420,w:180,opacity:.95},
+  {cat:'nature',icon:'red-flower',x:238,y:452,w:104},
+  {cat:'nature',icon:'yellow-flower',x:902,y:452,w:104}
 ]);
 KG.setScore(0);
 var SHAPES=[

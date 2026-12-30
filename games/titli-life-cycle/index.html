@@ -90,4 +90,16 @@ MINI.order({
 });
 var branch=KG.el('div',null,null,KG.play);branch.id='branch';
 var leaf=KG.el('div',null,null,KG.play);leaf.id='bigLeaf';
+/* Illi: original segmented glossy illustration (koi cartoon icon nahi) */
+var caterpillarArt='data:image/svg+xml;utf8,'+encodeURIComponent(
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">'
+ +[0,1,2,3,4,5].map(function(i){var x=52+i*42,y=118-Math.sin(i/5*Math.PI)*34,r=34-i*2;
+   return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(i%2?'#65a30d':'#84cc16')+'"/>'
+   +'<ellipse cx="'+(x-10)+'" cy="'+(y-12)+'" rx="13" ry="8" fill="rgba(255,255,255,.55)"/>'
+   +'<circle cx="'+x+'" cy="'+(y+8)+'" r="5" fill="#365314" opacity=".65"/>';}).join('')
+ +'<circle cx="282" cy="96" r="27" fill="#4d7c0f"/><circle cx="290" cy="90" r="5" fill="#1a2e05"/>'
+ +'<path d="M292 74 Q306 52 322 50 M282 70 Q288 46 304 38" stroke="#365314" stroke-width="6" fill="none" stroke-linecap="round"/></svg>');
+function swapCaterpillar(){document.querySelectorAll('img[src*="caterpillar"]').forEach(function(im){im.src=caterpillarArt;});}
+swapCaterpillar();
+new MutationObserver(swapCaterpillar).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
 </script></body></html>

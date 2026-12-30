@@ -134,27 +134,8 @@ var rays=KG.el('div',null,null,KG.play);rays.id='rays';
   var c=KG.icon('nature','cloud-2','cloud',KG.play);
   c.style.left=p[0]+'px';c.style.top=p[1]+'px';c.style.width=p[2]+'px';c.style.height=(p[2]*.62)+'px';
   c.dataset.x=p[0];});
-var kid=KG.el('div',null,
- '<svg viewBox="0 0 300 440">'+
- '<g id="arm-l"><rect x="38" y="206" width="34" height="96" rx="17" fill="#c68642" transform="rotate(16 55 212)"/>'+
- '<rect x="36" y="196" width="42" height="44" rx="15" fill="#0ea5e9" transform="rotate(16 57 218)"/></g>'+
- '<g id="arm-r"><rect x="228" y="206" width="34" height="96" rx="17" fill="#c68642" transform="rotate(-16 245 212)"/>'+
- '<rect x="222" y="196" width="42" height="44" rx="15" fill="#0ea5e9" transform="rotate(-16 243 218)"/></g>'+
- '<rect x="104" y="318" width="38" height="86" rx="14" fill="#334155"/>'+
- '<rect x="158" y="318" width="38" height="86" rx="14" fill="#334155"/>'+
- '<ellipse cx="118" cy="416" rx="34" ry="15" fill="#ef4444"/><ellipse cx="182" cy="416" rx="34" ry="15" fill="#ef4444"/>'+
- '<path d="M84,196 Q150,176 216,196 L224,330 L76,330Z" fill="#0ea5e9"/>'+
- '<circle cx="150" cy="262" r="27" fill="#fde047"/><path d="M150,224 L150,232 M150,292 L150,300 M112,262 L120,262 M180,262 L188,262" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>'+
- '<circle cx="150" cy="108" r="74" fill="#c68642"/>'+
- '<path d="M76,104 Q70,26 150,24 Q230,26 224,104 Q206,58 168,66 Q150,44 128,62 Q92,54 76,104Z" fill="#292524"/>'+
- '<ellipse class="eye" cx="122" cy="112" rx="10" ry="12" fill="#1c1917"/>'+
- '<ellipse class="eye" cx="178" cy="112" rx="10" ry="12" fill="#1c1917"/>'+
- '<circle cx="125" cy="107" r="3.6" fill="#fff"/><circle cx="181" cy="107" r="3.6" fill="#fff"/>'+
- '<path d="M108,90 Q122,82 136,90 M164,90 Q178,82 192,90" stroke="#292524" stroke-width="6" fill="none" stroke-linecap="round"/>'+
- '<ellipse cx="104" cy="140" rx="14" ry="9" fill="#f59e0b" opacity=".55"/>'+
- '<ellipse cx="196" cy="140" rx="14" ry="9" fill="#f59e0b" opacity=".55"/>'+
- '<path id="mouth" d="M126,146 Q150,168 174,146" stroke="#7c2d12" stroke-width="7" fill="none" stroke-linecap="round"/>'+
- '<g id="wear"></g></svg>',KG.play);
+var kid=KG.el('div',null,'<img alt="" style="width:100%;height:100%;object-fit:contain" src="'+KG.iconSrc('characters-shapes','boy-man-idle')+'">'
+ +'<svg viewBox="0 0 300 440" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><g id="wear"></g></svg>',KG.play);
 kid.id='kid';
 var wbox=KG.el('div',null,'<img id="weather-img" alt=""><br><span id="weather-name"></span>',KG.play);
 wbox.id='weather-box';
@@ -172,11 +153,7 @@ for(var i=0;i<42;i++){
   parts.push({e:e,x:KG.rng()*1260,y:KG.rng()*600,v:520+KG.rng()*260,ph:KG.rng()*6.28});
 }
 KG.onTick(function(dt){
-  var blink=(KG.state.time%3400)>3220;
-  kid.querySelectorAll('.eye').forEach(function(e){e.setAttribute('ry',blink?1.6:12);});
-  var sway=Math.sin(KG.state.time/420)*5;
-  kid.querySelector('#arm-l').setAttribute('transform','rotate('+sway+' 72 210)');
-  kid.querySelector('#arm-r').setAttribute('transform','rotate('+(-sway)+' 228 210)');
+  kid.style.transform='translateY('+Math.sin(KG.state.time/520)*4+'px)';
   document.querySelectorAll('.cloud').forEach(function(c,i){
     var x=(parseFloat(c.dataset.x)+KG.state.time*(0.008+i*0.004))%1420-120;
     c.style.left=x+'px';});

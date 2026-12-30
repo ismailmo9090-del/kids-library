@@ -7,12 +7,12 @@
   box-shadow:0 24px 42px rgba(3,105,161,.30),inset 0 0 0 4px rgba(186,230,253,.8)}
 .mini-build-juice .mini-scene::before{content:'';position:absolute;left:0;right:0;bottom:0;height:0;z-index:0;
   background:linear-gradient(180deg,#fbbf24,#f97316 55%,#ea580c)}
-.mini-build-juice .mini-scene:has(.mini-placed-0)::before{height:19%}
-.mini-build-juice .mini-scene:has(.mini-placed-1)::before{height:36%}
-.mini-build-juice .mini-scene:has(.mini-placed-2)::before{height:52%}
-.mini-build-juice .mini-scene:has(.mini-placed-3)::before{height:67%}
-.mini-build-juice .mini-scene:has(.mini-placed-4)::before{height:82%}
-.mini-build-juice .mini-scene:has(.mini-placed-5)::before{height:95%}
+.mini-build-juice .mini-scene:has(.mini-placed-0:not(.mini-ghost))::before{height:19%}
+.mini-build-juice .mini-scene:has(.mini-placed-1:not(.mini-ghost))::before{height:36%}
+.mini-build-juice .mini-scene:has(.mini-placed-2:not(.mini-ghost))::before{height:52%}
+.mini-build-juice .mini-scene:has(.mini-placed-3:not(.mini-ghost))::before{height:67%}
+.mini-build-juice .mini-scene:has(.mini-placed-4:not(.mini-ghost))::before{height:82%}
+.mini-build-juice .mini-scene:has(.mini-placed-5:not(.mini-ghost))::before{height:95%}
 .mini-build-juice .mini-scene::after{content:'';position:absolute;right:64px;top:-46px;width:28px;height:330px;z-index:1;
   border-radius:14px;transform:rotate(16deg);
   background:repeating-linear-gradient(180deg,#ec4899 0 26px,#ffffff 26px 52px);
@@ -27,7 +27,7 @@
 .mini-build-juice .mini-placed-4{bottom:274px}
 .mini-build-juice .mini-placed-5{bottom:330px}
 .mini-build-juice .mini-placed-5 .mini-placed-img{width:130px;height:130px}
-.mini-build-juice .mini-opts{bottom:12px;gap:28px}
+.mini-build-juice .mini-opts{bottom:40px;gap:28px}
 .mini-build-juice .mini-opt{width:300px;height:150px;border:5px solid #7dd3fc;border-radius:26px;
   background:linear-gradient(180deg,#ffffff,#f0f9ff)}
 .mini-build-juice .mini-opt-img{width:92px;height:92px}

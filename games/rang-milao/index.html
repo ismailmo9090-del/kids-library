@@ -36,13 +36,13 @@ function C(name,color){return {name:name,glyph:'',color:color};}
 var Laal=C('Laal / Red','#ef4444'),Peela=C('Peela / Yellow','#facc15'),Neela=C('Neela / Blue','#3b82f6'),
 Safed=C('Safed / White','#f8fafc'),Narangi=C('Narangi / Orange','#f97316'),Hara=C('Hara / Green','#22c55e'),
 Baingani=C('Baingani / Purple','#a855f7'),Gulabi=C('Gulabi / Pink','#ec4899'),
-HalkaNeela=C('Halka Neela','#7dd3fc'),Bhoora=C('Bhoora / Brown','#92400e');
+HalkaNeela=C('Light Blue / हल्का नीला','#7dd3fc'),Bhoora=C('Bhoora / Brown','#92400e');
 var ALL=[
  {q:'Laal + Peela = ?',a:Laal,b:Peela,options:[Narangi,Hara,Baingani],answer:'Narangi / Orange'},
  {q:'Neela + Peela = ?',a:Neela,b:Peela,options:[Hara,Gulabi,Narangi],answer:'Hara / Green'},
  {q:'Laal + Neela = ?',a:Laal,b:Neela,options:[Baingani,Hara,Peela],answer:'Baingani / Purple'},
  {q:'Laal + Safed = ?',a:Laal,b:Safed,options:[Gulabi,Neela,Hara],answer:'Gulabi / Pink'},
- {q:'Neela + Safed = ?',a:Neela,b:Safed,options:[HalkaNeela,Narangi,Baingani],answer:'Halka Neela'},
+ {q:'Neela + Safed = ?',a:Neela,b:Safed,options:[HalkaNeela,Narangi,Baingani],answer:'Light Blue / हल्का नीला'},
  {q:'Laal + Hara = ?',a:Laal,b:Hara,options:[Bhoora,Gulabi,HalkaNeela],answer:'Bhoora / Brown'}];
 var ROUNDS=ALL.slice(0,[4,5,6][KG.params.level-1]).map(function(r){
  return {q:r.q,hero:r.a,options:r.options,answer:r.answer};});

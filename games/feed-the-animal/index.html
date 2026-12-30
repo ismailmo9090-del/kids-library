@@ -66,6 +66,7 @@ var opts=KG.el('div','opts',null,KG.play);
 /* Munh ka nishan — khana yahi drag karke laana hai */
 var mouth=KG.el('div','mouth','<div class="mouth-label">yum!</div>',KG.play);
 var MOUTH={x:640,y:212};
+var MOUTHS={monkey:[640,205],rabbit:[625,215],panda:[640,210],elephant:[565,250],bear:[625,215],pig:[620,235],giraffe:[600,120],duck:[545,205],horse:[565,190]};
 mouth.style.left=(MOUTH.x-84)+'px';mouth.style.top=(MOUTH.y-84)+'px';
 var eatAnim=null,chewT=-1;
 function placeAt(el){
@@ -80,6 +81,7 @@ function showRound(){
   lock=false;eatAnim=null;chewT=-1;answer=rounds[round];
   KG.prompt(answer[1]+' is hungry! Drag the '+answer[3]+' to the mouth!');
   animalIcon.src=KG.iconSrc('animals',answer[0]);animalIcon.alt=answer[1];
+  var mp=MOUTHS[answer[0]]||[640,212];MOUTH={x:mp[0],y:mp[1]};mouth.style.left=(MOUTH.x-84)+'px';mouth.style.top=(MOUTH.y-84)+'px';
   hero.style.transform='';
   animalName.textContent=answer[1];
   wantIcon.src=KG.iconSrc('fruits-food',answer[2]);wantIcon.alt=answer[3];

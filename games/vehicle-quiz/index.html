@@ -40,12 +40,12 @@ var VEHICLES={
  ship:['Ship','Jahaaz'],sailboat:['Sailboat','Naav'],'ambulance':['Ambulance','Ambulance'],
  'police-car':['Police Car','Police Gaadi'],'fire-engine':['Fire Engine','Aag Bujhane Wali'],
  tractor:['Tractor','Tractor'],rocket:['Rocket','Rocket'],taxi:['Taxi','Taxi'],
- 'auto-rickshaw':['Auto Rickshaw','Auto']};
+ 'truck':['Truck','Truck'],'van':['Van','Van']};
 var ALL=Object.keys(VEHICLES);
 var FLIES=['aeroplane','helicopter','rocket'];
 var WATER=['ship','sailboat'];
 var SIREN=['ambulance','police-car','fire-engine'];
-var ROAD=['car','bus','bicycle','motorcycle','train','tractor','taxi','auto-rickshaw'];
+var ROAD=['car','bus','bicycle','motorcycle','train','tractor','taxi','truck','van'];
 var types=KG.shuffle(['name','flies','water','siren','name',KG.pick(['flies','water','siren'])]);
 var round=0,lock=false,correctEl=null,answer=null;
 KG.el('div','roadband',null,KG.play);
@@ -67,11 +67,11 @@ function buildRound(type){
   if(type==='water'){
     answer=KG.pick(WATER);
     return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD.concat(FLIES),3))),
-      prompt:'Which one goes on water? Drag it up!',heroCat:'nature-weather',heroIcon:'wave',heroCue:'Paani mein?'};
+      prompt:'Which one goes on water? Drag it up!',heroCat:'nature-weather',heroIcon:'cloud',heroCue:'Paani mein?'};
   }
   answer=KG.pick(SIREN);
   return{type:type,answer:answer,choices:KG.shuffle([answer].concat(KG.sample(ROAD,3))),
-    prompt:'Siren wala kaun? Drag it up!',heroCat:'shapes-symbols',heroIcon:'bell',heroCue:'Siren?'};
+    prompt:'Siren wala kaun? Drag it up!',heroCat:'objects-tools',heroIcon:'drum',heroCue:'Siren?'};
 }
 var rounds=[];for(var i=0;i<6;i++){round=i;rounds.push(buildRound(types[i]));}round=0;
 function showRound(){

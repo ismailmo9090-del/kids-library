@@ -14,14 +14,6 @@
   border-radius:46% 54% 52% 48%/56% 44% 56% 44%;
   background:radial-gradient(circle at 38% 30%,#bbf7d0,#22c55e 58%,#15803d 100%)!important;
   box-shadow:inset -10px -14px 0 rgba(0,0,0,.16),0 14px 22px rgba(21,128,61,.35)}
-.mini-tap-clinic .mini-shape::before{content:'';position:absolute;inset:0;
-  background:
-    radial-gradient(circle,#14532d 0 7px,transparent 8px) 34px 44px/20px 20px no-repeat,
-    radial-gradient(circle,#14532d 0 7px,transparent 8px) 70px 44px/20px 20px no-repeat,
-    radial-gradient(circle,rgba(255,255,255,.9) 0 3px,transparent 4px) 37px 41px/12px 12px no-repeat,
-    radial-gradient(circle,rgba(255,255,255,.9) 0 3px,transparent 4px) 73px 41px/12px 12px no-repeat}
-.mini-tap-clinic .mini-shape::after{content:'';position:absolute;left:42px;top:66px;width:40px;height:22px;
-  border-bottom:7px solid #14532d;border-radius:50%}
 .mini-tap-clinic .mini-target:nth-child(1){left:478px!important;top:56px!important}
 .mini-tap-clinic .mini-target:nth-child(2){left:648px!important;top:44px!important}
 .mini-tap-clinic .mini-target:nth-child(3){left:714px!important;top:158px!important}
@@ -42,9 +34,7 @@ MINI.tapTargets({
   mascot:'none',
   finishStyle:'medal',
   finish:'Daant chamak gaye! Shabash!',
-  props:[
-    {cat:'emotions-body',icon:'tooth',x:410,y:2,w:460}
-  ],
+  props:[],
   targets:[
     {name:'Germ',color:'#22c55e',glyph:' ',target:true},
     {name:'Germ',color:'#16a34a',glyph:' ',target:true},
@@ -59,4 +49,13 @@ MINI.tapTargets({
     {name:'First Aid',cat:'objects-tools',icon:'first-aid-kit'}
   ]
 });
+/* Asli jaisa chamakta daant — original glossy illustration, koi cartoon SVG icon nahi */
+var tooth=KG.el('div',null,'<svg viewBox="0 0 300 340" width="460" height="520"><defs>'
+ +'<radialGradient id="tg" cx="38%" cy="26%" r="85%"><stop offset="0%" stop-color="#ffffff"/>'
+ +'<stop offset="55%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#cbd5e1"/></radialGradient></defs>'
+ +'<path d="M52 66 Q60 18 128 16 Q150 30 172 16 Q240 18 248 66 Q252 128 232 176 Q218 210 206 268 Q198 318 176 316 Q156 314 150 252 Q146 224 132 252 Q120 314 98 312 Q78 310 70 262 Q60 208 46 172 Q42 116 52 66Z" '
+ +'fill="url(#tg)" stroke="#94a3b8" stroke-width="7" stroke-linejoin="round"/>'
+ +'<ellipse cx="104" cy="78" rx="42" ry="24" fill="rgba(255,255,255,.85)" transform="rotate(-18 104 78)"/></svg>',KG.play);
+tooth.style.cssText='position:absolute;left:410px;top:-6px;z-index:1;pointer-events:none;filter:drop-shadow(0 22px 22px rgba(15,23,42,.28))';
+KG.play.insertBefore(tooth,KG.play.firstChild);
 </script></body></html>

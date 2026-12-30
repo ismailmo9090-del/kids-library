@@ -55,7 +55,7 @@ var LETTERS=[
  {ch:'I',d:'M58,25 L142,25 M100,25 L100,225 M58,225 L142,225',cat:'fruits-food',icon:'ice-cream',en:'Ice Cream',hi:'आइसक्रीम',hing:'Ice Cream',color:'#ec4899'},
  {ch:'L',d:'M55,25 L55,225 L166,225',cat:'animals',icon:'lion',en:'Lion',hi:'शेर',hing:'Sher',color:'#ea580c'},
  {ch:'M',d:'M30,225 L30,25 L100,122 L170,25 L170,225',cat:'animals',icon:'monkey',en:'Monkey',hi:'बंदर',hing:'Bandar',color:'#16a34a'},
- {ch:'N',d:'M42,225 L42,25 L158,225 L158,25',cat:'emotions-body',icon:'nose',en:'Nose',hi:'नाक',hing:'Naak',color:'#db2777'},
+ {ch:'N',d:'M42,225 L42,25 L158,225 L158,25',cat:'nature',icon:'moon',en:'Night',hi:'रात',hing:'Raat',color:'#db2777'},
  {ch:'O',d:'M100,25 Q176,25 176,125 Q176,225 100,225 Q24,225 24,125 Q24,25 100,25',cat:'fruits-food',icon:'orange',en:'Orange',hi:'संतरा',hing:'Santra',color:'#f97316'},
  {ch:'P',d:'M55,225 L55,25 L110,25 Q170,25 166,80 Q162,134 55,134',cat:'animals',icon:'parrot',en:'Parrot',hi:'तोता',hing:'Tota',color:'#22c55e'},
  {ch:'R',d:'M55,225 L55,25 L110,25 Q170,25 166,80 Q162,134 55,134 M108,134 L170,225',cat:'animals',icon:'rabbit',en:'Rabbit',hi:'खरगोश',hing:'Khargosh',color:'#8b5cf6'},
@@ -138,7 +138,8 @@ function showRound(){
     for(var si=0;si<=30;si++){
       var sp=fill.getPointAtLength(pathLen*si/30),pp2=toPaper(sp);
       samples.push({x:66+pp2.x,y:132+pp2.y});}
-    KG.botPath(samples,500,2700,function(x,y){
+    lastTrace={x:samples[0].x-66,y:samples[0].y-132};
+    KG.botPath(samples,250,1100,function(x,y){
       finger={x:x-66,y:y-132};traceAt(finger);
     },function(){finger=null;});
   }
@@ -187,7 +188,7 @@ function traceAt(p){
     var guard=0;
     while(next<pts.length&&guard++<4){
       var t=toPaper(pts[next]);
-      if(Math.hypot(q.x-t.x,q.y-t.y)<74)collect(next);else break;
+      if(Math.hypot(q.x-t.x,q.y-t.y)<118)collect(next);else break;
     }
     if(lock)break;
   }
