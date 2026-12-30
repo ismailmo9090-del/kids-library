@@ -32,7 +32,7 @@
    '#kg-play.mini-order .mini-reveal-img{animation:kg-bob 1.8s ease-in-out infinite}',
    '.mini-gone{animation:none!important;opacity:0!important;transition:opacity .38s ease!important;pointer-events:none!important}',
    '.mini-item,.mini-reveal{position:relative}',
-   '.mini-hint-chip{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);z-index:35;',
+   '.mini-hint-chip{position:absolute;left:50%;top:-20px;transform:translateX(-50%);z-index:35;',
    ' background:#ec4899;color:#fff;font-size:23px;font-weight:800;line-height:1;padding:9px 20px;',
    ' border:4px solid #fff;border-radius:999px;box-shadow:0 8px 18px rgba(15,23,42,.35);',
    ' pointer-events:none;white-space:nowrap;animation:mini-chip-bob 1s ease-in-out infinite}',
@@ -80,7 +80,7 @@
    '.mini-cover.mini-cover-off{animation:mini-cover-fly .55s ease-in forwards}',
    '@keyframes mini-cover-fly{0%{transform:translateY(0) rotate(0);opacity:1}',
    ' 100%{transform:translateY(-190px) rotate(-16deg);opacity:0}}',
-   '.mini-reveal .mini-hint-chip{bottom:-14px;font-size:21px;padding:7px 16px}',
+   '.mini-reveal .mini-hint-chip{top:-16px;font-size:21px;padding:7px 16px}',
    /* tapTargets: sponge jo pointer ke saath chalta hai */
    '.mini-field{touch-action:none}',
    '.mini-sponge{position:absolute;width:128px;height:88px;z-index:45;pointer-events:none;',
@@ -517,7 +517,7 @@ function choice(cfg){
     var optEls=[];curOptEls=optEls;heroTargets.length=0;
     KG.shuffle(r.options).forEach(function(o,oi){
       var c=KG.el('div','kg-card mini-opt',null,opts);popIn(c,oi*90);
-      if(o.cat||o.glyph)img(c,o,'mini-opt-img');
+      if(o.cat||o.glyph!==undefined)img(c,o,'mini-opt-img');
       label(c,o);
       if(o.name===r.answer)correctEl=c;
       optEls.push({el:c,item:o});

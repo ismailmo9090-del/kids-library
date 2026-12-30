@@ -76,6 +76,17 @@ const ALIAS={'vehicles/train':'vehicles/train-engine','vehicles/locomotive':'veh
  'school-objects-tools/envelope':'objects-tools/document',
  'fruits-food/cup-with-straw':'objects-tools/drinking-glass',
  'animals/egg':'fruits-food/egg',
+ 'nature-weather/sun':'nature/sun','nature-weather/sunflower':'nature/sunflower',
+ 'nature-weather/hibiscus':'nature/red-flower','nature-weather/moon':'nature/moon',
+ 'nature-weather/snowflake':'nature/tree-pine-snow','nature-weather/rain-cloud':'nature/cloud-1',
+ 'nature-weather/snowman':'nature/tree-pine-snow','nature-weather/wave':'nature/bubble-a',
+ 'animals/bird':'animals/pigeon','animals/hamster':'animals/mouse',
+ 'school-objects-tools/soccer-ball':'objects-tools/soccer-ball',
+ 'school-objects-tools/gift':'objects-tools/treasure-chest',
+ 'fruits-food/honey':'fruits-food/honey-jar',
+ 'fruits-food/peanuts':'fruits-food/corn',
+ 'nature-weather/maple-leaf':'nature/lily-pad',
+ 'shapes-symbols/bell':'objects-tools/drum',
  'fruits-food/mango':'fruits-food/mango'};
 function renderSrc(cat,name){
   const key=cat+'/'+name;
@@ -195,7 +206,7 @@ function stepAmbient(dt){
 function buildHook(cfg,fin){
   const title=stripEmoji(cfg.title)||'Kids Game';
   const hook=el('div',null,null,stage);hook.id='kg-hook';
-  const msrc=(mascotEl&&mascotEl.src)?mascotEl.src:renderSrc(fin[0],fin[1]);
+  const msrc=(mascotEl&&mascotEl.src)?mascotEl.src:renderSrc('animals','monkey');
   const img=el('img','kg-hook-mascot',null,hook);img.src=msrc;img.alt='';
   const t=el('div','kg-hook-title',title,hook);
   t.style.fontSize=(title.length>26?54:title.length>18?66:80)+'px';

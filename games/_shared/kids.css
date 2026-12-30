@@ -433,7 +433,7 @@ img.kg-icon, .kg-option img, #kg-play img{filter:drop-shadow(0 14px 14px rgba(30
 @keyframes kg-cursor-halo{0%{scale:.62;opacity:.95}100%{scale:1.35;opacity:0}}
 
 /* Progress: chunky candy tube + star knob + count/% + end star */
-#kg-progress{left:50%;right:auto;transform:translateX(-50%);bottom:5px;top:auto;
+#kg-progress{left:50%;right:auto;transform:translateX(-50%);bottom:auto;top:104px;
  width:446px;height:29px;border-radius:999px;overflow:visible;z-index:38;
  background:rgba(30,27,75,.5);border:4px solid #fff;
  box-shadow:0 6px 0 rgba(0,0,0,.22),inset 0 3px 7px rgba(0,0,0,.4)}
@@ -517,3 +517,7 @@ img.kg-icon, .kg-option img, #kg-play img{filter:drop-shadow(0 14px 14px rgba(30
 .kg-drop-hot{outline:7px dashed #22c55e!important;outline-offset:4px;scale:1.045}
 #kg-cursor.grab .ring{transform:scale(.6);background:#22c55e}
 .kg-scrub-tool{position:absolute;z-index:55;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(15,23,42,.35))}
+
+/* Bug-audit: trays progress/labels se upar */
+#kg-play .mini-opts{bottom:42px}
+#kg-play .mini-bins{bottom:42px}

@@ -121,11 +121,12 @@ class Browser:
             sys.exit("Chromium/Chrome not found. Install: apt install chromium\n"
                      "or: pip install playwright && playwright install chromium\n"
                      "or set CHROME=/path/to/chrome")
+        self.profile_dir = os.path.join("/tmp", f"kids-chrome-{os.getpid()}")
         self.proc = subprocess.Popen(
             [exe, "--headless=new", "--disable-gpu", "--no-sandbox",
              "--hide-scrollbars", "--mute-audio", "--window-size=1280,720",
-             "--remote-debugging-port=0"] + (extra_args or []) + [ "--user-data-dir=" +
-             os.path.join("/tmp", f"kids-chrome-{os.getpid()}"), "about:blank"],
+             "--remote-debugging-port=0"] + (extra_args or []) + [
+             "--user-data-dir=" + self.profile_dir, "about:blank"],
             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
         ws_url = None
         deadline = time.time() + 30
@@ -236,6 +237,7 @@ class Browser:
                 self.proc.wait(timeout=5)
             except Exception:
                 self.proc.kill()
+            shutil.rmtree(getattr(self, "profile_dir", ""), ignore_errors=True)
 
 
 def list_games():
